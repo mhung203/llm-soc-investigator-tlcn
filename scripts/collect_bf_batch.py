@@ -91,5 +91,3 @@ for n in range(3, 11):
         f"archives={len(archives)} "
         f"suricata={len(suricata)}"
     )
-
-print("HOAN THANH TRICH XUAT BF-003 DEN BF-010")

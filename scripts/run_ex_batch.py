@@ -219,5 +219,3 @@ for number in range(2, 11):
             sp.run(["sudo", "kill", "-INT", str(capture.pid)],
                    check=False)
             capture.wait()
-
-print("\nHOAN THANH EX-002 DEN EX-010")

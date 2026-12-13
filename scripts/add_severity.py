@@ -58,7 +58,7 @@ with path.open("w", newline="", encoding="utf-8") as f:
     writer.writeheader()
     writer.writerows(rows)
 
-print("=== INCIDENT SEVERITY GROUND TRUTH ===")
+
 print("Backup:", backup)
 print("Total incidents:", len(rows))
 print("Severity:", dict(Counter(r["severity"] for r in rows)))

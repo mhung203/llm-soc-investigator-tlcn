@@ -179,7 +179,6 @@ def main():
     if failures:
         sys.exit(1)
 
-    print("BATCH NORMALIZATION: PASS")
 
 
 if __name__ == "__main__":
