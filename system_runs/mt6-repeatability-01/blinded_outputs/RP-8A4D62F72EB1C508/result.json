@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-E4AE1ED2C6C4",
+  "summary": {
+    "statement": "The records show repeated SSH authentication failures against user kali on Linux-01 from source IP 192.168.186.185, along with local password check failures and an SSH retry-limit exhaustion event, which is consistent with attempted password guessing.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0003",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0007",
+      "EVT-0008",
+      "EVT-0010",
+      "EVT-0011",
+      "EVT-0012",
+      "EVT-0025",
+      "EVT-0026"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F-1",
+      "statement": "Linux-01 received repeated SSH authentication failures for user kali from source IP 192.168.186.185.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012"
+      ]
+    },
+    {
+      "finding_id": "F-2",
+      "statement": "Local password verification on Linux-01 also failed for user kali during the same time window.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0007",
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    },
+    {
+      "finding_id": "F-3",
+      "statement": "The SSH session from 192.168.186.185 ended with a pre-authentication disconnect after Wazuh reported 5 authentication failures exceeding the 3-retry threshold.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0024",
+        "EVT-0025",
+        "EVT-0026"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0003"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.186.186",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "type": "username",
+      "value": "kali",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T18:22:16.242000+00:00",
+      "event_description": "First observed SSH authentication failure for user kali from 192.168.186.185, with a concurrent local password check failure on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0005"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:18.202000+00:00",
+      "event_description": "Another failed SSH password attempt for user kali from 192.168.186.185.",
+      "evidence_event_ids": [
+        "EVT-0006"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:22.202000+00:00",
+      "event_description": "Local password verification failed again for user kali on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0007"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:30.204000+00:00",
+      "event_description": "A further failed SSH password attempt was recorded for user kali from 192.168.186.185.",
+      "evidence_event_ids": [
+        "EVT-0010"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:34.248000+00:00",
+      "event_description": "Another failed SSH password attempt was recorded for user kali from 192.168.186.185.",
+      "evidence_event_ids": [
+        "EVT-0012"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:40.214000+00:00",
+      "event_description": "The SSH connection was closed during pre-authentication, and Wazuh reported 5 authentication failures with max retries exceeded.",
+      "evidence_event_ids": [
+        "EVT-0024",
+        "EVT-0025",
+        "EVT-0026"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "The most likely cause is repeated SSH password-guessing activity against user kali from 192.168.186.185, possibly manual or automated.",
+    "confidence": "medium",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0008",
+      "EVT-0010",
+      "EVT-0012",
+      "EVT-0025",
+      "EVT-0026"
+    ]
+  },
+  "severity": {
+    "level": "medium",
+    "rationale": "A short burst of repeated failed SSH logins against a single account, combined with a max-retries-exceeded condition, is consistent with active brute-force or password-guessing behavior. The records do not show a successful login or post-auth activity.",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0008",
+      "EVT-0010",
+      "EVT-0012",
+      "EVT-0025",
+      "EVT-0026"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "rationale": "The events show repeated failed password authentication attempts against the SSH service for the same user from the same source host, culminating in retry exhaustion.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012",
+        "EVT-0025",
+        "EVT-0026"
+      ]
+    },
+    {
+      "technique_id": "T1021.004",
+      "rationale": "The activity occurred over SSH, as shown by sshd-session logs and ssh2 authentication attempts.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Validate whether 192.168.186.185 is an authorized management or admin source; if not, consider blocking or rate-limiting it at the SSH perimeter.",
+    "Review the kali account for unexpected lockouts, password resets, or recent successful authentications from unusual sources.",
+    "Check adjacent logs for any successful SSH sessions, privilege escalation, or lateral movement following this time window.",
+    "If appropriate, enforce key-based SSH authentication and MFA, and enable/confirm account lockout or fail2ban-style controls for repeated failures."
+  ],
+  "limitations": [
+    "The provided data is limited to authentication-related Wazuh records, so impact cannot be determined beyond the observed failed login activity.",
+    "Failed SSH logins alone do not prove account compromise, and no successful authentication is shown in the provided records."
+  ]
+}

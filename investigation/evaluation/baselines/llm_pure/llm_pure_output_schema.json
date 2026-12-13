@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LLM Pure Investigation Output",
+  "description": "Model-only investigation output. Each factual claim includes opaque source Event IDs; citations are not automatically validated.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "summary",
+    "findings",
+    "iocs",
+    "timeline",
+    "root_cause_hypothesis",
+    "severity",
+    "mitre_attack",
+    "recommendations",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "evidence_event_ids"],
+      "properties": {
+        "statement": {"type": "string", "minLength": 1},
+        "evidence_event_ids": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^EVT-[0-9]{4,}$"},
+          "uniqueItems": true
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding_id", "statement", "confidence", "evidence_event_ids"],
+        "properties": {
+          "finding_id": {"type": "string", "minLength": 1},
+          "statement": {"type": "string", "minLength": 1},
+          "confidence": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          },
+          "evidence_event_ids": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^EVT-[0-9]{4,}$"},
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "iocs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "value", "evidence_event_ids"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "ipv4",
+              "ipv6",
+              "domain",
+              "url",
+              "file_hash",
+              "username",
+              "destination_port",
+              "other"
+            ]
+          },
+          "value": {"type": "string", "minLength": 1},
+          "evidence_event_ids": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^EVT-[0-9]{4,}$"},
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["timestamp", "event_description", "evidence_event_ids"],
+        "properties": {
+          "timestamp": {"type": "string", "minLength": 1},
+          "event_description": {"type": "string", "minLength": 1},
+          "evidence_event_ids": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^EVT-[0-9]{4,}$"},
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "root_cause_hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "confidence", "evidence_event_ids"],
+      "properties": {
+        "statement": {"type": "string", "minLength": 1},
+        "confidence": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "insufficient_evidence"]
+        },
+        "evidence_event_ids": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^EVT-[0-9]{4,}$"},
+          "uniqueItems": true
+        }
+      }
+    },
+    "severity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "rationale", "evidence_event_ids"],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical",
+            "insufficient_evidence"
+          ]
+        },
+        "rationale": {"type": "string", "minLength": 1},
+        "evidence_event_ids": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^EVT-[0-9]{4,}$"},
+          "uniqueItems": true
+        }
+      }
+    },
+    "mitre_attack": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["technique_id", "rationale", "evidence_event_ids"],
+        "properties": {
+          "technique_id": {
+            "type": "string",
+            "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"
+          },
+          "rationale": {"type": "string", "minLength": 1},
+          "evidence_event_ids": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^EVT-[0-9]{4,}$"},
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "limitations": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

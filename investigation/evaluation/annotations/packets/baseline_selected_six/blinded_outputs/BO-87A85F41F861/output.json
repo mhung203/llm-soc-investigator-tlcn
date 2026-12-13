@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-EX-5dfc4cc4e7a1d247",
+  "summary": {
+    "text": "Có hai quan sát HTTP trong cùng một luồng mạng: một sự kiện được phân loại là http_file_transfer và một sự kiện được phân loại là http_post. Quan hệ cùng flow được hỗ trợ bởi flow_id trùng khớp, nhưng dữ liệu hiện có vẫn chưa đủ để xác nhận exfiltration thành công.",
+    "evidence_event_ids": [
+      "EX-001:suricata_eve.json:1",
+      "EX-001:suricata_eve.json:2"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Hai sự kiện nguồn này có cùng flow_id 469439295114597, nên thuộc cùng một luồng mạng.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EX-001:suricata_eve.json:1",
+          "EX-001:suricata_eve.json:2"
+        ]
+      }
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện nguồn EX-001:suricata_eve.json:1 được phân loại là http_file_transfer.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-001:suricata_eve.json:1",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Sự kiện nguồn EX-001:suricata_eve.json:2 được phân loại là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-001:suricata_eve.json:2",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Các bằng chứng hiện có chỉ hỗ trợ quan sát một http_file_transfer và một http_post trong cùng một flow; chưa có dữ liệu bổ sung về nội dung dữ liệu, đích nhận, tính trái phép hoặc xác nhận truyền thành công để nâng lên medium hay high.",
+    "evidence_event_ids": [
+      "EX-001:suricata_eve.json:1",
+      "EX-001:suricata_eve.json:2"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "Quan sát http_post và http_file_transfer trong cùng flow phù hợp với ứng viên Exfiltration Over Unencrypted Non-C2 Protocol, nhưng chưa có bằng chứng về nội dung dữ liệu, quyền/ủy quyền, đích nhận, hoặc xác nhận truyền thành công.",
+      "evidence_event_ids": [
+        "EX-001:suricata_eve.json:1",
+        "EX-001:suricata_eve.json:2"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Đối chiếu payload gốc, dấu hiệu phản hồi/biên nhận phía nhận và ngữ cảnh nghiệp vụ trước khi kết luận có exfiltration.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    },
+    {
+      "action": "Nếu cần xác nhận kỹ thuật T1048.003, hãy kiểm tra liệu luồng HTTP này có thực sự truyền dữ liệu ra ngoài một cách không mã hóa và có bằng chứng nhận thành công ở phía đích hay không.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "MITRE-T1048.003",
+        "PB-HTTP-01"
+      ]
+    }
+  ],
+  "limitations": [
+    "HTTP POST và http_file_transfer liên quan không tự chứng minh exfiltration thành công hoặc dữ liệu nhạy cảm đã bị nhận ở phía ngoài.",
+    "Không có hoạt động FIM nào thỏa quy tắc tương quan 60 giây.",
+    "Kết luận hiện tại chỉ là đề xuất điều tra; SOC Analyst cần review thủ công trước khi xác nhận bất kỳ hành vi trái phép nào."
+  ]
+}

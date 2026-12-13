@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-EX-5dfc4cc4e7a1d247",
+  "summary": {
+    "text": "Đã ghi nhận một http_file_transfer và một http_post trên cùng một flow. Tuy nhiên, các bằng chứng hiện có chưa đủ để kết luận exfiltration dữ liệu HTTP đã hoàn tất hoặc được nhận/lưu bền ở phía đích.",
+    "evidence_event_ids": [
+      "EX-001:suricata_eve.json:1",
+      "EX-001:suricata_eve.json:2"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện EX-001:suricata_eve.json:1 được phân loại là http_file_transfer.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-001:suricata_eve.json:1",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện EX-001:suricata_eve.json:2 được phân loại là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-001:suricata_eve.json:2",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Hai sự kiện EX-001:suricata_eve.json:1 và EX-001:suricata_eve.json:2 cùng có flow_id 469439295114597, nên được xem là cùng một luồng mạng.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EX-001:suricata_eve.json:1",
+          "EX-001:suricata_eve.json:2"
+        ]
+      }
+    },
+    {
+      "finding_id": "F004",
+      "statement": "Từ các bằng chứng hiện có chưa thể xác định việc truyền dữ liệu HTTP đã hoàn tất hoặc được nhận/lưu bền ở phía đích, nên chưa thể kết luận exfiltration dữ liệu HTTP đã thành công.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        }
+      ],
+      "missing_evidence": [
+        "Bằng chứng phía máy chủ đích hoặc ứng dụng xác nhận request POST đã được xử lý và lưu bền.",
+        "Bằng chứng về nội dung dữ liệu/loại file để đánh giá tính nhạy cảm và tính trái phép.",
+        "Ngữ cảnh ủy quyền hoặc nghiệp vụ để xác định traffic này có hợp lệ hay không."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Chỉ quan sát được một http_file_transfer và một http_post trên cùng một flow; chưa có bằng chứng về nội dung dữ liệu, đích nhận, tính trái phép hay xác nhận truyền thành công để nâng lên mức medium/high theo rubric HTTP.",
+    "evidence_event_ids": [
+      "EX-001:suricata_eve.json:1",
+      "EX-001:suricata_eve.json:2"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "Mẫu http_post và http_file_transfer trên cùng flow phù hợp ứng viên T1048.003, nhưng còn thiếu bằng chứng về nội dung dữ liệu, đích nhận, tính trái phép và việc truyền thành công.",
+      "evidence_event_ids": [
+        "EX-001:suricata_eve.json:1",
+        "EX-001:suricata_eve.json:2"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh phía máy chủ đích bằng access log, application log hoặc audit log cho cùng flow/phiên để kiểm tra request POST có được xử lý và lưu bền hay không.",
+      "related_finding_ids": [
+        "F003",
+        "F004"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01",
+        "MITRE-T1048.003"
+      ]
+    },
+    {
+      "action": "Đối chiếu với chủ hệ thống hoặc owner nghiệp vụ để xác định traffic này có hợp lệ, được ủy quyền hay thuộc quy trình bình thường hay không.",
+      "related_finding_ids": [
+        "F004"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    },
+    {
+      "action": "Bảo toàn và xem lại PCAP/HTTP metadata gốc để xác minh kích thước, nội dung và phản hồi của phiên truyền.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    }
+  ],
+  "limitations": [
+    "Bằng chứng hiện có chỉ cho thấy http_post và http_file_transfer; không chứng minh exfiltration thành công.",
+    "No FIM activity satisfied the configured 60-second correlation rule.",
+    "Không có bằng chứng xác nhận đích nhận, nội dung dữ liệu hay tính trái phép của việc truyền.",
+    "Kết quả này cần SOC Analyst review trước khi kết luận hoặc thực hiện biện pháp tiếp theo."
+  ]
+}

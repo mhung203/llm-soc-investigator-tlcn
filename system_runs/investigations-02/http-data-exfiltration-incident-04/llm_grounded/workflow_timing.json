@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "llm_assisted",
+  "incident_id": "INC-EX-126a741cd41ae18b",
+  "context_sha256": "2303026074b3209638d4cd1ea89377e316296acdb23a00fc0b40cb31e7affd3e",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 1,
+  "started_at": "2026-12-09T09:52:30.305672+00:00",
+  "updated_at": "2026-12-09T10:06:05.414157+00:00",
+  "finished_at": "2026-12-09T10:06:05.400701+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 815.095029,
+    "paused_seconds": 0.0,
+    "active_seconds": 815.095029,
+    "analysis_wall_seconds": 114.9247915489832,
+    "api_latency_seconds": 114.88424754398875,
+    "analyst_active_seconds": 700.2107814560112
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-09T10:06:05.400701+00:00",
+    "reason": "Incident http-data-exfiltration-incident-04  giữ F001–F003 là các quan sát sự kiện được hỗ trợ; giữ F004 ở insufficient_evidence. Severity và T1048.003 cũng giữ insufficient_evidence. HTTP POST, fileinfo cùng flow và file creation chưa chứng minh EX-002.txt được truyền, upload trái phép hoặc lưu bền ở đích. Cần kiểm tra log phía đích và artefact mạng; không suy ra quan hệ nội dung giữa file và POST."
+  }
+}

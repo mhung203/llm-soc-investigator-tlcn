@@ -1,6 +1,5 @@
 {
   "version": "1.0",
-  "phase": "gantt_2_5",
   "ground_truth_used_for_selection": false,
   "ssh_brute_force": {
     "window_seconds": 30,
@@ -59,5 +58,7 @@
       "unmatched_fim": "keep_unlinked",
       "ex001_limitation": "fim_and_post_not_within_60_seconds"
     }
-  }
+  },
+  "configuration_role": "reference_only",
+  "runtime_source": "correlation/ssh_rules.py and correlation/http_rules.py"
 }

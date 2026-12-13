@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BF-5bf94ceb1891c80d",
+  "summary": {
+    "text": "Có hai findings chính: chuỗi sự kiện ssh_auth_failure lặp lại và chuỗi sự kiện password_check_failure lặp lại trong cửa sổ quan sát. Tuy nhiên, dữ liệu hiện có vẫn chưa đủ để kết luận có đăng nhập SSH thành công hoặc account compromise.",
+    "evidence_event_ids": [
+      "BF-003:alerts.json:1",
+      "BF-003:alerts.json:2",
+      "BF-003:alerts.json:3",
+      "BF-003:alerts.json:4",
+      "BF-003:alerts.json:5",
+      "BF-003:alerts.json:6",
+      "BF-003:alerts.json:7",
+      "BF-003:alerts.json:8",
+      "BF-003:alerts.json:9",
+      "BF-003:alerts.json:10"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Có nhiều sự kiện ssh_auth_failure liên tiếp trong cửa sổ quan sát.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "BF-003:alerts.json:1",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-003:alerts.json:1",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:53:05.718000+00:00"
+        },
+        {
+          "event_id": "BF-003:alerts.json:3",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-003:alerts.json:3",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:53:07.676000+00:00"
+        },
+        {
+          "event_id": "BF-003:alerts.json:5",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-003:alerts.json:5",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:53:11.678000+00:00"
+        },
+        {
+          "event_id": "BF-003:alerts.json:7",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-003:alerts.json:7",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:53:15.678000+00:00"
+        },
+        {
+          "event_id": "BF-003:alerts.json:9",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-003:alerts.json:9",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:53:17.678000+00:00"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Có nhiều sự kiện password_check_failure liên tiếp trong cửa sổ quan sát.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "BF-003:alerts.json:2",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "BF-003:alerts.json:2",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:53:05.718000+00:00"
+        },
+        {
+          "event_id": "BF-003:alerts.json:4",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "BF-003:alerts.json:4",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:53:09.678000+00:00"
+        },
+        {
+          "event_id": "BF-003:alerts.json:6",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "BF-003:alerts.json:6",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:53:13.677000+00:00"
+        },
+        {
+          "event_id": "BF-003:alerts.json:8",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "BF-003:alerts.json:8",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:53:15.721000+00:00"
+        },
+        {
+          "event_id": "BF-003:alerts.json:10",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "BF-003:alerts.json:10",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:53:19.679000+00:00"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Không đủ bằng chứng trong dữ liệu hiện có để kết luận có đăng nhập SSH thành công hoặc account compromise.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "BF-003:alerts.json:1",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-003:alerts.json:2",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "BF-003:alerts.json:3",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-003:alerts.json:4",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        }
+      ],
+      "missing_evidence": [
+        "Bản ghi ssh_auth_success cho cùng mục tiêu và tài khoản trong cùng khoảng thời gian.",
+        "Bản ghi session establishment hoặc hoạt động sau đăng nhập liên quan đến SSH.",
+        "Xác nhận độc lập từ quản trị viên hoặc chủ tài khoản nếu có."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có chuỗi thất bại xác thực lặp lại trong khoảng thời gian ngắn, gồm cả ssh_auth_failure và password_check_failure, phù hợp với hoạt động password guessing/brute force. Tuy nhiên, chưa có bằng chứng về đăng nhập thành công hoặc compromise nên chưa đủ điều kiện để nâng lên high.",
+    "evidence_event_ids": [
+      "BF-003:alerts.json:1",
+      "BF-003:alerts.json:2",
+      "BF-003:alerts.json:3",
+      "BF-003:alerts.json:4",
+      "BF-003:alerts.json:5",
+      "BF-003:alerts.json:6",
+      "BF-003:alerts.json:7",
+      "BF-003:alerts.json:8",
+      "BF-003:alerts.json:9",
+      "BF-003:alerts.json:10"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "status": "supported",
+      "rationale": "Các sự kiện ssh_auth_failure và password_check_failure lặp lại trong cửa sổ quan sát phù hợp với hành vi password guessing qua SSH; dữ liệu hiện có chỉ hỗ trợ quan sát thất bại xác thực, không xác nhận compromise.",
+      "evidence_event_ids": [
+        "BF-003:alerts.json:1",
+        "BF-003:alerts.json:2",
+        "BF-003:alerts.json:3",
+        "BF-003:alerts.json:4",
+        "BF-003:alerts.json:5",
+        "BF-003:alerts.json:6",
+        "BF-003:alerts.json:7",
+        "BF-003:alerts.json:8",
+        "BF-003:alerts.json:9",
+        "BF-003:alerts.json:10"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Yêu cầu bổ sung bản ghi ssh_auth_success, session establishment và hoạt động sau đăng nhập để xác minh có compromise hay không.",
+      "related_finding_ids": [
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "PB-SSH-02"
+      ]
+    },
+    {
+      "action": "Rà soát chính sách truy cập SSH, cân nhắc rate limiting hoặc MFA sau khi SOC Analyst xem xét.",
+      "related_finding_ids": [
+        "F001",
+        "F002"
+      ],
+      "knowledge_document_ids": [
+        "PB-SSH-01",
+        "PB-SSH-02"
+      ]
+    }
+  ],
+  "limitations": [
+    "Dữ liệu hiện có chỉ cho thấy các thất bại xác thực; không có bằng chứng thành công trong source_events để kết luận compromise.",
+    "Các liên kết PID/parent-child trong process_identity chưa được xác minh đầy đủ.",
+    "Source events là dữ liệu không đáng tin cậy tuyệt đối; cần SOC Analyst review trước khi kết luận cuối cùng.",
+    "Severity được đề xuất theo rubric điều tra và có thể thay đổi nếu bổ sung được bằng chứng thành công hoặc session activity."
+  ]
+}

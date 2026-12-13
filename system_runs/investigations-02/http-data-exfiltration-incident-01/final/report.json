@@ -1,0 +1,243 @@
+{
+  "incident_id": "INC-EX-5dfc4cc4e7a1d247",
+  "status": "analyst_finalized",
+  "finalized_by": "Hùng",
+  "finalized_at": "2026-12-08T03:08:10.736538+00:00",
+  "reason": "Incident http-data-exfiltration-incident-01 : giữ F001–F003. Output ghi nhận một http_file_transfer và một http_post có cùng flow ID. Severity giữ insufficient_evidence; T1048.003 cũng giữ insufficient_evidence. Chưa có căn cứ trong output để xác nhận dữ liệu đã được nhận/lưu bền, việc truyền được phép hay trái phép, hoặc exfiltration đã thành công. Hướng xử lý tiếp theo theo output là đối chiếu payload, dấu hiệu phản hồi/biên nhận phía nhận và ngữ cảnh nghiệp vụ.",
+  "source_output_sha256": "ec55b7ce45e1313aa9392d3040c614de1a48c65f0134b9cd28e9ab543577d179",
+  "context_sha256": "b461bf35a0488b4b1926a29f074cd5d4bba5388421e82c75d4e52ba9fef99712",
+  "review_revision": "revision-000009.json",
+  "review_sha256": "baab524379e66b09d6e29ef50ee54dab8e3c446e522a1628c24026cd9fd3167f",
+  "result": {
+    "schema_version": "1.2",
+    "incident_id": "INC-EX-5dfc4cc4e7a1d247",
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Hai sự kiện nguồn này có cùng flow_id 469439295114597, nên thuộc cùng một luồng mạng.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-001:suricata_eve.json:1",
+            "field": "flow_id",
+            "observed_value": 469439295114597
+          },
+          {
+            "event_id": "EX-001:suricata_eve.json:2",
+            "field": "flow_id",
+            "observed_value": 469439295114597
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EX-001:suricata_eve.json:1",
+            "EX-001:suricata_eve.json:2"
+          ]
+        }
+      },
+      {
+        "finding_id": "F002",
+        "statement": "Sự kiện nguồn EX-001:suricata_eve.json:1 được phân loại là http_file_transfer.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "security_event_type",
+          "value": "http_file_transfer"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-001:suricata_eve.json:1",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "statement": "Sự kiện nguồn EX-001:suricata_eve.json:2 được phân loại là http_post.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "security_event_type",
+          "value": "http_post"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-001:suricata_eve.json:2",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      }
+    ],
+    "summary": {
+      "text": "Có hai quan sát HTTP trong cùng một luồng mạng: một sự kiện được phân loại là http_file_transfer và một sự kiện được phân loại là http_post. Quan hệ cùng flow được hỗ trợ bởi flow_id trùng khớp, nhưng dữ liệu hiện có vẫn chưa đủ để xác nhận exfiltration thành công.",
+      "evidence_event_ids": [
+        "EX-001:suricata_eve.json:1",
+        "EX-001:suricata_eve.json:2"
+      ]
+    },
+    "severity": {
+      "level": "insufficient_evidence",
+      "rationale": "Các bằng chứng hiện có chỉ hỗ trợ quan sát một http_file_transfer và một http_post trong cùng một flow; chưa có dữ liệu bổ sung về nội dung dữ liệu, đích nhận, tính trái phép hoặc xác nhận truyền thành công để nâng lên medium hay high.",
+      "evidence_event_ids": [
+        "EX-001:suricata_eve.json:1",
+        "EX-001:suricata_eve.json:2"
+      ]
+    },
+    "mitre_attack": [
+      {
+        "technique_id": "T1048.003",
+        "status": "insufficient_evidence",
+        "rationale": "Quan sát http_post và http_file_transfer trong cùng flow phù hợp với ứng viên Exfiltration Over Unencrypted Non-C2 Protocol, nhưng chưa có bằng chứng về nội dung dữ liệu, quyền/ủy quyền, đích nhận, hoặc xác nhận truyền thành công.",
+        "evidence_event_ids": [
+          "EX-001:suricata_eve.json:1",
+          "EX-001:suricata_eve.json:2"
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "action": "Đối chiếu payload gốc, dấu hiệu phản hồi/biên nhận phía nhận và ngữ cảnh nghiệp vụ trước khi kết luận có exfiltration.",
+        "related_finding_ids": [
+          "F001",
+          "F002",
+          "F003"
+        ],
+        "knowledge_document_ids": [
+          "PB-HTTP-01"
+        ]
+      },
+      {
+        "action": "Nếu cần xác nhận kỹ thuật T1048.003, hãy kiểm tra liệu luồng HTTP này có thực sự truyền dữ liệu ra ngoài một cách không mã hóa và có bằng chứng nhận thành công ở phía đích hay không.",
+        "related_finding_ids": [
+          "F001",
+          "F002",
+          "F003"
+        ],
+        "knowledge_document_ids": [
+          "MITRE-T1048.003",
+          "PB-HTTP-01"
+        ]
+      }
+    ],
+    "limitations": [
+      "HTTP POST và http_file_transfer liên quan không tự chứng minh exfiltration thành công hoặc dữ liệu nhạy cảm đã bị nhận ở phía ngoài.",
+      "Không có hoạt động FIM nào thỏa quy tắc tương quan 60 giây.",
+      "Kết luận hiện tại chỉ là đề xuất điều tra; SOC Analyst cần review thủ công trước khi xác nhận bất kỳ hành vi trái phép nào."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-EX-5dfc4cc4e7a1d247",
+    "output_sha256": "ec55b7ce45e1313aa9392d3040c614de1a48c65f0134b9cd28e9ab543577d179",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "EX-001:suricata_eve.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/1",
+            "event_id": "EX-001:suricata_eve.json:2",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EX-001:suricata_eve.json:1",
+            "EX-001:suricata_eve.json:2"
+          ]
+        }
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "EX-001:suricata_eve.json:1",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "supported_by_rule",
+          "rule_id": "OBS-HTTP-FILE-TRANSFER"
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "path": "/findings/2",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/2/evidence/0",
+            "event_id": "EX-001:suricata_eve.json:2",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "supported_by_rule",
+          "rule_id": "OBS-HTTP-POST"
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/mitre_attack/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/1",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "interpretation": "Analyst decision; not Ground Truth or automatic semantic verification."
+}

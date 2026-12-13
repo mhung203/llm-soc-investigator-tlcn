@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-EX-233f03c5dc147047",
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Suricata ghi nhận một HTTP POST tới /upload từ 192.168.186.186 đến 192.168.186.185 trên flow 1272344950948545; bản ghi này cho thấy status 200.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-010:suricata_eve.json:3",
+        "field": "raw_log",
+        "value": "{\"timestamp\": \"2026-10-10T05:04:05.086675+0700\", \"flow_id\": 1272344950948545, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 45952, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-010:suricata_eve.json:3",
+          "field": "raw_log",
+          "observed_value": "{\"timestamp\": \"2026-10-10T05:04:05.086675+0700\", \"flow_id\": 1272344950948545, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 45952, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Dữ liệu hiện tại chưa đủ để xác minh rằng HTTP POST này đã dẫn đến exfiltration thành công hoặc dữ liệu đã được lưu bền ở đích.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-010:suricata_eve.json:4",
+          "field": "raw_log",
+          "observed_value": "{\"timestamp\": \"2026-10-10T05:04:05.086675+0700\", \"flow_id\": 1272344950948545, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.185\", \"src_port\": 8081, \"dest_ip\": \"192.168.186.186\", \"dest_port\": 45952, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}}"
+        },
+        {
+          "event_id": "EX-010:suricata_eve.json:3",
+          "field": "raw_log",
+          "observed_value": "{\"timestamp\": \"2026-10-10T05:04:05.086675+0700\", \"flow_id\": 1272344950948545, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 45952, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+        }
+      ],
+      "missing_evidence": [
+        "Bằng chứng phía đích xác nhận payload đã được nhận và lưu bền.",
+        "Log ứng dụng hoặc hệ thống trên 192.168.186.185 cho thấy file/dữ liệu đã được ghi ra đĩa hoặc được xử lý thành công.",
+        "Chỉ dấu ủy quyền/chính sách hợp lệ cho việc gửi dữ liệu này tới /upload."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "summary": {
+    "text": "Đã có một finding được hỗ trợ về HTTP POST tới /upload trên flow liên quan, kèm status 200. Tuy nhiên, các finding cũng cho thấy hiện chưa đủ dữ liệu để xác minh đây là exfiltration thành công hoặc dữ liệu đã được lưu bền ở đích.",
+    "evidence_event_ids": [
+      "EX-010:suricata_eve.json:3",
+      "EX-010:suricata_eve.json:4"
+    ]
+  },
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Có quan sát HTTP POST tới /upload trên cùng flow với status 200 và fileinfo kích thước 9 bytes, cho thấy hoạt động truyền dữ liệu đáng ngờ; tuy nhiên chưa có bằng chứng xác nhận dữ liệu đã được nhận/lưu bền ở đích hoặc được ủy quyền hợp lệ, nên chưa đủ mức high.",
+    "evidence_event_ids": [
+      "EX-010:suricata_eve.json:3",
+      "EX-010:suricata_eve.json:4"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "HTTP POST /upload và fileinfo trên cùng flow gợi ý truyền dữ liệu qua HTTP không mã hóa, nhưng thiếu bằng chứng phía đích hoặc xác nhận lưu bền để kết luận exfiltration thành công theo T1048.003.",
+      "evidence_event_ids": [
+        "EX-010:suricata_eve.json:3",
+        "EX-010:suricata_eve.json:4"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Đối chiếu log/phía đích và artifact lưu trữ để xác minh payload có được nhận và ghi bền hay không.",
+      "related_finding_ids": [
+        "F002"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    },
+    {
+      "action": "Rà soát tính hợp lệ của hoạt động gửi dữ liệu tới /upload và bảo toàn PCAP, HTTP, cùng metadata file để Analyst review.",
+      "related_finding_ids": [
+        "F001",
+        "F002"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01",
+        "MITRE-T1048.003"
+      ]
+    }
+  ],
+  "limitations": [
+    "HTTP POST và fileinfo liên quan chưa chứng minh exfiltration thành công.",
+    "Không có xác nhận độc lập từ phía đích về việc dữ liệu đã được lưu bền hoặc xử lý thành công.",
+    "Bằng chứng hiện có chỉ hỗ trợ đánh giá ứng viên; SOC Analyst cần review thủ công trước khi kết luận cuối cùng."
+  ]
+}

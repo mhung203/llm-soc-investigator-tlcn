@@ -1,4 +1,4 @@
-"""HTTP correlation rules migrated from verified Gantt 2.6 modules."""
+"""HTTP flow correlation and host/time file enrichment."""
 
 import json
 
@@ -105,34 +105,36 @@ def correlate_http_flows(events):
 
     return results
 
-def correlate_fim_http(events, window_seconds=60):
+def correlate_fim_http(events, window_seconds=60, *, flows=None):
     """Link FIM records to HTTP flows using host and time evidence."""
-    flows = correlate_http_flows(events)
+    if flows is None:
+        flows = correlate_http_flows(events)
+
+    events_by_id = {}
+    for event in events:
+        events_by_id.setdefault(event["event_id"], event)
 
     fim_events = [
         event for event in events
         if event.get("source") == "wazuh"
         and event.get("security_event_type") in FIM_TYPES
     ]
+    fim_events_by_id = {}
+    fim_events_by_agent = defaultdict(list)
+    for event in fim_events:
+        fim_events_by_id.setdefault(event["event_id"], event)
+        if event.get("agent_ip"):
+            fim_events_by_agent[event["agent_ip"]].append(event)
 
     results = []
 
     for flow in flows:
-        post = next(
-            event for event in events
-            if event["event_id"] == flow["post_event_id"]
-        )
+        post = events_by_id[flow["post_event_id"]]
 
         post_time = datetime.fromisoformat(post["timestamp"])
         matched = []
 
-        for fim in fim_events:
-            if not fim.get("agent_ip"):
-                continue
-
-            if fim["agent_ip"] != flow["request_src_ip"]:
-                continue
-
+        for fim in fim_events_by_agent.get(flow["request_src_ip"], []):
             fim_time = datetime.fromisoformat(fim["timestamp"])
             gap = (post_time - fim_time).total_seconds()
 
@@ -152,10 +154,7 @@ def correlate_fim_http(events, window_seconds=60):
         activities = {}
 
         for evidence in matched:
-            source_event = next(
-                e for e in fim_events
-                if e["event_id"] == evidence["event_id"]
-            )
+            source_event = fim_events_by_id[evidence["event_id"]]
 
             activity_key = (
                 evidence["timestamp"],

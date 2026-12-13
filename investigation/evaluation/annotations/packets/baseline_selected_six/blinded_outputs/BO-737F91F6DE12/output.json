@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-EX-5dfc4cc4e7a1d247",
+  "summary": {
+    "text": "Suricata ghi nhận một bản ghi http_file_transfer và một bản ghi http_post tới /upload trên cùng flow_id 469439295114597. Dữ liệu hiện có chưa xác minh hệ thống đích đã nhận hoặc lưu dữ liệu, nội dung có nhạy cảm hay việc truyền không được phép; chưa thể xác nhận exfiltration thành công.",
+    "evidence_event_ids": [
+      "EX-001:suricata_eve.json:1",
+      "EX-001:suricata_eve.json:2"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Hai source events có cùng flow_id 469439295114597; event 1 được phân loại http_file_transfer và event 2 được phân loại http_post. Điều này xác nhận chúng thuộc cùng flow.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-001:suricata_eve.json:1",
+        "field": "flow_id",
+        "value": 469439295114597
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EX-001:suricata_eve.json:1",
+          "EX-001:suricata_eve.json:2"
+        ]
+      }
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Chưa đủ căn cứ từ fileinfo và HTTP POST để kết luận dữ liệu đã được đích nhận hoặc lưu bền, dữ liệu có nhạy cảm hay việc truyền là trái phép.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "http_url",
+          "observed_value": "/upload"
+        }
+      ],
+      "missing_evidence": [
+        "Phản hồi hoặc xác nhận từ phía nhận",
+        "Log server/ứng dụng chứng minh nhận và lưu",
+        "Bằng chứng về nội dung/độ nhạy cảm và căn cứ nghiệp vụ hoặc chính sách để đánh giá tính được phép."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Hai event xác nhận fileinfo và HTTP POST trên cùng flow, nhưng chưa đủ xác minh receipt/lưu bền ở đích, nội dung dữ liệu hoặc việc truyền trái phép.",
+    "evidence_event_ids": [
+      "EX-001:suricata_eve.json:1",
+      "EX-001:suricata_eve.json:2"
+    ]
+  },
+  "mitre_attack": [],
+  "recommendations": [],
+  "limitations": [
+    "Ghi rõ phạm vi chỉ gồm source events của incident",
+    "HTTP POST không tự chứng minh exfiltration",
+    "Không có FIM khớp cửa sổ correlation 60 giây trong context."
+  ]
+}

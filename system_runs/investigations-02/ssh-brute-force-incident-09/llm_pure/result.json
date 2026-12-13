@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-F660D83CAEB9",
+  "summary": {
+    "statement": "The records show repeated SSH authentication failures and local password-check failures targeting user \"kali\" on Linux-01 from source IP 192.168.186.185 over a short interval, which is consistent with attempted password guessing.",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0006",
+      "EVT-0009",
+      "EVT-0010",
+      "EVT-0001",
+      "EVT-0002",
+      "EVT-0005",
+      "EVT-0007",
+      "EVT-0008"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "Linux-01 recorded repeated failed SSH password authentication attempts for user \"kali\" from source IP 192.168.186.185.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0006",
+        "EVT-0009",
+        "EVT-0010"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "Linux-01 also logged repeated local password check failures for user \"kali\" via unix_chkpwd.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0005",
+        "EVT-0007",
+        "EVT-0008"
+      ]
+    },
+    {
+      "finding_id": "F3",
+      "statement": "The observed failures occurred in a brief burst between 2026-10-09T19:56:44Z and 2026-10-09T19:56:57Z.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0010"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0006",
+        "EVT-0009",
+        "EVT-0010"
+      ]
+    },
+    {
+      "type": "username",
+      "value": "kali",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0007",
+        "EVT-0008",
+        "EVT-0009",
+        "EVT-0010"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T19:56:44Z",
+      "event_description": "Initial failed SSH authentication and local password-check failure for user \"kali\" on Linux-01 from 192.168.186.185.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0001"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:56:46Z",
+      "event_description": "Failed SSH password attempt continues for user \"kali\" from 192.168.186.185.",
+      "evidence_event_ids": [
+        "EVT-0004"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:56:47Z",
+      "event_description": "Additional local password-check failure for user \"kali\" on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0005"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:56:49Z",
+      "event_description": "Another failed SSH password attempt from 192.168.186.185 against user \"kali\".",
+      "evidence_event_ids": [
+        "EVT-0006"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:56:51Z",
+      "event_description": "Further password-check failure for user \"kali\" on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0007"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:56:52Z",
+      "event_description": "Another failed SSH password attempt from 192.168.186.185 against user \"kali\".",
+      "evidence_event_ids": [
+        "EVT-0009"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:56:55Z",
+      "event_description": "Final failed SSH password attempt in the supplied records from 192.168.186.185 against user \"kali\".",
+      "evidence_event_ids": [
+        "EVT-0010"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:56:57Z",
+      "event_description": "Final local password-check failure for user \"kali\" in the supplied records.",
+      "evidence_event_ids": [
+        "EVT-0002"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "A host at 192.168.186.185 likely attempted SSH password guessing against the account \"kali\" on Linux-01.",
+    "confidence": "medium",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0006",
+      "EVT-0009",
+      "EVT-0010",
+      "EVT-0001",
+      "EVT-0002",
+      "EVT-0005",
+      "EVT-0007",
+      "EVT-0008"
+    ]
+  },
+  "severity": {
+    "level": "medium",
+    "rationale": "The activity is a focused burst of repeated authentication failures against SSH on a single host and account, which warrants investigation, but the supplied records only show failed authentication events.",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0006",
+      "EVT-0009",
+      "EVT-00010",
+      "EVT-0001",
+      "EVT-0002",
+      "EVT-0005",
+      "EVT-0007",
+      "EVT-0008"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "rationale": "Repeated failed SSH password attempts for a single user are consistent with password guessing.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0006",
+        "EVT-0009",
+        "EVT-0010"
+      ]
+    },
+    {
+      "technique_id": "T1021.004",
+      "rationale": "The authentication attempts were made through the SSH service (`sshd-session`) over SSH2 from a remote source.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0006",
+        "EVT-0009",
+        "EVT-0010"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Review SSH logs and authentication history for user \"kali\" to confirm whether any successful logins occurred outside the supplied records.",
+    "Verify whether 192.168.186.185 is an authorized management or admin host; if not, investigate the source system and isolate it if needed.",
+    "Consider enforcing SSH key-based authentication, disabling password authentication, and/or adding rate limiting or lockout controls to reduce guessing attempts.",
+    "If the account is sensitive, reset credentials and review for any unauthorized changes after the observed authentication attempts."
+  ],
+  "limitations": [
+    "The supplied data is limited to Wazuh alert/archive records for authentication failures and does not include packet capture or full interactive session content.",
+    "The records show repeated failures only; they do not establish successful authentication, account compromise, or post-authentication activity.",
+    "Alert timestamps reflect when Wazuh recorded the event; the raw log strings contain the underlying syslog time within the event payload."
+  ]
+}

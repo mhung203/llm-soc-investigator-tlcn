@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "llm_assisted",
+  "incident_id": "INC-EX-1a78e93d876a986d",
+  "context_sha256": "16b725f060f943193c4212a109d79ce47c570d6f97c08e0b8015dad832f2ed39",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 1,
+  "started_at": "2026-12-08T14:30:34.477581+00:00",
+  "updated_at": "2026-12-08T14:40:57.630237+00:00",
+  "finished_at": "2026-12-08T14:40:57.615817+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 623.138236,
+    "paused_seconds": 0.0,
+    "active_seconds": 623.138236,
+    "analysis_wall_seconds": 77.17157131497515,
+    "api_latency_seconds": 77.12906249903608,
+    "analyst_active_seconds": 546.0091735009639
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-08T14:40:57.615817+00:00",
+    "reason": "Incident http-data-exfiltration-incident-11 :  giữ F001–F003 như các quan sát được hỗ trợ; giữ F004 ở insufficient_evidence. Đề xuất Severity insufficient_evidence và T1048.003 insufficient_evidence, vì output chưa chứng minh file EX-009.txt có liên quan tới HTTP flow, việc truyền trái phép hoặc lưu bền vững ở đích. Cần kiểm tra log máy chủ/PCAP, quyền upload và làm rõ chênh lệch giữa length 9 với fileinfo size 89."
+  }
+}

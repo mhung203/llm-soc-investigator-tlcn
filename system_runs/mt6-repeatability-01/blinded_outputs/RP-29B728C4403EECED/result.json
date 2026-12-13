@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-EX-5dfc4cc4e7a1d247",
+  "summary": {
+    "text": "Các findings cho thấy hai sự kiện Suricata cùng thuộc một flow HTTP POST tới /upload giữa 192.168.186.186 và 192.168.186.185, nhưng dữ liệu hiện có chưa đủ để xác nhận đây là exfiltration thành công hoặc chuyển giao trái phép. Bằng chứng cũng nêu rõ việc ghi nhận plaintext bytes không phải là chứng cứ cho ủy quyền, file read hoặc durable receipt.",
+    "evidence_event_ids": [
+      "EX-001:suricata_eve.json:1",
+      "EX-001:suricata_eve.json:2"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện EX-001:suricata_eve.json:2 được phân loại là http_post và ghi nhận HTTP POST tới /upload trong flow_id 469439295114597 từ 192.168.186.186 đến 192.168.186.185.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-001:suricata_eve.json:2",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "src_ip",
+          "observed_value": "192.168.186.186"
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "dst_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "http_url",
+          "observed_value": "/upload"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện EX-001:suricata_eve.json:1 được phân loại là http_file_transfer và cùng thuộc flow_id 469439295114597 từ 192.168.186.186 đến 192.168.186.185.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-001:suricata_eve.json:1",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "src_ip",
+          "observed_value": "192.168.186.186"
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "dst_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "http_url",
+          "observed_value": "/upload"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Hai sự kiện Suricata trong incident này cùng thuộc một flow HTTP POST duy nhất, nhưng chưa thể xác định chúng chứng minh exfiltration dữ liệu thành công hoặc việc nhận dữ liệu ở phía đích.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "raw_log",
+          "observed_value": "\"limitation\": \"Plaintext bytes only; not proof of authorization, file read or durable receipt\""
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "raw_log",
+          "observed_value": "\"stored\": false"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EX-001:suricata_eve.json:1",
+          "EX-001:suricata_eve.json:2"
+        ]
+      }
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Dữ liệu hiện có chỉ xác nhận các quan sát HTTP POST/file transfer cùng flow và còn có ghi chú rằng plaintext bytes không phải bằng chứng cho ủy quyền, file read hoặc durable receipt. Chưa có bằng chứng đủ để kết luận exfiltration thành công hay truy cập trái phép theo rubric.",
+    "evidence_event_ids": [
+      "EX-001:suricata_eve.json:1",
+      "EX-001:suricata_eve.json:2"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "Các sự kiện quan sát được phù hợp với bối cảnh chuyển dữ liệu qua HTTP POST và file transfer, nhưng chưa có bằng chứng chứng minh dữ liệu đã được nhận bền vững ở đích, tính trái phép, hoặc exfiltration thành công.",
+      "evidence_event_ids": [
+        "EX-001:suricata_eve.json:1",
+        "EX-001:suricata_eve.json:2"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Đối chiếu lại hai sự kiện Suricata trong cùng flow để xác minh có bằng chứng bổ sung về việc nhận dữ liệu ở phía đích hoặc trạng thái lưu trữ bền vững.",
+      "related_finding_ids": [
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    },
+    {
+      "action": "Kiểm tra thêm dấu vết nguồn/đích và metadata truyền tải để xác định liệu HTTP POST này có phải hoạt động hợp lệ hay không trước khi xem xét gán T1048.003.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "MITRE-T1048.003",
+        "PB-HTTP-01"
+      ]
+    }
+  ],
+  "limitations": [
+    "Chỉ có hai sự kiện Suricata trong cùng flow; chưa có bằng chứng độc lập về ủy quyền, file read hoặc durable receipt.",
+    "Không có FIM activity thỏa quy tắc tương quan 60 giây.",
+    "HTTP POST và file transfer riêng lẻ không đủ để kết luận exfiltration thành công.",
+    "Kết luận vẫn cần SOC Analyst review; đây là đề xuất điều tra, không phải xác nhận cuối cùng."
+  ]
+}

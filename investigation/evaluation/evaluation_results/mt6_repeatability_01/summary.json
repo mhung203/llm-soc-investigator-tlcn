@@ -1,0 +1,551 @@
+{
+  "workflow": "mt6_repeatability_offline_scoring",
+  "repeat_run_count": 5,
+  "case_count": 6,
+  "selected_case_ids": [
+    "R01",
+    "R02",
+    "R03",
+    "R05",
+    "R06",
+    "R04"
+  ],
+  "partial_analysis": false,
+  "condition_codes": [
+    "PURE_LLM",
+    "GROUNDED_RAW"
+  ],
+  "output_count": 60,
+  "completed_output_count": 60,
+  "failed_output_count": 0,
+  "prepared_output_count": 60,
+  "api_attempt_count": 112,
+  "retry_count": 52,
+  "complete_case_condition_pairs": [
+    {
+      "repeat_case_id": "R01",
+      "condition_code": "GROUNDED_RAW"
+    },
+    {
+      "repeat_case_id": "R02",
+      "condition_code": "GROUNDED_RAW"
+    },
+    {
+      "repeat_case_id": "R03",
+      "condition_code": "GROUNDED_RAW"
+    },
+    {
+      "repeat_case_id": "R05",
+      "condition_code": "GROUNDED_RAW"
+    },
+    {
+      "repeat_case_id": "R06",
+      "condition_code": "GROUNDED_RAW"
+    },
+    {
+      "repeat_case_id": "R04",
+      "condition_code": "GROUNDED_RAW"
+    },
+    {
+      "repeat_case_id": "R01",
+      "condition_code": "PURE_LLM"
+    },
+    {
+      "repeat_case_id": "R02",
+      "condition_code": "PURE_LLM"
+    },
+    {
+      "repeat_case_id": "R03",
+      "condition_code": "PURE_LLM"
+    },
+    {
+      "repeat_case_id": "R05",
+      "condition_code": "PURE_LLM"
+    },
+    {
+      "repeat_case_id": "R06",
+      "condition_code": "PURE_LLM"
+    },
+    {
+      "repeat_case_id": "R04",
+      "condition_code": "PURE_LLM"
+    }
+  ],
+  "paired_complete_case_ids": [
+    "R01",
+    "R02",
+    "R03",
+    "R05",
+    "R06",
+    "R04"
+  ],
+  "unpaired_complete_case_condition_pairs": [],
+  "incomplete_case_conditions": [],
+  "latest_attempt_status_counts": {
+    "completed": 60
+  },
+  "latest_failure_codes": {},
+  "complete_ground_truth_group_count": 5,
+  "partial_ground_truth_group_count": 1,
+  "partial_group_case_ids": [
+    "R04"
+  ],
+  "partial_group_reason": "R04 belongs to EG-13 with two unselected incident contexts sharing GT run EX-001; exclude its case from run-level IOC, ATT&CK, and severity metrics.",
+  "all_six_cases_in_event_and_citation_metrics": true,
+  "semantic_citation_precision_scored": false,
+  "ground_truth_used_only_offline": true,
+  "repeat_metrics": [
+    {
+      "condition_code": "PURE_LLM",
+      "repeat_index": 1,
+      "case_count": 6,
+      "gt_quality_group_count": 5,
+      "ioc_precision": 0.8333333333333334,
+      "ioc_recall": 0.6666666666666666,
+      "ioc_f1": 0.7407407407407408,
+      "mitre_precision": 0.42857142857142855,
+      "mitre_recall": 0.6,
+      "mitre_f1": 0.5,
+      "severity_accuracy": 0.6,
+      "event_precision": 0.975609756097561,
+      "event_recall": 0.7766990291262136,
+      "event_f1": 0.8648648648648648,
+      "event_attack_recall": 0.8571428571428571,
+      "finding_citation_coverage": 1.0,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 33.463614713672236,
+      "pure_timeline_entries": 29,
+      "pure_timeline_timestamp_match_rate": 1.0,
+      "pure_timeline_order_accuracy": 1.0
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "repeat_index": 2,
+      "case_count": 6,
+      "gt_quality_group_count": 5,
+      "ioc_precision": 0.8181818181818182,
+      "ioc_recall": 0.6,
+      "ioc_f1": 0.6923076923076923,
+      "mitre_precision": 0.25,
+      "mitre_recall": 0.4,
+      "mitre_f1": 0.3076923076923077,
+      "severity_accuracy": 0.6,
+      "event_precision": 0.9714285714285714,
+      "event_recall": 0.6601941747572816,
+      "event_f1": 0.7861271676300579,
+      "event_attack_recall": 0.673469387755102,
+      "finding_citation_coverage": 1.0,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 28.23384307833233,
+      "pure_timeline_entries": 25,
+      "pure_timeline_timestamp_match_rate": 1.0,
+      "pure_timeline_order_accuracy": 1.0
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "repeat_index": 3,
+      "case_count": 6,
+      "gt_quality_group_count": 5,
+      "ioc_precision": 0.9,
+      "ioc_recall": 0.6,
+      "ioc_f1": 0.7200000000000001,
+      "mitre_precision": 0.5,
+      "mitre_recall": 0.6,
+      "mitre_f1": 0.5454545454545454,
+      "severity_accuracy": 0.6,
+      "event_precision": 0.9875,
+      "event_recall": 0.7669902912621359,
+      "event_f1": 0.8633879781420766,
+      "event_attack_recall": 0.8571428571428571,
+      "finding_citation_coverage": 1.0,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 26.7863922866527,
+      "pure_timeline_entries": 32,
+      "pure_timeline_timestamp_match_rate": 1.0,
+      "pure_timeline_order_accuracy": 1.0
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "repeat_index": 4,
+      "case_count": 6,
+      "gt_quality_group_count": 5,
+      "ioc_precision": 1.0,
+      "ioc_recall": 0.6,
+      "ioc_f1": 0.7499999999999999,
+      "mitre_precision": 0.42857142857142855,
+      "mitre_recall": 0.6,
+      "mitre_f1": 0.5,
+      "severity_accuracy": 0.6,
+      "event_precision": 0.9782608695652174,
+      "event_recall": 0.8737864077669902,
+      "event_f1": 0.923076923076923,
+      "event_attack_recall": 0.9591836734693877,
+      "finding_citation_coverage": 1.0,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 29.28058700283873,
+      "pure_timeline_entries": 32,
+      "pure_timeline_timestamp_match_rate": 1.0,
+      "pure_timeline_order_accuracy": 1.0
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "repeat_index": 5,
+      "case_count": 6,
+      "gt_quality_group_count": 5,
+      "ioc_precision": 0.9,
+      "ioc_recall": 0.6,
+      "ioc_f1": 0.7200000000000001,
+      "mitre_precision": 0.42857142857142855,
+      "mitre_recall": 0.6,
+      "mitre_f1": 0.5,
+      "severity_accuracy": 0.6,
+      "event_precision": 0.9787234042553191,
+      "event_recall": 0.8932038834951457,
+      "event_f1": 0.934010152284264,
+      "event_attack_recall": 0.8979591836734694,
+      "finding_citation_coverage": 1.0,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 28.09006180232973,
+      "pure_timeline_entries": 26,
+      "pure_timeline_timestamp_match_rate": 0.8846153846153846,
+      "pure_timeline_order_accuracy": 1.0
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "repeat_index": 1,
+      "case_count": 6,
+      "gt_quality_group_count": 5,
+      "ioc_precision": 1.0,
+      "ioc_recall": 0.4666666666666667,
+      "ioc_f1": 0.6363636363636364,
+      "mitre_precision": 1.0,
+      "mitre_recall": 1.0,
+      "mitre_f1": 1.0,
+      "severity_accuracy": 0.6,
+      "event_precision": 1.0,
+      "event_recall": 0.2815533980582524,
+      "event_f1": 0.4393939393939394,
+      "event_attack_recall": 0.3469387755102041,
+      "finding_citation_coverage": 0.9444444444444444,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 70.42968372632943
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "repeat_index": 2,
+      "case_count": 6,
+      "gt_quality_group_count": 5,
+      "ioc_precision": 1.0,
+      "ioc_recall": 0.13333333333333333,
+      "ioc_f1": 0.23529411764705882,
+      "mitre_precision": 1.0,
+      "mitre_recall": 1.0,
+      "mitre_f1": 1.0,
+      "severity_accuracy": 0.6,
+      "event_precision": 1.0,
+      "event_recall": 0.30097087378640774,
+      "event_f1": 0.4626865671641791,
+      "event_attack_recall": 0.3673469387755102,
+      "finding_citation_coverage": 0.9411764705882353,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 57.95666136184203
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "repeat_index": 3,
+      "case_count": 6,
+      "gt_quality_group_count": 5,
+      "ioc_precision": 1.0,
+      "ioc_recall": 0.2,
+      "ioc_f1": 0.33333333333333337,
+      "mitre_precision": 1.0,
+      "mitre_recall": 1.0,
+      "mitre_f1": 1.0,
+      "severity_accuracy": 0.6,
+      "event_precision": 1.0,
+      "event_recall": 0.27184466019417475,
+      "event_f1": 0.4274809160305344,
+      "event_attack_recall": 0.30612244897959184,
+      "finding_citation_coverage": 1.0,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 48.63595010501255
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "repeat_index": 4,
+      "case_count": 6,
+      "gt_quality_group_count": 5,
+      "ioc_precision": 1.0,
+      "ioc_recall": 0.06666666666666667,
+      "ioc_f1": 0.125,
+      "mitre_precision": 1.0,
+      "mitre_recall": 1.0,
+      "mitre_f1": 1.0,
+      "severity_accuracy": 0.6,
+      "event_precision": 0.9705882352941176,
+      "event_recall": 0.32038834951456313,
+      "event_f1": 0.4817518248175183,
+      "event_attack_recall": 0.40816326530612246,
+      "finding_citation_coverage": 0.9444444444444444,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 62.81749161015614
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "repeat_index": 5,
+      "case_count": 6,
+      "gt_quality_group_count": 5,
+      "ioc_precision": 1.0,
+      "ioc_recall": 0.06666666666666667,
+      "ioc_f1": 0.125,
+      "mitre_precision": 1.0,
+      "mitre_recall": 1.0,
+      "mitre_f1": 1.0,
+      "severity_accuracy": 0.6,
+      "event_precision": 0.96,
+      "event_recall": 0.23300970873786409,
+      "event_f1": 0.37500000000000006,
+      "event_attack_recall": 0.3469387755102041,
+      "finding_citation_coverage": 1.0,
+      "citation_id_validity": 0.9924242424242424,
+      "mean_latency_seconds": 52.54362935650473
+    }
+  ],
+  "summary_metrics": [
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "ioc_precision",
+      "n": 5,
+      "mean": 0.8903030303030304,
+      "median": 0.9,
+      "sample_sd": 0.07188272256592287
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "ioc_recall",
+      "n": 5,
+      "mean": 0.6133333333333333,
+      "median": 0.6,
+      "sample_sd": 0.029814239699997188
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "ioc_f1",
+      "n": 5,
+      "mean": 0.7246096866096866,
+      "median": 0.7200000000000001,
+      "sample_sd": 0.022309169519518442
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "mitre_precision",
+      "n": 5,
+      "mean": 0.40714285714285714,
+      "median": 0.42857142857142855,
+      "sample_sd": 0.09313146293146642
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "mitre_recall",
+      "n": 5,
+      "mean": 0.5599999999999999,
+      "median": 0.6,
+      "sample_sd": 0.08944271909999157
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "mitre_f1",
+      "n": 5,
+      "mean": 0.4706293706293706,
+      "median": 0.5,
+      "sample_sd": 0.09318690207729706
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "severity_accuracy",
+      "n": 5,
+      "mean": 0.6,
+      "median": 0.6,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "event_precision",
+      "n": 5,
+      "mean": 0.9783045202693338,
+      "median": 0.9782608695652174,
+      "sample_sd": 0.0059007339174256684
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "event_recall",
+      "n": 5,
+      "mean": 0.7941747572815534,
+      "median": 0.7766990291262136,
+      "sample_sd": 0.09372829814483237
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "event_f1",
+      "n": 5,
+      "mean": 0.8742934171996373,
+      "median": 0.8648648648648648,
+      "sample_sd": 0.05900642477345102
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "event_attack_recall",
+      "n": 5,
+      "mean": 0.8489795918367347,
+      "median": 0.8571428571428571,
+      "sample_sd": 0.10663143247031127
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "finding_citation_coverage",
+      "n": 5,
+      "mean": 1.0,
+      "median": 1.0,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "citation_id_validity",
+      "n": 5,
+      "mean": 1.0,
+      "median": 1.0,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "mean_latency_seconds",
+      "n": 5,
+      "mean": 29.170899776765143,
+      "median": 28.23384307833233,
+      "sample_sd": 2.5579090469840198
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "ioc_precision",
+      "n": 5,
+      "mean": 1.0,
+      "median": 1.0,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "ioc_recall",
+      "n": 5,
+      "mean": 0.18666666666666668,
+      "median": 0.13333333333333333,
+      "sample_sd": 0.16599866130651644
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "ioc_f1",
+      "n": 5,
+      "mean": 0.2909982174688057,
+      "median": 0.23529411764705882,
+      "sample_sd": 0.21170929227732174
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "mitre_precision",
+      "n": 5,
+      "mean": 1.0,
+      "median": 1.0,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "mitre_recall",
+      "n": 5,
+      "mean": 1.0,
+      "median": 1.0,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "mitre_f1",
+      "n": 5,
+      "mean": 1.0,
+      "median": 1.0,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "severity_accuracy",
+      "n": 5,
+      "mean": 0.6,
+      "median": 0.6,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "event_precision",
+      "n": 5,
+      "mean": 0.9861176470588235,
+      "median": 1.0,
+      "sample_sd": 0.019374295388460156
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "event_recall",
+      "n": 5,
+      "mean": 0.2815533980582524,
+      "median": 0.2815533980582524,
+      "sample_sd": 0.03292393195691878
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "event_f1",
+      "n": 5,
+      "mean": 0.4372626494812343,
+      "median": 0.4393939393939394,
+      "sample_sd": 0.04062796001175593
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "event_attack_recall",
+      "n": 5,
+      "mean": 0.3551020408163265,
+      "median": 0.3469387755102041,
+      "sample_sd": 0.037073269642010104
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "finding_citation_coverage",
+      "n": 5,
+      "mean": 0.9660130718954248,
+      "median": 0.9444444444444444,
+      "sample_sd": 0.031054350374391124
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "citation_id_validity",
+      "n": 5,
+      "mean": 0.9984848484848485,
+      "median": 1.0,
+      "sample_sd": 0.0033879817840905876
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "mean_latency_seconds",
+      "n": 5,
+      "mean": 58.47668323196898,
+      "median": 57.95666136184203,
+      "sample_sd": 8.573628428280385
+    }
+  ],
+  "limitations": [
+    "When R04 is included in a full six-case run, its run-level IOC, ATT&CK, and severity metrics must be excluded because its Ground Truth run is shared with two unselected contexts.",
+    "Event-level labels include the existing case-map labels, some of which are provisional; interpret event scores accordingly.",
+    "Citation coverage measures whether a finding contains a citation, and citation ID validity checks existence only. Semantic citation precision, hallucination, omission, root cause, and attack-chain claims are not manually rescored for this repeat batch.",
+    "Repeat variability is estimated on six selected contexts and does not represent all 21 contexts.",
+    "The repeatability comparison covers PURE_LLM and GROUNDED_RAW only; it does not measure repeated analyst-reviewed system_final/HITL outputs or Manual."
+  ],
+  "condition_descriptions": {
+    "PURE_LLM": "citation-required model-only baseline",
+    "GROUNDED_RAW": "grounded model output before HITL review"
+  }
+}

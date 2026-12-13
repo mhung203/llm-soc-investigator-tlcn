@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-EX-f8039324c5f475a1",
+  "source_output_sha256": "53e9c4961304a46d2ad57c8144ab558d054d916fcfccaf233b243e3270e0fbcd",
+  "context_sha256": "4f7c907400554d21518550fad71ebac29c0db69d6a6cf4afe3a910d301d33f89",
+  "output_schema_version": "1.2",
+  "revision": 10,
+  "previous_sha256": "95f834b20e7ee92d251c77c7b6933fca1f18b0ac73d327b6840ad0bd462f17ef",
+  "created_at": "2026-12-08T05:40:48.079626+00:00",
+  "status": "finalized",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "finalize",
+    "target": "/",
+    "reason": "Incident http-data-exfiltration-incident-08: giữ F001–F003; F003 ở insufficient_evidence. Đề xuất Severity insufficient_evidence vì output chưa xác nhận nội dung, quan hệ nhân quả, authorization hoặc receipt bền vững ở đích. T1048.003 cũng giữ insufficient_evidence. Hướng tiếp theo là xác minh log phía đích và tính hợp lệ của giao dịch.",
+    "at": "2026-12-08T05:49:47.142769+00:00"
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Wazuh ghi nhận sự kiện file_created đối với file /home/kali/exfil-lab/EX-006.txt trên host Linux-01.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-006:alerts.json:1",
+          "field": "security_event_type",
+          "value": "file_created"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-006:alerts.json:1",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EX-006:alerts.json:1",
+            "field": "host",
+            "observed_value": "Linux-01"
+          },
+          {
+            "event_id": "EX-006:alerts.json:1",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/EX-006.txt' added\nMode: realtime\n"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Suricata ghi nhận một HTTP POST tới /upload trong flow_id 851141798510889 từ 192.168.186.186 đến 192.168.186.185.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-006:suricata_eve.json:3",
+          "field": "security_event_type",
+          "value": "http_post"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-006:suricata_eve.json:3",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EX-006:suricata_eve.json:3",
+            "field": "flow_id",
+            "observed_value": 851141798510889
+          },
+          {
+            "event_id": "EX-006:suricata_eve.json:3",
+            "field": "http_url",
+            "observed_value": "/upload"
+          },
+          {
+            "event_id": "EX-006:suricata_eve.json:3",
+            "field": "src_ip",
+            "observed_value": "192.168.186.186"
+          },
+          {
+            "event_id": "EX-006:suricata_eve.json:3",
+            "field": "dst_ip",
+            "observed_value": "192.168.186.185"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F003": {
+      "value": {
+        "finding_id": "F003",
+        "statement": "Bằng chứng hiện có chưa đủ để kết luận HTTP POST và http_file_transfer trong flow_id 851141798510889 đã dẫn đến exfiltration thành công hoặc dữ liệu đã được nhận/lưu bền vững ở đích.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-006:suricata_eve.json:1",
+            "field": "flow_id",
+            "observed_value": 851141798510889
+          },
+          {
+            "event_id": "EX-006:suricata_eve.json:3",
+            "field": "flow_id",
+            "observed_value": 851141798510889
+          },
+          {
+            "event_id": "EX-006:suricata_eve.json:4",
+            "field": "flow_id",
+            "observed_value": 851141798510889
+          },
+          {
+            "event_id": "EX-006:suricata_eve.json:1",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EX-006:suricata_eve.json:3",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EX-006:suricata_eve.json:4",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          }
+        ],
+        "missing_evidence": [
+          "Chưa có xác nhận phía đích về việc nhận và lưu bền vững dữ liệu.",
+          "Chưa có bằng chứng độc lập chứng minh tính trái phép hoặc ủy quyền của giao dịch.",
+          "Chưa có dữ liệu bổ sung ngoài POST/file transfer để xác định exfiltration thành công."
+        ],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EX-006:suricata_eve.json:1",
+            "EX-006:suricata_eve.json:3",
+            "EX-006:suricata_eve.json:4"
+          ]
+        }
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Các findings cho thấy Wazuh ghi nhận file_created của EX-006.txt, đồng thời Suricata ghi nhận HTTP POST và http_file_transfer trong cùng flow_id 851141798510889. Tuy nhiên, bằng chứng hiện có vẫn chưa đủ để kết luận exfiltration đã thành công hoặc dữ liệu đã được nhận/lưu bền vững ở đích.",
+        "evidence_event_ids": [
+          "EX-006:alerts.json:1",
+          "EX-006:suricata_eve.json:3",
+          "EX-006:suricata_eve.json:1",
+          "EX-006:suricata_eve.json:4"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "insufficient_evidence",
+        "rationale": "Mức medium phù hợp vì có bằng chứng về hoạt động truyền dữ liệu đáng ngờ: HTTP POST và http_file_transfer trong cùng flow_id 851141798510889, kèm file_created gần thời điểm đó. Tuy nhiên, chưa có bằng chứng về việc dữ liệu đã được nhận/lưu bền vững ở đích hoặc về tính trái phép, nên chưa đủ điều kiện high.",
+        "evidence_event_ids": [
+          "EX-006:alerts.json:1",
+          "EX-006:suricata_eve.json:1",
+          "EX-006:suricata_eve.json:3",
+          "EX-006:suricata_eve.json:4"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "Hoạt động HTTP POST /upload và http_file_transfer trên cùng flow_id phù hợp với một ứng viên exfiltration qua HTTP không mã hóa, nhưng chưa có bằng chứng xác nhận dữ liệu đã rời khỏi hệ thống hoặc được nhận/lưu bền vững ở đích, nên chưa đủ để khẳng định technique này đã xảy ra.",
+          "evidence_event_ids": [
+            "EX-006:suricata_eve.json:1",
+            "EX-006:suricata_eve.json:3",
+            "EX-006:suricata_eve.json:4",
+            "EX-006:alerts.json:1"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Xác minh log phía đích và mọi dấu hiệu xác nhận nhận/lưu dữ liệu để kiểm tra liệu transfer có hoàn tất hay không.",
+          "related_finding_ids": [
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01",
+            "MITRE-T1048.003"
+          ]
+        },
+        {
+          "action": "Đối chiếu thêm metadata của file và lưu lượng HTTP để xác định mức độ phù hợp giữa file_created và nội dung POST, đồng thời xác minh tính ủy quyền của giao dịch.",
+          "related_finding_ids": [
+            "F001",
+            "F002",
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "limitations": {
+      "value": [
+        "HTTP POST và http_file_transfer không tự chứng minh exfiltration thành công.",
+        "FIM/file_created được liên kết theo host và thời gian, không tự chứng minh quan hệ nhân quả hay quyền truy cập.",
+        "Không có bằng chứng độc lập trong context này về việc dữ liệu đã được nhận hoặc lưu bền vững ở đích.",
+        "Không dùng thêm nguồn ngoài Investigation Context hiện tại; SOC Analyst cần review cuối cùng."
+      ],
+      "decision": "accepted"
+    }
+  }
+}

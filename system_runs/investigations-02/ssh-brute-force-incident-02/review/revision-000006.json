@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-BF-ff731aa58d633d46",
+  "source_output_sha256": "28db7d2d9b75699a766d3ad429472d5f578b3f11d757b5b49b57c5a3755755db",
+  "context_sha256": "6f7e5ef5e34642115765fd81ddae06afd937223d9128ea0255ea84ec4ab8e52a",
+  "output_schema_version": "1.2",
+  "revision": 6,
+  "previous_sha256": "6a74961a713ff375fcaa917ae716ce3c52ee9055d3bfb9c6a19e050f67fb702c",
+  "created_at": "2026-12-09T06:16:48.854417+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "/summary",
+    "reason": "Nêu chuỗi xác thực thất bại và giữ rõ rằng chưa xác nhận đăng nhập thành công hoặc compromise.",
+    "at": "2026-12-09T06:18:09.823173+00:00"
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Các log được trích dẫn ghi nhận nhiều lỗi xác thực SSH hoặc bản tổng hợp lỗi cho user kali từ 192.168.186.185; raw_log hiển thị tiến trình sshd-session[240100]. Đây là các quan sát xác thực và PID ghi trong log, không phải xác nhận một network flow.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-002:alerts.json:2",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:16:36 linux-01 sshd-session[240100]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "BF-002:alerts.json:3",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:16:38 linux-01 sshd-session[240100]: Failed password for kali from 192.168.186.185 port 35754 ssh2"
+          },
+          {
+            "event_id": "BF-002:alerts.json:5",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:16:45 linux-01 sshd-session[240100]: Failed password for kali from 192.168.186.185 port 35754 ssh2"
+          },
+          {
+            "event_id": "BF-002:alerts.json:9",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:16:56 linux-01 sshd-session[240100]: Failed password for kali from 192.168.186.185 port 35754 ssh2"
+          },
+          {
+            "event_id": "BF-002:alerts.json:11",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:01 linux-01 sshd-session[240100]: Failed password for kali from 192.168.186.185 port 35754 ssh2"
+          },
+          {
+            "event_id": "BF-002:alerts.json:12",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Hai log Archives được trích dẫn lần lượt ghi nhận kết nối SSH đóng ở giai đoạn pre-authentication và PAM ghi max retries 5 > 3; cả hai raw_log đều hiển thị sshd-session[240100]. Đây là hai nội dung log được quan sát, không phải quan hệ network flow.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-002:archives.json:26",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: Connection closed by authenticating user kali 192.168.186.185 port 35754 [preauth]"
+          },
+          {
+            "event_id": "BF-002:archives.json:28",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: PAM service(sshd) ignoring max retries; 5 > 3"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F003": {
+      "value": {
+        "finding_id": "F003",
+        "statement": "Chưa thể xác nhận tài khoản kali đã bị compromise hoặc có đăng nhập SSH thành công từ cùng nguồn/phiên.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-002:alerts.json:11",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:01 linux-01 sshd-session[240100]: Failed password for kali from 192.168.186.185 port 35754 ssh2"
+          },
+          {
+            "event_id": "BF-002:alerts.json:12",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "BF-002:archives.json:26",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: Connection closed by authenticating user kali 192.168.186.185 port 35754 [preauth]"
+          },
+          {
+            "event_id": "BF-002:archives.json:28",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: PAM service(sshd) ignoring max retries; 5 > 3"
+          }
+        ],
+        "missing_evidence": [
+          "Cần sự kiện ssh_auth_success hoặc ssh_session_opened cho cùng src_ip 192.168.186.185, user kali và sshd pid 240100.",
+          "Cần thêm bằng chứng cho thấy phiên SSH đã đăng nhập thành công thay vì chỉ có các lần thất bại và đóng kết nối preauth."
+        ],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Các phát hiện cho thấy nhiều lần xác thực SSH thất bại lặp lại đối với user kali từ 192.168.186.185 trên cùng sshd-session pid 240100, và phiên này chạm ngưỡng max retries rồi bị đóng. Trong dữ liệu cung cấp chưa thể xác nhận có đăng nhập SSH thành công hay account compromise.",
+        "evidence_event_ids": [
+          "BF-002:alerts.json:2",
+          "BF-002:alerts.json:12",
+          "BF-002:archives.json:26",
+          "BF-002:archives.json:28"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "medium",
+        "rationale": "Có chuỗi nhiều lần ssh_auth_failure/password_check_failure trong một khung thời gian ngắn, kèm ssh_auth_failure_summary và ssh_max_retries_exceeded, phù hợp với hoạt động brute force hoặc password guessing. Tuy nhiên không có bằng chứng ssh_auth_success hay ssh_session_opened nên chưa đủ căn cứ nâng lên high hoặc kết luận compromise.",
+        "evidence_event_ids": [
+          "BF-002:alerts.json:2",
+          "BF-002:alerts.json:11",
+          "BF-002:alerts.json:12",
+          "BF-002:archives.json:28"
+        ]
+      },
+      "decision": "pending"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1110.001",
+          "status": "supported",
+          "rationale": "Các sự kiện ssh_auth_failure/password_check_failure lặp lại cho user kali từ cùng src_ip 192.168.186.185 trên cùng sshd-session pid 240100, cùng với ssh_auth_failure_summary và ssh_max_retries_exceeded, phù hợp với password guessing qua SSH.",
+          "evidence_event_ids": [
+            "BF-002:alerts.json:2",
+            "BF-002:alerts.json:3",
+            "BF-002:alerts.json:5",
+            "BF-002:alerts.json:9",
+            "BF-002:alerts.json:11",
+            "BF-002:alerts.json:12",
+            "BF-002:archives.json:26",
+            "BF-002:archives.json:28"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Yêu cầu SOC Analyst kiểm tra riêng xem có ssh_auth_success hoặc ssh_session_opened nào cho cùng src_ip 192.168.186.185, user kali và sshd pid 240100 hay không trước khi kết luận compromise.",
+          "related_finding_ids": [
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-SSH-01"
+          ]
+        },
+        {
+          "action": "Rà soát tài khoản kali, chính sách truy cập SSH và khả năng áp dụng rate limiting hoặc MFA sau khi Analyst xác minh thêm.",
+          "related_finding_ids": [
+            "F001",
+            "F002"
+          ],
+          "knowledge_document_ids": [
+            "PB-SSH-01"
+          ]
+        },
+        {
+          "action": "Đối chiếu thêm các log SSH/PAM trong cùng khung thời gian để xác định số lần thử xác thực và mức độ lặp lại của chuỗi thất bại.",
+          "related_finding_ids": [
+            "F001"
+          ],
+          "knowledge_document_ids": [
+            "PB-SSH-01"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "limitations": {
+      "value": [
+        "Failure log evidence is not necessarily one-to-one with authentication attempts.",
+        "Supporting PAM links indicate temporal proximity, not proven causal identity.",
+        "Không có bằng chứng ssh_auth_success hoặc ssh_session_opened trong context hiện tại nên chưa thể kết luận đăng nhập thành công hay account compromise.",
+        "Severity chỉ phản ánh chuỗi xác thực thất bại đáng ngờ theo rubric, không xác nhận truy cập trái phép thành công.",
+        "Kết quả cần SOC Analyst review; knowledge context chỉ là gợi ý điều tra, không phải bằng chứng incident."
+      ],
+      "decision": "pending"
+    }
+  }
+}

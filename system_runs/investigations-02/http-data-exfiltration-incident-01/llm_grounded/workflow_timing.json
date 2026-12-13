@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "llm_assisted",
+  "incident_id": "INC-EX-5dfc4cc4e7a1d247",
+  "context_sha256": "b461bf35a0488b4b1926a29f074cd5d4bba5388421e82c75d4e52ba9fef99712",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 1,
+  "started_at": "2026-12-08T02:55:04.073557+00:00",
+  "updated_at": "2026-12-08T03:08:10.748513+00:00",
+  "finished_at": "2026-12-08T03:08:10.736538+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 786.662981,
+    "paused_seconds": 0.0,
+    "active_seconds": 786.662981,
+    "analysis_wall_seconds": 26.58263101099874,
+    "api_latency_seconds": 26.546194712020224,
+    "analyst_active_seconds": 760.1167862879797
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-08T03:08:10.736538+00:00",
+    "reason": "Incident http-data-exfiltration-incident-01 : giữ F001–F003. Output ghi nhận một http_file_transfer và một http_post có cùng flow ID. Severity giữ insufficient_evidence; T1048.003 cũng giữ insufficient_evidence. Chưa có căn cứ trong output để xác nhận dữ liệu đã được nhận/lưu bền, việc truyền được phép hay trái phép, hoặc exfiltration đã thành công. Hướng xử lý tiếp theo theo output là đối chiếu payload, dấu hiệu phản hồi/biên nhận phía nhận và ngữ cảnh nghiệp vụ."
+  }
+}

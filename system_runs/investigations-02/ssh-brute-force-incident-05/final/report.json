@@ -1,0 +1,416 @@
+{
+  "incident_id": "INC-BF-b6654786abcf16a7",
+  "status": "analyst_finalized",
+  "finalized_by": "Hùng",
+  "finalized_at": "2026-12-09T06:56:22.957257+00:00",
+  "reason": "Incident ssh-brute-force-incident-05  giữ F001–F002 ở supported cho số lượng bản ghi theo loại sự kiện, nhưng giới hạn phát biểu về user, host và IP ở những event có các trường đó được dẫn; xác minh các event còn lại trước khi gộp chúng thành cùng chuỗi. Giữ F003 ở insufficient_evidence; chưa có ssh_auth_success hoặc ssh_session_opened để kết luận đăng nhập thành công hay compromise. Severity medium và T1110.001 có thể giữ cho mẫu xác thực thất bại đáng ngờ, không hàm ý tài khoản đã bị chiếm.",
+  "source_output_sha256": "8d67ea4ad02ddafff9ac179f3b5366554dbec0a33144c701d6593447bdeaccad",
+  "context_sha256": "302cbaab215d0f11fa8e969afce1c413f4f8d14af3c003a0d2a1c5cc36c4f47b",
+  "review_revision": "revision-000009.json",
+  "review_sha256": "0519a47aa15aec400bebb15153fdc3fce148bb38a275f53d26c5ae9486f5b24c",
+  "result": {
+    "schema_version": "1.2",
+    "incident_id": "INC-BF-b6654786abcf16a7",
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Có 6 sự kiện ssh_auth_failure lặp lại đối với user kali trên Linux-01 từ src_ip 192.168.186.185 trong cửa sổ quan sát.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-005:alerts.json:2",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-005:alerts.json:2",
+            "field": "src_ip",
+            "observed_value": "192.168.186.185"
+          },
+          {
+            "event_id": "BF-005:alerts.json:2",
+            "field": "user",
+            "observed_value": "kali"
+          },
+          {
+            "event_id": "BF-005:alerts.json:2",
+            "field": "host",
+            "observed_value": "Linux-01"
+          },
+          {
+            "event_id": "BF-005:alerts.json:3",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-005:alerts.json:5",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-005:alerts.json:7",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-005:alerts.json:9",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-005:alerts.json:11",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "statement": "Có 5 sự kiện password_check_failure lặp lại đối với user kali trên Linux-01 trong cửa sổ quan sát.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-005:alerts.json:1",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          },
+          {
+            "event_id": "BF-005:alerts.json:1",
+            "field": "user",
+            "observed_value": "kali"
+          },
+          {
+            "event_id": "BF-005:alerts.json:1",
+            "field": "host",
+            "observed_value": "Linux-01"
+          },
+          {
+            "event_id": "BF-005:alerts.json:4",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          },
+          {
+            "event_id": "BF-005:alerts.json:6",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          },
+          {
+            "event_id": "BF-005:alerts.json:8",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          },
+          {
+            "event_id": "BF-005:alerts.json:10",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "statement": "Chưa thể xác định tài khoản kali bị compromise hoặc có ssh_auth_success/ssh_session_opened tương ứng; hiện chưa có bằng chứng thành công đăng nhập hoặc hoạt động phiên để khẳng định truy cập trái phép.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-005:alerts.json:2",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-005:alerts.json:1",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          }
+        ],
+        "missing_evidence": [
+          "Bản ghi ssh_auth_success cho cùng user kali, src_ip 192.168.186.185 và host Linux-01 nếu có.",
+          "Bản ghi ssh_session_opened hoặc dấu vết thiết lập phiên SSH sau xác thực thành công.",
+          "Hoạt động sau đăng nhập để xác nhận hoặc bác bỏ truy cập trái phép."
+        ],
+        "relationship_claim": null
+      }
+    ],
+    "summary": {
+      "text": "Các finding cho thấy có chuỗi ssh_auth_failure và password_check_failure lặp lại đối với user kali trên Linux-01 trong cửa sổ quan sát. Tuy nhiên, hiện chưa có ssh_auth_success hoặc ssh_session_opened để xác nhận đăng nhập thành công hay tài khoản bị compromise.",
+      "evidence_event_ids": [
+        "BF-005:alerts.json:1",
+        "BF-005:alerts.json:2",
+        "BF-005:alerts.json:3",
+        "BF-005:alerts.json:4",
+        "BF-005:alerts.json:5",
+        "BF-005:alerts.json:6",
+        "BF-005:alerts.json:7",
+        "BF-005:alerts.json:8",
+        "BF-005:alerts.json:9",
+        "BF-005:alerts.json:10",
+        "BF-005:alerts.json:11"
+      ]
+    },
+    "severity": {
+      "level": "medium",
+      "rationale": "Bằng chứng hỗ trợ chuỗi thất bại xác thực SSH đáng ngờ: nhiều sự kiện ssh_auth_failure và password_check_failure lặp lại đối với cùng user/host trong khoảng thời gian ngắn, phù hợp với password guessing. Tuy nhiên chưa có ssh_auth_success hoặc ssh_session_opened để kết luận compromise hay truy cập trái phép thành công.",
+      "evidence_event_ids": [
+        "BF-005:alerts.json:1",
+        "BF-005:alerts.json:2",
+        "BF-005:alerts.json:3",
+        "BF-005:alerts.json:4",
+        "BF-005:alerts.json:5",
+        "BF-005:alerts.json:6",
+        "BF-005:alerts.json:7",
+        "BF-005:alerts.json:8",
+        "BF-005:alerts.json:9",
+        "BF-005:alerts.json:10",
+        "BF-005:alerts.json:11"
+      ]
+    },
+    "mitre_attack": [
+      {
+        "technique_id": "T1110.001",
+        "status": "supported",
+        "rationale": "Các sự kiện ssh_auth_failure và password_check_failure lặp lại đối với user kali trên Linux-01 từ 192.168.186.185 trong thời gian ngắn phù hợp với password guessing qua SSH. Hiện chưa có bằng chứng đăng nhập thành công.",
+        "evidence_event_ids": [
+          "BF-005:alerts.json:1",
+          "BF-005:alerts.json:2",
+          "BF-005:alerts.json:3",
+          "BF-005:alerts.json:4",
+          "BF-005:alerts.json:5",
+          "BF-005:alerts.json:6",
+          "BF-005:alerts.json:7",
+          "BF-005:alerts.json:8",
+          "BF-005:alerts.json:9",
+          "BF-005:alerts.json:10",
+          "BF-005:alerts.json:11"
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "action": "Đối chiếu thêm các bản ghi ssh_auth_success và ssh_session_opened cho user kali trên Linux-01 để xác nhận hoặc loại trừ compromise.",
+        "related_finding_ids": [
+          "F003"
+        ],
+        "knowledge_document_ids": [
+          "PB-SSH-02"
+        ]
+      },
+      {
+        "action": "Rà soát chính sách truy cập tài khoản kali và xem xét rate limiting/MFA sau khi SOC Analyst review.",
+        "related_finding_ids": [
+          "F001",
+          "F002"
+        ],
+        "knowledge_document_ids": [
+          "PB-SSH-01",
+          "PB-SSH-02"
+        ]
+      },
+      {
+        "action": "Kiểm tra xem các thất bại có đến từ một hay nhiều phiên nguồn khác nhau và xác minh thêm log gốc nếu có sẵn.",
+        "related_finding_ids": [
+          "F001",
+          "F002",
+          "F003"
+        ],
+        "knowledge_document_ids": [
+          "PB-SSH-01",
+          "PB-SSH-02"
+        ]
+      }
+    ],
+    "limitations": [
+      "Failure log evidence không phải ánh xạ 1-1 với từng lần thử xác thực.",
+      "Các liên kết hỗ trợ PAM chỉ cho thấy gần thời gian, không chứng minh đồng nhất nhân quả.",
+      "Không có bằng chứng ssh_auth_success hoặc ssh_session_opened trong source_events hiện tại.",
+      "Kết luận về account compromise cần SOC Analyst review và dữ liệu bổ sung."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-BF-b6654786abcf16a7",
+    "output_sha256": "8d67ea4ad02ddafff9ac179f3b5366554dbec0a33144c701d6593447bdeaccad",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "BF-005:alerts.json:2",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/1",
+            "event_id": "BF-005:alerts.json:2",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/2",
+            "event_id": "BF-005:alerts.json:2",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/3",
+            "event_id": "BF-005:alerts.json:2",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/4",
+            "event_id": "BF-005:alerts.json:3",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/5",
+            "event_id": "BF-005:alerts.json:5",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/6",
+            "event_id": "BF-005:alerts.json:7",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/7",
+            "event_id": "BF-005:alerts.json:9",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/8",
+            "event_id": "BF-005:alerts.json:11",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "BF-005:alerts.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/1",
+            "event_id": "BF-005:alerts.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/2",
+            "event_id": "BF-005:alerts.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/3",
+            "event_id": "BF-005:alerts.json:4",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/4",
+            "event_id": "BF-005:alerts.json:6",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/5",
+            "event_id": "BF-005:alerts.json:8",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/6",
+            "event_id": "BF-005:alerts.json:10",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "path": "/findings/2",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/2/evidence/0",
+            "event_id": "BF-005:alerts.json:2",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/1",
+            "event_id": "BF-005:alerts.json:1",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/mitre_attack/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/1",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/2",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "interpretation": "Analyst decision; not Ground Truth or automatic semantic verification."
+}

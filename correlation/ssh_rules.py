@@ -1,4 +1,4 @@
-"""SSH correlation rules migrated from verified Gantt 2.6 modules."""
+"""Process-aware SSH authentication correlation."""
 
 import json
 
@@ -119,10 +119,8 @@ def correlate_ssh_process_aware(events, window_seconds=30):
         "ungrouped_missing_keys": ungrouped,
     }
 
-def correlate_ssh_supporting(events, threshold_seconds=5):
-    """Return links to SSH processes without inferring missing IPs or PIDs."""
-    bf_result = correlate_ssh_process_aware(events)
-
+def _correlate_ssh_supporting(events, threshold_seconds, bf_result):
+    """Link password checks using an existing SSH grouping result."""
     process_index = []
 
     for activity in bf_result["groups"]:
@@ -224,9 +222,15 @@ def correlate_ssh_supporting(events, threshold_seconds=5):
         "threshold_seconds": threshold_seconds,
     }
 
-def correlate_ssh_additional(events):
+
+def correlate_ssh_supporting(events, threshold_seconds=5):
+    """Return links to SSH processes without inferring missing IPs or PIDs."""
+    return _correlate_ssh_supporting(
+        events, threshold_seconds, correlate_ssh_process_aware(events))
+
+
+def _correlate_ssh_additional(events, bf_result):
     """Attach context without increasing authentication failure counts."""
-    bf_result = correlate_ssh_process_aware(events)
 
     process_index = defaultdict(list)
 
@@ -306,13 +310,18 @@ def correlate_ssh_additional(events):
         "unresolved_additional_evidence": unresolved,
     }
 
-def correlate_ssh_disconnect(events):
+
+def correlate_ssh_additional(events):
+    """Build SSH groups and attach additional context evidence."""
+    return _correlate_ssh_additional(
+        events, correlate_ssh_process_aware(events))
+
+
+def _correlate_ssh_disconnect(events, bf_result):
     """Attach disconnects only by exact agent_ip + sshd_pid.
 
     Unmatched disconnects remain available as session context.
     """
-
-    bf_result = correlate_ssh_process_aware(events)
 
     process_keys = {
         (activity["agent_ip"], str(process["sshd_pid"]))
@@ -385,16 +394,22 @@ def correlate_ssh_disconnect(events):
     }
 
 
+def correlate_ssh_disconnect(events):
+    """Build SSH groups and attach exact-process disconnect context."""
+    return _correlate_ssh_disconnect(
+        events, correlate_ssh_process_aware(events))
+
+
 def correlate_ssh(events, supporting_window_seconds=5):
     """Run all SSH rules and return unified evidence categories."""
     primary = correlate_ssh_process_aware(
         events, window_seconds=30
     )
-    password = correlate_ssh_supporting(
-        events, threshold_seconds=supporting_window_seconds
+    password = _correlate_ssh_supporting(
+        events, supporting_window_seconds, primary
     )
-    additional = correlate_ssh_additional(events)
-    disconnect = correlate_ssh_disconnect(events)
+    additional = _correlate_ssh_additional(events, primary)
+    disconnect = _correlate_ssh_disconnect(events, primary)
 
     return {
         "activity_groups": primary["groups"],

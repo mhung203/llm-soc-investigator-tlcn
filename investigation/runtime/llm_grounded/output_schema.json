@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Investigation Output",
+  "description": "Proposed investigation results requiring evidence validation and SOC Analyst review. Schema validity does not confirm factual correctness. Context membership and semantic support are checked separately. Provider-specific Structured Output compatibility is not yet established.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "incident_id",
+    "summary",
+    "findings",
+    "severity",
+    "mitre_attack",
+    "recommendations",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.2"
+    },
+    "incident_id": {
+      "$ref": "#/$defs/nonempty_string"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "evidence_event_ids"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "evidence_event_ids": {
+          "$ref": "#/$defs/event_ids"
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "finding_id",
+          "statement",
+          "status",
+          "claim",
+          "evidence",
+          "missing_evidence",
+          "relationship_claim"
+        ],
+        "properties": {
+          "finding_id": {
+            "$ref": "#/$defs/nonempty_string"
+          },
+          "statement": {
+            "$ref": "#/$defs/nonempty_string"
+          },
+          "status": {
+            "$ref": "#/$defs/evidence_status"
+          },
+          "claim": {
+            "description": "A source observation or an assessment requiring interpretation. Field combinations and citation alignment are checked by the validator; this does not verify statement semantics.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "event_id",
+              "field",
+              "value"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "event_observation",
+                  "investigation_assessment"
+                ]
+              },
+              "event_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "field": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "event_id",
+                "field",
+                "observed_value"
+              ],
+              "properties": {
+                "event_id": {
+                  "$ref": "#/$defs/nonempty_string"
+                },
+                "field": {
+                  "description": "Exact top-level source event field name; no dotted paths. Membership is checked by the validator.",
+                  "$ref": "#/$defs/nonempty_string"
+                },
+                "observed_value": {
+                  "description": "Exact source field value; raw_log uses a verbatim nonempty excerpt. Matching and relevance are checked by the validator.",
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "missing_evidence": {
+            "$ref": "#/$defs/string_list"
+          },
+          "relationship_claim": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "event_ids"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "same_flow",
+                      "same_content",
+                      "file_transmitted",
+                      "transfer_completed",
+                      "account_compromised"
+                    ]
+                  },
+                  "event_ids": {
+                    "type": "array",
+                    "minItems": 2,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "severity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "rationale",
+        "evidence_event_ids"
+      ],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical",
+            "insufficient_evidence"
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "evidence_event_ids": {
+          "$ref": "#/$defs/event_ids"
+        }
+      }
+    },
+    "mitre_attack": {
+      "description": "Candidate mappings requiring evidence validation and Analyst review; may be empty.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "technique_id",
+          "status",
+          "rationale",
+          "evidence_event_ids"
+        ],
+        "properties": {
+          "technique_id": {
+            "type": "string",
+            "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"
+          },
+          "status": {
+            "$ref": "#/$defs/evidence_status"
+          },
+          "rationale": {
+            "$ref": "#/$defs/nonempty_string"
+          },
+          "evidence_event_ids": {
+            "$ref": "#/$defs/event_ids"
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "related_finding_ids",
+          "knowledge_document_ids"
+        ],
+        "properties": {
+          "action": {
+            "$ref": "#/$defs/nonempty_string"
+          },
+          "related_finding_ids": {
+            "$ref": "#/$defs/string_list"
+          },
+          "knowledge_document_ids": {
+            "$ref": "#/$defs/string_list"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "$ref": "#/$defs/string_list"
+    }
+  },
+  "$defs": {
+    "nonempty_string": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "string_list": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonempty_string"
+      }
+    },
+    "event_ids": {
+      "description": "Source Event IDs from this incident's context, never knowledge document IDs. Membership is checked separately.",
+      "$ref": "#/$defs/string_list"
+    },
+    "evidence_status": {
+      "description": "The LLM's proposed support status, not the Evidence Validator's verdict.",
+      "type": "string",
+      "enum": [
+        "supported",
+        "insufficient_evidence"
+      ]
+    }
+  }
+}

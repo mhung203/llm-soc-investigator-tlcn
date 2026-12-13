@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-B8559A32A6F8",
+  "summary": {
+    "statement": "Observed HTTP POST activity from 192.168.186.186 to 192.168.186.185:8080 targeting /upload with curl/8.17.0; the records do not establish malicious intent or a successful upload beyond the observed HTTP transaction. [EVT-0001, EVT-0002]",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "192.168.186.186 initiated HTTP POST traffic to 192.168.186.185:8080 at /upload using curl/8.17.0. [EVT-0001, EVT-0002]",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.186",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/upload",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "curl/8.17.0",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "8080",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T21:19:41.993218+00:00",
+      "event_description": "Suricata fileinfo event recorded an HTTP POST/file transfer on /upload from 192.168.186.186:59522 to 192.168.186.185:8080 using curl/8.17.0. [EVT-0001]",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T21:22:33.293645+00:00",
+      "event_description": "Suricata HTTP event recorded the same client/server pair sending an HTTP POST to /upload over TCP/8080 with curl/8.17.0. [EVT-0002]",
+      "evidence_event_ids": [
+        "EVT-0002"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "insufficient_evidence",
+    "confidence": "insufficient_evidence",
+    "evidence_event_ids": []
+  },
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "The records show an HTTP POST to /upload from one internal host to another, but do not establish malicious activity, credential compromise, or successful data transfer beyond the observed request/flow. [EVT-0001, EVT-0002]",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "mitre_attack": [],
+  "recommendations": [
+    "Review web server logs on 192.168.186.185 for the /upload request to confirm whether the upload was accepted and what data, if any, was received.",
+    "Identify the owner and expected purpose of 192.168.186.186 and confirm whether the curl activity was authorized.",
+    "If the activity is unexpected, inspect host and network telemetry around the timestamps for additional requests, authentication events, or follow-on connections.",
+    "Correlate the destination service on port 8080 with the application owner to determine whether /upload is a legitimate endpoint."
+  ],
+  "limitations": [
+    "The events do not include request body contents, authentication details, or server-side response codes.",
+    "The records show an HTTP transaction but do not prove successful exfiltration, upload completion, or compromise.",
+    "Only two related network events were provided; broader context may change the assessment."
+  ]
+}

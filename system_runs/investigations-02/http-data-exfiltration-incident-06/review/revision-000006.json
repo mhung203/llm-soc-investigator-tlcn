@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-EX-6163ff6e423f544b",
+  "source_output_sha256": "d8de2d1bdbbb11ee97482f4224c6010d5879ad1eca7da6ee9322a02936d66092",
+  "context_sha256": "c2e48910986db143de4635adc0f728913667a48caed52024952e12129009632d",
+  "output_schema_version": "1.2",
+  "revision": 6,
+  "previous_sha256": "a31281ad272231fe6fdd7aff245fe74e2f02b9bacbc005cc07df12b43d0f0b9d",
+  "created_at": "2026-12-08T06:12:25.667769+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "/summary",
+    "reason": "Tổng hợp các quan sát và không kết luận exfiltration thành công hoặc trái phép",
+    "at": "2026-12-08T06:13:39.310573+00:00"
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Quan sát được sự kiện file_created cho tệp EX-003.txt.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-003:alerts.json:1",
+          "field": "security_event_type",
+          "value": "file_created"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-003:alerts.json:1",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EX-003:alerts.json:1",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/EX-003.txt' added\nMode: realtime\n"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Quan sát được HTTP POST tới /upload từ 192.168.186.186 đến 192.168.186.185 trên flow_id 1016371334322607.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-003:suricata_eve.json:3",
+          "field": "security_event_type",
+          "value": "http_post"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-003:suricata_eve.json:3",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:3",
+            "field": "flow_id",
+            "observed_value": 1016371334322607
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:3",
+            "field": "http_url",
+            "observed_value": "/upload"
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:3",
+            "field": "src_ip",
+            "observed_value": "192.168.186.186"
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:3",
+            "field": "dst_ip",
+            "observed_value": "192.168.186.185"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F003": {
+      "value": {
+        "finding_id": "F003",
+        "statement": "Quan sát được sự kiện http_file_transfer giữa 192.168.186.185 và 192.168.186.186 trên flow_id 1016371334322607.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-003:suricata_eve.json:4",
+          "field": "security_event_type",
+          "value": "http_file_transfer"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-003:suricata_eve.json:4",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:4",
+            "field": "flow_id",
+            "observed_value": 1016371334322607
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:4",
+            "field": "src_ip",
+            "observed_value": "192.168.186.185"
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:4",
+            "field": "dst_ip",
+            "observed_value": "192.168.186.186"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F004": {
+      "value": {
+        "finding_id": "F004",
+        "statement": "Bản ghi http_post và http_file_transfer thuộc cùng flow_id 1016371334322607.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-003:suricata_eve.json:3",
+            "field": "flow_id",
+            "observed_value": 1016371334322607
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:4",
+            "field": "flow_id",
+            "observed_value": 1016371334322607
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EX-003:suricata_eve.json:3",
+            "EX-003:suricata_eve.json:4"
+          ]
+        }
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F005": {
+      "value": {
+        "finding_id": "F005",
+        "statement": "Chưa thể kết luận đây là exfiltration thành công hoặc trái phép.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-003:alerts.json:1",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:3",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:4",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:3",
+            "field": "flow_id",
+            "observed_value": 1016371334322607
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:4",
+            "field": "flow_id",
+            "observed_value": 1016371334322607
+          }
+        ],
+        "missing_evidence": [
+          "Cần bằng chứng phía máy nhận xác nhận đã lưu/nhận dữ liệu hoặc log ứng dụng tương ứng với /upload.",
+          "Cần dữ liệu xác thực/ủy quyền cho việc gửi tệp và bằng chứng bổ sung về việc truyền đã hoàn tất ở đích."
+        ],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Có các quan sát file_created cho EX-003.txt, HTTP POST tới /upload và http_file_transfer trên cùng flow_id 1016371334322607. Tuy nhiên, các dữ liệu hiện có vẫn chưa đủ để kết luận đây là exfiltration thành công hoặc trái phép.",
+        "evidence_event_ids": [
+          "EX-003:alerts.json:1",
+          "EX-003:suricata_eve.json:3",
+          "EX-003:suricata_eve.json:4"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "medium",
+        "rationale": "Có chuỗi quan sát file_created, HTTP POST /upload và http_file_transfer trên cùng flow_id 1016371334322607, nên đây là hoạt động truyền dữ liệu đáng ngờ. Tuy nhiên, chưa có bằng chứng về ủy quyền, danh tính người nhận hoặc xác nhận lưu bền ở đích nên chưa đạt mức high.",
+        "evidence_event_ids": [
+          "EX-003:alerts.json:1",
+          "EX-003:suricata_eve.json:3",
+          "EX-003:suricata_eve.json:4"
+        ]
+      },
+      "decision": "pending"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "Quan sát HTTP POST /upload và http_file_transfer trên cùng flow_id 1016371334322607 phù hợp với ứng viên Exfiltration Over Unencrypted Non-C2 Protocol. Tuy nhiên chưa có bằng chứng về ủy quyền, receiver confirmation hoặc lưu bền ở đích, nên chưa đủ để xác nhận kỹ thuật đã được thực hiện thành công.",
+          "evidence_event_ids": [
+            "EX-003:alerts.json:1",
+            "EX-003:suricata_eve.json:3",
+            "EX-003:suricata_eve.json:4"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Xác minh phía đích có log ứng dụng hoặc bằng chứng lưu/nhận dữ liệu liên quan đến /upload.",
+          "related_finding_ids": [
+            "F002",
+            "F003",
+            "F005"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01",
+            "MITRE-T1048.003"
+          ]
+        },
+        {
+          "action": "Đối chiếu tệp EX-003.txt với quy trình nghiệp vụ để xác định việc gửi tệp có được phép hay không.",
+          "related_finding_ids": [
+            "F001",
+            "F005"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        },
+        {
+          "action": "Bảo toàn PCAP và metadata luồng để SOC Analyst review, đồng thời tìm thêm chứng cứ host-side về nguồn gốc và đích nhận.",
+          "related_finding_ids": [
+            "F002",
+            "F003",
+            "F005"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "limitations": {
+      "value": [
+        "HTTP POST, file_created và http_file_transfer chỉ là quan sát truyền dữ liệu; không tự xác nhận exfiltration thành công hoặc trái phép.",
+        "FIM liên kết theo host và khoảng thời gian gần kề; file-content identity và durable receipt ở đích không được xác minh độc lập.",
+        "Chưa có bằng chứng phía nhận, ủy quyền người gửi hoặc xác nhận lưu trữ ở đích để kết luận chắc chắn."
+      ],
+      "decision": "pending"
+    }
+  }
+}

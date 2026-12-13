@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-B8559A32A6F8",
+  "summary": {
+    "statement": "The records show a single HTTP upload transaction from 192.168.186.186 to 192.168.186.185:8080 using curl/8.17.0, with Suricata file metadata for the same flow showing a 89-byte object and stored=false.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F-1",
+      "statement": "192.168.186.186 sent an HTTP POST request to /upload on 192.168.186.185:8080 using curl/8.17.0.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "finding_id": "F-2",
+      "statement": "Suricata recorded fileinfo for the /upload transaction with a reported size of 89 bytes and stored=false.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "finding_id": "F-3",
+      "statement": "Both Suricata records refer to the same TCP/HTTP flow_id 469439295114597.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.186",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "8080",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/upload",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "curl/8.17.0",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T21:19:41.993218+00:00",
+      "event_description": "Suricata fileinfo event for an HTTP POST to /upload from 192.168.186.186 to 192.168.186.185:8080; fileinfo shows size 89 bytes and stored=false.",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T21:22:33.293645+00:00",
+      "event_description": "Suricata HTTP event for the same flow showing a POST to /upload from 192.168.186.186 to 192.168.186.185:8080 with user agent curl/8.17.0.",
+      "evidence_event_ids": [
+        "EVT-0002"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "insufficient_evidence to determine whether the upload was benign, authorized, or part of malicious activity.",
+    "confidence": "insufficient_evidence",
+    "evidence_event_ids": []
+  },
+  "severity": {
+    "level": "low",
+    "rationale": "The observed activity is limited to a single HTTP POST/upload transaction and associated file metadata; the records do not establish compromise, payload content, or successful data loss.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "mitre_attack": [],
+  "recommendations": [
+    "Review the destination host 192.168.186.185 for an application listening on port 8080 and verify whether the /upload request was expected.",
+    "Inspect server-side logs and any uploaded content to determine whether the transaction succeeded and what data, if any, was transferred.",
+    "Correlate this flow with endpoint telemetry from 192.168.186.186 to confirm the initiating process and user context.",
+    "If the activity is unexpected, consider blocking or rate-limiting upload endpoints from untrusted sources and hunting for similar curl-based POSTs to /upload."
+  ],
+  "limitations": [
+    "The records do not show the content of the upload or whether the server accepted and processed it.",
+    "The records do not establish whether this activity was authorized or malicious.",
+    "No follow-on network or endpoint activity is provided to confirm compromise or data exfiltration."
+  ]
+}

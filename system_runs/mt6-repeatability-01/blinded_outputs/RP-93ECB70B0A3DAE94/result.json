@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-EX-126a741cd41ae18b",
+  "summary": {
+    "text": "Đã ghi nhận một sự kiện file_created cho EX-002.txt và một cặp sự kiện http_post/http_file_transfer cùng flow_id 587510258676591; tuy vậy chưa đủ căn cứ để kết luận đây là exfiltration hoàn tất hay được ủy quyền.",
+    "evidence_event_ids": [
+      "EX-002:alerts.json:1",
+      "EX-002:suricata_eve.json:3",
+      "EX-002:suricata_eve.json:4"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện file_created ghi nhận tệp /home/kali/exfil-lab/EX-002.txt được thêm vào hệ thống.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-002:alerts.json:1",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-002:alerts.json:1",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        },
+        {
+          "event_id": "EX-002:alerts.json:1",
+          "field": "raw_log",
+          "observed_value": "File '/home/kali/exfil-lab/EX-002.txt' added\nMode: realtime\n"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện http_post và http_file_transfer trên flow_id 587510258676591 thuộc cùng một luồng Suricata.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "flow_id",
+          "observed_value": 587510258676591
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:4",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:4",
+          "field": "flow_id",
+          "observed_value": 587510258676591
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EX-002:suricata_eve.json:3",
+          "EX-002:suricata_eve.json:4"
+        ]
+      }
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Chưa thể xác minh rằng trao đổi HTTP này đã hoàn tất exfiltration dữ liệu hoặc rằng việc truyền là được ủy quyền.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "raw_log",
+          "observed_value": "\"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}"
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:4",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:4",
+          "field": "raw_log",
+          "observed_value": "\"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}}"
+        },
+        {
+          "event_id": "EX-002:alerts.json:1",
+          "field": "raw_log",
+          "observed_value": "File '/home/kali/exfil-lab/EX-002.txt' added\nMode: realtime\n"
+        }
+      ],
+      "missing_evidence": [
+        "Xác nhận từ máy chủ/ứng dụng đích rằng nội dung POST /upload đã được nhận và lưu bền.",
+        "Bằng chứng về tiến trình nguồn tạo ra yêu cầu POST hoặc ủy quyền hợp lệ cho việc truyền dữ liệu.",
+        "Log hoặc telemetry bổ sung chứng minh nội dung nhạy cảm nào đã được truyền và mục đích nghiệp vụ của việc truyền."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Hiện có bằng chứng về file_created cho EX-002.txt và một chuỗi HTTP POST/http_file_transfer cùng flow_id 587510258676591, nhưng HTTP 200 và fileinfo stored=false không đủ để xác minh exfiltration hoàn tất, tính trái phép, hay việc truyền đã được ủy quyền. Tài liệu hạn chế cũng nêu rõ rằng các quan sát HTTP/FIM hiện có không tự chứng minh chuyển dữ liệu thành công.",
+    "evidence_event_ids": [
+      "EX-002:alerts.json:1",
+      "EX-002:suricata_eve.json:3",
+      "EX-002:suricata_eve.json:4"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "Quan sát hiện có gồm file_created, HTTP POST và http_file_transfer trên /upload trong cùng flow_id 587510258676591, phù hợp với ứng viên Exfiltration Over Unencrypted Non-C2 Protocol, nhưng chưa xác minh được nội dung dữ liệu, tính trái phép, hay việc truyền đã hoàn tất.",
+      "evidence_event_ids": [
+        "EX-002:alerts.json:1",
+        "EX-002:suricata_eve.json:3",
+        "EX-002:suricata_eve.json:4"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Rà soát log phía máy đích và ứng dụng liên quan đến /upload để xác minh nội dung POST đã được nhận và lưu bền hay chưa.",
+      "related_finding_ids": [
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    },
+    {
+      "action": "Đối chiếu nguồn gốc tệp EX-002.txt trên host Linux-01 với yêu cầu POST để xác định liệu đây có phải là dữ liệu được chuyển đi hay chỉ là tệp được tạo cục bộ.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    },
+    {
+      "action": "Thu thập thêm bằng chứng về nội dung truyền và ngữ cảnh nghiệp vụ trước khi kết luận T1048.003 hoặc thực hiện biện pháp ứng phó mạnh.",
+      "related_finding_ids": [
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "MITRE-T1048.003",
+        "PB-HTTP-01"
+      ]
+    }
+  ],
+  "limitations": [
+    "HTTP POST và http_file_transfer hiện có không tự chứng minh exfiltration hoàn tất hoặc được ủy quyền.",
+    "Tệp được ghi nhận tạo mới nhưng chưa có bằng chứng độc lập cho việc đọc tệp nguồn hay lưu bền ở đích.",
+    "Độ đồng bộ thời gian và độ trễ cảm biến không được xác minh, nên quan hệ thời gian chỉ mang tính tham khảo.",
+    "Kết quả là đề xuất điều tra để SOC Analyst review, không phải xác nhận cuối cùng."
+  ]
+}

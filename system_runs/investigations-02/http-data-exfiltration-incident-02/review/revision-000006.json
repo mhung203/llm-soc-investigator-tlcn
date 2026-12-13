@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-EX-435713b2730c580a",
+  "source_output_sha256": "b74009d04a9f09b89081f04391ece4395825390437bddffb05de437744e22e3a",
+  "context_sha256": "1d2d7d27823a1fd9418fac89bf7b5138ad17c62110ad01f471cc35b7a9fa789d",
+  "output_schema_version": "1.2",
+  "revision": 6,
+  "previous_sha256": "818f25e97ca4d4c735f604fbdd6e5504030bfee5fa1e395abebb833d48278223",
+  "created_at": "2026-12-08T03:32:25.531098+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "/mitre_attack",
+    "reason": "Giữ mapping ở mức chưa xác nhận do thiếu bằng chứng nội dung, bên nhận và transfer thành công.",
+    "at": "2026-12-08T03:35:37.135327+00:00"
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Sự kiện EX-001:suricata_eve.json:4 được phân loại là http_file_transfer.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-001:suricata_eve.json:4",
+          "field": "security_event_type",
+          "value": "http_file_transfer"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-001:suricata_eve.json:4",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Sự kiện EX-001:suricata_eve.json:5 được phân loại là http_post.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-001:suricata_eve.json:5",
+          "field": "security_event_type",
+          "value": "http_post"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-001:suricata_eve.json:5",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F003": {
+      "value": {
+        "finding_id": "F003",
+        "statement": "Chưa đủ căn cứ để kết luận chuỗi HTTP quan sát được là exfiltration thành công.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-001:suricata_eve.json:4",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EX-001:suricata_eve.json:5",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [
+          "Cần bằng chứng phía đích hoặc xác nhận nhận dữ liệu, ví dụ server-side/application logs, response/acknowledgement, lưu trữ file, hoặc bằng chứng nội dung transfer để xác nhận việc truyền đã hoàn tất và được nhận ở đích."
+        ],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "F001 ghi nhận sự kiện http_file_transfer; F002 ghi nhận sự kiện http_post; F003 cho thấy hiện chưa đủ căn cứ để xác nhận HTTP transfer này là exfiltration thành công.",
+        "evidence_event_ids": [
+          "EX-001:suricata_eve.json:4",
+          "EX-001:suricata_eve.json:5"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "insufficient_evidence",
+        "rationale": "Bằng chứng hiện có chỉ cho thấy một sự kiện http_file_transfer và một sự kiện http_post; theo rubric HTTP, các quan sát này tự thân chưa đủ để chứng minh exfiltration thành công. Thiếu bằng chứng về nội dung dữ liệu, đích nhận, hoặc tính trái phép để nâng lên medium/high.",
+        "evidence_event_ids": [
+          "EX-001:suricata_eve.json:4",
+          "EX-001:suricata_eve.json:5"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "HTTP POST/file transfer qua HTTP phù hợp với kỹ thuật Exfiltration Over Unencrypted Non-C2 Protocol, nhưng hiện chưa có bằng chứng xác nhận nội dung dữ liệu, bên nhận, hoặc việc truyền đã thành công.",
+          "evidence_event_ids": [
+            "EX-001:suricata_eve.json:4",
+            "EX-001:suricata_eve.json:5"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Xác minh phía đích bằng server-side hoặc application logs, cùng phản hồi HTTP nếu có, để kiểm tra dữ liệu có được nhận và lưu hay không.",
+          "related_finding_ids": [
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        },
+        {
+          "action": "Đối chiếu pcap và flow metadata với nội dung transfer, rồi kiểm tra tính hợp lệ của hoạt động trước khi xem xét mapping T1048.003.",
+          "related_finding_ids": [
+            "F001",
+            "F002",
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01",
+            "MITRE-T1048.003"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "limitations": {
+      "value": [
+        "Chỉ có hai sự kiện Suricata HTTP trong source_events; không có server-side hoặc receiver evidence để xác nhận kết quả truyền.",
+        "HTTP POST, fileinfo và byte count không tự chứng minh exfiltration thành công.",
+        "Theo incident_metadata, không có FIM activity khớp quy tắc 60 giây.",
+        "Kết quả này chỉ là đề xuất điều tra và cần SOC Analyst review."
+      ],
+      "decision": "pending"
+    }
+  }
+}

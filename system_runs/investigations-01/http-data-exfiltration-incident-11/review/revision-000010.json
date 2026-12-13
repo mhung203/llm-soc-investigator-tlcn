@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-EX-1a78e93d876a986d",
+  "source_output_sha256": "a6c7d49ab4e57f0246df4307126ea66215e28e07d71243715ed84623c75295a8",
+  "context_sha256": "16b725f060f943193c4212a109d79ce47c570d6f97c08e0b8015dad832f2ed39",
+  "output_schema_version": "1.2",
+  "revision": 10,
+  "previous_sha256": "5b8f10852f92d53b4d4ed1d1ab9abdf1cbd57d396d47c6392758bfb40b5a3f65",
+  "created_at": "2026-11-23T21:10:22.816785+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "/mitre_attack",
+    "reason": "Giữ T1048.003 ở insufficient_evidence do non-C2, authorization và receipt chưa được xác minh.",
+    "at": "2026-11-23T21:10:56.048665+00:00"
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Trong cùng flow_id 1534597800376920, Suricata ghi nhận một HTTP POST từ 192.168.186.186 đến 192.168.186.185 tới /upload, kèm HTTP 200 và một bản ghi fileinfo cho cùng flow.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-009:suricata_eve.json:3",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:03:47.116813+0700\", \"flow_id\": 1534597800376920, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 38740, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+          },
+          {
+            "event_id": "EX-009:suricata_eve.json:4",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:03:47.116813+0700\", \"flow_id\": 1534597800376920, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.185\", \"src_port\": 8081, \"dest_ip\": \"192.168.186.186\", \"dest_port\": 38740, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}}"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EX-009:suricata_eve.json:3",
+            "EX-009:suricata_eve.json:4"
+          ]
+        }
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Wazuh ghi nhận file '/home/kali/exfil-lab/EX-009.txt' được thêm trên Linux-01, nhưng các sự kiện hiện có không đủ để kết luận đây là exfiltration thành công hay được ủy quyền.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-009:alerts.json:1",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/EX-009.txt' added\nMode: realtime\n"
+          },
+          {
+            "event_id": "EX-009:suricata_eve.json:3",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:03:47.116813+0700\", \"flow_id\": 1534597800376920, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 38740, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+          }
+        ],
+        "missing_evidence": [
+          "Log phía máy nhận hoặc ứng dụng /upload để xác minh dữ liệu đã được lưu nhận hay chưa",
+          "Bằng chứng xác thực hoặc ủy quyền cho thao tác upload",
+          "Bản sao hoặc hash đối chiếu phía đích để xác nhận kết quả chuyển"
+        ],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F003": {
+      "value": {
+        "finding_id": "F003",
+        "statement": "SHA-256 được ghi nhận cho EX-009.txt trong Wazuh FIM trùng với SHA-256 của body POST hoàn chỉnh 89 byte mà Suricata quan sát.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-009:alerts.json:1",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/EX-009.txt' added\nMode: realtime\n"
+          },
+          {
+            "event_id": "EX-009:suricata_eve.json:3",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:03:47.116813+0700\", \"flow_id\": 1534597800376920, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 38740, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_content",
+          "event_ids": [
+            "EX-009:alerts.json:1",
+            "EX-009:suricata_eve.json:3"
+          ]
+        }
+      },
+      "decision": "accepted",
+      "origin": "analyst"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Suricata ghi nhận POST /upload và fileinfo trên cùng flow, với body request hoàn chỉnh 89 byte; SHA-256 body khớp với hash FIM của EX-009.txt. Có phản hồi HTTP 200, nhưng chưa có log máy nhận xác nhận lưu nhận hoặc bằng chứng authorization. Đây là hoạt động truyền dữ liệu đáng ngờ, chưa đủ căn cứ kết luận exfiltration thành công hay trái phép.",
+        "evidence_event_ids": [
+          "EX-009:alerts.json:1",
+          "EX-009:suricata_eve.json:3",
+          "EX-009:suricata_eve.json:4"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "medium",
+        "rationale": "Medium phù hợp với hoạt động truyền dữ liệu đáng ngờ: EX-009:suricata_eve.json:3 ghi nhận body POST hoàn chỉnh 89 byte và HTTP 200; EX-009:alerts.json:1 có SHA-256 content_match với body; EX-009:suricata_eve.json:3 và :4 cho thấy POST/fileinfo trên cùng flow. Hash match không xác minh file-read/process causality, authorization hoặc receiver-side durable receipt; chưa đủ căn cứ kết luận exfiltration thành công hoặc nâng lên high.",
+        "evidence_event_ids": [
+          "EX-009:alerts.json:1",
+          "EX-009:suricata_eve.json:3",
+          "EX-009:suricata_eve.json:4"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "HTTP POST /upload, fileinfo cùng flow và content_match giữa EX-009.txt với body POST là hành vi ứng viên để tiếp tục review. Context chưa xác minh đây là non-C2 channel, transfer không được phép hoặc receiver-side durable receipt; technique chưa được xác nhận.",
+          "evidence_event_ids": [
+            "EX-009:alerts.json:1",
+            "EX-009:suricata_eve.json:3",
+            "EX-009:suricata_eve.json:4"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Thu thập và đối chiếu log phía 192.168.186.185, đặc biệt là dịch vụ xử lý /upload, để xác minh dữ liệu đã được nhận và lưu hay chưa.",
+          "related_finding_ids": [
+            "F001",
+            "F002"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        },
+        {
+          "action": "Đối chiếu bối cảnh người dùng/quyền truy cập và hiện vật file nguồn trước khi kết luận đây là upload hợp lệ hay exfiltration trái phép.",
+          "related_finding_ids": [
+            "F002"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        },
+        {
+          "action": "Bảo toàn flow, HTTP và FIM metadata để SOC Analyst kiểm tra bổ sung tính hợp lệ của mối liên hệ giữa file_created và HTTP POST.",
+          "related_finding_ids": [
+            "F001",
+            "F002"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "limitations": {
+      "value": [
+        "HTTP POST, http_file_transfer và file_created chỉ là quan sát rời rạc; không tự chứng minh exfiltration thành công hoặc trái phép.",
+        "FIM trong context này chỉ được liên kết theo host và khoảng thời gian; không xác minh độc lập nội dung tệp hay quyền truy cập.",
+        "Độ đồng bộ đồng hồ và độ trễ cảm biến không được xác minh.",
+        "Không có log phía máy nhận hoặc xác nhận lưu nhận trong source_events hiện có."
+      ],
+      "decision": "pending"
+    }
+  }
+}

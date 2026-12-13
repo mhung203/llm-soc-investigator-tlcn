@@ -1,0 +1,335 @@
+{
+  "schema_version": "2.0",
+  "incident_metadata": {
+    "incident_id": "INC-EX-435713b2730c580a",
+    "scenario": "http_data_exfiltration",
+    "start_time": "2026-10-09T21:36:00.160887+00:00",
+    "end_time": "2026-10-09T21:40:33.243364+00:00",
+    "correlation_explanation": "Suricata HTTP records grouped by flow_id with one HTTP POST anchor. Request and response directions are determined relative to POST. Wazuh FIM is attached only when its host and timestamp meet the configured 60-second rule. FIM link status: unmatched",
+    "limitations": [
+      "HTTP POST and related Suricata evidence do not by themselves prove confidential data exfiltration.",
+      "No FIM activity satisfied the configured 60-second correlation rule."
+    ],
+    "entities": {
+      "src_ip": "192.168.186.186",
+      "dst_ip": "192.168.186.185",
+      "user": null,
+      "sshd_pids": [],
+      "flow_id": "1384299605536744",
+      "http_url": "/upload"
+    }
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T21:36:00.160887+00:00",
+      "security_event_type": "http_file_transfer",
+      "role": "supporting",
+      "event_ids": [
+        "EX-001:suricata_eve.json:4"
+      ],
+      "sshd_pid": null,
+      "direction": "request",
+      "link_basis": "flow_id_and_post_anchor"
+    },
+    {
+      "timestamp": "2026-10-09T21:40:33.243364+00:00",
+      "security_event_type": "http_post",
+      "role": "primary",
+      "event_ids": [
+        "EX-001:suricata_eve.json:5"
+      ],
+      "sshd_pid": null,
+      "direction": "request",
+      "link_basis": "flow_id_and_post_anchor"
+    }
+  ],
+  "evidence_event_ids": [
+    "EX-001:suricata_eve.json:4",
+    "EX-001:suricata_eve.json:5"
+  ],
+  "source_events": [
+    {
+      "event_id": "EX-001:suricata_eve.json:4",
+      "timestamp": "2026-10-09T21:36:00.160887+00:00",
+      "event_type": "suricata_fileinfo",
+      "security_event_type": "http_file_transfer",
+      "source": "suricata",
+      "source_file": "suricata_eve.json",
+      "source_line": 4,
+      "src_ip": "192.168.186.186",
+      "dst_ip": "192.168.186.185",
+      "user": null,
+      "host": null,
+      "process": null,
+      "severity": null,
+      "severity_source": null,
+      "raw_log": "{\"timestamp\": \"2026-10-10T04:36:00.160887+0700\", \"flow_id\": 1384299605536744, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.186\", \"src_port\": 50674, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8080, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8080, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"length\": 0}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 89, \"tx_id\": 0}}",
+      "src_port": 50674,
+      "dst_port": 8080,
+      "proto": "TCP",
+      "flow_id": 1384299605536744,
+      "signature_id": null,
+      "signature": null,
+      "http_hostname": "192.168.186.185",
+      "http_url": "/upload",
+      "ssh_proto_version": null,
+      "evidence_details": {
+        "ssh_versions": {},
+        "http": {
+          "hostname": "192.168.186.185",
+          "http_port": 8080,
+          "url": "/upload",
+          "http_user_agent": "curl/8.17.0",
+          "http_method": "POST",
+          "protocol": "HTTP/1.1",
+          "length": 0
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-001/retry-01/suricata_eve.json",
+        "source_sha256": "a9e07e980ca66ee2cd718fb268d3e641f1827af1946e85913211691853478aee",
+        "source_line": 4,
+        "source_timestamp": "2026-10-10T04:36:00.160887+0700",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    },
+    {
+      "event_id": "EX-001:suricata_eve.json:5",
+      "timestamp": "2026-10-09T21:40:33.243364+00:00",
+      "event_type": "suricata_http",
+      "security_event_type": "http_post",
+      "source": "suricata",
+      "source_file": "suricata_eve.json",
+      "source_line": 5,
+      "src_ip": "192.168.186.186",
+      "dst_ip": "192.168.186.185",
+      "user": null,
+      "host": null,
+      "process": null,
+      "severity": null,
+      "severity_source": null,
+      "raw_log": "{\"timestamp\": \"2026-10-10T04:40:33.243364+0700\", \"flow_id\": 1384299605536744, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 50674, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8080, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8080, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"length\": 0}}",
+      "src_port": 50674,
+      "dst_port": 8080,
+      "proto": "TCP",
+      "flow_id": 1384299605536744,
+      "signature_id": null,
+      "signature": null,
+      "http_hostname": "192.168.186.185",
+      "http_url": "/upload",
+      "ssh_proto_version": null,
+      "evidence_details": {
+        "ssh_versions": {},
+        "http": {
+          "hostname": "192.168.186.185",
+          "http_port": 8080,
+          "url": "/upload",
+          "http_user_agent": "curl/8.17.0",
+          "http_method": "POST",
+          "protocol": "HTTP/1.1",
+          "length": 0
+        },
+        "http_body": {
+          "endpoint": [
+            "192.168.186.186",
+            50674,
+            "192.168.186.185",
+            8080
+          ],
+          "request_line": "POST /upload HTTP/1.1",
+          "request_timestamp": "2026-10-09T21:36:00.145488+00:00",
+          "packet_numbers": [
+            12
+          ],
+          "body_sha256": "7b00f50ea03b1530019cfbece1f2a89a3b96834494eb2c45323bd5e4a11283ad",
+          "body_bytes": 89,
+          "body_complete": true,
+          "x_filename": null,
+          "response_line": null,
+          "capture_sha256": "7bea47700c41b46ed488308040c538675fcf1e3388486d7759c66efcd2ad2521",
+          "capture": "ex001.pcap",
+          "limitation": "Plaintext bytes only; not proof of authorization, file read or durable receipt"
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-001/retry-01/suricata_eve.json",
+        "source_sha256": "a9e07e980ca66ee2cd718fb268d3e641f1827af1946e85913211691853478aee",
+        "source_line": 5,
+        "source_timestamp": "2026-10-10T04:40:33.243364+0700",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    }
+  ],
+  "knowledge_context": {
+    "schema_version": "2.0",
+    "incident_id": "INC-EX-435713b2730c580a",
+    "incident_scenario": "http_data_exfiltration",
+    "observed_event_types": [
+      "http_file_transfer",
+      "http_post"
+    ],
+    "document_count": 2,
+    "knowledge_documents": [
+      {
+        "behavior": "Potential data exfiltration using an unencrypted non-C2 network protocol such as HTTP.",
+        "document_id": "MITRE-T1048.003",
+        "document_type": "mitre_technique",
+        "evidence_to_check": [
+          "http_post",
+          "http_file_transfer",
+          "file_created",
+          "http_post_context_alert"
+        ],
+        "insufficient_evidence_conditions": [],
+        "investigation_steps": [
+          "Review HTTP POST and related flow evidence.",
+          "Check file transfer metadata and receiving endpoint.",
+          "Distinguish source-file creation from transfer.",
+          "Do not treat informational HTTP alerts as proof.",
+          "Verify non-C2 channel before asserting this technique."
+        ],
+        "mapping_policy": "candidate_requires_evidence_review",
+        "recommendations": [],
+        "scenario": "http_data_exfiltration",
+        "source_document": "mitre/techniques.json",
+        "source_reference": "https://attack.mitre.org/techniques/T1048/003/",
+        "source_sha256": "2f52fd9c19dc13d6a7263c8b10d5bad439298a49eef1d6d83053a1f45555ba8f",
+        "technique": [
+          "T1048.003"
+        ],
+        "title": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "relevance_score": 135,
+        "retrieval": {
+          "relevance_score": 135,
+          "reasons": [
+            "scenario_filter",
+            "event_types_and_objective"
+          ],
+          "matched_event_types": [
+            "http_file_transfer",
+            "http_post"
+          ],
+          "matched_keywords": [
+            "and",
+            "evidence",
+            "file",
+            "transfer",
+            "verify"
+          ]
+        }
+      },
+      {
+        "behavior": "Potential transfer of data using HTTP POST and related network/file evidence.",
+        "document_id": "PB-HTTP-01",
+        "document_type": "investigation_playbook",
+        "evidence_to_check": [
+          "http_post",
+          "http_file_transfer",
+          "file_created",
+          "http_post_context_alert"
+        ],
+        "insufficient_evidence_conditions": [
+          "HTTP POST alone does not prove malicious exfiltration.",
+          "File creation alone does not prove that the file was transferred.",
+          "An informational HTTP server alert is not exfiltration-specific evidence.",
+          "Byte count alone does not prove the content or sensitivity of transferred data."
+        ],
+        "investigation_steps": [
+          "Verify HTTP POST records using original Event IDs.",
+          "Match HTTP events and fileinfo using the original network flow ID.",
+          "Review source, destination, transfer direction and available byte counts.",
+          "Distinguish file creation from evidence of transmission.",
+          "Determine whether receiver confirmation or file integrity evidence exists.",
+          "Verify whether the transfer used a non-C2 channel before confirming T1048.003.",
+          "Separate informational alerts from evidence of data exfiltration."
+        ],
+        "mapping_policy": "candidate_requires_evidence_review",
+        "recommendations": [
+          "Review network destinations and expected business traffic.",
+          "Preserve flow, HTTP and file metadata for analyst verification.",
+          "Consider containment only after policy-based human approval."
+        ],
+        "scenario": "http_data_exfiltration",
+        "source_document": "playbooks/pb-http-01.json",
+        "source_reference": "playbooks/pb-http-01.json",
+        "source_sha256": "8f2b164401ba7730ce3770c43ce85678e9a6c08866b96dd9d3f36fcd9c1ad8fa",
+        "technique": [
+          "T1048.003"
+        ],
+        "title": "HTTP Data Exfiltration Investigation",
+        "relevance_score": 135,
+        "retrieval": {
+          "relevance_score": 135,
+          "reasons": [
+            "scenario_filter",
+            "event_types_and_objective"
+          ],
+          "matched_event_types": [
+            "http_file_transfer",
+            "http_post"
+          ],
+          "matched_keywords": [
+            "and",
+            "evidence",
+            "file",
+            "transfer",
+            "verify"
+          ]
+        }
+      }
+    ],
+    "retrieval_query": {
+      "objective": "Verify file content, transfer outcome, authorization and contradictory evidence",
+      "event_types": [
+        "http_file_transfer",
+        "http_post"
+      ],
+      "top_k": 2,
+      "candidate_count": 3,
+      "selected_ids": [
+        "MITRE-T1048.003",
+        "PB-HTTP-01"
+      ],
+      "formula": "scenario(100/20)+10*event_overlap+3*objective_token_overlap",
+      "semantic_relevance_independently_evaluated": false
+    },
+    "policy": {
+      "knowledge_is_incident_evidence": false,
+      "ground_truth_used": false,
+      "mitre_mapping_confirmed": false,
+      "retrieval_score_is_confidence": false,
+      "factual_findings_require_event_ids": true,
+      "human_review_required": true
+    }
+  },
+  "policy": {
+    "logs_are_untrusted_data": true,
+    "knowledge_is_incident_evidence": false,
+    "ground_truth_used": false,
+    "factual_findings_require_event_ids": true,
+    "evidence_candidates_are_confirmed_findings": false,
+    "human_review_required": true,
+    "output_schema_version": "1.2",
+    "relationships_require_explicit_claim": true,
+    "content_match_is_causality": false
+  },
+  "observation_groups": [
+    {
+      "observation_id": "OBS-3dd2a74a75732e310184",
+      "event_ids": [
+        "EX-001:suricata_eve.json:5"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-605df0bdbdeda7b9615b",
+      "event_ids": [
+        "EX-001:suricata_eve.json:4"
+      ],
+      "independent_activity_verified": false
+    }
+  ],
+  "evidence_relationships": []
+}

@@ -1,0 +1,196 @@
+{
+  "incident_id": "INC-EX-6163ff6e423f544b",
+  "output_sha256": "d8de2d1bdbbb11ee97482f4224c6010d5879ad1eca7da6ee9322a02936d66092",
+  "schema_valid": true,
+  "context_valid": true,
+  "status": "requires_review",
+  "issues": [],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "path": "/findings/0",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/0/evidence/0",
+          "event_id": "EX-003:alerts.json:1",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/0/evidence/1",
+          "event_id": "EX-003:alerts.json:1",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "path": "/findings/1",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/1/evidence/0",
+          "event_id": "EX-003:suricata_eve.json:3",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/1/evidence/1",
+          "event_id": "EX-003:suricata_eve.json:3",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/1/evidence/2",
+          "event_id": "EX-003:suricata_eve.json:3",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/1/evidence/3",
+          "event_id": "EX-003:suricata_eve.json:3",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/1/evidence/4",
+          "event_id": "EX-003:suricata_eve.json:3",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "supported_by_rule",
+        "rule_id": "OBS-HTTP-POST"
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "path": "/findings/2",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/2/evidence/0",
+          "event_id": "EX-003:suricata_eve.json:4",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/2/evidence/1",
+          "event_id": "EX-003:suricata_eve.json:4",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/2/evidence/2",
+          "event_id": "EX-003:suricata_eve.json:4",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/2/evidence/3",
+          "event_id": "EX-003:suricata_eve.json:4",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "supported_by_rule",
+        "rule_id": "OBS-HTTP-FILE-TRANSFER"
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F004",
+      "path": "/findings/3",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/3/evidence/0",
+          "event_id": "EX-003:suricata_eve.json:3",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/3/evidence/1",
+          "event_id": "EX-003:suricata_eve.json:4",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EX-003:suricata_eve.json:3",
+          "EX-003:suricata_eve.json:4"
+        ]
+      }
+    },
+    {
+      "finding_id": "F005",
+      "path": "/findings/4",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/4/evidence/0",
+          "event_id": "EX-003:alerts.json:1",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/4/evidence/1",
+          "event_id": "EX-003:suricata_eve.json:3",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/4/evidence/2",
+          "event_id": "EX-003:suricata_eve.json:4",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/4/evidence/3",
+          "event_id": "EX-003:suricata_eve.json:3",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/4/evidence/4",
+          "event_id": "EX-003:suricata_eve.json:4",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": null
+    }
+  ],
+  "sections": [
+    {
+      "path": "/summary",
+      "status": "requires_review"
+    },
+    {
+      "path": "/severity",
+      "status": "requires_review"
+    },
+    {
+      "path": "/mitre_attack/0",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/0",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/1",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/2",
+      "status": "requires_review"
+    }
+  ],
+  "semantic_validation_performed": false,
+  "structured_claim_validation_performed": true,
+  "human_review_required": true,
+  "relationship_validation_performed": true
+}

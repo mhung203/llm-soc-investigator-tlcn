@@ -1,0 +1,338 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "manual",
+  "incident_id": "INC-BF-f1c3efe44c59fc5d",
+  "context_sha256": "344da8b53879473a76bbfabebc3bebe708369990d9f9444e9fc6d254bcc98678",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 7,
+  "started_at": "2026-12-06T16:59:39.518264+00:00",
+  "updated_at": "2026-12-06T17:25:05.292165+00:00",
+  "finished_at": "2026-12-06T17:25:05.282407+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 1525.764143,
+    "paused_seconds": 0.0,
+    "active_seconds": 1525.764143
+  },
+  "draft": {
+    "schema_version": "1.2",
+    "incident_id": "INC-BF-f1c3efe44c59fc5d",
+    "summary": {
+      "text": "Context gom các SSH authentication failures trong một activity group nhưng ghi nhận hai sshd-session PID riêng. PID 258577 có năm ssh_auth_failure từ 192.168.186.185, source port 47824; PID 258815 có năm ssh_auth_failure từ cùng IP, source port 36222. Nhóm PID 258815 có Wazuh rule 5763, level 10, mô tả brute-force attempt nhưng xác thực thất bại. Context lưu ý hai PID có thể đại diện cho các hoạt động riêng. Không có ssh_auth_success hoặc ssh_session_opened để xác nhận đăng nhập thành công; chưa đủ căn cứ kết luận account compromise.",
+      "evidence_event_ids": [
+        "BF-006:alerts.json:2",
+        "BF-006:alerts.json:3",
+        "BF-006:alerts.json:5",
+        "BF-006:alerts.json:7",
+        "BF-006:alerts.json:9",
+        "BF-007:alerts.json:2",
+        "BF-007:alerts.json:3",
+        "BF-007:alerts.json:5",
+        "BF-007:alerts.json:7",
+        "BF-007:archives.json:11"
+      ]
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Có năm source event ssh_auth_failure liên quan user kali, IP 192.168.186.185 và sshd-session PID 258577. Các dòng Failed password ghi nhận source port 47824. Đây là một nhóm xác thực thất bại; context cũng lưu ý activity group có nhiều SSH process nên không gộp nhóm này với PID khác thành một session liên tục.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-006:alerts.json:2",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:40 linux-01 sshd-session[258577]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "BF-006:alerts.json:3",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:42 linux-01 sshd-session[258577]: Failed password for kali from 192.168.186.185 port 47824 ssh2"
+          },
+          {
+            "event_id": "BF-006:alerts.json:5",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:45 linux-01 sshd-session[258577]: Failed password for kali from 192.168.186.185 port 47824 ssh2"
+          },
+          {
+            "event_id": "BF-006:alerts.json:7",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:47 linux-01 sshd-session[258577]: Failed password for kali from 192.168.186.185 port 47824 ssh2"
+          },
+          {
+            "event_id": "BF-006:alerts.json:9",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:49 linux-01 sshd-session[258577]: Failed password for kali from 192.168.186.185 port 47824 ssh2"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "statement": "Có năm source event ssh_auth_failure liên quan user kali, IP 192.168.186.185 và sshd-session PID 258815. Các dòng Failed password ghi nhận source port 36222. BF-007:archives.json:11 được Wazuh gán rule 5763, level 10, mô tả brute-force attempt nhưng xác thực thất bại. Nhóm này tách biệt với PID 258577.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-007:alerts.json:2",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:09 linux-01 sshd-session[258815]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "BF-007:alerts.json:3",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:10 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+          },
+          {
+            "event_id": "BF-007:alerts.json:5",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:13 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+          },
+          {
+            "event_id": "BF-007:alerts.json:7",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:16 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+          },
+          {
+            "event_id": "BF-007:archives.json:11",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:20 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "statement": "Các source events ghi nhận xác thực thất bại, kể cả sự kiện Wazuh rule 5763; context này không có ssh_auth_success hoặc ssh_session_opened để xác nhận đăng nhập thành công. Chưa đủ căn cứ kết luận tài khoản kali bị compromise. Hai PID trong activity group cũng có thể đại diện cho các hoạt động riêng.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-006:alerts.json:9",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:49 linux-01 sshd-session[258577]: Failed password for kali from 192.168.186.185 port 47824 ssh2"
+          },
+          {
+            "event_id": "BF-007:archives.json:11",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:20 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+          }
+        ],
+        "missing_evidence": [
+          "Sự kiện ssh_auth_success cho user kali từ 192.168.186.185 trong hoặc sau các cửa sổ hoạt động.",
+          "Sự kiện ssh_session_opened hoặc audit session tương ứng với từng sshd-session PID.",
+          "Telemetry sau xác thực để xác định có hoạt động nào diễn ra sau khi đăng nhập hay không."
+        ],
+        "relationship_claim": null
+      }
+    ],
+    "severity": {
+      "level": "medium",
+      "rationale": "Có hai nhóm SSH authentication failures và một nhóm được Wazuh gán rule level 10 với mô tả brute force. Medium phản ánh hoạt động thử truy cập quan sát được; chưa có bằng chứng đăng nhập thành công, session được mở hoặc tác động lên tài khoản để kết luận compromise.",
+      "evidence_event_ids": [
+        "BF-006:alerts.json:2",
+        "BF-006:alerts.json:3",
+        "BF-006:alerts.json:5",
+        "BF-006:alerts.json:7",
+        "BF-006:alerts.json:9",
+        "BF-007:alerts.json:2",
+        "BF-007:alerts.json:3",
+        "BF-007:alerts.json:5",
+        "BF-007:alerts.json:7",
+        "BF-007:archives.json:11"
+      ]
+    },
+    "mitre_attack": [],
+    "recommendations": [
+      {
+        "action": "Tìm ssh_auth_success, ssh_session_opened và hoạt động sau xác thực cho user kali ở cả hai khoảng thời gian; xác minh riêng hai sshd-session PID.",
+        "related_finding_ids": [
+          "F003"
+        ],
+        "knowledge_document_ids": [
+          "PB-SSH-02"
+        ]
+      },
+      {
+        "action": "Xác minh nguồn truy cập và chủ tài khoản; rà soát SSH policy, rate limiting và MFA theo quy trình SOC.",
+        "related_finding_ids": [
+          "F001",
+          "F002"
+        ],
+        "knowledge_document_ids": [
+          "PB-SSH-01"
+        ]
+      }
+    ],
+    "limitations": [
+      "Activity group có hai sshd-session PID; context lưu ý chúng có thể là các hoạt động riêng.",
+      "password_check_failure được liên kết theo temporal proximity, không chứng minh quan hệ nhân quả với SSH session.",
+      "Failure logs không nhất thiết ánh xạ một-một với từng lần thử xác thực.",
+      "PID reuse và quan hệ cha-con chưa được xác minh đầy đủ.",
+      "Không có success/session event trong context không chứng minh chắc chắn rằng compromise không xảy ra ngoài phạm vi dữ liệu.",
+      "Rule level của Wazuh không tự xác định mức tác động lên tài khoản hoặc hệ thống."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-BF-f1c3efe44c59fc5d",
+    "output_sha256": "54639708039060a1640c44dd9c0fd7e21195198558c0909fed10cd0fcf79604c",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "BF-006:alerts.json:2",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/1",
+            "event_id": "BF-006:alerts.json:3",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/2",
+            "event_id": "BF-006:alerts.json:5",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/3",
+            "event_id": "BF-006:alerts.json:7",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/4",
+            "event_id": "BF-006:alerts.json:9",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "BF-007:alerts.json:2",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/1",
+            "event_id": "BF-007:alerts.json:3",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/2",
+            "event_id": "BF-007:alerts.json:5",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/3",
+            "event_id": "BF-007:alerts.json:7",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/4",
+            "event_id": "BF-007:archives.json:11",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "path": "/findings/2",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/2/evidence/0",
+            "event_id": "BF-006:alerts.json:9",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/1",
+            "event_id": "BF-007:archives.json:11",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/1",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-06T17:25:05.282407+00:00",
+    "reason": "Đã rà soát citations, hai nhóm SSH process và giới hạn của temporal links. Bằng chứng hỗ trợ các lần brute-force thất bại; chưa kết luận account compromise khi thiếu success/session evidence."
+  },
+  "finalization": {
+    "analyst": "Hùng",
+    "at": "2026-12-06T17:25:05.282407+00:00",
+    "reason": "Đã rà soát citations, hai nhóm SSH process và giới hạn của temporal links. Bằng chứng hỗ trợ các lần brute-force thất bại; chưa kết luận account compromise khi thiếu success/session evidence.",
+    "timing": {
+      "wall_seconds": 1525.764143,
+      "paused_seconds": 0.0,
+      "active_seconds": 1525.764143
+    }
+  }
+}

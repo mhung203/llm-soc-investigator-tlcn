@@ -1,0 +1,557 @@
+{
+  "workflow": "mt6_repeatability_offline_scoring",
+  "repeat_run_count": 5,
+  "case_count": 4,
+  "selected_case_ids": [
+    "R01",
+    "R02",
+    "R03",
+    "R06"
+  ],
+  "partial_analysis": true,
+  "condition_codes": [
+    "PURE_LLM",
+    "GROUNDED_RAW"
+  ],
+  "output_count": 40,
+  "completed_output_count": 49,
+  "failed_output_count": 11,
+  "prepared_output_count": 60,
+  "api_attempt_count": 101,
+  "retry_count": 41,
+  "complete_case_condition_pairs": [
+    {
+      "repeat_case_id": "R01",
+      "condition_code": "GROUNDED_RAW"
+    },
+    {
+      "repeat_case_id": "R02",
+      "condition_code": "GROUNDED_RAW"
+    },
+    {
+      "repeat_case_id": "R03",
+      "condition_code": "GROUNDED_RAW"
+    },
+    {
+      "repeat_case_id": "R06",
+      "condition_code": "GROUNDED_RAW"
+    },
+    {
+      "repeat_case_id": "R04",
+      "condition_code": "GROUNDED_RAW"
+    },
+    {
+      "repeat_case_id": "R01",
+      "condition_code": "PURE_LLM"
+    },
+    {
+      "repeat_case_id": "R02",
+      "condition_code": "PURE_LLM"
+    },
+    {
+      "repeat_case_id": "R03",
+      "condition_code": "PURE_LLM"
+    },
+    {
+      "repeat_case_id": "R06",
+      "condition_code": "PURE_LLM"
+    }
+  ],
+  "paired_complete_case_ids": [
+    "R01",
+    "R02",
+    "R03",
+    "R06"
+  ],
+  "unpaired_complete_case_condition_pairs": [
+    {
+      "repeat_case_id": "R04",
+      "condition_code": "GROUNDED_RAW"
+    }
+  ],
+  "incomplete_case_conditions": [
+    {
+      "repeat_case_id": "R05",
+      "condition_code": "PURE_LLM",
+      "completed_repeats": 1,
+      "failed_repeats": 4
+    },
+    {
+      "repeat_case_id": "R05",
+      "condition_code": "GROUNDED_RAW",
+      "completed_repeats": 0,
+      "failed_repeats": 5
+    },
+    {
+      "repeat_case_id": "R04",
+      "condition_code": "PURE_LLM",
+      "completed_repeats": 3,
+      "failed_repeats": 2
+    }
+  ],
+  "latest_attempt_status_counts": {
+    "completed": 49,
+    "failed": 11
+  },
+  "latest_failure_codes": {
+    "transport_error": 1,
+    "connection_or_timeout": 10
+  },
+  "complete_ground_truth_group_count": 4,
+  "partial_ground_truth_group_count": 0,
+  "partial_group_case_ids": [],
+  "partial_group_reason": "R04 belongs to EG-13 with two unselected incident contexts sharing GT run EX-001; exclude its case from run-level IOC, ATT&CK, and severity metrics.",
+  "all_six_cases_in_event_and_citation_metrics": false,
+  "semantic_citation_precision_scored": false,
+  "ground_truth_used_only_offline": true,
+  "repeat_metrics": [
+    {
+      "condition_code": "PURE_LLM",
+      "repeat_index": 1,
+      "case_count": 4,
+      "gt_quality_group_count": 4,
+      "ioc_precision": 0.7777777777777778,
+      "ioc_recall": 0.5833333333333334,
+      "ioc_f1": 0.6666666666666666,
+      "mitre_precision": 0.5,
+      "mitre_recall": 0.75,
+      "mitre_f1": 0.6,
+      "severity_accuracy": 0.75,
+      "event_precision": 0.9864864864864865,
+      "event_recall": 0.7604166666666666,
+      "event_f1": 0.8588235294117647,
+      "event_attack_recall": 0.8444444444444444,
+      "finding_citation_coverage": 1.0,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 34.75445243474678,
+      "pure_timeline_entries": 23,
+      "pure_timeline_timestamp_match_rate": 1.0,
+      "pure_timeline_order_accuracy": 1.0
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "repeat_index": 2,
+      "case_count": 4,
+      "gt_quality_group_count": 4,
+      "ioc_precision": 0.75,
+      "ioc_recall": 0.5,
+      "ioc_f1": 0.6,
+      "mitre_precision": 0.2857142857142857,
+      "mitre_recall": 0.5,
+      "mitre_f1": 0.36363636363636365,
+      "severity_accuracy": 0.75,
+      "event_precision": 0.9838709677419355,
+      "event_recall": 0.6354166666666666,
+      "event_f1": 0.7721518987341772,
+      "event_attack_recall": 0.6444444444444445,
+      "finding_citation_coverage": 1.0,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 30.87408401798166,
+      "pure_timeline_entries": 20,
+      "pure_timeline_timestamp_match_rate": 1.0,
+      "pure_timeline_order_accuracy": 1.0
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "repeat_index": 3,
+      "case_count": 4,
+      "gt_quality_group_count": 4,
+      "ioc_precision": 0.8571428571428571,
+      "ioc_recall": 0.5,
+      "ioc_f1": 0.631578947368421,
+      "mitre_precision": 0.6,
+      "mitre_recall": 0.75,
+      "mitre_f1": 0.6666666666666665,
+      "severity_accuracy": 0.75,
+      "event_precision": 1.0,
+      "event_recall": 0.75,
+      "event_f1": 0.8571428571428571,
+      "event_attack_recall": 0.8444444444444444,
+      "finding_citation_coverage": 1.0,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 29.95719902822748,
+      "pure_timeline_entries": 27,
+      "pure_timeline_timestamp_match_rate": 1.0,
+      "pure_timeline_order_accuracy": 1.0
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "repeat_index": 4,
+      "case_count": 4,
+      "gt_quality_group_count": 4,
+      "ioc_precision": 1.0,
+      "ioc_recall": 0.5,
+      "ioc_f1": 0.6666666666666666,
+      "mitre_precision": 0.5,
+      "mitre_recall": 0.75,
+      "mitre_f1": 0.6,
+      "severity_accuracy": 0.75,
+      "event_precision": 0.9880952380952381,
+      "event_recall": 0.8645833333333334,
+      "event_f1": 0.9222222222222222,
+      "event_attack_recall": 0.9555555555555556,
+      "finding_citation_coverage": 1.0,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 31.8376393137587,
+      "pure_timeline_entries": 26,
+      "pure_timeline_timestamp_match_rate": 1.0,
+      "pure_timeline_order_accuracy": 1.0
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "repeat_index": 5,
+      "case_count": 4,
+      "gt_quality_group_count": 4,
+      "ioc_precision": 0.8571428571428571,
+      "ioc_recall": 0.5,
+      "ioc_f1": 0.631578947368421,
+      "mitre_precision": 0.5,
+      "mitre_recall": 0.75,
+      "mitre_f1": 0.6,
+      "severity_accuracy": 0.75,
+      "event_precision": 0.9883720930232558,
+      "event_recall": 0.8854166666666666,
+      "event_f1": 0.9340659340659341,
+      "event_attack_recall": 0.8888888888888888,
+      "finding_citation_coverage": 1.0,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 27.693733431995497,
+      "pure_timeline_entries": 21,
+      "pure_timeline_timestamp_match_rate": 0.8571428571428571,
+      "pure_timeline_order_accuracy": 1.0
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "repeat_index": 1,
+      "case_count": 4,
+      "gt_quality_group_count": 4,
+      "ioc_precision": 1.0,
+      "ioc_recall": 0.4166666666666667,
+      "ioc_f1": 0.5882352941176471,
+      "mitre_precision": 1.0,
+      "mitre_recall": 1.0,
+      "mitre_f1": 1.0,
+      "severity_accuracy": 0.75,
+      "event_precision": 1.0,
+      "event_recall": 0.25,
+      "event_f1": 0.4,
+      "event_attack_recall": 0.3111111111111111,
+      "finding_citation_coverage": 0.9,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 58.59648908798408
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "repeat_index": 2,
+      "case_count": 4,
+      "gt_quality_group_count": 4,
+      "ioc_precision": 1.0,
+      "ioc_recall": 0.16666666666666666,
+      "ioc_f1": 0.2857142857142857,
+      "mitre_precision": 1.0,
+      "mitre_recall": 1.0,
+      "mitre_f1": 1.0,
+      "severity_accuracy": 0.75,
+      "event_precision": 1.0,
+      "event_recall": 0.2708333333333333,
+      "event_f1": 0.4262295081967213,
+      "event_attack_recall": 0.3333333333333333,
+      "finding_citation_coverage": 0.875,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 56.666237950499635
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "repeat_index": 3,
+      "case_count": 4,
+      "gt_quality_group_count": 4,
+      "ioc_precision": 1.0,
+      "ioc_recall": 0.25,
+      "ioc_f1": 0.4,
+      "mitre_precision": 1.0,
+      "mitre_recall": 1.0,
+      "mitre_f1": 1.0,
+      "severity_accuracy": 0.75,
+      "event_precision": 1.0,
+      "event_recall": 0.23958333333333334,
+      "event_f1": 0.3865546218487395,
+      "event_attack_recall": 0.26666666666666666,
+      "finding_citation_coverage": 1.0,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 52.824228245270206
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "repeat_index": 4,
+      "case_count": 4,
+      "gt_quality_group_count": 4,
+      "ioc_precision": 1.0,
+      "ioc_recall": 0.08333333333333333,
+      "ioc_f1": 0.15384615384615385,
+      "mitre_precision": 1.0,
+      "mitre_recall": 1.0,
+      "mitre_f1": 1.0,
+      "severity_accuracy": 0.75,
+      "event_precision": 1.0,
+      "event_recall": 0.28125,
+      "event_f1": 0.43902439024390244,
+      "event_attack_recall": 0.35555555555555557,
+      "finding_citation_coverage": 0.8888888888888888,
+      "citation_id_validity": 1.0,
+      "mean_latency_seconds": 58.71153119474184
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "repeat_index": 5,
+      "case_count": 4,
+      "gt_quality_group_count": 4,
+      "ioc_precision": 1.0,
+      "ioc_recall": 0.08333333333333333,
+      "ioc_f1": 0.15384615384615385,
+      "mitre_precision": 1.0,
+      "mitre_recall": 1.0,
+      "mitre_f1": 1.0,
+      "severity_accuracy": 0.75,
+      "event_precision": 0.9523809523809523,
+      "event_recall": 0.20833333333333334,
+      "event_f1": 0.3418803418803419,
+      "event_attack_recall": 0.3111111111111111,
+      "finding_citation_coverage": 1.0,
+      "citation_id_validity": 0.9901960784313726,
+      "mean_latency_seconds": 43.54694833375106
+    }
+  ],
+  "summary_metrics": [
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "ioc_precision",
+      "n": 5,
+      "mean": 0.8484126984126984,
+      "median": 0.8571428571428571,
+      "sample_sd": 0.09721817289915158
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "ioc_recall",
+      "n": 5,
+      "mean": 0.5166666666666667,
+      "median": 0.5,
+      "sample_sd": 0.03726779962499651
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "ioc_f1",
+      "n": 5,
+      "mean": 0.639298245614035,
+      "median": 0.631578947368421,
+      "sample_sd": 0.028114000875803683
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "mitre_precision",
+      "n": 5,
+      "mean": 0.47714285714285715,
+      "median": 0.5,
+      "sample_sd": 0.11544059343335385
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "mitre_recall",
+      "n": 5,
+      "mean": 0.7,
+      "median": 0.75,
+      "sample_sd": 0.11180339887498948
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "mitre_f1",
+      "n": 5,
+      "mean": 0.566060606060606,
+      "median": 0.6,
+      "sample_sd": 0.11678270498517629
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "severity_accuracy",
+      "n": 5,
+      "mean": 0.75,
+      "median": 0.75,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "event_precision",
+      "n": 5,
+      "mean": 0.9893649570693832,
+      "median": 0.9880952380952381,
+      "sample_sd": 0.0062082931440567805
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "event_recall",
+      "n": 5,
+      "mean": 0.7791666666666667,
+      "median": 0.7604166666666666,
+      "sample_sd": 0.1005626532178931
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "event_f1",
+      "n": 5,
+      "mean": 0.868881288315391,
+      "median": 0.8588235294117647,
+      "sample_sd": 0.06459453800629497
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "event_attack_recall",
+      "n": 5,
+      "mean": 0.8355555555555556,
+      "median": 0.8444444444444444,
+      "sample_sd": 0.11610978202322783
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "finding_citation_coverage",
+      "n": 5,
+      "mean": 1.0,
+      "median": 1.0,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "citation_id_validity",
+      "n": 5,
+      "mean": 1.0,
+      "median": 1.0,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "PURE_LLM",
+      "metric": "mean_latency_seconds",
+      "n": 5,
+      "mean": 31.023421645342022,
+      "median": 30.87408401798166,
+      "sample_sd": 2.589859897626664
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "ioc_precision",
+      "n": 5,
+      "mean": 1.0,
+      "median": 1.0,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "ioc_recall",
+      "n": 5,
+      "mean": 0.2,
+      "median": 0.16666666666666666,
+      "sample_sd": 0.13944333775567927
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "ioc_f1",
+      "n": 5,
+      "mean": 0.3163283775048481,
+      "median": 0.2857142857142857,
+      "sample_sd": 0.18348874647996788
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "mitre_precision",
+      "n": 5,
+      "mean": 1.0,
+      "median": 1.0,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "mitre_recall",
+      "n": 5,
+      "mean": 1.0,
+      "median": 1.0,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "mitre_f1",
+      "n": 5,
+      "mean": 1.0,
+      "median": 1.0,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "severity_accuracy",
+      "n": 5,
+      "mean": 0.75,
+      "median": 0.75,
+      "sample_sd": 0.0
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "event_precision",
+      "n": 5,
+      "mean": 0.9904761904761905,
+      "median": 1.0,
+      "sample_sd": 0.02129588549999802
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "event_recall",
+      "n": 5,
+      "mean": 0.25,
+      "median": 0.25,
+      "sample_sd": 0.028527216536727396
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "event_f1",
+      "n": 5,
+      "mean": 0.39873777243394104,
+      "median": 0.4,
+      "sample_sd": 0.037952591794184476
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "event_attack_recall",
+      "n": 5,
+      "mean": 0.31555555555555553,
+      "median": 0.3111111111111111,
+      "sample_sd": 0.032960882164869615
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "finding_citation_coverage",
+      "n": 5,
+      "mean": 0.9327777777777778,
+      "median": 0.9,
+      "sample_sd": 0.06200109517153013
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "citation_id_validity",
+      "n": 5,
+      "mean": 0.9980392156862745,
+      "median": 1.0,
+      "sample_sd": 0.004384447014705454
+    },
+    {
+      "condition_code": "GROUNDED_RAW",
+      "metric": "mean_latency_seconds",
+      "n": 5,
+      "mean": 54.06908696244936,
+      "median": 56.666237950499635,
+      "sample_sd": 6.345469373069545
+    }
+  ],
+  "limitations": [
+    "The initial and retry batches did not complete all 60 outputs. Partial results use only cases with five successful outputs in both conditions; incomplete or unpaired case-condition groups are excluded from the head-to-head comparison.",
+    "When R04 is included in a full six-case run, its run-level IOC, ATT&CK, and severity metrics must be excluded because its Ground Truth run is shared with two unselected contexts.",
+    "Event-level labels include the existing case-map labels, some of which are provisional; interpret event scores accordingly.",
+    "Citation coverage measures whether a finding contains a citation, and citation ID validity checks existence only. Semantic citation precision, hallucination, omission, root cause, and attack-chain claims are not manually rescored for this repeat batch.",
+    "Repeat variability is estimated from five replicate batches on the matched complete subset, not from all six selected cases or the full 21-context dataset."
+  ]
+}

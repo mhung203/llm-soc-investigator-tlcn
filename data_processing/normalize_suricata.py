@@ -6,6 +6,11 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+if __package__:
+    from .jsonl import normalize_jsonl_file
+else:
+    from jsonl import normalize_jsonl_file
+
 
 
 def normalize_timestamp(value):
@@ -78,33 +83,12 @@ def normalize_event(event, line_number, run_id):
 
 
 def normalize_file(input_path, output_path, run_id):
-    normalized_count = 0
-    skipped_count = 0
-
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-
-    with input_path.open(encoding="utf-8") as src, \
-         output_path.open("w", encoding="utf-8") as dst:
-
-        for line_number, line in enumerate(src, start=1):
-            if not line.strip():
-                continue
-
-            try:
-                event = json.loads(line)
-            except json.JSONDecodeError:
-                skipped_count += 1
-                continue
-
-            if not isinstance(event, dict):
-                skipped_count += 1
-                continue
-
-            normalized = normalize_event(event, line_number, run_id)
-            dst.write(json.dumps(normalized, ensure_ascii=False) + "\n")
-            normalized_count += 1
-
-    return normalized_count, skipped_count
+    return normalize_jsonl_file(
+        input_path,
+        output_path,
+        lambda event, line_number: normalize_event(
+            event, line_number, run_id),
+    )
 
 
 def main():

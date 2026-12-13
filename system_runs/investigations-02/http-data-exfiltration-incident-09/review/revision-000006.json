@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-EX-4f92e456b8d111d1",
+  "source_output_sha256": "df455af981be91309550da75fd013863389ee75e37ed3ffea380e6f11e3b76be",
+  "context_sha256": "80812de1b070a242293c473c595255fa4203e6f1caae21719fbcce38aefae0d2",
+  "output_schema_version": "1.2",
+  "revision": 6,
+  "previous_sha256": "79e79443bc678304b5ac75a4d9f69916ff49e2fa07fb0894fa02a3d21fdc1beb",
+  "created_at": "2026-12-08T13:45:40.611317+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "/recommendations",
+    "reason": "Các bước xác minh server-side logs, nghiệp vụ và bảo toàn dữ liệu liên quan đến F001",
+    "at": "2026-12-08T13:48:53.765873+00:00"
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Trên flow_id 168153952753815 đã quan sát HTTP POST tới /upload và một bản ghi http_file_transfer cùng flow; các dữ liệu này chưa đủ để kết luận exfiltration thành công.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-007:suricata_eve.json:3",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EX-007:suricata_eve.json:3",
+            "field": "http_url",
+            "observed_value": "/upload"
+          },
+          {
+            "event_id": "EX-007:suricata_eve.json:3",
+            "field": "flow_id",
+            "observed_value": 168153952753815
+          },
+          {
+            "event_id": "EX-007:suricata_eve.json:4",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EX-007:suricata_eve.json:4",
+            "field": "flow_id",
+            "observed_value": 168153952753815
+          }
+        ],
+        "missing_evidence": [
+          "Bằng chứng xác nhận nội dung được chuyển ra ngoài đã được nhận hoặc lưu thành công ở phía đích.",
+          "Nhật ký phía máy chủ hoặc ứng dụng đích cho /upload để xác minh yêu cầu POST có được ủy quyền hay không.",
+          "Bằng chứng độc lập về payload nội dung hoặc mối liên hệ với dữ liệu nhạy cảm."
+        ],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EX-007:suricata_eve.json:3",
+            "EX-007:suricata_eve.json:4"
+          ]
+        }
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "F001 cho thấy trên flow_id 168153952753815 có HTTP POST tới /upload và một bản ghi http_file_transfer cùng flow, nhưng dữ liệu hiện có chưa đủ để kết luận exfiltration thành công.",
+        "evidence_event_ids": [
+          "EX-007:suricata_eve.json:3",
+          "EX-007:suricata_eve.json:4"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "insufficient_evidence",
+        "rationale": "Dữ liệu hiện có chỉ cho thấy HTTP POST tới /upload và http_file_transfer trên cùng flow_id 168153952753815; chưa có bằng chứng xác minh nội dung, người nhận, quyền truy cập hay việc truyền đã thành công ra ngoài.",
+        "evidence_event_ids": [
+          "EX-007:suricata_eve.json:3",
+          "EX-007:suricata_eve.json:4"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "HTTP POST tới /upload và http_file_transfer trên cùng flow_id 168153952753815 phù hợp với ứng viên Exfiltration Over Unencrypted Non-C2 Protocol, nhưng chưa có bằng chứng xác minh dữ liệu nhạy cảm, tính trái phép hay việc truyền thành công.",
+          "evidence_event_ids": [
+            "EX-007:suricata_eve.json:3",
+            "EX-007:suricata_eve.json:4"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Đối chiếu server-side logs và ứng dụng đích cho /upload để xác minh yêu cầu POST từ phiên này có được phép, nhận và lưu thành công hay không.",
+          "related_finding_ids": [
+            "F001"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        },
+        {
+          "action": "Giữ lại và rà soát PCAP, HTTP metadata và nhật ký liên quan để phân biệt quan sát giao thức với bằng chứng exfiltration thành công trước khi kết luận kỹ thuật MITRE.",
+          "related_finding_ids": [
+            "F001"
+          ],
+          "knowledge_document_ids": [
+            "MITRE-T1048.003",
+            "PB-HTTP-01"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "limitations": {
+      "value": [
+        "Chỉ có các bản ghi HTTP/fileinfo và FIM liên quan theo host và thời gian; không có xác minh độc lập về nội dung file, quyền thực hiện hay việc nhận/lưu ở đích.",
+        "Liên kết cùng flow_id và sự gần thời gian chỉ hỗ trợ điều tra, không tự chứng minh nhân quả hay exfiltration thành công.",
+        "Knowledge documents chỉ là gợi ý điều tra và không phải bằng chứng của incident."
+      ],
+      "decision": "pending"
+    }
+  }
+}

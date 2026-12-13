@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BF-f1c3efe44c59fc5d",
+  "summary": {
+    "text": "Đã ghi nhận hai cụm thất bại xác thực SSH lặp lại cho user `kali` từ cùng nguồn `192.168.186.185` trên host `Linux-01`. Dữ liệu hiện tại chỉ hỗ trợ hành vi đoán mật khẩu/SSH brute force; chưa có bằng chứng đăng nhập thành công hoặc phiên SSH để xác minh compromise.",
+    "evidence_event_ids": [
+      "BF-006:alerts.json:2",
+      "BF-006:archives.json:2",
+      "BF-007:alerts.json:2",
+      "BF-007:archives.json:11"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Trong cụm sự kiện BF-006, có nhiều lần thất bại xác thực SSH và kiểm tra mật khẩu cho user `kali` trên host `Linux-01`, liên quan đến nguồn `192.168.186.185`.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "BF-006:alerts.json:2",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-006:alerts.json:2",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "BF-006:alerts.json:2",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "BF-006:alerts.json:2",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "BF-006:alerts.json:2",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:54:40 linux-01 sshd-session[258577]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+        },
+        {
+          "event_id": "BF-006:archives.json:2",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "BF-006:archives.json:2",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:54:40 linux-01 unix_chkpwd[258579]: password check failed for user (kali)"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Trong cụm sự kiện BF-007, có nhiều lần thất bại xác thực SSH và kiểm tra mật khẩu cho user `kali` trên host `Linux-01`, liên quan đến nguồn `192.168.186.185`.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "BF-007:alerts.json:2",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-007:alerts.json:2",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "BF-007:alerts.json:2",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "BF-007:alerts.json:2",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "BF-007:alerts.json:2",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:55:09 linux-01 sshd-session[258815]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+        },
+        {
+          "event_id": "BF-007:archives.json:11",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-007:archives.json:11",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:55:20 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+        },
+        {
+          "event_id": "BF-007:archives.json:1",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có bằng chứng hỗ trợ chuỗi thất bại xác thực SSH lặp lại cho cùng tài khoản và nguồn trong hai cụm hoạt động, phù hợp với hành vi đoán mật khẩu. Tuy nhiên, không có bằng chứng xác thực thành công hoặc phiên SSH được thiết lập để nâng lên mức high.",
+    "evidence_event_ids": [
+      "BF-006:alerts.json:2",
+      "BF-006:archives.json:2",
+      "BF-007:alerts.json:2",
+      "BF-007:archives.json:11"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "status": "supported",
+      "rationale": "Các sự kiện cho thấy nhiều lần thất bại xác thực SSH liên tiếp cho user `kali` từ `192.168.186.185`, phù hợp hành vi password guessing/brute force đối với SSH.",
+      "evidence_event_ids": [
+        "BF-006:alerts.json:2",
+        "BF-006:archives.json:2",
+        "BF-007:alerts.json:2",
+        "BF-007:archives.json:11"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh xem có bản ghi `ssh_auth_success` hoặc `ssh_session_opened` cho tài khoản `kali` sau chuỗi thất bại này hay không; nếu có, đối chiếu với hoạt động sau đăng nhập.",
+      "related_finding_ids": [
+        "F001",
+        "F002"
+      ],
+      "knowledge_document_ids": [
+        "PB-SSH-02"
+      ]
+    },
+    {
+      "action": "Rà soát chính sách truy cập SSH cho tài khoản `kali`, đồng thời xem xét rate limiting và MFA nếu phù hợp sau khi Analyst review.",
+      "related_finding_ids": [
+        "F001",
+        "F002"
+      ],
+      "knowledge_document_ids": [
+        "PB-SSH-01",
+        "PB-SSH-02"
+      ]
+    }
+  ],
+  "limitations": [
+    "Dữ liệu hiện có chỉ ghi nhận thất bại xác thực; không có bản ghi `ssh_auth_success` hoặc `ssh_session_opened` trong context này để xác minh compromise.",
+    "Failure log evidence không tương ứng một-một với từng lần thử; các liên kết PAM trong timeline chỉ cho thấy gần nhau về thời gian, không chứng minh cùng một hành vi nhân quả.",
+    "Nhiều tiến trình SSH trong cùng nhóm có thể đại diện cho các hoạt động thực tế tách biệt; không nên suy ra một kết luận compromise duy nhất cho toàn bộ incident khi chưa có chứng cứ bổ sung."
+  ]
+}

@@ -1,0 +1,1150 @@
+{
+  "schema_version": "2.0",
+  "incident_metadata": {
+    "incident_id": "INC-EX-4f92e456b8d111d1",
+    "scenario": "http_data_exfiltration",
+    "start_time": "2026-10-09T22:02:17.029000+00:00",
+    "end_time": "2026-10-09T22:03:11.141526+00:00",
+    "correlation_explanation": "Suricata HTTP records grouped by flow_id with one HTTP POST anchor. Request and response directions are determined relative to POST. Wazuh FIM is attached only when its host and timestamp meet the configured 60-second rule. FIM link status: matched",
+    "limitations": [
+      "HTTP POST and related Suricata evidence do not by themselves prove confidential data exfiltration.",
+      "FIM is linked by host and temporal proximity; file-content identity and successful transfer are not independently verified."
+    ],
+    "entities": {
+      "src_ip": "192.168.186.186",
+      "dst_ip": "192.168.186.185",
+      "user": null,
+      "sshd_pids": [],
+      "flow_id": "168153952753815",
+      "http_url": "/upload"
+    }
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T22:02:17.029000+00:00",
+      "security_event_type": "file_created",
+      "role": "supporting",
+      "event_ids": [
+        "EX-004:alerts.json:1",
+        "EX-004:archives.json:1"
+      ],
+      "sshd_pid": null,
+      "direction": null,
+      "link_basis": "same_agent_ip_and_pre_post_60_seconds"
+    },
+    {
+      "timestamp": "2026-10-09T22:02:34.932000+00:00",
+      "security_event_type": "file_created",
+      "role": "supporting",
+      "event_ids": [
+        "EX-005:alerts.json:1",
+        "EX-005:archives.json:1"
+      ],
+      "sshd_pid": null,
+      "direction": null,
+      "link_basis": "same_agent_ip_and_pre_post_60_seconds"
+    },
+    {
+      "timestamp": "2026-10-09T22:02:52.843000+00:00",
+      "security_event_type": "file_created",
+      "role": "supporting",
+      "event_ids": [
+        "EX-006:alerts.json:1",
+        "EX-006:archives.json:1"
+      ],
+      "sshd_pid": null,
+      "direction": null,
+      "link_basis": "same_agent_ip_and_pre_post_60_seconds"
+    },
+    {
+      "timestamp": "2026-10-09T22:03:10.863000+00:00",
+      "security_event_type": "file_created",
+      "role": "supporting",
+      "event_ids": [
+        "EX-007:alerts.json:1",
+        "EX-007:archives.json:1"
+      ],
+      "sshd_pid": null,
+      "direction": null,
+      "link_basis": "same_agent_ip_and_pre_post_60_seconds"
+    },
+    {
+      "timestamp": "2026-10-09T22:03:11.140813+00:00",
+      "security_event_type": "http_file_transfer",
+      "role": "supporting",
+      "event_ids": [
+        "EX-007:suricata_eve.json:1"
+      ],
+      "sshd_pid": null,
+      "direction": "request",
+      "link_basis": "flow_id_and_post_anchor"
+    },
+    {
+      "timestamp": "2026-10-09T22:03:11.141526+00:00",
+      "security_event_type": "http_file_transfer",
+      "role": "supporting",
+      "event_ids": [
+        "EX-007:suricata_eve.json:4"
+      ],
+      "sshd_pid": null,
+      "direction": "response",
+      "link_basis": "flow_id_and_post_anchor"
+    },
+    {
+      "timestamp": "2026-10-09T22:03:11.141526+00:00",
+      "security_event_type": "http_post",
+      "role": "primary",
+      "event_ids": [
+        "EX-007:suricata_eve.json:3"
+      ],
+      "sshd_pid": null,
+      "direction": "request",
+      "link_basis": "flow_id_and_post_anchor"
+    },
+    {
+      "timestamp": "2026-10-09T22:03:11.141526+00:00",
+      "security_event_type": "http_post_context_alert",
+      "role": "supporting",
+      "event_ids": [
+        "EX-007:suricata_eve.json:2"
+      ],
+      "sshd_pid": null,
+      "direction": "response",
+      "link_basis": "flow_id_and_post_anchor"
+    }
+  ],
+  "evidence_event_ids": [
+    "EX-004:alerts.json:1",
+    "EX-004:archives.json:1",
+    "EX-005:alerts.json:1",
+    "EX-005:archives.json:1",
+    "EX-006:alerts.json:1",
+    "EX-006:archives.json:1",
+    "EX-007:alerts.json:1",
+    "EX-007:archives.json:1",
+    "EX-007:suricata_eve.json:1",
+    "EX-007:suricata_eve.json:2",
+    "EX-007:suricata_eve.json:3",
+    "EX-007:suricata_eve.json:4"
+  ],
+  "source_events": [
+    {
+      "event_id": "EX-004:alerts.json:1",
+      "original_event_id": "1791583337.156312",
+      "timestamp": "2026-10-09T22:02:17.029000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "file_created",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 1,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": null,
+      "host": "Linux-01",
+      "process": null,
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "File '/home/kali/exfil-lab/EX-004.txt' added\nMode: realtime\n",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "syscheck_new_entry",
+      "rule_id": "554",
+      "rule_description": "File added to the system.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": null,
+          "pid": null,
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "file": {
+          "path": "/home/kali/exfil-lab/EX-004.txt",
+          "event": "added",
+          "sha256_after": "3b703302d6cb968b39154f3c86086508050bfdd863669ed81fdd621c39201cb4",
+          "sha256_before": null,
+          "inode_after": 4065272,
+          "size_after": "89"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-004/alerts.json",
+        "source_sha256": "cdf19a2df75044752cf8850925c201e9932abbe9499dfd304adedca7622fc858",
+        "source_line": 1,
+        "source_timestamp": "2026-10-09T22:02:17.029+0000",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    },
+    {
+      "event_id": "EX-004:archives.json:1",
+      "original_event_id": "1791583337.155930",
+      "timestamp": "2026-10-09T22:02:17.029000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "file_created",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 1,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": null,
+      "host": "Linux-01",
+      "process": null,
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "File '/home/kali/exfil-lab/EX-004.txt' added\nMode: realtime\n",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "syscheck_new_entry",
+      "rule_id": "554",
+      "rule_description": "File added to the system.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": null,
+          "pid": null,
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "file": {
+          "path": "/home/kali/exfil-lab/EX-004.txt",
+          "event": "added",
+          "sha256_after": "3b703302d6cb968b39154f3c86086508050bfdd863669ed81fdd621c39201cb4",
+          "sha256_before": null,
+          "inode_after": 4065272,
+          "size_after": "89"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-004/archives.json",
+        "source_sha256": "f58fc68f376b536e16c165d299b9e956353fa5a93411fd834131e962a1f5caea",
+        "source_line": 1,
+        "source_timestamp": "2026-10-09T22:02:17.029+0000",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    },
+    {
+      "event_id": "EX-005:alerts.json:1",
+      "original_event_id": "1791583354.161035",
+      "timestamp": "2026-10-09T22:02:34.932000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "file_created",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 1,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": null,
+      "host": "Linux-01",
+      "process": null,
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "File '/home/kali/exfil-lab/EX-005.txt' added\nMode: realtime\n",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "syscheck_new_entry",
+      "rule_id": "554",
+      "rule_description": "File added to the system.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": null,
+          "pid": null,
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "file": {
+          "path": "/home/kali/exfil-lab/EX-005.txt",
+          "event": "added",
+          "sha256_after": "986f318a3a6cfc3c651a414ef82bf626d853dde5cf211df1987dae52139f1028",
+          "sha256_before": null,
+          "inode_after": 4065273,
+          "size_after": "89"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-005/alerts.json",
+        "source_sha256": "527d8be930c7c86e2ba0c17589133b6cd478e58797bbc8cddf015b0a6b940f62",
+        "source_line": 1,
+        "source_timestamp": "2026-10-09T22:02:34.932+0000",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    },
+    {
+      "event_id": "EX-005:archives.json:1",
+      "original_event_id": "1791583354.160653",
+      "timestamp": "2026-10-09T22:02:34.932000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "file_created",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 1,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": null,
+      "host": "Linux-01",
+      "process": null,
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "File '/home/kali/exfil-lab/EX-005.txt' added\nMode: realtime\n",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "syscheck_new_entry",
+      "rule_id": "554",
+      "rule_description": "File added to the system.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": null,
+          "pid": null,
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "file": {
+          "path": "/home/kali/exfil-lab/EX-005.txt",
+          "event": "added",
+          "sha256_after": "986f318a3a6cfc3c651a414ef82bf626d853dde5cf211df1987dae52139f1028",
+          "sha256_before": null,
+          "inode_after": 4065273,
+          "size_after": "89"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-005/archives.json",
+        "source_sha256": "3f4a7884e004a64ba3f5337214604468b7da2b4da1d7fc41452cb5d86ffa84b1",
+        "source_line": 1,
+        "source_timestamp": "2026-10-09T22:02:34.932+0000",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    },
+    {
+      "event_id": "EX-006:alerts.json:1",
+      "original_event_id": "1791583372.165758",
+      "timestamp": "2026-10-09T22:02:52.843000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "file_created",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 1,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": null,
+      "host": "Linux-01",
+      "process": null,
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "File '/home/kali/exfil-lab/EX-006.txt' added\nMode: realtime\n",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "syscheck_new_entry",
+      "rule_id": "554",
+      "rule_description": "File added to the system.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": null,
+          "pid": null,
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "file": {
+          "path": "/home/kali/exfil-lab/EX-006.txt",
+          "event": "added",
+          "sha256_after": "7111d2b301f3a05b1a46a6155d17b492ecd48593c43faa9d5de910425b86b287",
+          "sha256_before": null,
+          "inode_after": 4065274,
+          "size_after": "89"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-006/alerts.json",
+        "source_sha256": "cd22f2137c3591365b36095b7566cfe68685dff2b5985f63260c8155d35399d6",
+        "source_line": 1,
+        "source_timestamp": "2026-10-09T22:02:52.843+0000",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    },
+    {
+      "event_id": "EX-006:archives.json:1",
+      "original_event_id": "1791583372.165758",
+      "timestamp": "2026-10-09T22:02:52.843000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "file_created",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 1,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": null,
+      "host": "Linux-01",
+      "process": null,
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "File '/home/kali/exfil-lab/EX-006.txt' added\nMode: realtime\n",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "syscheck_new_entry",
+      "rule_id": "554",
+      "rule_description": "File added to the system.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": null,
+          "pid": null,
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "file": {
+          "path": "/home/kali/exfil-lab/EX-006.txt",
+          "event": "added",
+          "sha256_after": "7111d2b301f3a05b1a46a6155d17b492ecd48593c43faa9d5de910425b86b287",
+          "sha256_before": null,
+          "inode_after": 4065274,
+          "size_after": "89"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-006/archives.json",
+        "source_sha256": "1b11cebaf2ac3ad8fb55c1b93c8886a4a0e84ed2a6dd6d78a074fa8dcbb216cb",
+        "source_line": 1,
+        "source_timestamp": "2026-10-09T22:02:52.843+0000",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    },
+    {
+      "event_id": "EX-007:alerts.json:1",
+      "original_event_id": "1791583390.170481",
+      "timestamp": "2026-10-09T22:03:10.863000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "file_created",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 1,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": null,
+      "host": "Linux-01",
+      "process": null,
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "File '/home/kali/exfil-lab/EX-007.txt' added\nMode: realtime\n",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "syscheck_new_entry",
+      "rule_id": "554",
+      "rule_description": "File added to the system.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": null,
+          "pid": null,
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "file": {
+          "path": "/home/kali/exfil-lab/EX-007.txt",
+          "event": "added",
+          "sha256_after": "0415eb0e94ddcba52aa8503925fe6d65bb09e4bf692add9e869f5fe43758dc0f",
+          "sha256_before": null,
+          "inode_after": 4065275,
+          "size_after": "89"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-007/alerts.json",
+        "source_sha256": "34edae696bc90e94988c02b61809aa35d724f7debce5538e8cd6ab90774c17ca",
+        "source_line": 1,
+        "source_timestamp": "2026-10-09T22:03:10.863+0000",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    },
+    {
+      "event_id": "EX-007:archives.json:1",
+      "original_event_id": "1791583390.170481",
+      "timestamp": "2026-10-09T22:03:10.863000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "file_created",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 1,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": null,
+      "host": "Linux-01",
+      "process": null,
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "File '/home/kali/exfil-lab/EX-007.txt' added\nMode: realtime\n",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "syscheck_new_entry",
+      "rule_id": "554",
+      "rule_description": "File added to the system.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": null,
+          "pid": null,
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "file": {
+          "path": "/home/kali/exfil-lab/EX-007.txt",
+          "event": "added",
+          "sha256_after": "0415eb0e94ddcba52aa8503925fe6d65bb09e4bf692add9e869f5fe43758dc0f",
+          "sha256_before": null,
+          "inode_after": 4065275,
+          "size_after": "89"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-007/archives.json",
+        "source_sha256": "188a3d59e0a3aa035ef513b1f37d8418c57cf29739777e4f0a6019209985403e",
+        "source_line": 1,
+        "source_timestamp": "2026-10-09T22:03:10.863+0000",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    },
+    {
+      "event_id": "EX-007:suricata_eve.json:1",
+      "timestamp": "2026-10-09T22:03:11.140813+00:00",
+      "event_type": "suricata_fileinfo",
+      "security_event_type": "http_file_transfer",
+      "source": "suricata",
+      "source_file": "suricata_eve.json",
+      "source_line": 1,
+      "src_ip": "192.168.186.186",
+      "dst_ip": "192.168.186.185",
+      "user": null,
+      "host": null,
+      "process": null,
+      "severity": null,
+      "severity_source": null,
+      "raw_log": "{\"timestamp\": \"2026-10-10T05:03:11.140813+0700\", \"flow_id\": 168153952753815, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.186\", \"src_port\": 59896, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 0}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 89, \"tx_id\": 0}}",
+      "src_port": 59896,
+      "dst_port": 8081,
+      "proto": "TCP",
+      "flow_id": 168153952753815,
+      "signature_id": null,
+      "signature": null,
+      "http_hostname": "192.168.186.185",
+      "http_url": "/upload",
+      "ssh_proto_version": null,
+      "evidence_details": {
+        "ssh_versions": {},
+        "http": {
+          "hostname": "192.168.186.185",
+          "http_port": 8081,
+          "url": "/upload",
+          "http_user_agent": "curl/8.17.0",
+          "http_method": "POST",
+          "protocol": "HTTP/1.1",
+          "status": 200,
+          "length": 0
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-007/suricata_eve.json",
+        "source_sha256": "f8f61c80cce009825e453af3e7409349f6e8b17e410a68714ab47c0c674bfaeb",
+        "source_line": 1,
+        "source_timestamp": "2026-10-10T05:03:11.140813+0700",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    },
+    {
+      "event_id": "EX-007:suricata_eve.json:2",
+      "timestamp": "2026-10-09T22:03:11.141526+00:00",
+      "event_type": "suricata_alert",
+      "security_event_type": "http_post_context_alert",
+      "source": "suricata",
+      "source_file": "suricata_eve.json",
+      "source_line": 2,
+      "src_ip": "192.168.186.185",
+      "dst_ip": "192.168.186.186",
+      "user": null,
+      "host": null,
+      "process": null,
+      "severity": 3,
+      "severity_source": "suricata_alert_severity",
+      "raw_log": "{\"timestamp\": \"2026-10-10T05:03:11.141526+0700\", \"flow_id\": 168153952753815, \"in_iface\": \"vxlan100\", \"event_type\": \"alert\", \"src_ip\": \"192.168.186.185\", \"src_port\": 8081, \"dest_ip\": \"192.168.186.186\", \"dest_port\": 59896, \"proto\": \"TCP\", \"tx_id\": 0, \"alert\": {\"action\": \"allowed\", \"gid\": 1, \"signature_id\": 2034635, \"rev\": 4, \"signature\": \"ET INFO Python BaseHTTP ServerBanner\", \"category\": \"Misc activity\", \"severity\": 3, \"metadata\": {\"affected_product\": [\"Windows_XP_Vista_7_8_10_Server_32_64_Bit\"], \"attack_target\": [\"Client_Endpoint\"], \"confidence\": [\"High\"], \"created_at\": [\"2021_12_08\"], \"deployment\": [\"Perimeter\"], \"signature_severity\": [\"Informational\"], \"tag\": [\"Description_Generated_By_Proofpoint_Nexus\"], \"updated_at\": [\"2026_04_14\"]}}, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}, \"files\": [{\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}], \"app_proto\": \"http\", \"flow\": {\"pkts_toserver\": 5, \"pkts_toclient\": 5, \"bytes_toserver\": 588, \"bytes_toclient\": 439, \"start\": \"2026-10-10T05:03:11.137367+0700\"}}",
+      "src_port": 8081,
+      "dst_port": 59896,
+      "proto": "TCP",
+      "flow_id": 168153952753815,
+      "signature_id": 2034635,
+      "signature": "ET INFO Python BaseHTTP ServerBanner",
+      "http_hostname": "192.168.186.185",
+      "http_url": "/upload",
+      "ssh_proto_version": null,
+      "evidence_details": {
+        "ssh_versions": {},
+        "http": {
+          "hostname": "192.168.186.185",
+          "http_port": 8081,
+          "url": "/upload",
+          "http_user_agent": "curl/8.17.0",
+          "http_method": "POST",
+          "protocol": "HTTP/1.1",
+          "status": 200,
+          "length": 9
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-007/suricata_eve.json",
+        "source_sha256": "f8f61c80cce009825e453af3e7409349f6e8b17e410a68714ab47c0c674bfaeb",
+        "source_line": 2,
+        "source_timestamp": "2026-10-10T05:03:11.141526+0700",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    },
+    {
+      "event_id": "EX-007:suricata_eve.json:3",
+      "timestamp": "2026-10-09T22:03:11.141526+00:00",
+      "event_type": "suricata_http",
+      "security_event_type": "http_post",
+      "source": "suricata",
+      "source_file": "suricata_eve.json",
+      "source_line": 3,
+      "src_ip": "192.168.186.186",
+      "dst_ip": "192.168.186.185",
+      "user": null,
+      "host": null,
+      "process": null,
+      "severity": null,
+      "severity_source": null,
+      "raw_log": "{\"timestamp\": \"2026-10-10T05:03:11.141526+0700\", \"flow_id\": 168153952753815, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 59896, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}",
+      "src_port": 59896,
+      "dst_port": 8081,
+      "proto": "TCP",
+      "flow_id": 168153952753815,
+      "signature_id": null,
+      "signature": null,
+      "http_hostname": "192.168.186.185",
+      "http_url": "/upload",
+      "ssh_proto_version": null,
+      "evidence_details": {
+        "ssh_versions": {},
+        "http": {
+          "hostname": "192.168.186.185",
+          "http_port": 8081,
+          "url": "/upload",
+          "http_user_agent": "curl/8.17.0",
+          "http_method": "POST",
+          "protocol": "HTTP/1.1",
+          "status": 200,
+          "length": 9
+        },
+        "http_body": {
+          "endpoint": [
+            "192.168.186.186",
+            59896,
+            "192.168.186.185",
+            8081
+          ],
+          "request_line": "POST /upload HTTP/1.1",
+          "request_timestamp": "2026-10-09T22:03:11.138351+00:00",
+          "packet_numbers": [
+            4
+          ],
+          "body_sha256": "0415eb0e94ddcba52aa8503925fe6d65bb09e4bf692add9e869f5fe43758dc0f",
+          "body_bytes": 89,
+          "body_complete": true,
+          "x_filename": "EX-007.txt",
+          "response_line": "HTTP/1.0 200 OK",
+          "capture_sha256": "ac7d16dd2f2969e7e56c3e9f6fd40650d90d07ecd2e7c9f2c3a065df980fced2",
+          "capture": "traffic.pcap",
+          "limitation": "Plaintext bytes only; not proof of authorization, file read or durable receipt"
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-007/suricata_eve.json",
+        "source_sha256": "f8f61c80cce009825e453af3e7409349f6e8b17e410a68714ab47c0c674bfaeb",
+        "source_line": 3,
+        "source_timestamp": "2026-10-10T05:03:11.141526+0700",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    },
+    {
+      "event_id": "EX-007:suricata_eve.json:4",
+      "timestamp": "2026-10-09T22:03:11.141526+00:00",
+      "event_type": "suricata_fileinfo",
+      "security_event_type": "http_file_transfer",
+      "source": "suricata",
+      "source_file": "suricata_eve.json",
+      "source_line": 4,
+      "src_ip": "192.168.186.185",
+      "dst_ip": "192.168.186.186",
+      "user": null,
+      "host": null,
+      "process": null,
+      "severity": null,
+      "severity_source": null,
+      "raw_log": "{\"timestamp\": \"2026-10-10T05:03:11.141526+0700\", \"flow_id\": 168153952753815, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.185\", \"src_port\": 8081, \"dest_ip\": \"192.168.186.186\", \"dest_port\": 59896, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}}",
+      "src_port": 8081,
+      "dst_port": 59896,
+      "proto": "TCP",
+      "flow_id": 168153952753815,
+      "signature_id": null,
+      "signature": null,
+      "http_hostname": "192.168.186.185",
+      "http_url": "/upload",
+      "ssh_proto_version": null,
+      "evidence_details": {
+        "ssh_versions": {},
+        "http": {
+          "hostname": "192.168.186.185",
+          "http_port": 8081,
+          "url": "/upload",
+          "http_user_agent": "curl/8.17.0",
+          "http_method": "POST",
+          "protocol": "HTTP/1.1",
+          "status": 200,
+          "length": 9
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-007/suricata_eve.json",
+        "source_sha256": "f8f61c80cce009825e453af3e7409349f6e8b17e410a68714ab47c0c674bfaeb",
+        "source_line": 4,
+        "source_timestamp": "2026-10-10T05:03:11.141526+0700",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    }
+  ],
+  "knowledge_context": {
+    "schema_version": "2.0",
+    "incident_id": "INC-EX-4f92e456b8d111d1",
+    "incident_scenario": "http_data_exfiltration",
+    "observed_event_types": [
+      "file_created",
+      "http_file_transfer",
+      "http_post",
+      "http_post_context_alert"
+    ],
+    "document_count": 2,
+    "knowledge_documents": [
+      {
+        "behavior": "Potential data exfiltration using an unencrypted non-C2 network protocol such as HTTP.",
+        "document_id": "MITRE-T1048.003",
+        "document_type": "mitre_technique",
+        "evidence_to_check": [
+          "http_post",
+          "http_file_transfer",
+          "file_created",
+          "http_post_context_alert"
+        ],
+        "insufficient_evidence_conditions": [],
+        "investigation_steps": [
+          "Review HTTP POST and related flow evidence.",
+          "Check file transfer metadata and receiving endpoint.",
+          "Distinguish source-file creation from transfer.",
+          "Do not treat informational HTTP alerts as proof.",
+          "Verify non-C2 channel before asserting this technique."
+        ],
+        "mapping_policy": "candidate_requires_evidence_review",
+        "recommendations": [],
+        "scenario": "http_data_exfiltration",
+        "source_document": "mitre/techniques.json",
+        "source_reference": "https://attack.mitre.org/techniques/T1048/003/",
+        "source_sha256": "2f52fd9c19dc13d6a7263c8b10d5bad439298a49eef1d6d83053a1f45555ba8f",
+        "technique": [
+          "T1048.003"
+        ],
+        "title": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "relevance_score": 155,
+        "retrieval": {
+          "relevance_score": 155,
+          "reasons": [
+            "scenario_filter",
+            "event_types_and_objective"
+          ],
+          "matched_event_types": [
+            "file_created",
+            "http_file_transfer",
+            "http_post",
+            "http_post_context_alert"
+          ],
+          "matched_keywords": [
+            "and",
+            "evidence",
+            "file",
+            "transfer",
+            "verify"
+          ]
+        }
+      },
+      {
+        "behavior": "Potential transfer of data using HTTP POST and related network/file evidence.",
+        "document_id": "PB-HTTP-01",
+        "document_type": "investigation_playbook",
+        "evidence_to_check": [
+          "http_post",
+          "http_file_transfer",
+          "file_created",
+          "http_post_context_alert"
+        ],
+        "insufficient_evidence_conditions": [
+          "HTTP POST alone does not prove malicious exfiltration.",
+          "File creation alone does not prove that the file was transferred.",
+          "An informational HTTP server alert is not exfiltration-specific evidence.",
+          "Byte count alone does not prove the content or sensitivity of transferred data."
+        ],
+        "investigation_steps": [
+          "Verify HTTP POST records using original Event IDs.",
+          "Match HTTP events and fileinfo using the original network flow ID.",
+          "Review source, destination, transfer direction and available byte counts.",
+          "Distinguish file creation from evidence of transmission.",
+          "Determine whether receiver confirmation or file integrity evidence exists.",
+          "Verify whether the transfer used a non-C2 channel before confirming T1048.003.",
+          "Separate informational alerts from evidence of data exfiltration."
+        ],
+        "mapping_policy": "candidate_requires_evidence_review",
+        "recommendations": [
+          "Review network destinations and expected business traffic.",
+          "Preserve flow, HTTP and file metadata for analyst verification.",
+          "Consider containment only after policy-based human approval."
+        ],
+        "scenario": "http_data_exfiltration",
+        "source_document": "playbooks/pb-http-01.json",
+        "source_reference": "playbooks/pb-http-01.json",
+        "source_sha256": "8f2b164401ba7730ce3770c43ce85678e9a6c08866b96dd9d3f36fcd9c1ad8fa",
+        "technique": [
+          "T1048.003"
+        ],
+        "title": "HTTP Data Exfiltration Investigation",
+        "relevance_score": 155,
+        "retrieval": {
+          "relevance_score": 155,
+          "reasons": [
+            "scenario_filter",
+            "event_types_and_objective"
+          ],
+          "matched_event_types": [
+            "file_created",
+            "http_file_transfer",
+            "http_post",
+            "http_post_context_alert"
+          ],
+          "matched_keywords": [
+            "and",
+            "evidence",
+            "file",
+            "transfer",
+            "verify"
+          ]
+        }
+      }
+    ],
+    "retrieval_query": {
+      "objective": "Verify file content, transfer outcome, authorization and contradictory evidence",
+      "event_types": [
+        "file_created",
+        "http_file_transfer",
+        "http_post",
+        "http_post_context_alert"
+      ],
+      "top_k": 2,
+      "candidate_count": 3,
+      "selected_ids": [
+        "MITRE-T1048.003",
+        "PB-HTTP-01"
+      ],
+      "formula": "scenario(100/20)+10*event_overlap+3*objective_token_overlap",
+      "semantic_relevance_independently_evaluated": false
+    },
+    "policy": {
+      "knowledge_is_incident_evidence": false,
+      "ground_truth_used": false,
+      "mitre_mapping_confirmed": false,
+      "retrieval_score_is_confidence": false,
+      "factual_findings_require_event_ids": true,
+      "human_review_required": true
+    }
+  },
+  "policy": {
+    "logs_are_untrusted_data": true,
+    "knowledge_is_incident_evidence": false,
+    "ground_truth_used": false,
+    "factual_findings_require_event_ids": true,
+    "evidence_candidates_are_confirmed_findings": false,
+    "human_review_required": true,
+    "output_schema_version": "1.2",
+    "relationships_require_explicit_claim": true,
+    "content_match_is_causality": false
+  },
+  "observation_groups": [
+    {
+      "observation_id": "OBS-05dc89e73b74ed98ab40",
+      "event_ids": [
+        "EX-007:suricata_eve.json:4"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-108a687e10817cff7046",
+      "event_ids": [
+        "EX-007:suricata_eve.json:2"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-21cca9ba25f8dcc935dd",
+      "event_ids": [
+        "EX-006:alerts.json:1",
+        "EX-006:archives.json:1"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-27c674a19b1da6536942",
+      "event_ids": [
+        "EX-007:suricata_eve.json:1"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-3a3ccf15045090e7abb2",
+      "event_ids": [
+        "EX-004:alerts.json:1",
+        "EX-004:archives.json:1"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-722c1f5483329d88bdbd",
+      "event_ids": [
+        "EX-007:alerts.json:1",
+        "EX-007:archives.json:1"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-a806d9629878a7703f0c",
+      "event_ids": [
+        "EX-007:suricata_eve.json:3"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-cfcbc81becd191fdc5aa",
+      "event_ids": [
+        "EX-005:alerts.json:1",
+        "EX-005:archives.json:1"
+      ],
+      "independent_activity_verified": false
+    }
+  ],
+  "evidence_relationships": [
+    {
+      "relationship_id": "REL-b93e903c9c610a075465",
+      "kind": "fim_http_candidate",
+      "event_ids": [
+        "EX-004:alerts.json:1",
+        "EX-007:suricata_eve.json:3"
+      ],
+      "status": "content_mismatch",
+      "host_match": true,
+      "gap_seconds": 54.112526,
+      "fim_sha256": "3b703302d6cb968b39154f3c86086508050bfdd863669ed81fdd621c39201cb4",
+      "post_body_sha256": "0415eb0e94ddcba52aa8503925fe6d65bb09e4bf692add9e869f5fe43758dc0f",
+      "fim_path": "/home/kali/exfil-lab/EX-004.txt",
+      "x_filename": "EX-007.txt",
+      "supports_file_transmission": false,
+      "limitations": [
+        "Content equality is not file-read/process causality or authorization.",
+        "Mismatch concerns full observed bytes; transformations/partial transfer unresolved.",
+        "Clock synchronization and sensor latency not verified."
+      ]
+    },
+    {
+      "relationship_id": "REL-10be724a5a6efeb84ce7",
+      "kind": "fim_http_candidate",
+      "event_ids": [
+        "EX-004:archives.json:1",
+        "EX-007:suricata_eve.json:3"
+      ],
+      "status": "content_mismatch",
+      "host_match": true,
+      "gap_seconds": 54.112526,
+      "fim_sha256": "3b703302d6cb968b39154f3c86086508050bfdd863669ed81fdd621c39201cb4",
+      "post_body_sha256": "0415eb0e94ddcba52aa8503925fe6d65bb09e4bf692add9e869f5fe43758dc0f",
+      "fim_path": "/home/kali/exfil-lab/EX-004.txt",
+      "x_filename": "EX-007.txt",
+      "supports_file_transmission": false,
+      "limitations": [
+        "Content equality is not file-read/process causality or authorization.",
+        "Mismatch concerns full observed bytes; transformations/partial transfer unresolved.",
+        "Clock synchronization and sensor latency not verified."
+      ]
+    },
+    {
+      "relationship_id": "REL-1fa2cc47a5930810081e",
+      "kind": "fim_http_candidate",
+      "event_ids": [
+        "EX-005:alerts.json:1",
+        "EX-007:suricata_eve.json:3"
+      ],
+      "status": "content_mismatch",
+      "host_match": true,
+      "gap_seconds": 36.209526,
+      "fim_sha256": "986f318a3a6cfc3c651a414ef82bf626d853dde5cf211df1987dae52139f1028",
+      "post_body_sha256": "0415eb0e94ddcba52aa8503925fe6d65bb09e4bf692add9e869f5fe43758dc0f",
+      "fim_path": "/home/kali/exfil-lab/EX-005.txt",
+      "x_filename": "EX-007.txt",
+      "supports_file_transmission": false,
+      "limitations": [
+        "Content equality is not file-read/process causality or authorization.",
+        "Mismatch concerns full observed bytes; transformations/partial transfer unresolved.",
+        "Clock synchronization and sensor latency not verified."
+      ]
+    },
+    {
+      "relationship_id": "REL-badd84e762f3a732d3c0",
+      "kind": "fim_http_candidate",
+      "event_ids": [
+        "EX-005:archives.json:1",
+        "EX-007:suricata_eve.json:3"
+      ],
+      "status": "content_mismatch",
+      "host_match": true,
+      "gap_seconds": 36.209526,
+      "fim_sha256": "986f318a3a6cfc3c651a414ef82bf626d853dde5cf211df1987dae52139f1028",
+      "post_body_sha256": "0415eb0e94ddcba52aa8503925fe6d65bb09e4bf692add9e869f5fe43758dc0f",
+      "fim_path": "/home/kali/exfil-lab/EX-005.txt",
+      "x_filename": "EX-007.txt",
+      "supports_file_transmission": false,
+      "limitations": [
+        "Content equality is not file-read/process causality or authorization.",
+        "Mismatch concerns full observed bytes; transformations/partial transfer unresolved.",
+        "Clock synchronization and sensor latency not verified."
+      ]
+    },
+    {
+      "relationship_id": "REL-0519c58ff303424fff53",
+      "kind": "fim_http_candidate",
+      "event_ids": [
+        "EX-006:alerts.json:1",
+        "EX-007:suricata_eve.json:3"
+      ],
+      "status": "content_mismatch",
+      "host_match": true,
+      "gap_seconds": 18.298526,
+      "fim_sha256": "7111d2b301f3a05b1a46a6155d17b492ecd48593c43faa9d5de910425b86b287",
+      "post_body_sha256": "0415eb0e94ddcba52aa8503925fe6d65bb09e4bf692add9e869f5fe43758dc0f",
+      "fim_path": "/home/kali/exfil-lab/EX-006.txt",
+      "x_filename": "EX-007.txt",
+      "supports_file_transmission": false,
+      "limitations": [
+        "Content equality is not file-read/process causality or authorization.",
+        "Mismatch concerns full observed bytes; transformations/partial transfer unresolved.",
+        "Clock synchronization and sensor latency not verified."
+      ]
+    },
+    {
+      "relationship_id": "REL-d33031d97daea6711275",
+      "kind": "fim_http_candidate",
+      "event_ids": [
+        "EX-006:archives.json:1",
+        "EX-007:suricata_eve.json:3"
+      ],
+      "status": "content_mismatch",
+      "host_match": true,
+      "gap_seconds": 18.298526,
+      "fim_sha256": "7111d2b301f3a05b1a46a6155d17b492ecd48593c43faa9d5de910425b86b287",
+      "post_body_sha256": "0415eb0e94ddcba52aa8503925fe6d65bb09e4bf692add9e869f5fe43758dc0f",
+      "fim_path": "/home/kali/exfil-lab/EX-006.txt",
+      "x_filename": "EX-007.txt",
+      "supports_file_transmission": false,
+      "limitations": [
+        "Content equality is not file-read/process causality or authorization.",
+        "Mismatch concerns full observed bytes; transformations/partial transfer unresolved.",
+        "Clock synchronization and sensor latency not verified."
+      ]
+    },
+    {
+      "relationship_id": "REL-504e8d812b1dbd388e71",
+      "kind": "fim_http_candidate",
+      "event_ids": [
+        "EX-007:alerts.json:1",
+        "EX-007:suricata_eve.json:3"
+      ],
+      "status": "content_match",
+      "host_match": true,
+      "gap_seconds": 0.278526,
+      "fim_sha256": "0415eb0e94ddcba52aa8503925fe6d65bb09e4bf692add9e869f5fe43758dc0f",
+      "post_body_sha256": "0415eb0e94ddcba52aa8503925fe6d65bb09e4bf692add9e869f5fe43758dc0f",
+      "fim_path": "/home/kali/exfil-lab/EX-007.txt",
+      "x_filename": "EX-007.txt",
+      "supports_file_transmission": false,
+      "limitations": [
+        "Content equality is not file-read/process causality or authorization.",
+        "Mismatch concerns full observed bytes; transformations/partial transfer unresolved.",
+        "Clock synchronization and sensor latency not verified."
+      ]
+    },
+    {
+      "relationship_id": "REL-f5ea08d4da292f7603d5",
+      "kind": "fim_http_candidate",
+      "event_ids": [
+        "EX-007:archives.json:1",
+        "EX-007:suricata_eve.json:3"
+      ],
+      "status": "content_match",
+      "host_match": true,
+      "gap_seconds": 0.278526,
+      "fim_sha256": "0415eb0e94ddcba52aa8503925fe6d65bb09e4bf692add9e869f5fe43758dc0f",
+      "post_body_sha256": "0415eb0e94ddcba52aa8503925fe6d65bb09e4bf692add9e869f5fe43758dc0f",
+      "fim_path": "/home/kali/exfil-lab/EX-007.txt",
+      "x_filename": "EX-007.txt",
+      "supports_file_transmission": false,
+      "limitations": [
+        "Content equality is not file-read/process causality or authorization.",
+        "Mismatch concerns full observed bytes; transformations/partial transfer unresolved.",
+        "Clock synchronization and sensor latency not verified."
+      ]
+    }
+  ]
+}

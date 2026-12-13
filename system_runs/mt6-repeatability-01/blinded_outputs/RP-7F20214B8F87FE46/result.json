@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-E4AE1ED2C6C4",
+  "summary": {
+    "statement": "The supplied records show repeated failed SSH authentication and local password-check failures for user kali on Linux-01 from 192.168.186.185, ending with SSH max-retry enforcement and connection closure.",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0007",
+      "EVT-0008",
+      "EVT-0009",
+      "EVT-0010",
+      "EVT-0011",
+      "EVT-0012",
+      "EVT-0024",
+      "EVT-0026"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "Linux-01 recorded repeated failed SSH authentication attempts for user kali from source IP 192.168.186.185 over a short interval.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "Linux-01 also recorded multiple unix_chkpwd password check failures for user kali during the same incident window.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0007",
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    },
+    {
+      "finding_id": "F3",
+      "statement": "The SSH session for the source IP 192.168.186.185 was closed after PAM reported 5 authentication failures exceeding the configured retry limit.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0024",
+        "EVT-0025",
+        "EVT-0026"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012"
+      ]
+    },
+    {
+      "type": "username",
+      "value": "kali",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0007",
+        "EVT-0008",
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T18:22:15.000000+00:00",
+      "event_description": "Initial SSH authentication failure for user kali from 192.168.186.185 on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0005",
+        "EVT-0014"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:20.000000+00:00",
+      "event_description": "Additional password-check and SSH authentication failures continued for user kali.",
+      "evidence_event_ids": [
+        "EVT-0007",
+        "EVT-0016",
+        "EVT-0008",
+        "EVT-0017"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:32.000000+00:00",
+      "event_description": "Further failed password checks and SSH login attempts were logged, indicating continued repeated guessing.",
+      "evidence_event_ids": [
+        "EVT-0011",
+        "EVT-0020",
+        "EVT-0012",
+        "EVT-0021"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:40.214000+00:00",
+      "event_description": "The SSH connection was closed and PAM reported that max retries had been exceeded.",
+      "evidence_event_ids": [
+        "EVT-0024",
+        "EVT-0026"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "A remote host at 192.168.186.185 was likely attempting SSH password guessing against account kali on Linux-01, resulting in repeated failed authentications and eventual retry-limit enforcement.",
+    "confidence": "medium",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0007",
+      "EVT-0008",
+      "EVT-0009",
+      "EVT-0010",
+      "EVT-0011",
+      "EVT-0012",
+      "EVT-0024",
+      "EVT-0026"
+    ]
+  },
+  "severity": {
+    "level": "medium",
+    "rationale": "The activity is suspicious because it shows repeated SSH authentication failures for a single account from one source host and reached the SSH retry limit, but the supplied records do not show a successful login or other post-authentication impact.",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0007",
+      "EVT-0008",
+      "EVT-0009",
+      "EVT-0010",
+      "EVT-0011",
+      "EVT-0012",
+      "EVT-0024",
+      "EVT-0026"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "rationale": "Repeated failed SSH password attempts against user kali from 192.168.186.185 are consistent with password guessing.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012",
+        "EVT-0026"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Verify whether 192.168.186.185 is a known and authorized admin or automation host.",
+    "Review SSH authentication logs around 2026-10-09T18:22:15Z to confirm whether any successful logins occurred outside the supplied records.",
+    "If this source is unauthorized, block or rate-limit it and investigate the originating system for compromise or automated login attempts.",
+    "Check the kali account for password reuse risk and consider resetting credentials if the account is sensitive.",
+    "Prefer SSH key-based authentication and consider disabling password authentication where operationally feasible.",
+    "Review account lockout, fail2ban, or equivalent controls to reduce repeated guessing attempts."
+  ],
+  "limitations": [
+    "The provided records are limited to Wazuh alert/archive entries for a single short SSH session and do not identify the operator of 192.168.186.185.",
+    "The supplied records show repeated authentication failures and disconnect behavior, but they do not establish successful access, privilege escalation, or data access."
+  ]
+}

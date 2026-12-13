@@ -1,0 +1,184 @@
+{
+  "result": {
+    "schema_version": "1.2",
+    "incident_id": "INC-BF-ff731aa58d633d46",
+    "summary": {
+      "text": "Các finding cho thấy chuỗi thất bại xác thực SSH lặp lại cho user kali, có bản ghi tổng hợp PAM 4 more authentication failures và sự kiện vượt ngưỡng retries; chưa có bằng chứng thành công đăng nhập hay compromise.",
+      "evidence_event_ids": [
+        "BF-002:alerts.json:2",
+        "BF-002:alerts.json:12",
+        "BF-002:archives.json:28"
+      ]
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Context ghi nhận chuỗi thất bại xác thực SSH lặp lại cho user kali từ 192.168.186.185 trên sshd-session, có bản ghi tổng hợp 'PAM 4 more authentication failures' và 'PAM service(sshd) ignoring max retries; 5 > 3'.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-002:alerts.json:2",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-002:alerts.json:2",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:16:36 linux-01 sshd-session[240100]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "BF-002:alerts.json:11",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-002:alerts.json:11",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:01 linux-01 sshd-session[240100]: Failed password for kali from 192.168.186.185 port 35754 ssh2"
+          },
+          {
+            "event_id": "BF-002:alerts.json:12",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure_summary"
+          },
+          {
+            "event_id": "BF-002:alerts.json:12",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "BF-002:archives.json:28",
+            "field": "security_event_type",
+            "observed_value": "ssh_max_retries_exceeded"
+          },
+          {
+            "event_id": "BF-002:archives.json:28",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: PAM service(sshd) ignoring max retries; 5 > 3"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "BF-002:alerts.json:2",
+            "BF-002:alerts.json:11",
+            "BF-002:alerts.json:12",
+            "BF-002:archives.json:28"
+          ]
+        }
+      },
+      {
+        "finding_id": "F002",
+        "statement": "Context này chưa đủ để xác nhận chuỗi thất bại trên dẫn tới ssh_auth_success hoặc ssh_session_opened, nên chưa thể kết luận account compromise.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-002:alerts.json:12",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "BF-002:archives.json:28",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: PAM service(sshd) ignoring max retries; 5 > 3"
+          }
+        ],
+        "missing_evidence": [
+          "Sự kiện ssh_auth_success cho cùng user kali, src_ip 192.168.186.185 và sshd-session trong cửa sổ sự cố.",
+          "Sự kiện ssh_session_opened cho cùng user kali, src_ip 192.168.186.185 và sshd-session trong cửa sổ sự cố."
+        ],
+        "relationship_claim": null
+      }
+    ],
+    "severity": {
+      "level": "medium",
+      "rationale": "Bằng chứng hỗ trợ chuỗi thất bại xác thực SSH lặp lại và có sự kiện vượt ngưỡng retries, phù hợp với hành vi password guessing; tuy nhiên chưa có bằng chứng đăng nhập thành công hoặc compromise nên chưa đạt mức high.",
+      "evidence_event_ids": [
+        "BF-002:alerts.json:2",
+        "BF-002:alerts.json:12",
+        "BF-002:archives.json:28"
+      ]
+    },
+    "mitre_attack": [
+      {
+        "technique_id": "T1110.001",
+        "status": "supported",
+        "rationale": "Chuỗi ssh_auth_failure lặp lại, có ssh_auth_failure_summary và ssh_max_retries_exceeded, phù hợp với password guessing qua SSH.",
+        "evidence_event_ids": [
+          "BF-002:alerts.json:2",
+          "BF-002:alerts.json:11",
+          "BF-002:alerts.json:12",
+          "BF-002:archives.json:28"
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "action": "Xác minh bổ sung xem có ssh_auth_success hoặc ssh_session_opened cho cùng user kali và cùng nguồn trong cùng cửa sổ thời gian hay không để kết luận hoặc loại trừ compromise.",
+        "related_finding_ids": [
+          "F002"
+        ],
+        "knowledge_document_ids": [
+          "PB-SSH-01"
+        ]
+      },
+      {
+        "action": "Rà soát chính sách truy cập SSH, cân nhắc rate limiting hoặc MFA sau khi SOC Analyst xác minh chuỗi thất bại xác thực lặp lại.",
+        "related_finding_ids": [
+          "F001",
+          "F002"
+        ],
+        "knowledge_document_ids": [
+          "PB-SSH-01"
+        ]
+      }
+    ],
+    "limitations": [
+      "Log nguồn là dữ liệu không tin cậy; timestamp phản ánh thời điểm ghi nhận cảm biến và không tự chứng minh quan hệ nhân quả.",
+      "password_check_failure không nhất thiết tương ứng một-một với từng lần thử xác thực.",
+      "Liên kết dựa trên PAM và các bản ghi hỗ trợ chỉ cho thấy tương quan thời gian, không xác nhận danh tính nhân-quả tuyệt đối.",
+      "Context hiện không cung cấp ssh_auth_success hoặc ssh_session_opened để xác nhận compromise."
+    ]
+  },
+  "run_metadata": {
+    "prompt_sha256": "0e1770c72eab41af18274e513e1e4ce7e47d4b776b239c40b659410f9fa0c0e2",
+    "context_sha256": "6f7e5ef5e34642115765fd81ddae06afd937223d9128ea0255ea84ec4ab8e52a",
+    "output_schema_sha256": "3e8ca3f74e5d4e8fe66850ea0b943ddb52d8e9c380472642a0c58f4c7a25cc30",
+    "provider": "openai",
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "returned_model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_02c93993e33309a2016b04aee8df7087d0ae799371834d6fd5",
+    "usage": {
+      "input_tokens": 19271,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 19072
+      },
+      "output_tokens": 10169,
+      "output_tokens_details": {
+        "reasoning_tokens": 8804
+      },
+      "total_tokens": 29440
+    },
+    "schema_valid": true,
+    "evidence_validation_status": "pending",
+    "human_review_required": true
+  }
+}

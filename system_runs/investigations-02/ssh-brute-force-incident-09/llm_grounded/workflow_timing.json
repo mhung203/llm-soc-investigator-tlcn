@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "llm_assisted",
+  "incident_id": "INC-BF-98cb8b9d04235ff3",
+  "context_sha256": "9a3177ee5c4ec7dccf13757f5ec1401b50ecd7c34923a635dbe13c2e930b3e28",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 1,
+  "started_at": "2026-12-09T09:28:19.224897+00:00",
+  "updated_at": "2026-12-09T09:40:07.034193+00:00",
+  "finished_at": "2026-12-09T09:40:07.023134+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 707.798237,
+    "paused_seconds": 0.0,
+    "active_seconds": 707.798237,
+    "analysis_wall_seconds": 73.94714794197353,
+    "api_latency_seconds": 73.90945567598101,
+    "analyst_active_seconds": 633.888781324019
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-09T09:40:07.023134+00:00",
+    "reason": "Incident ssh-brute-force-incident-09 giữ F001 ở supported cho chuỗi thất bại xác thực SSH được ghi nhận; giữ F002 ở insufficient_evidence vì chưa có ssh_auth_success hoặc ssh_session_opened. Severity medium và T1110.001 supported phản ánh hành vi password guessing đáng ngờ, không chứng minh compromise. Không xem các log PAM là các lần thử độc lập; cần kiểm tra log phiên và hoạt động sau xác thực trước khi kết luận."
+  }
+}

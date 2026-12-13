@@ -1,0 +1,173 @@
+{
+  "result": {
+    "schema_version": "1.2",
+    "incident_id": "INC-EX-6163ff6e423f544b",
+    "summary": {
+      "text": "Đã quan sát được http_post và http_file_transfer trong cùng một flow HTTP, nhưng chưa đủ căn cứ để xác nhận truyền dữ liệu thành công hoặc trái phép.",
+      "evidence_event_ids": [
+        "EX-003:suricata_eve.json:1",
+        "EX-003:suricata_eve.json:3"
+      ]
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Quan sát được security_event_type = http_post.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-003:suricata_eve.json:3",
+          "field": "security_event_type",
+          "value": "http_post"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-003:suricata_eve.json:3",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "statement": "Quan sát được security_event_type = http_file_transfer.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-003:suricata_eve.json:1",
+          "field": "security_event_type",
+          "value": "http_file_transfer"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-003:suricata_eve.json:1",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "statement": "Cùng một flow HTTP có http_post và http_file_transfer, nhưng chưa thể xác nhận truyền dữ liệu thành công hoặc trái phép.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-003:suricata_eve.json:1",
+            "field": "flow_id",
+            "observed_value": 1016371334322607
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:3",
+            "field": "flow_id",
+            "observed_value": 1016371334322607
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:1",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EX-003:suricata_eve.json:3",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [
+          "Log phía máy nhận hoặc ứng dụng HTTP xác nhận dữ liệu đã được nhận và lưu bền.",
+          "Bằng chứng về tính trái phép hoặc ngữ cảnh ủy quyền của thao tác upload.",
+          "Đối chiếu nội dung tệp nguồn/đích để xác minh việc truyền đã hoàn tất."
+        ],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EX-003:suricata_eve.json:1",
+            "EX-003:suricata_eve.json:3"
+          ]
+        }
+      }
+    ],
+    "severity": {
+      "level": "insufficient_evidence",
+      "rationale": "Bằng chứng hiện có chỉ hỗ trợ quan sát HTTP POST và HTTP file transfer trong cùng flow 1016371334322607, nhưng chưa xác minh được dữ liệu đã được nhận và lưu ở đích, cũng chưa xác minh được tính trái phép; vì vậy chưa đủ căn cứ để nâng lên medium hoặc high.",
+      "evidence_event_ids": [
+        "EX-003:suricata_eve.json:1",
+        "EX-003:suricata_eve.json:3"
+      ]
+    },
+    "mitre_attack": [
+      {
+        "technique_id": "T1048.003",
+        "status": "insufficient_evidence",
+        "rationale": "HTTP POST và HTTP file transfer trong cùng flow HTTP phù hợp với nghi vấn Exfiltration Over Unencrypted Non-C2 Protocol, nhưng chưa có bằng chứng xác nhận dữ liệu đã được nhận/lưu ở đích hoặc tính trái phép.",
+        "evidence_event_ids": [
+          "EX-003:suricata_eve.json:1",
+          "EX-003:suricata_eve.json:3"
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "action": "Xác minh log phía máy nhận và log ứng dụng HTTP để kiểm tra tệp đã được nhận, lưu bền và xử lý như thế nào.",
+        "related_finding_ids": [
+          "F003"
+        ],
+        "knowledge_document_ids": [
+          "PB-HTTP-01"
+        ]
+      },
+      {
+        "action": "Đối chiếu nội dung tệp nguồn với dữ liệu POST và xác minh ngữ cảnh/ủy quyền của thao tác upload trước khi kết luận exfiltration.",
+        "related_finding_ids": [
+          "F003"
+        ],
+        "knowledge_document_ids": [
+          "PB-HTTP-01",
+          "MITRE-T1048.003"
+        ]
+      }
+    ],
+    "limitations": [
+      "HTTP POST và HTTP file transfer chỉ là chỉ dấu truyền dữ liệu, không tự chứng minh exfiltration thành công hoặc trái phép.",
+      "FIM được liên kết theo host và thời gian; việc xác minh nội dung tệp và đích nhận vẫn chưa độc lập đầy đủ.",
+      "Không có log phía máy nhận hoặc bằng chứng ủy quyền trong context hiện tại để xác nhận kết luận cuối cùng."
+    ]
+  },
+  "run_metadata": {
+    "prompt_sha256": "0e1770c72eab41af18274e513e1e4ce7e47d4b776b239c40b659410f9fa0c0e2",
+    "context_sha256": "c2e48910986db143de4635adc0f728913667a48caed52024952e12129009632d",
+    "output_schema_sha256": "3e8ca3f74e5d4e8fe66850ea0b943ddb52d8e9c380472642a0c58f4c7a25cc30",
+    "provider": "openai",
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "returned_model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_02ea8bf0b1e5f119016b04a3fbf8c087d096b27ebb2e08eaa6",
+    "usage": {
+      "input_tokens": 12546,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 12416
+      },
+      "output_tokens": 11796,
+      "output_tokens_details": {
+        "reasoning_tokens": 10761
+      },
+      "total_tokens": 24342
+    },
+    "schema_valid": true,
+    "evidence_validation_status": "pending",
+    "human_review_required": true
+  }
+}

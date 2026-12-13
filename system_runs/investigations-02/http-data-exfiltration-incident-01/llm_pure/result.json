@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-B8559A32A6F8",
+  "summary": {
+    "statement": "Suricata observed an HTTP POST to /upload on 192.168.186.185:8080 from 192.168.186.186 using curl, and recorded a same-flow file transfer of 89 bytes with the file not stored.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "192.168.186.186 sent an HTTP POST request to /upload on 192.168.186.185:8080 using curl/8.17.0.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0002"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "Suricata generated a fileinfo record for the same HTTP flow and noted an 89-byte file transfer with stored=false.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.186",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/upload",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "8080",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "curl/8.17.0",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T21:19:41.993218+00:00",
+      "event_description": "Suricata recorded fileinfo for an HTTP flow to /upload, including an 89-byte file transfer and stored=false.",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T21:22:33.293645+00:00",
+      "event_description": "Suricata recorded an HTTP POST to /upload from 192.168.186.186 to 192.168.186.185:8080 using curl/8.17.0.",
+      "evidence_event_ids": [
+        "EVT-0002"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "The events most likely reflect a scripted or manual HTTP upload from 192.168.186.186 to a web service on 192.168.186.185:8080; the purpose and whether the upload completed successfully cannot be determined from the records.",
+    "confidence": "medium",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "severity": {
+    "level": "low",
+    "rationale": "The records show a single HTTP upload-style request and a related fileinfo event, but they do not show exploitation, authentication success, payload content, persistence, or confirmed impact.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1071.001",
+      "rationale": "The observed activity used HTTP POST to a web endpoint (/upload), which is consistent with application-layer communication over web protocols.",
+      "evidence_event_ids": [
+        "EVT-0002"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Review the web service on 192.168.186.185:8080 to determine whether /upload is expected and whether the uploaded content was legitimate.",
+    "Correlate this flow with web server logs, authentication logs, and host activity on both endpoints to determine user context and outcome.",
+    "If the upload was not expected, inspect the transferred content and surrounding network activity for signs of malicious staging or data transfer.",
+    "Consider alerting on unusual curl-based uploads to internal web endpoints if this behavior is not normal in the environment."
+  ],
+  "limitations": [
+    "No HTTP response code, request body content, or server-side application log is available in the supplied records.",
+    "The records do not establish whether the upload succeeded or what the uploaded data contained.",
+    "The records do not show user identity, authentication context, or follow-on activity beyond the single observed flow."
+  ]
+}

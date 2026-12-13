@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-FC79F28EA695",
+  "summary": {
+    "statement": "A new file was created on Linux-01 and then uploaded via HTTP POST to /upload on 192.168.186.185:8081 using curl; Suricata returned HTTP 200 and identified the service as a Python BaseHTTP server.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "Linux-01 recorded creation of /home/kali/exfil-lab/EX-002.txt.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "Host 192.168.186.186 sent an HTTP POST to /upload on 192.168.186.185:8081 using curl/8.17.0 and received HTTP 200.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005"
+      ]
+    },
+    {
+      "finding_id": "F3",
+      "statement": "Suricata identified the destination service on 192.168.186.185:8081 as a Python BaseHTTP server.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0004"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.186",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/upload",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "8081",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "curl/8.17.0",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005",
+        "EVT-0006"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-002.txt",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T22:01:41.154000+00:00",
+      "event_description": "Linux-01 created the file /home/kali/exfil-lab/EX-002.txt.",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:01:41.411825+00:00",
+      "event_description": "192.168.186.186 initiated an HTTP file transfer to 192.168.186.185:8081 with a POST to /upload.",
+      "evidence_event_ids": [
+        "EVT-0003"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:01:41.412016+00:00",
+      "event_description": "Suricata logged the POST to /upload, recorded HTTP 200, and raised a Python BaseHTTP ServerBanner alert.",
+      "evidence_event_ids": [
+        "EVT-0004",
+        "EVT-0005"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "The most likely cause is a deliberate curl-based upload of a newly created file from 192.168.186.186 to a Python BaseHTTP server on 192.168.186.185.",
+    "confidence": "medium",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005"
+    ]
+  },
+  "severity": {
+    "level": "medium",
+    "rationale": "The records show a successful HTTP upload of a newly created file to an internal host, which is suspicious and merits investigation. However, the available events do not prove unauthorized access, malware, or confirmed data exfiltration.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1071.001",
+      "rationale": "The observed activity used HTTP POST to /upload over TCP/8081, which fits application-layer communication over web protocols.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Confirm whether 192.168.186.185:8081 was an authorized upload endpoint and whether the transfer was expected.",
+    "Review server-side logs and any available application logs for /upload to determine the file name, content, and client identity.",
+    "Correlate the source host 192.168.186.186 with endpoint telemetry to identify the process that launched curl and what file it accessed.",
+    "If the transfer was unauthorized, isolate the involved hosts and preserve relevant logs and memory/disk evidence for follow-up analysis."
+  ],
+  "limitations": [
+    "Only file and network telemetry is available here; there is no direct visibility into file contents, user context, or endpoint process lineage.",
+    "The records show a completed HTTP POST, but they do not establish whether the transfer was authorized or whether sensitive data was actually exfiltrated."
+  ]
+}

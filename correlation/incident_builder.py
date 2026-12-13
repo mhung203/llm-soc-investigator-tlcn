@@ -6,6 +6,53 @@ import json
 from datetime import datetime
 
 
+def _timeline_entry(timestamp, event_type, role, event_ids, *, sshd_pid=None,
+                   direction=None, basis=None, empty_ids_error):
+    event_ids = sorted(set(event_ids))
+    if not event_ids:
+        raise ValueError(empty_ids_error)
+
+    parsed = datetime.fromisoformat(timestamp)
+    if parsed.tzinfo is None:
+        raise ValueError("Timestamp without timezone")
+
+    return {
+        "timestamp": timestamp,
+        "security_event_type": event_type,
+        "role": role,
+        "event_ids": event_ids,
+        "sshd_pid": str(sshd_pid) if sshd_pid is not None else None,
+        "direction": direction,
+        "link_basis": basis,
+    }
+
+
+def _sort_timeline(timeline):
+    return sorted(timeline, key=lambda entry: (
+        datetime.fromisoformat(entry["timestamp"]),
+        entry["security_event_type"],
+        entry["event_ids"],
+    ))
+
+
+def _timeline_event_ids(timeline, duplicate_error):
+    event_ids = [
+        event_id
+        for entry in timeline
+        for event_id in entry["event_ids"]
+    ]
+    if len(event_ids) != len(set(event_ids)):
+        raise ValueError(duplicate_error)
+    return sorted(event_ids)
+
+
+def _identity_digest(identity):
+    encoded = json.dumps(
+        identity, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()[:16]
+
+
 def build_ssh_incidents(result):
     if result.get("scenario") != "ssh_brute_force":
         raise ValueError("Expected SSH correlation result")
@@ -24,38 +71,18 @@ def build_ssh_incidents(result):
 
     timelines = [[] for _ in groups]
 
-    def add(index, timestamp, event_type, role, ids,
-            pid=None, basis=None):
-        ids = sorted(set(ids))
-        if not ids:
-            raise ValueError("Evidence has no source event IDs")
-
-        parsed = datetime.fromisoformat(timestamp)
-        if parsed.tzinfo is None:
-            raise ValueError("Timestamp without timezone")
-
-        timelines[index].append({
-            "timestamp": timestamp,
-            "security_event_type": event_type,
-            "role": role,
-            "event_ids": ids,
-            "sshd_pid": str(pid) if pid is not None else None,
-            "direction": None,
-            "link_basis": basis,
-        })
-
     for index, group in enumerate(groups):
         for process in group["process_groups"]:
             for evidence in process["evidence"]:
-                add(
-                    index,
+                timelines[index].append(_timeline_entry(
                     evidence["timestamp"],
                     "ssh_auth_failure",
                     "primary",
                     evidence["event_ids"],
-                    process["sshd_pid"],
-                    "agent_ip_sshd_pid_src_ip_user",
-                )
+                    sshd_pid=process["sshd_pid"],
+                    basis="agent_ip_sshd_pid_src_ip_user",
+                    empty_ids_error="Evidence has no source event IDs",
+                ))
 
     categories = (
         ("password_evidence", "linked", "password_check_failure"),
@@ -76,36 +103,24 @@ def build_ssh_incidents(result):
                 )
 
             index = process_to_group[key]
-            add(
-                index,
+            timelines[index].append(_timeline_entry(
                 evidence["timestamp"],
                 default_type or evidence["security_event_type"],
                 "supporting",
                 evidence["event_ids"],
-                pid,
-                evidence.get("link_basis", "agent_ip_and_sshd_pid"),
-            )
+                sshd_pid=pid,
+                basis=evidence.get("link_basis", "agent_ip_and_sshd_pid"),
+                empty_ids_error="Evidence has no source event IDs",
+            ))
 
     for index, group in enumerate(groups):
-        timeline = sorted(
-            timelines[index],
-            key=lambda e: (
-                datetime.fromisoformat(e["timestamp"]),
-                e["security_event_type"],
-                e["event_ids"],
-            ),
-        )
+        timeline = _sort_timeline(timelines[index])
 
         if not timeline:
             raise ValueError("Empty incident timeline")
 
-        ids = [
-            event_id
-            for item in timeline
-            for event_id in item["event_ids"]
-        ]
-        if len(ids) != len(set(ids)):
-            raise ValueError("Duplicate source event across timeline")
+        ids = _timeline_event_ids(
+            timeline, "Duplicate source event across timeline")
 
         start = timeline[0]["timestamp"]
         end = timeline[-1]["timestamp"]
@@ -122,12 +137,7 @@ def build_ssh_incidents(result):
             "sshd_pids": pids,
         }
 
-        digest = hashlib.sha256(
-            json.dumps(
-                identity, sort_keys=True,
-                separators=(",", ":")
-            ).encode("utf-8")
-        ).hexdigest()[:16]
+        digest = _identity_digest(identity)
 
         limitations = [
             "Failure log evidence is not necessarily one-to-one "
@@ -231,59 +241,33 @@ def build_http_incidents(result):
         post_time = post_matches[0]["timestamp"]
         timeline = []
 
-        def add(timestamp, event_type, role, ids,
-                direction=None, basis=None):
-            ids = sorted(set(ids))
-            if not ids:
-                raise ValueError("Evidence without source IDs")
-            parsed = datetime.fromisoformat(timestamp)
-            if parsed.tzinfo is None:
-                raise ValueError("Timestamp without timezone")
-
-            timeline.append({
-                "timestamp": timestamp,
-                "security_event_type": event_type,
-                "role": role,
-                "event_ids": ids,
-                "sshd_pid": None,
-                "direction": direction,
-                "link_basis": basis,
-            })
-
         for evidence in flow["evidence"]:
             event_type = evidence["security_event_type"]
-            add(
+            timeline.append(_timeline_entry(
                 evidence["timestamp"],
                 event_type,
                 "primary" if event_type == "http_post"
                 else "supporting",
                 [evidence["event_id"]],
-                evidence.get("direction", "unknown"),
-                "flow_id_and_post_anchor",
-            )
+                direction=evidence.get("direction", "unknown"),
+                basis="flow_id_and_post_anchor",
+                empty_ids_error="Evidence without source IDs",
+            ))
 
         for fim in flow.get("fim_activities", []):
-            add(
+            timeline.append(_timeline_entry(
                 fim["timestamp"],
                 fim["security_event_type"],
                 "supporting",
                 fim["event_ids"],
-                None,
-                "same_agent_ip_and_pre_post_60_seconds",
-            )
+                basis="same_agent_ip_and_pre_post_60_seconds",
+                empty_ids_error="Evidence without source IDs",
+            ))
 
-        timeline.sort(key=lambda e: (
-            datetime.fromisoformat(e["timestamp"]),
-            e["security_event_type"],
-            e["event_ids"],
-        ))
+        timeline = _sort_timeline(timeline)
 
-        ids = [
-            event_id for item in timeline
-            for event_id in item["event_ids"]
-        ]
-        if len(ids) != len(set(ids)):
-            raise ValueError("Duplicate source ID inside HTTP incident")
+        ids = _timeline_event_ids(
+            timeline, "Duplicate source ID inside HTTP incident")
 
         identity = {
             "scenario": "http_data_exfiltration",
@@ -295,11 +279,7 @@ def build_http_incidents(result):
             "post_time": post_time,
         }
 
-        digest = hashlib.sha256(
-            json.dumps(
-                identity, sort_keys=True, separators=(",", ":")
-            ).encode("utf-8")
-        ).hexdigest()[:16]
+        digest = _identity_digest(identity)
 
         limitations = [
             "HTTP POST and related Suricata evidence do not by "

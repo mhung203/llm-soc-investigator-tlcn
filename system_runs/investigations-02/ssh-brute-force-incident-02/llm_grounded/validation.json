@@ -1,0 +1,163 @@
+{
+  "incident_id": "INC-BF-ff731aa58d633d46",
+  "output_sha256": "28db7d2d9b75699a766d3ad429472d5f578b3f11d757b5b49b57c5a3755755db",
+  "schema_valid": true,
+  "context_valid": true,
+  "status": "invalid",
+  "issues": [
+    {
+      "code": "flow_mismatch",
+      "path": "/findings/0/relationship_claim",
+      "reason": "Cited events do not establish one flow."
+    },
+    {
+      "code": "flow_mismatch",
+      "path": "/findings/1/relationship_claim",
+      "reason": "Cited events do not establish one flow."
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "path": "/findings/0",
+      "status": "invalid",
+      "citations": [
+        {
+          "path": "/findings/0/evidence/0",
+          "event_id": "BF-002:alerts.json:2",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/0/evidence/1",
+          "event_id": "BF-002:alerts.json:3",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/0/evidence/2",
+          "event_id": "BF-002:alerts.json:5",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/0/evidence/3",
+          "event_id": "BF-002:alerts.json:9",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/0/evidence/4",
+          "event_id": "BF-002:alerts.json:11",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/0/evidence/5",
+          "event_id": "BF-002:alerts.json:12",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "BF-002:alerts.json:2",
+          "BF-002:alerts.json:3",
+          "BF-002:alerts.json:5",
+          "BF-002:alerts.json:9",
+          "BF-002:alerts.json:11",
+          "BF-002:alerts.json:12"
+        ]
+      }
+    },
+    {
+      "finding_id": "F002",
+      "path": "/findings/1",
+      "status": "invalid",
+      "citations": [
+        {
+          "path": "/findings/1/evidence/0",
+          "event_id": "BF-002:archives.json:26",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/1/evidence/1",
+          "event_id": "BF-002:archives.json:28",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "BF-002:archives.json:26",
+          "BF-002:archives.json:28"
+        ]
+      }
+    },
+    {
+      "finding_id": "F003",
+      "path": "/findings/2",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/2/evidence/0",
+          "event_id": "BF-002:alerts.json:11",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/2/evidence/1",
+          "event_id": "BF-002:alerts.json:12",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/2/evidence/2",
+          "event_id": "BF-002:archives.json:26",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/2/evidence/3",
+          "event_id": "BF-002:archives.json:28",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": null
+    }
+  ],
+  "sections": [
+    {
+      "path": "/summary",
+      "status": "requires_review"
+    },
+    {
+      "path": "/severity",
+      "status": "requires_review"
+    },
+    {
+      "path": "/mitre_attack/0",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/0",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/1",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/2",
+      "status": "requires_review"
+    }
+  ],
+  "semantic_validation_performed": false,
+  "structured_claim_validation_performed": true,
+  "human_review_required": true,
+  "relationship_validation_performed": true
+}

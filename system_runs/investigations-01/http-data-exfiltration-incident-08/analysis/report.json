@@ -1,0 +1,415 @@
+{
+  "incident_id": "INC-EX-f8039324c5f475a1",
+  "context_sha256": "4f7c907400554d21518550fad71ebac29c0db69d6a6cf4afe3a910d301d33f89",
+  "status": "awaiting_analyst_review",
+  "origin": {
+    "kind": "live_api",
+    "prompt_sha256": "0e1770c72eab41af18274e513e1e4ce7e47d4b776b239c40b659410f9fa0c0e2",
+    "context_sha256": "4f7c907400554d21518550fad71ebac29c0db69d6a6cf4afe3a910d301d33f89"
+  },
+  "llm": {
+    "result": {
+      "schema_version": "1.2",
+      "incident_id": "INC-EX-f8039324c5f475a1",
+      "summary": {
+        "text": "Các findings ghi nhận một file_created cho EX-006.txt và các sự kiện Suricata http_post/http_file_transfer trên cùng flow_id 851141798510889. Tuy nhiên, bằng chứng hiện có chưa đủ để xác nhận chuyển dữ liệu trái phép hoặc exfiltration thành công.",
+        "evidence_event_ids": [
+          "EX-006:suricata_eve.json:3",
+          "EX-006:suricata_eve.json:1",
+          "EX-006:suricata_eve.json:4",
+          "EX-006:alerts.json:1"
+        ]
+      },
+      "findings": [
+        {
+          "finding_id": "F001",
+          "statement": "Suricata ghi nhận sự kiện http_post.",
+          "status": "supported",
+          "claim": {
+            "type": "event_observation",
+            "event_id": "EX-006:suricata_eve.json:3",
+            "field": "security_event_type",
+            "value": "http_post"
+          },
+          "evidence": [
+            {
+              "event_id": "EX-006:suricata_eve.json:3",
+              "field": "security_event_type",
+              "observed_value": "http_post"
+            },
+            {
+              "event_id": "EX-006:suricata_eve.json:3",
+              "field": "flow_id",
+              "observed_value": 851141798510889
+            },
+            {
+              "event_id": "EX-006:suricata_eve.json:3",
+              "field": "src_ip",
+              "observed_value": "192.168.186.186"
+            },
+            {
+              "event_id": "EX-006:suricata_eve.json:3",
+              "field": "dst_ip",
+              "observed_value": "192.168.186.185"
+            },
+            {
+              "event_id": "EX-006:suricata_eve.json:3",
+              "field": "http_url",
+              "observed_value": "/upload"
+            }
+          ],
+          "missing_evidence": [],
+          "relationship_claim": null
+        },
+        {
+          "finding_id": "F002",
+          "statement": "EX-006:suricata_eve.json:1, EX-006:suricata_eve.json:3 và EX-006:suricata_eve.json:4 cùng có flow_id 851141798510889, nên thuộc cùng một flow.",
+          "status": "supported",
+          "claim": {
+            "type": "investigation_assessment",
+            "event_id": null,
+            "field": null,
+            "value": null
+          },
+          "evidence": [
+            {
+              "event_id": "EX-006:suricata_eve.json:1",
+              "field": "flow_id",
+              "observed_value": 851141798510889
+            },
+            {
+              "event_id": "EX-006:suricata_eve.json:3",
+              "field": "flow_id",
+              "observed_value": 851141798510889
+            },
+            {
+              "event_id": "EX-006:suricata_eve.json:4",
+              "field": "flow_id",
+              "observed_value": 851141798510889
+            }
+          ],
+          "missing_evidence": [],
+          "relationship_claim": {
+            "kind": "same_flow",
+            "event_ids": [
+              "EX-006:suricata_eve.json:1",
+              "EX-006:suricata_eve.json:3",
+              "EX-006:suricata_eve.json:4"
+            ]
+          }
+        },
+        {
+          "finding_id": "F003",
+          "statement": "Suricata ghi nhận sự kiện http_file_transfer.",
+          "status": "supported",
+          "claim": {
+            "type": "event_observation",
+            "event_id": "EX-006:suricata_eve.json:4",
+            "field": "security_event_type",
+            "value": "http_file_transfer"
+          },
+          "evidence": [
+            {
+              "event_id": "EX-006:suricata_eve.json:4",
+              "field": "security_event_type",
+              "observed_value": "http_file_transfer"
+            },
+            {
+              "event_id": "EX-006:suricata_eve.json:4",
+              "field": "flow_id",
+              "observed_value": 851141798510889
+            },
+            {
+              "event_id": "EX-006:suricata_eve.json:4",
+              "field": "src_ip",
+              "observed_value": "192.168.186.185"
+            },
+            {
+              "event_id": "EX-006:suricata_eve.json:4",
+              "field": "dst_ip",
+              "observed_value": "192.168.186.186"
+            }
+          ],
+          "missing_evidence": [],
+          "relationship_claim": null
+        },
+        {
+          "finding_id": "F004",
+          "statement": "Wazuh ghi nhận sự kiện file_created đối với EX-006.txt.",
+          "status": "supported",
+          "claim": {
+            "type": "event_observation",
+            "event_id": "EX-006:alerts.json:1",
+            "field": "security_event_type",
+            "value": "file_created"
+          },
+          "evidence": [
+            {
+              "event_id": "EX-006:alerts.json:1",
+              "field": "security_event_type",
+              "observed_value": "file_created"
+            },
+            {
+              "event_id": "EX-006:alerts.json:1",
+              "field": "host",
+              "observed_value": "Linux-01"
+            },
+            {
+              "event_id": "EX-006:alerts.json:1",
+              "field": "raw_log",
+              "observed_value": "File '/home/kali/exfil-lab/EX-006.txt' added\nMode: realtime\n"
+            }
+          ],
+          "missing_evidence": [],
+          "relationship_claim": null
+        }
+      ],
+      "severity": {
+        "level": "medium",
+        "rationale": "Mức medium phù hợp vì có chuỗi quan sát đáng ngờ gồm http_post và http_file_transfer trên cùng flow_id 851141798510889, kèm file_created cho EX-006.txt. Tuy nhiên, bằng chứng hiện có chưa xác minh được ủy quyền, đích nhận, hay việc dữ liệu đã được nhận/lưu bền ở phía ngoài, nên chưa đủ điều kiện high hoặc critical.",
+        "evidence_event_ids": [
+          "EX-006:suricata_eve.json:3",
+          "EX-006:suricata_eve.json:4",
+          "EX-006:alerts.json:1"
+        ]
+      },
+      "mitre_attack": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "HTTP POST và http_file_transfer trên cùng flow phù hợp với khả năng exfiltration qua HTTP, nhưng bằng chứng hiện có chưa đủ để khẳng định việc truyền dữ liệu là trái phép hoặc đã hoàn tất. File_created cho EX-006.txt chỉ cho thấy có tệp trên máy nguồn, không chứng minh việc gửi thành công ra ngoài.",
+          "evidence_event_ids": [
+            "EX-006:suricata_eve.json:3",
+            "EX-006:suricata_eve.json:4",
+            "EX-006:alerts.json:1"
+          ]
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "Xác minh với log phía máy chủ/ứng dụng đích xem yêu cầu POST /upload có được tiếp nhận và lưu bền hay không, đồng thời đối chiếu với PCAP để xác nhận kết quả truyền.",
+          "related_finding_ids": [
+            "F001",
+            "F002",
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01",
+            "MITRE-T1048.003"
+          ]
+        },
+        {
+          "action": "Rà soát nguồn gốc và tính được phép của EX-006.txt, bao gồm ngữ cảnh tạo file và kỳ vọng nghiệp vụ, trước khi kết luận về exfiltration.",
+          "related_finding_ids": [
+            "F004"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        }
+      ],
+      "limitations": [
+        "HTTP POST, http_file_transfer và file_created là các quan sát riêng lẻ; chúng không tự chứng minh exfiltration thành công hoặc trái phép.",
+        "Liên kết FIM theo host và thời gian chỉ là ghép cặp điều tra; đồng bộ clock và độ trễ sensor chưa được xác minh.",
+        "Không có bằng chứng độc lập về ủy quyền, đích nhận, hoặc lưu bền ở phía server.",
+        "Knowledge documents và retrieval score chỉ là hướng dẫn điều tra, không phải bằng chứng của incident."
+      ]
+    },
+    "run_metadata": {
+      "prompt_sha256": "0e1770c72eab41af18274e513e1e4ce7e47d4b776b239c40b659410f9fa0c0e2",
+      "context_sha256": "4f7c907400554d21518550fad71ebac29c0db69d6a6cf4afe3a910d301d33f89",
+      "output_schema_sha256": "3e8ca3f74e5d4e8fe66850ea0b943ddb52d8e9c380472642a0c58f4c7a25cc30",
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini-2026-03-17",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "response_id": "resp_05f4fb9ebcb0892a016b04a7350c0087d099f05232669d0e45",
+      "usage": {
+        "input_tokens": 15842,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 15744
+        },
+        "output_tokens": 8776,
+        "output_tokens_details": {
+          "reasoning_tokens": 7250
+        },
+        "total_tokens": 24618
+      },
+      "schema_valid": true,
+      "evidence_validation_status": "pending",
+      "human_review_required": true
+    }
+  },
+  "validation": {
+    "incident_id": "INC-EX-f8039324c5f475a1",
+    "output_sha256": "f4814fa840f4ab0e7bb91025eb1b4e97f196167996852dcfa89e306090c8ad7b",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "EX-006:suricata_eve.json:3",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/1",
+            "event_id": "EX-006:suricata_eve.json:3",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/2",
+            "event_id": "EX-006:suricata_eve.json:3",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/3",
+            "event_id": "EX-006:suricata_eve.json:3",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/4",
+            "event_id": "EX-006:suricata_eve.json:3",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "supported_by_rule",
+          "rule_id": "OBS-HTTP-POST"
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "EX-006:suricata_eve.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/1",
+            "event_id": "EX-006:suricata_eve.json:3",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/2",
+            "event_id": "EX-006:suricata_eve.json:4",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EX-006:suricata_eve.json:1",
+            "EX-006:suricata_eve.json:3",
+            "EX-006:suricata_eve.json:4"
+          ]
+        }
+      },
+      {
+        "finding_id": "F003",
+        "path": "/findings/2",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/2/evidence/0",
+            "event_id": "EX-006:suricata_eve.json:4",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/1",
+            "event_id": "EX-006:suricata_eve.json:4",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/2",
+            "event_id": "EX-006:suricata_eve.json:4",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/3",
+            "event_id": "EX-006:suricata_eve.json:4",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "supported_by_rule",
+          "rule_id": "OBS-HTTP-FILE-TRANSFER"
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F004",
+        "path": "/findings/3",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/3/evidence/0",
+            "event_id": "EX-006:alerts.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/3/evidence/1",
+            "event_id": "EX-006:alerts.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/3/evidence/2",
+            "event_id": "EX-006:alerts.json:1",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/mitre_attack/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/1",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "analyst_decision": null,
+  "human_review_required": true
+}

@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "manual",
+  "incident_id": "INC-EX-73c1c35577923de0",
+  "context_sha256": "5c6619e67bd5431ae419d3e3e48afb4fa5115c14dcb02532cc9a4eae0c6c0a3c",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 6,
+  "started_at": "2026-12-05T14:33:25.653592+00:00",
+  "updated_at": "2026-12-05T15:01:32.612397+00:00",
+  "finished_at": "2026-12-05T15:01:32.602999+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 1686.949407,
+    "paused_seconds": 0.0,
+    "active_seconds": 1686.949407
+  },
+  "draft": {
+    "schema_version": "1.2",
+    "incident_id": "INC-EX-73c1c35577923de0",
+    "summary": {
+      "text": "Hai source events Suricata :7 và :8 có cùng flow_id 995804804214369. Raw log của cả hai ghi nhận HTTP status 200 cho /upload; tuy vậy, các bản ghi này chưa xác minh dữ liệu đã được đích lưu bền, nội dung có nhạy cảm hay việc truyền không được phép. Chưa thể xác nhận exfiltration thành công.",
+      "evidence_event_ids": [
+        "EX-001:suricata_eve.json:7",
+        "EX-001:suricata_eve.json:8"
+      ]
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Hai source events EX-001:suricata_eve.json:7 và :8 cùng có flow_id 995804804214369, xác nhận chúng thuộc cùng flow.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-001:suricata_eve.json:7",
+          "field": "flow_id",
+          "value": 995804804214369
+        },
+        "evidence": [
+          {
+            "event_id": "EX-001:suricata_eve.json:7",
+            "field": "flow_id",
+            "observed_value": 995804804214369
+          },
+          {
+            "event_id": "EX-001:suricata_eve.json:8",
+            "field": "flow_id",
+            "observed_value": 995804804214369
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EX-001:suricata_eve.json:7",
+            "EX-001:suricata_eve.json:8"
+          ]
+        }
+      },
+      {
+        "finding_id": "F002",
+        "statement": "Raw log của event :7 và :8 ghi nhận status 200 cho giao dịch /upload, nhưng dữ liệu này chưa đủ chứng minh dữ liệu được lưu bền ở đích, có nội dung nhạy cảm hoặc việc truyền trái phép.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-001:suricata_eve.json:7",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T04:41:50.724705+0700\", \"flow_id\": 995804804214369, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.186\", \"src_port\": 36528, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8080, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8080, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 0}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 89, \"tx_id\": 0}}"
+          },
+          {
+            "event_id": "EX-001:suricata_eve.json:8",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T04:41:50.725137+0700\", \"flow_id\": 995804804214369, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 36528, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8080, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8080, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+          }
+        ],
+        "missing_evidence": [
+          "Log server/ứng dụng xác nhận dữ liệu được nhận và lưu bền.",
+          "Bằng chứng xác định nội dung và độ nhạy cảm của dữ liệu.",
+          "Chính sách hoặc ngữ cảnh nghiệp vụ xác định việc truyền có được phép hay không.",
+          "Bằng chứng xác nhận kênh truyền là non-C2 nếu muốn xác nhận mapping T1048.003."
+        ],
+        "relationship_claim": null
+      }
+    ],
+    "severity": {
+      "level": "insufficient_evidence",
+      "rationale": "Hai event ghi nhận cùng flow và status 200, nhưng không xác minh dữ liệu được lưu bền ở phía nhận, nội dung dữ liệu hoặc tính trái phép của việc truyền.",
+      "evidence_event_ids": [
+        "EX-001:suricata_eve.json:7",
+        "EX-001:suricata_eve.json:8"
+      ]
+    },
+    "mitre_attack": [],
+    "recommendations": [
+      {
+        "action": "Đối chiếu PCAP/flow để xác minh giao dịch và phản hồi phía nhận.\nKiểm tra log server/ứng dụng và trạng thái lưu trữ phía nhận cho /upload.\nXác minh nội dung, độ nhạy cảm, mục đích nghiệp vụ và kênh truyền có phải non-C2.",
+        "related_finding_ids": [
+          "F002"
+        ],
+        "knowledge_document_ids": [
+          "PB-HTTP-01",
+          "MITRE-T1048.003"
+        ]
+      }
+    ],
+    "limitations": [
+      "Phạm vi nhận định chỉ gồm hai source events Suricata trong context.",
+      "Status 200 trong log không tự chứng minh dữ liệu được lưu bền hoặc việc truyền được cho phép.",
+      "Không có FIM activity nào khớp cửa sổ correlation 60 giây.",
+      "Đồng bộ clock chưa được xác minh; không dùng riêng thứ tự thời gian để khẳng định nhân quả.",
+      "Knowledge Base là hướng dẫn điều tra, không phải bằng chứng incident."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-EX-73c1c35577923de0",
+    "output_sha256": "2b7871304011c854c5f1d5cbcd5131f665af8d237c3cb6327b795e89bb4335a1",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "EX-001:suricata_eve.json:7",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/1",
+            "event_id": "EX-001:suricata_eve.json:8",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EX-001:suricata_eve.json:7",
+            "EX-001:suricata_eve.json:8"
+          ]
+        }
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "EX-001:suricata_eve.json:7",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/1",
+            "event_id": "EX-001:suricata_eve.json:8",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-05T15:01:32.602999+00:00",
+    "reason": "Đã rà soát source Event IDs, citations và giới hạn kết luận,chưa xác nhận exfiltration thành công."
+  },
+  "finalization": {
+    "analyst": "Hùng",
+    "at": "2026-12-05T15:01:32.602999+00:00",
+    "reason": "Đã rà soát source Event IDs, citations và giới hạn kết luận,chưa xác nhận exfiltration thành công.",
+    "timing": {
+      "wall_seconds": 1686.949407,
+      "paused_seconds": 0.0,
+      "active_seconds": 1686.949407
+    }
+  }
+}

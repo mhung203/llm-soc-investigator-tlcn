@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-BB3A6F75A205",
+  "summary": {
+    "statement": "The records show four files were created under /home/kali/exfil-lab on Linux-01 and that 192.168.186.186 sent an HTTP POST to /upload on 192.168.186.185:8081 using curl, receiving HTTP 200. The logs do not establish the relationship between the files and the upload.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002",
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0007",
+      "EVT-0008",
+      "EVT-0009",
+      "EVT-0011"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "Four files were created in /home/kali/exfil-lab on Linux-01: EX-007.txt, EX-008.txt, EX-009.txt, and EX-010.txt.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0007",
+        "EVT-0008"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "A host at 192.168.186.186 sent an HTTP POST request to /upload on 192.168.186.185:8081 using curl and received an HTTP 200 response.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.186",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/upload",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011",
+        "EVT-0012"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "8081",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-007.txt",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-008.txt",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-009.txt",
+      "evidence_event_ids": [
+        "EVT-0005",
+        "EVT-0006"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-010.txt",
+      "evidence_event_ids": [
+        "EVT-0007",
+        "EVT-0008"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T22:03:10.863000+00:00",
+      "event_description": "Wazuh detected creation of /home/kali/exfil-lab/EX-007.txt on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:03:28.851000+00:00",
+      "event_description": "Wazuh detected creation of /home/kali/exfil-lab/EX-008.txt on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:03:46.839000+00:00",
+      "event_description": "Wazuh detected creation of /home/kali/exfil-lab/EX-009.txt on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0005",
+        "EVT-0006"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:04:04.794000+00:00",
+      "event_description": "Wazuh detected creation of /home/kali/exfil-lab/EX-010.txt on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0007",
+        "EVT-0008"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:04:05.086675+00:00",
+      "event_description": "Suricata observed an HTTP POST from 192.168.186.186 to 192.168.186.185:8081 for /upload with HTTP 200.",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "insufficient_evidence",
+    "confidence": "insufficient_evidence",
+    "evidence_event_ids": []
+  },
+  "severity": {
+    "level": "medium",
+    "rationale": "The logs show multiple file creations followed immediately by an HTTP POST upload over web service traffic, which is consistent with staging or transfer activity, but the records do not prove malicious intent, the content of the upload, or successful exfiltration.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0003",
+      "EVT-0005",
+      "EVT-0007",
+      "EVT-0009",
+      "EVT-0011"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1071.001",
+      "rationale": "The observed traffic used HTTP POST to /upload over TCP/8081 with curl, which is consistent with application-layer web protocol usage.",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Identify the endpoint process and user that generated the curl POST and the file creations.",
+    "Review server-side logs on 192.168.186.185 for the /upload handler to determine what was received and whether the upload was stored.",
+    "Inspect the created files in /home/kali/exfil-lab to determine whether they contain test data, sensitive data, or content matching the uploaded payload.",
+    "Correlate host telemetry, authentication logs, and network captures around 2026-10-09T22:03:10Z to 2026-10-09T22:04:05Z for additional context.",
+    "If this activity is unauthorized, contain the involved hosts and preserve relevant forensic artifacts before making changes."
+  ],
+  "limitations": [
+    "The provided events do not identify the local user or process responsible for the file creation or the HTTP request.",
+    "The logs do not show the request payload contents, so the content of the upload cannot be confirmed from these records alone.",
+    "The records do not establish that the upload contained the newly created files or that any exfiltration succeeded."
+  ]
+}

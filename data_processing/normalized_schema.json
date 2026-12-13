@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "SOC Unified Security Event",
+  "title": "SOC Security Event",
   "description": "Common schema for normalized Wazuh, Suricata and endpoint security events.",
   "type": "object",
   "required": [
@@ -205,9 +205,16 @@
         "ssh_max_retries_exceeded",
         "ssh_network_activity",
         "ssh_session_closed",
-        "ssh_session_opened"
+        "ssh_session_opened",
+        "informational_alert"
       ],
       "description": "Security-oriented event classification derived from normalized event evidence, without using Ground Truth labels."
+    },
+    "evidence_details": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object"
     }
   },
   "additionalProperties": true

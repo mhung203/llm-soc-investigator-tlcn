@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-FC79F28EA695",
+  "summary": {
+    "statement": "The records show a new file created on Linux-01 and an HTTP POST upload from 192.168.186.186 to 192.168.186.185:8081 that returned 200, but they do not prove successful exfiltration or compromise.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0003",
+      "EVT-0005"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F-1",
+      "statement": "Wazuh detected creation of the file '/home/kali/exfil-lab/EX-002.txt' on host Linux-01.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "finding_id": "F-2",
+      "statement": "Suricata observed an HTTP POST to '/upload' from 192.168.186.186 to 192.168.186.185:8081 that completed successfully with HTTP status 200.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.186",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/upload",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "8081",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-002.txt",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T22:01:41.154000+00:00",
+      "event_description": "Wazuh logged a newly added file: '/home/kali/exfil-lab/EX-002.txt' on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:01:41.411825+00:00",
+      "event_description": "Suricata recorded an HTTP file transfer / POST to '/upload' from 192.168.186.186 to 192.168.186.185:8081.",
+      "evidence_event_ids": [
+        "EVT-0003"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:01:41.412016+00:00",
+      "event_description": "Suricata logged the same HTTP POST as allowed and successful, with status 200 and length 9.",
+      "evidence_event_ids": [
+        "EVT-0005",
+        "EVT-0004"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "insufficient_evidence",
+    "confidence": "insufficient_evidence",
+    "evidence_event_ids": []
+  },
+  "severity": {
+    "level": "medium",
+    "rationale": "A file was created on Linux-01 and an HTTP POST upload to '/upload' on 192.168.186.185:8081 completed successfully, which warrants investigation, but the records do not establish malicious intent, exfiltrated content, or compromise.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0003",
+      "EVT-0005"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1071.001",
+      "rationale": "The activity used HTTP POST over TCP to a web endpoint ('/upload'), which aligns with web-based application layer protocol usage.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Confirm whether the '/upload' service on 192.168.186.185:8081 is expected and review server-side logs for the uploaded content and handling.",
+    "Review Linux-01 for the process or user responsible for creating '/home/kali/exfil-lab/EX-002.txt' and any related activity at the same time.",
+    "Check for additional HTTP POSTs, uploads, or outbound transfers from 192.168.186.186 around the observed timestamp.",
+    "If the activity is unauthorized, contain the involved host(s) and preserve relevant logs and artifacts for follow-up investigation."
+  ],
+  "limitations": [
+    "The provided events do not include payload contents, authentication context, or server-side processing results for the HTTP upload.",
+    "HTTP 200 and file-transfer metadata indicate a completed transfer, but they do not prove that sensitive data was exfiltrated or that compromise occurred."
+  ]
+}

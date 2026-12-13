@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-0152A2FFF883",
+  "summary": {
+    "statement": "The records show repeated failed SSH authentication attempts against user `kali` on `Linux-01` from source IP `192.168.186.185`, followed by max-retries handling and a pre-authentication disconnect; no successful login is shown in the supplied events.",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0024",
+      "EVT-0026"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "Repeated failed SSH authentication attempts targeted user `kali` on `Linux-01` from source IP `192.168.186.185` using source port `35754`.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "The SSH service reported additional authentication failures and exceeded retry limits (`5 > 3`), then closed the connection in pre-authentication.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0004",
+        "EVT-0024",
+        "EVT-0026"
+      ]
+    },
+    {
+      "finding_id": "F3",
+      "statement": "The supplied records do not show a successful SSH login or any post-authentication activity.",
+      "confidence": "medium",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0007",
+        "EVT-0008",
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012",
+        "EVT-0024",
+        "EVT-0025",
+        "EVT-0026"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0003"
+      ]
+    },
+    {
+      "type": "username",
+      "value": "kali",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "35754",
+      "evidence_event_ids": [
+        "EVT-0003"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "Linux-01",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T19:16:36.112000+00:00",
+      "event_description": "Initial SSH and password-check failures for user `kali` on `Linux-01` from `192.168.186.185`.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0005",
+        "EVT-0014"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:16:38.000000+00:00-2026-10-09T19:16:56.000000+00:00",
+      "event_description": "Repeated failed SSH password attempts and password-check failures continued for the same user/source.",
+      "evidence_event_ids": [
+        "EVT-0006",
+        "EVT-0007",
+        "EVT-0008",
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:16:59.000000+00:00-2026-10-09T19:17:01.000000+00:00",
+      "event_description": "Additional password-check and SSH authentication failures were recorded.",
+      "evidence_event_ids": [
+        "EVT-0002",
+        "EVT-0022",
+        "EVT-0023"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:17:03.000000+00:00-2026-10-09T19:17:05.079000+00:00",
+      "event_description": "The connection was closed during pre-authentication, and sshd logged that max retries were exceeded (`5 > 3`) after more authentication failures.",
+      "evidence_event_ids": [
+        "EVT-0004",
+        "EVT-0024",
+        "EVT-0025",
+        "EVT-0026"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "A host at `192.168.186.185` was likely attempting to guess the SSH password for user `kali` on `Linux-01`, possibly in an automated fashion given the rapid repeated failures and retry-limit handling.",
+    "confidence": "medium",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0008",
+      "EVT-0010",
+      "EVT-0012",
+      "EVT-0026"
+    ]
+  },
+  "severity": {
+    "level": "medium",
+    "rationale": "The records show a concentrated burst of failed SSH authentication attempts against a single account from one source IP, including retry-limit handling, which indicates attempted unauthorized access. However, the events do not show a successful login or confirmed impact, so severity is below high.",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0024",
+      "EVT-0026"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "rationale": "Repeated failed password attempts against the same SSH account are consistent with password guessing.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012",
+        "EVT-0004"
+      ]
+    },
+    {
+      "technique_id": "T1021.004",
+      "rationale": "The activity occurred over SSH, a remote service used for attempted interactive access.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0024"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Review whether `kali` should remain password-authenticated; consider resetting credentials and/or forcing SSH key-based access.",
+    "Investigate `192.168.186.185` to determine whether the source was authorized testing or an unauthorized host; block or rate-limit it if needed.",
+    "Check for any successful SSH logins for `kali` around the same timeframe in authentication logs and adjacent telemetry.",
+    "If feasible, enable additional SSH hardening controls such as MFA, fail2ban/rate limiting, and reduced retry thresholds."
+  ],
+  "limitations": [
+    "The provided records are limited to SSH authentication-related events for `Linux-01`; they do not establish a successful login or any post-authentication actions.",
+    "The records do not identify the intent, ownership, or legitimacy of `192.168.186.185`; attribution cannot be determined from these events alone."
+  ]
+}

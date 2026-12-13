@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-EX-126a741cd41ae18b",
+  "summary": {
+    "text": "Có hai finding chính: Wazuh ghi nhận file_created cho EX-002.txt trên Linux-01, và Suricata ghi nhận HTTP POST tới /upload. Tuy nhiên chưa thể kết luận dữ liệu đã được exfiltrate thành công hoặc trái phép vì thiếu xác minh ủy quyền và xác nhận phía nhận.",
+    "evidence_event_ids": [
+      "EX-002:alerts.json:1",
+      "EX-002:suricata_eve.json:3"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Wazuh ghi nhận sự kiện file_created cho tệp /home/kali/exfil-lab/EX-002.txt trên host Linux-01.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-002:alerts.json:1",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-002:alerts.json:1",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        },
+        {
+          "event_id": "EX-002:alerts.json:1",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EX-002:alerts.json:1",
+          "field": "raw_log",
+          "observed_value": "File '/home/kali/exfil-lab/EX-002.txt' added\nMode: realtime\n"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Suricata ghi nhận HTTP POST tới /upload với status 200.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-002:suricata_eve.json:3",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "http_url",
+          "observed_value": "/upload"
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "raw_log",
+          "observed_value": "\"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Chưa thể kết luận dữ liệu đã được exfiltrate thành công hoặc trái phép từ các quan sát hiện có; dữ liệu chỉ cho thấy file_created của EX-002.txt và một HTTP POST tới /upload, nhưng chưa có xác minh ủy quyền, xác nhận phía nhận, hoặc bằng chứng chuyển giao bền vững ở đích.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-002:alerts.json:1",
+          "field": "raw_log",
+          "observed_value": "File '/home/kali/exfil-lab/EX-002.txt' added\nMode: realtime\n"
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "raw_log",
+          "observed_value": "\"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200"
+        }
+      ],
+      "missing_evidence": [
+        "Bằng chứng xác nhận phía nhận hoặc lưu bền ở đích sau HTTP POST",
+        "Xác minh ủy quyền hoặc ngữ cảnh nghiệp vụ cho việc upload",
+        "Bằng chứng độc lập cho thấy dữ liệu truyền đi là dữ liệu nhạy cảm hoặc trái phép"
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có bằng chứng hỗ trợ hoạt động truyền dữ liệu đáng ngờ: Wazuh ghi nhận file_created cho EX-002.txt trên Linux-01 và Suricata ghi nhận HTTP POST tới /upload với status 200. Chưa có xác minh ủy quyền hoặc nhận bền vững ở đích, nên chưa đủ điều kiện high.",
+    "evidence_event_ids": [
+      "EX-002:alerts.json:1",
+      "EX-002:suricata_eve.json:3"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "HTTP POST tới /upload phù hợp với exfiltration qua giao thức HTTP không mã hóa, nhưng hiện chưa có bằng chứng xác nhận chuyển giao hoàn tất, ủy quyền, hoặc nhận bền vững ở đích.",
+      "evidence_event_ids": [
+        "EX-002:alerts.json:1",
+        "EX-002:suricata_eve.json:3"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Kiểm tra log phía đích và lưu trữ ứng dụng để xác định liệu nội dung từ /upload có được nhận và lưu bền hay không.",
+      "related_finding_ids": [
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    },
+    {
+      "action": "Xác minh với chủ sở hữu hệ thống liệu thao tác upload EX-002.txt có được ủy quyền và nằm trong ngữ cảnh nghiệp vụ hợp lệ hay không.",
+      "related_finding_ids": [
+        "F001",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    },
+    {
+      "action": "Bảo tồn các artefact Suricata, Wazuh và pcap/flow metadata để SOC Analyst đối chiếu lại chuỗi sự kiện.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01",
+        "MITRE-T1048.003"
+      ]
+    }
+  ],
+  "limitations": [
+    "HTTP POST, file transfer và cảnh báo không tự chứng minh exfiltration thành công.",
+    "Liên kết FIM chỉ dựa trên host và thời gian; không xác minh quyền truy cập hay chuyển giao bền vững.",
+    "Raw logs là dữ liệu chưa được kiểm chứng; SOC Analyst cần review trước khi kết luận cuối cùng."
+  ]
+}

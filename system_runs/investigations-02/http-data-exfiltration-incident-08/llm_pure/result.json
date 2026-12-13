@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-0F1C1A2FA653",
+  "summary": {
+    "statement": "The records show four files created under /home/kali/exfil-lab on Linux-01, followed by a curl-based HTTP POST to /upload on 192.168.186.185:8081 that returned HTTP 200; the evidence does not establish malicious intent or confirmed exfiltration.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002",
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0007",
+      "EVT-0008",
+      "EVT-0009",
+      "EVT-0011"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F-1",
+      "statement": "Four files named EX-003.txt through EX-006.txt were added under /home/kali/exfil-lab on Linux-01.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0007",
+        "EVT-0008"
+      ]
+    },
+    {
+      "finding_id": "F-2",
+      "statement": "Linux-01 issued an HTTP POST to /upload on 192.168.186.185:8081 using curl/8.17.0 and received HTTP 200.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.186",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "8081",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/upload",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011",
+        "EVT-0012"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-003.txt",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-004.txt",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-005.txt",
+      "evidence_event_ids": [
+        "EVT-0005",
+        "EVT-0006"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-006.txt",
+      "evidence_event_ids": [
+        "EVT-0007",
+        "EVT-0008"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T22:01:59.092000+00:00",
+      "event_description": "File /home/kali/exfil-lab/EX-003.txt was added on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:02:17.029000+00:00",
+      "event_description": "File /home/kali/exfil-lab/EX-004.txt was added on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:02:34.932000+00:00",
+      "event_description": "File /home/kali/exfil-lab/EX-005.txt was added on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0005",
+        "EVT-0006"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:02:52.843000+00:00",
+      "event_description": "File /home/kali/exfil-lab/EX-006.txt was added on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0007",
+        "EVT-0008"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:02:53.119340+00:00",
+      "event_description": "Suricata observed an HTTP POST from 192.168.186.186 to 192.168.186.185:8081 for /upload, with fileinfo recorded for the transaction.",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011",
+        "EVT-0012"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "A local user or script on Linux-01 likely staged files in /home/kali/exfil-lab and then uploaded data to /upload on 192.168.186.185:8081 using curl.",
+    "confidence": "medium",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002",
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0007",
+      "EVT-0008",
+      "EVT-0009",
+      "EVT-0011"
+    ]
+  },
+  "severity": {
+    "level": "low",
+    "rationale": "The records show file creation followed by a successful HTTP POST upload, but they do not establish unauthorized access, malware execution, or confirmed exfiltration.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002",
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0007",
+      "EVT-0008",
+      "EVT-0009",
+      "EVT-0011"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1071.001",
+      "rationale": "Observed communication used HTTP over TCP with a curl-generated POST to /upload.",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Review host activity on Linux-01 around the file creation times to identify the initiating user or process.",
+    "Confirm whether the POST to 192.168.186.185:8081/upload was authorized and whether the uploaded content was expected.",
+    "Inspect the web server at 192.168.186.185 for request logs, uploaded content, and any additional client activity from 192.168.186.186.",
+    "Correlate with endpoint telemetry for command execution, shell history, or process creation to determine whether curl was run interactively or by automation."
+  ],
+  "limitations": [
+    "The supplied events do not identify a user or process responsible for the file creation or HTTP POST activity.",
+    "The logs do not include the content of the created files or enough context to determine whether the transfer was authorized or sensitive.",
+    "No explicit evidence of successful exfiltration or compromise is present in the supplied records."
+  ]
+}

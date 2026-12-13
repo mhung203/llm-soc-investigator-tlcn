@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "llm_assisted",
+  "incident_id": "INC-EX-435713b2730c580a",
+  "context_sha256": "1d2d7d27823a1fd9418fac89bf7b5138ad17c62110ad01f471cc35b7a9fa789d",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 1,
+  "started_at": "2026-12-08T03:28:29.257497+00:00",
+  "updated_at": "2026-12-08T03:36:59.619051+00:00",
+  "finished_at": "2026-12-08T03:36:59.606976+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 510.349479,
+    "paused_seconds": 0.0,
+    "active_seconds": 510.349479,
+    "analysis_wall_seconds": 59.44721981501789,
+    "api_latency_seconds": 59.407199626992224,
+    "analyst_active_seconds": 450.94227937300775
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-08T03:36:59.606976+00:00",
+    "reason": "Incident http-data-exfiltration-incident-02:  giữ F001–F003; F003 ở trạng thái insufficient_evidence. Severity và T1048.003 cũng giữ insufficient_evidence. Theo LLM output, hiện chỉ quan sát được http_file_transfer và http_post; chưa xác nhận nội dung, việc nhận/lưu ở phía đích, tính trái phép hoặc transfer thành công. Hướng xử lý tiếp theo là kiểm tra log phía đích, phản hồi HTTP, PCAP và flow metadata."
+  }
+}

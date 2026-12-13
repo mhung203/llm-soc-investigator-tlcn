@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-BF-98cb8b9d04235ff3",
+  "source_output_sha256": "7b770a88597173b3c14639b94cdfecd368ce22510a783aeb1ba51a6dc4b474bb",
+  "context_sha256": "9a3177ee5c4ec7dccf13757f5ec1401b50ecd7c34923a635dbe13c2e930b3e28",
+  "output_schema_version": "1.2",
+  "revision": 4,
+  "previous_sha256": "cadb52e612025f01e47fdd977992403550a9dedf4ea46bf002c66b6b0a2f7454",
+  "created_at": "2026-11-23T21:38:46.945846+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "/summary",
+    "reason": "Summary phù hợp F001/F002, ghi repeated failures nhưng không tuyên bố login success/compromise.",
+    "at": "2026-11-23T21:39:04.707273+00:00"
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Trong cửa sổ quan sát có nhiều lần thất bại xác thực SSH cho user kali trên Linux-01, từ 192.168.186.185. Các raw logs được dẫn ghi sshd-session PID 259613.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-010:alerts.json:2",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:56:44 linux-01 sshd-session[259613]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "BF-010:alerts.json:3",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:56:46 linux-01 sshd-session[259613]: Failed password for kali from 192.168.186.185 port 35630 ssh2"
+          },
+          {
+            "event_id": "BF-010:alerts.json:5",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:56:49 linux-01 sshd-session[259613]: Failed password for kali from 192.168.186.185 port 35630 ssh2"
+          },
+          {
+            "event_id": "BF-010:alerts.json:8",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:56:52 linux-01 sshd-session[259613]: Failed password for kali from 192.168.186.185 port 35630 ssh2"
+          },
+          {
+            "event_id": "BF-010:alerts.json:9",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:56:55 linux-01 sshd-session[259613]: Failed password for kali from 192.168.186.185 port 35630 ssh2"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Chưa đủ bằng chứng để kết luận có đăng nhập SSH thành công hoặc chiếm quyền tài khoản kali.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-010:alerts.json:2",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-010:alerts.json:3",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-010:alerts.json:5",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-010:alerts.json:8",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-010:alerts.json:9",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          }
+        ],
+        "missing_evidence": [
+          "Bản ghi ssh_auth_success cho cùng user/host/phiên.",
+          "Bản ghi ssh_session_opened hoặc hoạt động sau đăng nhập liên quan đến kali.",
+          "Bằng chứng bổ sung xác nhận việc truy cập đã được chấp nhận hay tài khoản bị chiếm quyền."
+        ],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "F001 cho thấy trong cửa sổ quan sát có nhiều lần thất bại xác thực SSH liên quan đến cùng user kali trên Linux-01, từ src_ip 192.168.186.185 và cùng sshd-session PID 259613. F002 nêu rằng chưa đủ bằng chứng để kết luận có đăng nhập SSH thành công hoặc chiếm quyền tài khoản kali, vì bộ dữ liệu hiện có chỉ thể hiện các thất bại xác thực.",
+        "evidence_event_ids": [
+          "BF-010:alerts.json:2",
+          "BF-010:alerts.json:3",
+          "BF-010:alerts.json:5",
+          "BF-010:alerts.json:8",
+          "BF-010:alerts.json:9"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "medium",
+        "rationale": "Có nhiều lần thất bại xác thực SSH lặp lại trong thời gian ngắn, cùng src_ip 192.168.186.185, cùng user kali và cùng sshd-session PID 259613, phù hợp với hành vi thử mật khẩu. Tuy nhiên chưa có bằng chứng về ssh_auth_success hoặc ssh_session_opened nên chưa thể nâng lên high hoặc critical.",
+        "evidence_event_ids": [
+          "BF-010:alerts.json:2",
+          "BF-010:alerts.json:3",
+          "BF-010:alerts.json:5",
+          "BF-010:alerts.json:8",
+          "BF-010:alerts.json:9"
+        ]
+      },
+      "decision": "pending"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1110.001",
+          "status": "supported",
+          "rationale": "Các sự kiện ssh_auth_failure lặp lại cho cùng user kali từ cùng src_ip 192.168.186.185 trong khoảng thời gian ngắn phù hợp với hành vi password guessing/brute force đối với SSH.",
+          "evidence_event_ids": [
+            "BF-010:alerts.json:2",
+            "BF-010:alerts.json:3",
+            "BF-010:alerts.json:5",
+            "BF-010:alerts.json:8",
+            "BF-010:alerts.json:9"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Rà soát thêm log SSH cho cùng user kali trên Linux-01 để tìm ssh_auth_success hoặc ssh_session_opened; nếu có, đối chiếu với F002 trước khi kết luận compromise.",
+          "related_finding_ids": [
+            "F002"
+          ],
+          "knowledge_document_ids": [
+            "PB-SSH-02"
+          ]
+        },
+        {
+          "action": "Kiểm tra chính sách bảo vệ tài khoản và cân nhắc rate limiting hoặc MFA sau khi SOC Analyst xác nhận chuỗi thất bại xác thực này.",
+          "related_finding_ids": [
+            "F001"
+          ],
+          "knowledge_document_ids": [
+            "PB-SSH-01",
+            "PB-SSH-02"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "limitations": {
+      "value": [
+        "Dữ liệu hiện có chỉ cho thấy các sự kiện thất bại xác thực; không có ssh_auth_success hoặc ssh_session_opened trong context này.",
+        "failure log evidence is not necessarily one-to-one with authentication attempts.",
+        "PID reuse/parent-child linkage unverified, nên liên kết giữa các tiến trình/phiên chỉ mang tính hỗ trợ và cần Analyst review."
+      ],
+      "decision": "pending"
+    }
+  }
+}

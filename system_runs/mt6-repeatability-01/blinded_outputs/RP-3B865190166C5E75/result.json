@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BF-1e6f71c7ae1a54b0",
+  "summary": {
+    "text": "Có chuỗi thất bại xác thực SSH lặp lại và một sự kiện vượt ngưỡng thử, phù hợp với hành vi đoán mật khẩu. Tuy nhiên, context chưa có bằng chứng đăng nhập thành công nên chưa thể xác nhận compromise.",
+    "evidence_event_ids": [
+      "BF-001:alerts.json:2",
+      "BF-001:alerts.json:3",
+      "BF-001:alerts.json:11",
+      "BF-001:archives.json:56"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Có nhiều sự kiện thất bại xác thực liên quan cùng tài khoản `kali` từ `192.168.186.185`, gồm cả `ssh_auth_failure` và `password_check_failure`, phù hợp với chuỗi thử mật khẩu lặp lại.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "BF-001:alerts.json:2",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-001:alerts.json:2",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "BF-001:alerts.json:2",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "BF-001:alerts.json:3",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-001:alerts.json:5",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-001:alerts.json:11",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-001:alerts.json:1",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "BF-001:alerts.json:12",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure_summary"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Context ghi nhận sự kiện `ssh_max_retries_exceeded` với log PAM cho thấy `5 > 3` lần thử trên cùng phiên `sshd-session` `213644`.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "BF-001:archives.json:56",
+        "field": "security_event_type",
+        "value": "ssh_max_retries_exceeded"
+      },
+      "evidence": [
+        {
+          "event_id": "BF-001:archives.json:56",
+          "field": "security_event_type",
+          "observed_value": "ssh_max_retries_exceeded"
+        },
+        {
+          "event_id": "BF-001:archives.json:56",
+          "field": "raw_log",
+          "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM service(sshd) ignoring max retries; 5 > 3"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Chưa thể xác định tài khoản `kali` đã bị compromise hoặc có phiên SSH đăng nhập thành công vì context này chưa có `ssh_auth_success` hoặc `ssh_session_opened` tương ứng.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "BF-001:archives.json:54",
+          "field": "security_event_type",
+          "observed_value": "ssh_disconnect"
+        },
+        {
+          "event_id": "BF-001:archives.json:56",
+          "field": "security_event_type",
+          "observed_value": "ssh_max_retries_exceeded"
+        }
+      ],
+      "missing_evidence": [
+        "Sự kiện `ssh_auth_success` hoặc `ssh_session_opened` liên quan cùng `user`/`src_ip`/`sshd_pid` để xác nhận đăng nhập thành công.",
+        "Dữ liệu bổ sung cho thấy phiên SSH sau xác thực đã được thiết lập hoặc một hành vi sau đăng nhập đã xảy ra."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Bằng chứng hỗ trợ chuỗi thất bại xác thực SSH lặp lại và sự kiện `ssh_max_retries_exceeded` (`5 > 3`), phù hợp hoạt động đoán mật khẩu. Tuy nhiên, chưa có `ssh_auth_success` hoặc `ssh_session_opened` nên chưa đủ căn cứ nâng lên high.",
+    "evidence_event_ids": [
+      "BF-001:alerts.json:2",
+      "BF-001:alerts.json:3",
+      "BF-001:alerts.json:11",
+      "BF-001:archives.json:56"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "status": "supported",
+      "rationale": "Nhiều sự kiện `ssh_auth_failure` và `password_check_failure` lặp lại cho cùng tài khoản, kèm `ssh_max_retries_exceeded`, phù hợp hành vi password guessing.",
+      "evidence_event_ids": [
+        "BF-001:alerts.json:2",
+        "BF-001:alerts.json:3",
+        "BF-001:alerts.json:5",
+        "BF-001:alerts.json:11",
+        "BF-001:alerts.json:1",
+        "BF-001:archives.json:56"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh riêng có `ssh_auth_success` hoặc `ssh_session_opened` nào liên quan cùng `user`/`src_ip`/`sshd_pid` hay không để làm rõ khả năng compromise.",
+      "related_finding_ids": [
+        "F001",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "PB-SSH-01"
+      ]
+    },
+    {
+      "action": "Rà soát nhật ký SSH và chính sách truy cập của tài khoản `kali`; sau khi Analyst review, cân nhắc rate limiting hoặc MFA nếu phù hợp.",
+      "related_finding_ids": [
+        "F001",
+        "F002"
+      ],
+      "knowledge_document_ids": [
+        "PB-SSH-01"
+      ]
+    },
+    {
+      "action": "Kiểm tra xem các lần thất bại này thuộc cùng một phiên hay nhiều phiên khác nhau, và lưu ý rằng `ssh_disconnect` hoặc cảnh báo vượt ngưỡng thử chưa tự xác nhận đăng nhập thành công.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "PB-SSH-01"
+      ]
+    }
+  ],
+  "limitations": [
+    "Logs là dữ liệu chưa được xác minh độc lập; failure log không nhất thiết tương ứng 1-1 với từng lần thử xác thực.",
+    "Liên kết PAM chỉ cho thấy gần thời gian, không chứng minh quan hệ nhân quả hay đồng nhất tiến trình.",
+    "Không có bằng chứng `ssh_auth_success` hoặc `ssh_session_opened` trong context hiện tại.",
+    "PID/parent-child linkage của tiến trình SSH chưa được xác minh đầy đủ, nên không dùng để khẳng định nguyên nhân hay quyền truy cập.",
+    "Kết luận về compromise và mức severity vẫn cần SOC Analyst review cuối cùng."
+  ]
+}

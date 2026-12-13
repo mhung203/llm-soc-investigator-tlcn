@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-977FE735AAF1",
+  "summary": {
+    "statement": "Suricata observed an HTTP POST/file-transfer transaction to /upload on 192.168.186.185:8080 from 192.168.186.186 using curl/8.17.0, and the fileinfo record shows the transaction was closed with stored=false.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "192.168.186.186 sent an HTTP POST to /upload on 192.168.186.185:8080 using curl/8.17.0.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "The related Suricata fileinfo record shows the transaction state as CLOSED and stored=false, indicating the sensor did not retain a file for this transfer.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.186",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "8080",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/upload",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "curl/8.17.0",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T21:36:00.160887+00:00",
+      "event_description": "Suricata fileinfo event for an HTTP file transfer on /upload between 192.168.186.186 and 192.168.186.185:8080; the record shows state CLOSED and stored=false.",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T21:40:33.243364+00:00",
+      "event_description": "Suricata HTTP event records a POST to /upload from 192.168.186.186 to 192.168.186.185:8080 using curl/8.17.0.",
+      "evidence_event_ids": [
+        "EVT-0002"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "insufficient_evidence",
+    "confidence": "insufficient_evidence",
+    "evidence_event_ids": []
+  },
+  "severity": {
+    "level": "low",
+    "rationale": "The records show a single HTTP POST/upload-style transaction between two internal hosts, but provide no payload contents, response status, authentication context, or downstream impact. This is suspicious activity but not enough to establish compromise.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1071.001",
+      "rationale": "The observed activity used HTTP/1.1 POST traffic to /upload over TCP/8080.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Review web/application logs on 192.168.186.185 for the /upload endpoint, including request source, response status, and any uploaded content.",
+    "Confirm whether 192.168.186.186 is an authorized client for this upload service.",
+    "Correlate with endpoint telemetry on both hosts to determine whether a user or process initiated the curl request.",
+    "If the upload was unexpected, inspect the destination service and any resulting files for malicious content."
+  ],
+  "limitations": [
+    "Only two Suricata events were provided.",
+    "No server response code, payload contents, authentication details, or host-side telemetry are available in the records.",
+    "The records do not establish whether the upload attempt was legitimate, successful, or malicious."
+  ]
+}

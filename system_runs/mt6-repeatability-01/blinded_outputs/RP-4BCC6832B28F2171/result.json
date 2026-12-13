@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-53CD192B354A",
+  "summary": {
+    "statement": "Repeated SSH authentication failures for user kali on Linux-01 from source 192.168.186.185, together with matching unix_chkpwd password check failures, are consistent with password-guessing activity.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0004",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0008",
+      "EVT-0010",
+      "EVT-0002",
+      "EVT-0003",
+      "EVT-0013"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "Linux-01 recorded repeated failed SSH password authentication attempts for user kali from 192.168.186.185 within a short interval.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0004",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "Linux-01 also recorded repeated unix_chkpwd password check failures for user kali during the same interval.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0002",
+        "EVT-0003",
+        "EVT-0005",
+        "EVT-0007",
+        "EVT-0009"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0004"
+      ]
+    },
+    {
+      "type": "username",
+      "value": "kali",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "34700",
+      "evidence_event_ids": [
+        "EVT-0004"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T19:53:05.718000+00:00",
+      "event_description": "Initial SSH authentication failure for user kali from 192.168.186.185 on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:53:07.676000+00:00",
+      "event_description": "Another failed SSH password attempt for user kali from the same source and port.",
+      "evidence_event_ids": [
+        "EVT-0004"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:53:09.678000+00:00",
+      "event_description": "unix_chkpwd reports a password check failure for user kali.",
+      "evidence_event_ids": [
+        "EVT-0005"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:53:11.678000+00:00",
+      "event_description": "A further failed SSH password attempt for user kali from 192.168.186.185.",
+      "evidence_event_ids": [
+        "EVT-0006"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:53:13.677000+00:00",
+      "event_description": "unix_chkpwd records another password check failure for user kali.",
+      "evidence_event_ids": [
+        "EVT-0007"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:53:15.678000+00:00",
+      "event_description": "Repeated SSH authentication failure continues for user kali from 192.168.186.185.",
+      "evidence_event_ids": [
+        "EVT-0008"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:53:17.678000+00:00",
+      "event_description": "Another SSH authentication failure is logged for user kali from 192.168.186.185.",
+      "evidence_event_ids": [
+        "EVT-0010"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:53:19.679000+00:00",
+      "event_description": "unix_chkpwd records a final observed password check failure for user kali.",
+      "evidence_event_ids": [
+        "EVT-0002"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "Likely SSH password-guessing or brute-force activity from 192.168.186.185 targeting user kali on Linux-01.",
+    "confidence": "medium",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0004",
+      "EVT-0006",
+      "EVT-0008",
+      "EVT-0010",
+      "EVT-0002",
+      "EVT-0005",
+      "EVT-0007",
+      "EVT-0009"
+    ]
+  },
+  "severity": {
+    "level": "medium",
+    "rationale": "The records show a burst of repeated failed SSH authentication attempts against a specific account from one source over a short period, which indicates active credential-guessing activity. The supplied events are limited to authentication failures and do not show confirmed compromise or downstream impact.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0004",
+      "EVT-0006",
+      "EVT-0008",
+      "EVT-0010",
+      "EVT-0002",
+      "EVT-0005",
+      "EVT-0007",
+      "EVT-0009"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "rationale": "Repeated failed password authentication attempts for the same account from the same source are consistent with password guessing.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0004",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010"
+      ]
+    },
+    {
+      "technique_id": "T1021.004",
+      "rationale": "The activity uses SSH as the remote access protocol for the observed authentication attempts.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0004",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Review whether 192.168.186.185 is a known management or admin host; isolate or block it if unauthorized.",
+    "Confirm whether the kali account is expected on Linux-01; disable or reset credentials if not required.",
+    "Correlate with additional authentication telemetry to check for any successful logins from the same source or against the same account.",
+    "Apply SSH hardening measures such as key-based authentication, MFA where feasible, rate limiting, and login throttling/fail2ban.",
+    "Investigate whether the repeated attempts affected other hosts in the environment."
+  ],
+  "limitations": [
+    "The supplied records contain only authentication-related alerts/archives for this event set; no successful login, shell activity, or post-authentication actions are included.",
+    "The duplicated alert and archive entries reflect the same underlying log activity at different ingestion paths.",
+    "No external context was provided to determine whether the source IP is internal, authorized, or previously known."
+  ]
+}

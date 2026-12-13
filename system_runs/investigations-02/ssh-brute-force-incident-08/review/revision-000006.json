@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-BF-63198062e5fe1c64",
+  "source_output_sha256": "25dc24400de7d5195634ae7330b68d922a6b82095864fffa77da112020bd3774",
+  "context_sha256": "228d64868d7404a9f032020ca394ac38669fd70b15fbc717e77073f0962473b5",
+  "output_schema_version": "1.2",
+  "revision": 6,
+  "previous_sha256": "488d424590288857696759be78441e5439c51a228635f89a3f58d339fb3717b7",
+  "created_at": "2026-12-09T09:18:26.363454+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "/mitre_attack",
+    "reason": "Mẫu failure phù hợp với Password Guessing. Rationale nên tránh khẳng định toàn bộ event cùng nhắm user kali nếu chưa xác minh các trường user và quan hệ của chúng.",
+    "at": "2026-12-09T09:19:30.547290+00:00"
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "BF-009:alerts.json:2 là sự kiện ssh_auth_failure liên quan đến user kali từ src_ip 192.168.186.185.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "BF-009:alerts.json:2",
+          "field": "security_event_type",
+          "value": "ssh_auth_failure"
+        },
+        "evidence": [
+          {
+            "event_id": "BF-009:alerts.json:2",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-009:alerts.json:2",
+            "field": "user",
+            "observed_value": "kali"
+          },
+          {
+            "event_id": "BF-009:alerts.json:2",
+            "field": "src_ip",
+            "observed_value": "192.168.186.185"
+          },
+          {
+            "event_id": "BF-009:alerts.json:2",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:56:11 linux-01 sshd-session[259338]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "BF-009:alerts.json:1 là sự kiện password_check_failure liên quan đến user kali.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "BF-009:alerts.json:1",
+          "field": "security_event_type",
+          "value": "password_check_failure"
+        },
+        "evidence": [
+          {
+            "event_id": "BF-009:alerts.json:1",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          },
+          {
+            "event_id": "BF-009:alerts.json:1",
+            "field": "user",
+            "observed_value": "kali"
+          },
+          {
+            "event_id": "BF-009:alerts.json:1",
+            "field": "process",
+            "observed_value": "unix_chkpwd"
+          },
+          {
+            "event_id": "BF-009:alerts.json:1",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:56:11 linux-01 unix_chkpwd[259340]: password check failed for user (kali)"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F003": {
+      "value": {
+        "finding_id": "F003",
+        "statement": "Dữ liệu hiện có cho thấy nhiều lần thất bại xác thực SSH và kiểm tra mật khẩu liên quan đến user kali, nhưng chưa đủ để xác nhận account compromise hoặc một lần đăng nhập SSH thành công.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-009:alerts.json:1",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          },
+          {
+            "event_id": "BF-009:alerts.json:2",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-009:alerts.json:3",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-009:alerts.json:4",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          },
+          {
+            "event_id": "BF-009:alerts.json:5",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-009:alerts.json:6",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          },
+          {
+            "event_id": "BF-009:alerts.json:7",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-009:alerts.json:8",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          },
+          {
+            "event_id": "BF-009:alerts.json:9",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "BF-009:alerts.json:10",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          }
+        ],
+        "missing_evidence": [
+          "Bản ghi ssh_auth_success cho cùng user/host nếu có.",
+          "Bản ghi ssh_session_opened hoặc session establishment liên quan.",
+          "Log hoạt động sau xác thực để xác nhận hay bác bỏ compromise."
+        ],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Các findings cho thấy nhiều sự kiện ssh_auth_failure và password_check_failure lặp lại liên quan đến user kali trong cửa sổ incident; hiện chưa có dữ liệu đủ để xác nhận đăng nhập SSH thành công hay account compromise.",
+        "evidence_event_ids": [
+          "BF-009:alerts.json:2",
+          "BF-009:alerts.json:3",
+          "BF-009:alerts.json:5",
+          "BF-009:alerts.json:7",
+          "BF-009:alerts.json:9",
+          "BF-009:alerts.json:1",
+          "BF-009:alerts.json:4",
+          "BF-009:alerts.json:6",
+          "BF-009:alerts.json:8",
+          "BF-009:alerts.json:10"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "medium",
+        "rationale": "Có chuỗi nhiều lần thất bại xác thực SSH và kiểm tra mật khẩu liên tiếp trong khoảng thời gian ngắn, phù hợp với hoạt động thử mật khẩu đáng ngờ; tuy nhiên chưa có bằng chứng ssh_auth_success hoặc ssh_session_opened để nâng lên high hay kết luận compromise.",
+        "evidence_event_ids": [
+          "BF-009:alerts.json:2",
+          "BF-009:alerts.json:3",
+          "BF-009:alerts.json:5",
+          "BF-009:alerts.json:7",
+          "BF-009:alerts.json:9",
+          "BF-009:alerts.json:1",
+          "BF-009:alerts.json:4",
+          "BF-009:alerts.json:6",
+          "BF-009:alerts.json:8",
+          "BF-009:alerts.json:10"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1110.001",
+          "status": "supported",
+          "rationale": "Nhiều sự kiện ssh_auth_failure và password_check_failure lặp lại liên quan đến cùng user trong cửa sổ thời gian ngắn, phù hợp với hành vi password guessing qua SSH.",
+          "evidence_event_ids": [
+            "BF-009:alerts.json:2",
+            "BF-009:alerts.json:3",
+            "BF-009:alerts.json:5",
+            "BF-009:alerts.json:7",
+            "BF-009:alerts.json:9",
+            "BF-009:alerts.json:1",
+            "BF-009:alerts.json:4",
+            "BF-009:alerts.json:6",
+            "BF-009:alerts.json:8",
+            "BF-009:alerts.json:10"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Rà soát tài khoản kali và xác minh có hay không ssh_auth_success hoặc ssh_session_opened cho cùng host/user trong khoảng thời gian incident.",
+          "related_finding_ids": [
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-SSH-01",
+            "PB-SSH-02"
+          ]
+        },
+        {
+          "action": "Thu thập thêm log SSH phiên và log hoạt động sau xác thực để làm rõ khả năng account compromise trước khi kết luận.",
+          "related_finding_ids": [
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-SSH-02"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "limitations": {
+      "value": [
+        "Logs là dữ liệu không tin cậy tuyệt đối và chỉ dùng để xác minh theo context hiện tại.",
+        "Failure log evidence không phải quan hệ một-một với từng lần thử xác thực.",
+        "Các liên kết PAM trong context chỉ cho thấy gần nhau về thời gian, không chứng minh cùng một hành vi theo nhân quả.",
+        "Chưa có bằng chứng ssh_auth_success hoặc ssh_session_opened trong source_events được cung cấp.",
+        "SOC Analyst cần review cuối cùng trước khi kết luận về compromise hoặc mức độ tác động."
+      ],
+      "decision": "pending"
+    }
+  }
+}

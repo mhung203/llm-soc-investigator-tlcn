@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-EX-5dfc4cc4e7a1d247",
+  "source_output_sha256": "32d1210174413c633ef2ad444390499c3535e8039f2282e4e4d4380e639eb076",
+  "context_sha256": "b461bf35a0488b4b1926a29f074cd5d4bba5388421e82c75d4e52ba9fef99712",
+  "output_schema_version": "1.2",
+  "revision": 3,
+  "previous_sha256": "55120882501baa8095c05e173b35018172330f011c6d2616eb78a0649f3367af",
+  "created_at": "2026-11-23T20:08:58.369633+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "F003",
+    "reason": "Chấp nhận ở trạng thái insufficient_evidence: hai Event ID có cùng flow_id 469439295114597, nhưng không có response_line, fileinfo ghi stored=false, và không có FIM khớp quy tắc 60 giây. Phát biểu kết luận chưa thể xác định exfiltration thành công, không khẳng định tấn công đã xảy ra.",
+    "at": "2026-11-23T20:08:58.384827+00:00"
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Quan sát sự kiện có security_event_type là http_file_transfer.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "security_event_type",
+          "value": "http_file_transfer"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-001:suricata_eve.json:1",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Quan sát sự kiện có security_event_type là http_post.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "security_event_type",
+          "value": "http_post"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-001:suricata_eve.json:2",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F003": {
+      "value": {
+        "finding_id": "F003",
+        "statement": "Chưa thể xác định rằng dữ liệu đã được exfiltration thành công qua luồng HTTP này.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-001:suricata_eve.json:1",
+            "field": "flow_id",
+            "observed_value": 469439295114597
+          },
+          {
+            "event_id": "EX-001:suricata_eve.json:2",
+            "field": "flow_id",
+            "observed_value": 469439295114597
+          },
+          {
+            "event_id": "EX-001:suricata_eve.json:1",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T04:19:41.993218+0700\", \"flow_id\": 469439295114597, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.186\", \"src_port\": 59522, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8080, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8080, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"length\": 0}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 89, \"tx_id\": 0}}"
+          },
+          {
+            "event_id": "EX-001:suricata_eve.json:2",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T04:22:33.293645+0700\", \"flow_id\": 469439295114597, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 59522, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8080, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8080, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"length\": 0}}"
+          }
+        ],
+        "missing_evidence": [
+          "Bằng chứng xác nhận phía nhận đã nhận và lưu dữ liệu.",
+          "Bằng chứng về nội dung hoặc tính nhạy cảm của payload.",
+          "Bằng chứng cho thấy phiên POST là hành vi được ủy quyền hoặc hợp lệ.",
+          "Bằng chứng host-side hoặc FIM khớp quy tắc 60 giây để liên kết thêm ngữ cảnh."
+        ],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EX-001:suricata_eve.json:1",
+            "EX-001:suricata_eve.json:2"
+          ]
+        }
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Có 2 quan sát được hỗ trợ: một sự kiện http_file_transfer và một sự kiện http_post trên cùng flow HTTP. Tuy nhiên, các bằng chứng hiện có chưa đủ để kết luận dữ liệu đã được exfiltration thành công.",
+        "evidence_event_ids": [
+          "EX-001:suricata_eve.json:1",
+          "EX-001:suricata_eve.json:2"
+        ]
+      },
+      "decision": "pending"
+    },
+    "severity": {
+      "value": {
+        "level": "insufficient_evidence",
+        "rationale": "Hai sự kiện HTTP cùng flow cho thấy một POST và một bản ghi fileinfo, nhưng không có bằng chứng xác nhận việc nhận dữ liệu ở đích, tính nhạy cảm của dữ liệu, tính trái phép, hoặc việc exfiltration đã hoàn tất. Vì vậy chưa đủ căn cứ để áp dụng rõ mức medium, high hoặc critical.",
+        "evidence_event_ids": [
+          "EX-001:suricata_eve.json:1",
+          "EX-001:suricata_eve.json:2"
+        ]
+      },
+      "decision": "pending"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "Các sự kiện cho thấy lưu lượng HTTP POST và fileinfo trên cùng flow_id, phù hợp với một ứng viên kiểm tra cho Exfiltration Over Unencrypted Non-C2 Protocol; tuy nhiên chưa có bằng chứng về việc truyền dữ liệu đã hoàn tất, phía nhận đã lưu dữ liệu, hoặc tính trái phép của hành vi.",
+          "evidence_event_ids": [
+            "EX-001:suricata_eve.json:1",
+            "EX-001:suricata_eve.json:2"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Xác minh với chủ sở hữu dịch vụ/ứng dụng xem POST /upload là lưu lượng hợp lệ hay không, và đối chiếu với ngữ cảnh nghiệp vụ.",
+          "related_finding_ids": [
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        },
+        {
+          "action": "Rà soát PCAP và metadata HTTP/flow để tìm phản hồi, xác nhận phía nhận, hoặc dấu vết lưu trữ ở đích trước khi kết luận exfiltration.",
+          "related_finding_ids": [
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        },
+        {
+          "action": "Thu thập thêm telemetry host-side hoặc FIM trong cùng khung thời gian nếu còn khả năng, nhưng chỉ dùng để bổ sung xác minh chứ không thay thế bằng chứng truyền dữ liệu.",
+          "related_finding_ids": [
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "limitations": {
+      "value": [
+        "HTTP POST và fileinfo liên quan không tự chứng minh exfiltration thành công hoặc dữ liệu nhạy cảm.",
+        "Không có FIM nào khớp quy tắc 60 giây theo mô tả correlation; vì vậy không thể dùng FIM để củng cố kết luận.",
+        "Raw log và metadata mạng là dữ liệu điều tra, nhưng chưa đủ để khẳng định tính trái phép hoặc tác động.",
+        "Kết quả này chỉ là đề xuất điều tra; SOC Analyst cần xem xét cuối cùng."
+      ],
+      "decision": "pending"
+    }
+  }
+}

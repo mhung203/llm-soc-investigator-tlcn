@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BF-1e6f71c7ae1a54b0",
+  "summary": {
+    "text": "Kết quả cho thấy nhiều sự kiện ssh_auth_failure và password_check_failure lặp lại, đồng thời ghi nhận ssh_disconnect và ssh_max_retries_exceeded trong cùng cửa sổ quan sát. Các finding hiện mới hỗ trợ chuỗi thử xác thực SSH lặp lại và ngưỡng thử lại bị vượt quá, chưa xác nhận thêm hậu quả nào khác.",
+    "evidence_event_ids": [
+      "BF-001:archives.json:45",
+      "BF-001:archives.json:46",
+      "BF-001:archives.json:47",
+      "BF-001:archives.json:48",
+      "BF-001:archives.json:49",
+      "BF-001:archives.json:50",
+      "BF-001:archives.json:51",
+      "BF-001:archives.json:52",
+      "BF-001:archives.json:53",
+      "BF-001:archives.json:54",
+      "BF-001:archives.json:55",
+      "BF-001:archives.json:56"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Trong cửa sổ incident, quan sát ghi nhận nhiều sự kiện ssh_auth_failure và password_check_failure lặp lại.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "BF-001:archives.json:45",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-001:archives.json:46",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "BF-001:archives.json:47",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-001:archives.json:48",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "BF-001:archives.json:49",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-001:archives.json:50",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "BF-001:archives.json:51",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-001:archives.json:52",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "BF-001:archives.json:53",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "BF-001:archives.json:55",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure_summary"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Quan sát ghi nhận sự kiện ssh_disconnect.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "BF-001:archives.json:54",
+        "field": "security_event_type",
+        "value": "ssh_disconnect"
+      },
+      "evidence": [
+        {
+          "event_id": "BF-001:archives.json:54",
+          "field": "security_event_type",
+          "observed_value": "ssh_disconnect"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Quan sát ghi nhận sự kiện ssh_max_retries_exceeded.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "BF-001:archives.json:56",
+        "field": "security_event_type",
+        "value": "ssh_max_retries_exceeded"
+      },
+      "evidence": [
+        {
+          "event_id": "BF-001:archives.json:56",
+          "field": "security_event_type",
+          "observed_value": "ssh_max_retries_exceeded"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Mức medium được đề xuất vì có chuỗi thất bại xác thực SSH lặp lại và có thêm ssh_disconnect cùng ssh_max_retries_exceeded, phù hợp với hoạt động đoán mật khẩu đáng ngờ. Chưa có bằng chứng trong context này cho thấy đăng nhập thành công hoặc tác động cao hơn.",
+    "evidence_event_ids": [
+      "BF-001:archives.json:45",
+      "BF-001:archives.json:46",
+      "BF-001:archives.json:47",
+      "BF-001:archives.json:48",
+      "BF-001:archives.json:49",
+      "BF-001:archives.json:50",
+      "BF-001:archives.json:51",
+      "BF-001:archives.json:52",
+      "BF-001:archives.json:53",
+      "BF-001:archives.json:54",
+      "BF-001:archives.json:55",
+      "BF-001:archives.json:56"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "status": "supported",
+      "rationale": "Chuỗi ssh_auth_failure và password_check_failure lặp lại, kèm ssh_auth_failure_summary và ssh_max_retries_exceeded, phù hợp hành vi password guessing chống SSH.",
+      "evidence_event_ids": [
+        "BF-001:archives.json:45",
+        "BF-001:archives.json:46",
+        "BF-001:archives.json:47",
+        "BF-001:archives.json:48",
+        "BF-001:archives.json:49",
+        "BF-001:archives.json:50",
+        "BF-001:archives.json:51",
+        "BF-001:archives.json:52",
+        "BF-001:archives.json:53",
+        "BF-001:archives.json:55",
+        "BF-001:archives.json:56"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Đối chiếu thêm log SSH để tìm ssh_auth_success hoặc ssh_session_opened trong cùng khung thời gian, nhằm xác minh có đăng nhập thành công hay không.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "PB-SSH-01"
+      ]
+    },
+    {
+      "action": "Rà soát chính sách truy cập SSH và cân nhắc biện pháp giảm thiểu như rate limiting hoặc MFA sau khi Analyst xác minh lại hành vi.",
+      "related_finding_ids": [
+        "F001",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "PB-SSH-01"
+      ]
+    }
+  ],
+  "limitations": [
+    "Log là dữ liệu không tin cậy; timestamp trong source events không phải bằng chứng thứ tự nhân quả tuyệt đối.",
+    "Liên kết PID của sshd-session và unix_chkpwd chưa được xác minh đầy đủ; PID reuse/parent-child linkage vẫn là giới hạn.",
+    "Context này chưa cung cấp bằng chứng ssh_auth_success hoặc ssh_session_opened.",
+    "Severity chỉ là đề xuất theo rubric 1.0 và cần SOC Analyst review cuối cùng."
+  ]
+}

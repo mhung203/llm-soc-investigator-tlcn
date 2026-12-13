@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "manual",
+  "incident_id": "INC-BF-b6654786abcf16a7",
+  "context_sha256": "302cbaab215d0f11fa8e969afce1c413f4f8d14af3c003a0d2a1c5cc36c4f47b",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 5,
+  "started_at": "2026-12-06T16:40:50.329787+00:00",
+  "updated_at": "2026-12-06T17:07:33.772011+00:00",
+  "finished_at": "2026-12-06T17:07:33.763453+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 1603.433666,
+    "paused_seconds": 0.0,
+    "active_seconds": 1603.433666
+  },
+  "draft": {
+    "schema_version": "1.2",
+    "incident_id": "INC-BF-b6654786abcf16a7",
+    "summary": {
+      "text": "Có sáu source event ssh_auth_failure cho user kali từ IP 192.168.186.185, liên quan sshd-session PID 258304; các dòng Failed password ghi nhận source port 43044. Năm bản ghi password_check_failure cho user kali xuất hiện gần cùng khoảng thời gian, nhưng context chỉ liên kết theo temporal proximity, không chứng minh quan hệ nhân quả hay một-một với các lần thử mạng. Mẫu log phù hợp với password guessing. Context không có ssh_auth_success hoặc ssh_session_opened để xác nhận đăng nhập thành công; chưa đủ căn cứ kết luận tài khoản bị compromise.",
+      "evidence_event_ids": [
+        "BF-005:alerts.json:1",
+        "BF-005:alerts.json:10",
+        "BF-005:alerts.json:11",
+        "BF-005:alerts.json:2",
+        "BF-005:alerts.json:3",
+        "BF-005:alerts.json:4",
+        "BF-005:alerts.json:5",
+        "BF-005:alerts.json:6",
+        "BF-005:alerts.json:7",
+        "BF-005:alerts.json:8",
+        "BF-005:alerts.json:9"
+      ]
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Có sáu source event được phân loại ssh_auth_failure cho user kali từ 192.168.186.185, liên quan sshd-session PID 258304. Các dòng Failed password ghi nhận source port 43044. Mẫu này cho thấy xác thực SSH thất bại lặp lại, phù hợp với password guessing.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-005:alerts.json:2",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:08 linux-01 sshd-session[258304]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "BF-005:alerts.json:3",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:10 linux-01 sshd-session[258304]: Failed password for kali from 192.168.186.185 port 43044 ssh2"
+          },
+          {
+            "event_id": "BF-005:alerts.json:5",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:13 linux-01 sshd-session[258304]: Failed password for kali from 192.168.186.185 port 43044 ssh2"
+          },
+          {
+            "event_id": "BF-005:alerts.json:7",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:15 linux-01 sshd-session[258304]: Failed password for kali from 192.168.186.185 port 43044 ssh2"
+          },
+          {
+            "event_id": "BF-005:alerts.json:9",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:19 linux-01 sshd-session[258304]: Failed password for kali from 192.168.186.185 port 43044 ssh2"
+          },
+          {
+            "event_id": "BF-005:archives.json:11",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:19 linux-01 sshd-session[258304]: Failed password for kali from 192.168.186.185 port 43044 ssh2"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "statement": "Có năm source event password_check_failure ghi nhận cho user kali gần thời gian các SSH authentication failures. Context liên kết chúng theo host, user và temporal proximity; đây là các bản ghi hỗ trợ về thời điểm, không chứng minh quan hệ nhân quả với sshd-session PID 258304 và không nên tính như năm lần thử mạng bổ sung.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-005:alerts.json:1",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:08 linux-01 unix_chkpwd[258306]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "BF-005:alerts.json:4",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:11 linux-01 unix_chkpwd[258339]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "BF-005:alerts.json:6",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:13 linux-01 unix_chkpwd[258356]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "BF-005:alerts.json:8",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:17 linux-01 unix_chkpwd[258389]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "BF-005:alerts.json:10",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:21 linux-01 unix_chkpwd[258414]: password check failed for user (kali)"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "statement": "Context này ghi nhận các lần xác thực SSH thất bại, nhưng không có ssh_auth_success hoặc ssh_session_opened để xác nhận đăng nhập thành công. Chưa đủ căn cứ kết luận tài khoản kali bị compromise; việc thiếu success event trong context này không chứng minh chắc chắn rằng không có compromise ngoài phạm vi dữ liệu.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-005:alerts.json:10",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:21 linux-01 unix_chkpwd[258414]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "BF-005:alerts.json:11",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:54:23 linux-01 sshd-session[258304]: Failed password for kali from 192.168.186.185 port 43044 ssh2"
+          }
+        ],
+        "missing_evidence": [
+          "Sự kiện ssh_auth_success cho user kali từ 192.168.186.185 trong hoặc ngay sau cửa sổ sự cố.",
+          "Sự kiện ssh_session_opened hoặc audit session tương ứng với user và IP nguồn.",
+          "Telemetry sau xác thực để xác định hoạt động diễn ra trong phiên đăng nhập, nếu có."
+        ],
+        "relationship_claim": null
+      }
+    ],
+    "severity": {
+      "level": "low",
+      "rationale": "Dữ liệu ghi nhận xác thực SSH thất bại lặp lại trong thời gian ngắn; các alert Wazuh liên quan có rule level 5. Context không ghi nhận success, session được mở, retry-threshold alert hoặc tác động lên tài khoản. Đánh giá low cho hoạt động hiện quan sát được, không phải kết luận rằng nguồn thử là hợp lệ.",
+      "evidence_event_ids": [
+        "BF-005:alerts.json:1",
+        "BF-005:alerts.json:10",
+        "BF-005:alerts.json:11",
+        "BF-005:alerts.json:2",
+        "BF-005:alerts.json:3",
+        "BF-005:alerts.json:4",
+        "BF-005:alerts.json:5",
+        "BF-005:alerts.json:6",
+        "BF-005:alerts.json:7",
+        "BF-005:alerts.json:8",
+        "BF-005:alerts.json:9"
+      ]
+    },
+    "mitre_attack": [],
+    "recommendations": [],
+    "limitations": [
+      "password_check_failure không nhất thiết tương ứng một-một với từng lần thử xác thực.",
+      "Các unix_chkpwd events được liên kết theo temporal proximity; không xác nhận quan hệ nhân quả với SSH session.",
+      "Process PID và quan hệ cha-con chưa được xác minh đầy đủ.",
+      "Context hiện tại không có ssh_auth_success hoặc ssh_session_opened để kết luận compromise.",
+      "Chưa có thông tin về quyền hạn, độ quan trọng của tài khoản hoặc tác động tới hệ thống."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-BF-b6654786abcf16a7",
+    "output_sha256": "1c815d0dd806ceddc33e82d2898dd8b7d86633b93ab45071f4a5508cd858eaf0",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "BF-005:alerts.json:2",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/1",
+            "event_id": "BF-005:alerts.json:3",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/2",
+            "event_id": "BF-005:alerts.json:5",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/3",
+            "event_id": "BF-005:alerts.json:7",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/4",
+            "event_id": "BF-005:alerts.json:9",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/5",
+            "event_id": "BF-005:archives.json:11",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "BF-005:alerts.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/1",
+            "event_id": "BF-005:alerts.json:4",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/2",
+            "event_id": "BF-005:alerts.json:6",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/3",
+            "event_id": "BF-005:alerts.json:8",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/4",
+            "event_id": "BF-005:alerts.json:10",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "path": "/findings/2",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/2/evidence/0",
+            "event_id": "BF-005:alerts.json:10",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/1",
+            "event_id": "BF-005:alerts.json:11",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-06T17:07:33.763453+00:00",
+    "reason": "Đã rà soát citations, giới hạn của PAM links và phạm vi telemetry. Nhận định hỗ trợ password guessing; chưa kết luận account compromise khi thiếu bằng chứng đăng nhập thành công hoặc session được mở."
+  },
+  "finalization": {
+    "analyst": "Hùng",
+    "at": "2026-12-06T17:07:33.763453+00:00",
+    "reason": "Đã rà soát citations, giới hạn của PAM links và phạm vi telemetry. Nhận định hỗ trợ password guessing; chưa kết luận account compromise khi thiếu bằng chứng đăng nhập thành công hoặc session được mở.",
+    "timing": {
+      "wall_seconds": 1603.433666,
+      "paused_seconds": 0.0,
+      "active_seconds": 1603.433666
+    }
+  }
+}

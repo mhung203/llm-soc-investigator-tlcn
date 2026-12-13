@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-EX-5dfc4cc4e7a1d247",
+  "summary": {
+    "text": "Có ba findings: hai quan sát Suricata về http_file_transfer và http_post trên cùng flow, cùng với một đánh giá rằng các bằng chứng hiện có chưa đủ để xác nhận truyền dữ liệu đã hoàn tất hoặc là exfiltration trái phép. Tóm lại, dữ liệu hiện có mới dừng ở mức quan sát HTTP/flow và chưa đủ căn cứ kết luận exfiltration thành công.",
+    "evidence_event_ids": [
+      "EX-001:suricata_eve.json:1",
+      "EX-001:suricata_eve.json:2"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện EX-001:suricata_eve.json:1 được phân loại là http_file_transfer.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-001:suricata_eve.json:1",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện EX-001:suricata_eve.json:2 được phân loại là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-001:suricata_eve.json:2",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Hai sự kiện Suricata này cùng flow_id 469439295114597.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EX-001:suricata_eve.json:1",
+          "EX-001:suricata_eve.json:2"
+        ]
+      }
+    },
+    {
+      "finding_id": "F004",
+      "statement": "Các bằng chứng hiện có chưa đủ để xác nhận việc truyền dữ liệu đã hoàn tất hoặc là exfiltration trái phép.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "raw_log",
+          "observed_value": "\"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 89, \"tx_id\": 0}}"
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "raw_log",
+          "observed_value": "\"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8080, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"length\": 0}}"
+        }
+      ],
+      "missing_evidence": [
+        "Xác nhận phía nhận hoặc ứng dụng đích rằng nội dung đã được nhận và lưu bền.",
+        "Log phản hồi/ứng dụng cho thấy upload thành công hay thất bại.",
+        "Ngữ cảnh ủy quyền hoặc nghiệp vụ hợp lệ cho endpoint /upload.",
+        "Bằng chứng bổ sung về nội dung, tính nhạy cảm hoặc nguồn gốc hợp lệ của dữ liệu đã truyền."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Theo rubric HTTP, các quan sát http_post và http_file_transfer trên cùng flow chưa đủ để kết luận exfiltration thành công. Thiếu xác nhận phía nhận, thiếu bằng chứng ủy quyền và thiếu chứng cứ về việc dữ liệu đã được nhận/lưu bền ở đích.",
+    "evidence_event_ids": [
+      "EX-001:suricata_eve.json:1",
+      "EX-001:suricata_eve.json:2"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "HTTP POST và fileinfo trên cùng flow phù hợp với ứng viên Exfiltration Over Unencrypted Non-C2 Protocol, nhưng chưa có bằng chứng xác nhận dữ liệu đã được nhận/lưu bền ở đích, cũng chưa có ngữ cảnh ủy quyền hay nội dung nhạy cảm để khẳng định kỹ thuật đã xảy ra.",
+      "evidence_event_ids": [
+        "EX-001:suricata_eve.json:1",
+        "EX-001:suricata_eve.json:2"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh với chủ hệ thống/ứng dụng xem yêu cầu HTTP POST tới /upload trên flow này có phải là lưu lượng hợp lệ hay không.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    },
+    {
+      "action": "Bổ sung và đối chiếu log phía máy đích/ứng dụng để tìm phản hồi upload, xác nhận nhận file hoặc dấu vết lưu bền của dữ liệu.",
+      "related_finding_ids": [
+        "F004"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    },
+    {
+      "action": "Lưu giữ pcap và metadata HTTP/flow để SOC Analyst review tiếp theo, đặc biệt là khi cần xác minh ngữ cảnh truyền dữ liệu.",
+      "related_finding_ids": [
+        "F003",
+        "F004"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01",
+        "MITRE-T1048.003"
+      ]
+    }
+  ],
+  "limitations": [
+    "Chỉ có các quan sát Suricata HTTP POST và fileinfo; chúng không tự chứng minh exfiltration thành công.",
+    "Không có FIM nào khớp quy tắc tương quan 60 giây.",
+    "Bằng chứng hiện có không xác nhận quyền/ủy quyền hay việc dữ liệu đã được nhận và lưu bền ở đích.",
+    "Các bản ghi sensor là dữ liệu quan sát, không tự chứng minh quan hệ nhân quả tuyệt đối."
+  ]
+}

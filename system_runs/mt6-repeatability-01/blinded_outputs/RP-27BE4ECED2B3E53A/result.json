@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-EX-5dfc4cc4e7a1d247",
+  "summary": {
+    "text": "Có hai quan sát Suricata trên cùng flow: một bản ghi http_file_transfer và một bản ghi http_post. Dữ liệu hiện có chưa đủ để xác nhận chuyển dữ liệu đã thành công hay là exfiltration trái phép.",
+    "evidence_event_ids": [
+      "EX-001:suricata_eve.json:1",
+      "EX-001:suricata_eve.json:2"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện EX-001:suricata_eve.json:1 có security_event_type là http_file_transfer.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-001:suricata_eve.json:1",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện EX-001:suricata_eve.json:2 có security_event_type là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-001:suricata_eve.json:2",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Hai sự kiện EX-001:suricata_eve.json:1 và EX-001:suricata_eve.json:2 cùng có flow_id 469439295114597.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EX-001:suricata_eve.json:1",
+          "EX-001:suricata_eve.json:2"
+        ]
+      }
+    },
+    {
+      "finding_id": "F004",
+      "statement": "Các dữ liệu hiện có chưa đủ để xác nhận việc truyền dữ liệu HTTP này đã hoàn tất ở phía nhận hoặc là exfiltration trái phép.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-001:suricata_eve.json:1",
+          "field": "raw_log",
+          "observed_value": "\"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 89, \"tx_id\": 0}}"
+        },
+        {
+          "event_id": "EX-001:suricata_eve.json:2",
+          "field": "raw_log",
+          "observed_value": "\"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8080, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"length\": 0}}"
+        }
+      ],
+      "missing_evidence": [
+        "Log phía máy nhận hoặc ứng dụng đích xác nhận payload của flow_id 469439295114597 đã được chấp nhận, lưu hoặc xử lý.",
+        "Bằng chứng về quyền/ủy quyền hoặc ngữ cảnh nghiệp vụ hợp lệ cho POST /upload.",
+        "Bằng chứng nội dung hoặc phân loại dữ liệu cho thấy payload được truyền là nhạy cảm hoặc không được phép."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Hai sự kiện chỉ cho thấy HTTP POST và file transfer trên cùng flow, nhưng chưa có log phía nhận, xác nhận ủy quyền, hay bằng chứng về dữ liệu nhạy cảm/chuyển giao thành công. Vì vậy chưa đủ căn cứ để áp dụng rõ mức medium, high hoặc critical.",
+    "evidence_event_ids": [
+      "EX-001:suricata_eve.json:1",
+      "EX-001:suricata_eve.json:2"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "Quan sát hiện có phù hợp với ứng viên Exfiltration Over Unencrypted Non-C2 Protocol vì có HTTP POST và file transfer qua HTTP, nhưng chưa có bằng chứng về chuyển giao thành công, dữ liệu nhạy cảm, hoặc quyền/ủy quyền hợp lệ để nâng lên supported.",
+      "evidence_event_ids": [
+        "EX-001:suricata_eve.json:1",
+        "EX-001:suricata_eve.json:2"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Đối chiếu log phía máy nhận và xác minh payload của flow_id 469439295114597 có được nhận hoặc lưu hay không trước khi kết luận exfiltration.",
+      "related_finding_ids": [
+        "F004"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    },
+    {
+      "action": "Thu thập thêm bằng chứng về ủy quyền, nội dung payload và ngữ cảnh nghiệp vụ của POST /upload để đánh giá lại khả năng T1048.003.",
+      "related_finding_ids": [
+        "F004"
+      ],
+      "knowledge_document_ids": [
+        "MITRE-T1048.003",
+        "PB-HTTP-01"
+      ]
+    }
+  ],
+  "limitations": [
+    "Chỉ có hai sự kiện Suricata trong phạm vi điều tra; không có log phía máy nhận hoặc bằng chứng ủy quyền để xác nhận chuyển giao thành công.",
+    "HTTP POST và file transfer riêng lẻ không đủ để chứng minh exfiltration thành công.",
+    "No FIM activity satisfied the configured 60-second correlation rule.",
+    "Dữ liệu hiện có chưa cho thấy nội dung cụ thể hay tính nhạy cảm của payload."
+  ]
+}

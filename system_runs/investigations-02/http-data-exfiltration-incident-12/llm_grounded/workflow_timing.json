@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "llm_assisted",
+  "incident_id": "INC-EX-233f03c5dc147047",
+  "context_sha256": "9be548d12c6b642199f6670cdb94bcf15386e3689268166607f4bf48b0666c0a",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 1,
+  "started_at": "2026-12-08T14:45:01.465024+00:00",
+  "updated_at": "2026-12-08T14:56:20.384530+00:00",
+  "finished_at": "2026-12-08T14:56:20.373597+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 678.908573,
+    "paused_seconds": 0.0,
+    "active_seconds": 678.908573,
+    "analysis_wall_seconds": 77.70118867995916,
+    "api_latency_seconds": 77.61030978296185,
+    "analyst_active_seconds": 601.2982632170382
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-08T14:56:20.373597+00:00",
+    "reason": "Incident http-data-exfiltration-12 giữ F001 là quan sát HTTP POST được hỗ trợ; giữ F002 ở insufficient_evidence. Đề xuất Severity insufficient_evidence; giữ T1048.003 ở insufficient_evidence. Status 200 và fileinfo cùng flow chưa xác nhận payload được lưu bền hoặc upload trái phép. Bản ghi fileinfo còn có chiều nguồn/đích ngược với POST; cần đối chiếu log phía đích và PCAP trước khi kết luận về hướng hay thành công của transfer."
+  }
+}

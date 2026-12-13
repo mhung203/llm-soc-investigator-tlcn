@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-EX-73c1c35577923de0",
+  "source_output_sha256": "1c65d5246c1e27f523ca77571f3f18a2963971cfabe3fd6443ee212792f2bbe8",
+  "context_sha256": "5c6619e67bd5431ae419d3e3e48afb4fa5115c14dcb02532cc9a4eae0c6c0a3c",
+  "output_schema_version": "1.2",
+  "revision": 2,
+  "previous_sha256": "483813ce38127f6d0e79c264231bf013616a670cc51e103f4b22344f28273505",
+  "created_at": "2026-12-08T03:44:13.589848+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "F002",
+    "reason": "Output ghi sự kiện EX-001:suricata_eve.json:8 được phân loại http_post; finding không kết luận transfer thành công.",
+    "at": "2026-12-08T03:44:24.741032+00:00"
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Quan sát được sự kiện có security_event_type = http_file_transfer.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-001:suricata_eve.json:7",
+          "field": "security_event_type",
+          "value": "http_file_transfer"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-001:suricata_eve.json:7",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Quan sát được sự kiện có security_event_type = http_post.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-001:suricata_eve.json:8",
+          "field": "security_event_type",
+          "value": "http_post"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-001:suricata_eve.json:8",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F003": {
+      "value": {
+        "finding_id": "F003",
+        "statement": "Chưa thể xác nhận đây là exfiltration thành công qua HTTP.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-001:suricata_eve.json:7",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EX-001:suricata_eve.json:8",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [
+          "Cần log phía nhận hoặc xác nhận ứng dụng đích rằng payload đã được chấp nhận và lưu bền.",
+          "Cần bằng chứng nội dung hoặc phân loại dữ liệu để xác định phần dữ liệu nào đã được truyền và liệu có nhạy cảm hay không.",
+          "Cần dữ liệu bổ sung để xác minh tính được phép của hoạt động truyền tải này."
+        ],
+        "relationship_claim": null
+      },
+      "decision": "pending",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Đã ghi nhận một sự kiện http_file_transfer và một sự kiện http_post, nhưng chưa đủ bằng chứng để kết luận exfiltration thành công. Dữ liệu hiện có mới cho thấy quan sát truyền tải HTTP; chưa có xác nhận phía nhận, tính được phép hay dữ liệu nhạy cảm bị chuyển ra ngoài.",
+        "evidence_event_ids": [
+          "EX-001:suricata_eve.json:7",
+          "EX-001:suricata_eve.json:8"
+        ]
+      },
+      "decision": "pending"
+    },
+    "severity": {
+      "value": {
+        "level": "insufficient_evidence",
+        "rationale": "Hiện chỉ có hai quan sát HTTP là http_file_transfer và http_post; chưa có bằng chứng phía nhận, nội dung dữ liệu, tính được phép hoặc xác nhận truyền tải thành công nên chưa đạt ngưỡng medium/high theo rubric cho http_data_exfiltration.",
+        "evidence_event_ids": [
+          "EX-001:suricata_eve.json:7",
+          "EX-001:suricata_eve.json:8"
+        ]
+      },
+      "decision": "pending"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "Các sự kiện http_post và http_file_transfer phù hợp với khả năng truyền dữ liệu qua HTTP, nhưng chưa có bằng chứng để xác nhận exfiltration thành công, dữ liệu nhạy cảm, hoặc xác nhận phía nhận.",
+          "evidence_event_ids": [
+            "EX-001:suricata_eve.json:7",
+            "EX-001:suricata_eve.json:8"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Xác minh log phía đích và cơ chế ứng dụng để xác nhận payload của các sự kiện HTTP này có được chấp nhận và lưu bền hay không.",
+          "related_finding_ids": [
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        },
+        {
+          "action": "Đối chiếu metadata file/flow và, nếu có, bằng chứng nội dung hoặc kiểm soát truy cập để phân biệt upload hợp lệ với exfiltration.",
+          "related_finding_ids": [
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01",
+            "MITRE-T1048.003"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "limitations": {
+      "value": [
+        "Chỉ có hai sự kiện Suricata HTTP trong source_events; không có FIM hoạt động nào thỏa quy tắc 60 giây theo incident metadata.",
+        "HTTP POST và fileinfo cùng phản hồi 200 OK chưa đủ xác nhận exfiltration thành công.",
+        "Không có evidence phía nhận, xác minh nội dung, hoặc xác nhận được phép trong source_events."
+      ],
+      "decision": "pending"
+    }
+  }
+}

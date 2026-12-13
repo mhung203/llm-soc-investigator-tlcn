@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-EX-6f7240b4ca97411a",
+  "source_output_sha256": "86b869bf69b378df96e5dbc81cf522e0e1d75c29daf67b26d23e602e6e347240",
+  "context_sha256": "12a27938dad611e70420b6fa289ecac521a2cdaee255ff7d23fd5adcf20fe99d",
+  "output_schema_version": "1.2",
+  "revision": 11,
+  "previous_sha256": "8d455264df46a1e61e8fbaeee5c70292ed9797a5fcddf6c6f9492cf76db37245",
+  "created_at": "2026-11-23T21:04:50.880933+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "/mitre_attack",
+    "reason": "Giữ T1048.003 ở insufficient_evidence vì non-C2, authorization và receipt chưa được xác minh.",
+    "at": "2026-11-23T21:05:39.038707+00:00"
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Wazuh ghi nhận sự kiện file_created cho tệp /home/kali/exfil-lab/EX-008.txt trên host Linux-01.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-008:alerts.json:1",
+          "field": "security_event_type",
+          "value": "file_created"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-008:alerts.json:1",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EX-008:alerts.json:1",
+            "field": "host",
+            "observed_value": "Linux-01"
+          },
+          {
+            "event_id": "EX-008:alerts.json:1",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/EX-008.txt' added\nMode: realtime\n"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Suricata ghi nhận http_post và http_file_transfer trên cùng flow_id 689311728079274 cho URL /upload.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-008:suricata_eve.json:3",
+            "field": "flow_id",
+            "observed_value": 689311728079274
+          },
+          {
+            "event_id": "EX-008:suricata_eve.json:3",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EX-008:suricata_eve.json:3",
+            "field": "http_url",
+            "observed_value": "/upload"
+          },
+          {
+            "event_id": "EX-008:suricata_eve.json:4",
+            "field": "flow_id",
+            "observed_value": 689311728079274
+          },
+          {
+            "event_id": "EX-008:suricata_eve.json:4",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EX-008:suricata_eve.json:4",
+            "field": "http_url",
+            "observed_value": "/upload"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EX-008:suricata_eve.json:3",
+            "EX-008:suricata_eve.json:4"
+          ]
+        }
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F003": {
+      "value": {
+        "finding_id": "F003",
+        "statement": "Chưa thể xác định từ dữ liệu hiện có rằng HTTP POST này đã hoàn tất chuyển tệp hoặc dẫn tới exfiltration thành công.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-008:suricata_eve.json:3",
+            "field": "raw_log",
+            "observed_value": "\"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}"
+          },
+          {
+            "event_id": "EX-008:suricata_eve.json:4",
+            "field": "raw_log",
+            "observed_value": "\"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}"
+          }
+        ],
+        "missing_evidence": [
+          "Bản ghi phía máy đích hoặc server-side xác nhận đã nhận và lưu nội dung /upload.",
+          "Nhật ký ứng dụng/dịch vụ trên 192.168.186.185 để xác minh việc nhận tệp.",
+          "Bằng chứng về quyền/ủy quyền hoặc ngữ cảnh để kết luận hành vi là hợp lệ hay trái phép."
+        ],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F004": {
+      "value": {
+        "finding_id": "F004",
+        "statement": "SHA-256 được ghi nhận cho EX-008.txt trong Wazuh FIM trùng với SHA-256 của body POST hoàn chỉnh 89 byte mà Suricata quan sát.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-008:alerts.json:1",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/EX-008.txt' added\nMode: realtime\n"
+          },
+          {
+            "event_id": "EX-008:suricata_eve.json:3",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:03:29.139433+0700\", \"flow_id\": 689311728079274, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 59224, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_content",
+          "event_ids": [
+            "EX-008:alerts.json:1",
+            "EX-008:suricata_eve.json:3"
+          ]
+        }
+      },
+      "decision": "accepted",
+      "origin": "analyst"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Suricata ghi nhận body POST hoàn chỉnh 89 byte tới /upload; hash của body khớp với hash FIM của EX-008.txt. POST và http_file_transfer thuộc cùng flow và có phản hồi HTTP 200. Đây là hoạt động truyền dữ liệu đáng ngờ, nhưng chưa có xác nhận độc lập phía nhận hoặc authorization; chưa kết luận exfiltration thành công hay trái phép.",
+        "evidence_event_ids": [
+          "EX-008:alerts.json:1",
+          "EX-008:suricata_eve.json:3",
+          "EX-008:suricata_eve.json:4"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "medium",
+        "rationale": "Medium phù hợp với hoạt động truyền dữ liệu đáng ngờ: EX-008:suricata_eve.json:3 ghi nhận body POST hoàn chỉnh 89 byte; EX-008:alerts.json:1 và :3 có SHA-256 content_match; EX-008:suricata_eve.json:3 và :4 ghi POST/fileinfo cùng flow với HTTP 200. Hash match không xác minh file-read/process causality, authorization hoặc receiver-side durable receipt; chưa đủ căn cứ kết luận exfiltration thành công hoặc nâng lên high.",
+        "evidence_event_ids": [
+          "EX-008:alerts.json:1",
+          "EX-008:suricata_eve.json:3",
+          "EX-008:suricata_eve.json:4"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "HTTP POST /upload, http_file_transfer cùng flow và content_match giữa EX-008.txt với body POST là hành vi ứng viên cần review. Context chưa xác minh đây là non-C2 channel, transfer không được phép hoặc receiver-side durable receipt; do đó chưa xác nhận technique.",
+          "evidence_event_ids": [
+            "EX-008:alerts.json:1",
+            "EX-008:suricata_eve.json:3",
+            "EX-008:suricata_eve.json:4"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Xác minh log phía máy đích và trạng thái lưu trữ trên 192.168.186.185 để kiểm tra việc nhận nội dung của POST /upload.",
+          "related_finding_ids": [
+            "F002",
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        },
+        {
+          "action": "Đối chiếu thêm bằng chứng endpoint trên Linux-01 để xác định cách tạo ra /home/kali/exfil-lab/EX-008.txt và liệu file này có liên quan đến hoạt động truyền tải hay không.",
+          "related_finding_ids": [
+            "F001",
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        },
+        {
+          "action": "Lưu giữ pcap và các bản ghi Suricata/Wazuh để SOC Analyst xác nhận quan hệ giữa file_created và luồng HTTP trước khi kết luận exfiltration.",
+          "related_finding_ids": [
+            "F001",
+            "F002",
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "limitations": {
+      "value": [
+        "Các source events không xác nhận transfer_completed, receiver confirmation hoặc quyền/ủy quyền.",
+        "Wazuh FIM linkage chỉ dựa trên host và độ gần thời gian; không xác minh độc lập danh tính nội dung hay quan hệ nhân quả.",
+        "Đồng hồ nguồn chưa được xác minh đồng bộ; timestamp chỉ là quan sát cảm biến.",
+        "Bằng chứng hiện có chưa đủ để khẳng định exfiltration thành công."
+      ],
+      "decision": "pending"
+    }
+  }
+}

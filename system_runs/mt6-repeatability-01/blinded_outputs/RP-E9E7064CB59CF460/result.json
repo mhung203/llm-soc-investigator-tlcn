@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-E4AE1ED2C6C4",
+  "summary": {
+    "statement": "The logs show repeated failed SSH authentication attempts for user kali on Linux-01 from 192.168.186.185, ending with the session being closed after max retries were exceeded.",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0008",
+      "EVT-0010",
+      "EVT-0012",
+      "EVT-0024",
+      "EVT-0025",
+      "EVT-0026"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "Repeated SSH authentication failures were recorded for user kali on Linux-01 from source IP 192.168.186.185.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "unix_chkpwd reported repeated password check failures for user kali on Linux-01 during the same interval.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0007",
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    },
+    {
+      "finding_id": "F3",
+      "statement": "The SSH session was closed after PAM reported that authentication retries exceeded the configured limit (5 > 3).",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0024",
+        "EVT-0025",
+        "EVT-0026"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012",
+        "EVT-0024",
+        "EVT-0025"
+      ]
+    },
+    {
+      "type": "username",
+      "value": "kali",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0007",
+        "EVT-0008",
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012",
+        "EVT-0025"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "Linux-01",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0007",
+        "EVT-0008",
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012",
+        "EVT-0024",
+        "EVT-0025",
+        "EVT-0026"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T18:22:16.242000+00:00",
+      "event_description": "Initial failed SSH login and password check failure for user kali from 192.168.186.185.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0005",
+        "EVT-0013",
+        "EVT-0014"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:24.203000+00:00",
+      "event_description": "Further failed SSH password attempt for user kali from 192.168.186.185.",
+      "evidence_event_ids": [
+        "EVT-0008",
+        "EVT-0017"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:34.248000+00:00",
+      "event_description": "More failed SSH password attempts and additional password check failures for user kali continued.",
+      "evidence_event_ids": [
+        "EVT-0011",
+        "EVT-0012",
+        "EVT-0020",
+        "EVT-0021"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:40.214000+00:00",
+      "event_description": "The SSH connection was closed by the authenticating user, and PAM reported 4 more authentication failures with max retries exceeded.",
+      "evidence_event_ids": [
+        "EVT-0024",
+        "EVT-0025",
+        "EVT-0026"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "Likely SSH password-guessing or brute-force activity targeting user kali from 192.168.186.185.",
+    "confidence": "medium",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0008",
+      "EVT-0010",
+      "EVT-0012",
+      "EVT-0024",
+      "EVT-0025",
+      "EVT-0026"
+    ]
+  },
+  "severity": {
+    "level": "medium",
+    "rationale": "The records show repeated failed SSH authentication attempts against a specific account from one source IP, followed by max-retry exhaustion. This indicates attempted unauthorized access, but the supplied events do not show a successful login or post-authentication activity.",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0008",
+      "EVT-0010",
+      "EVT-0012",
+      "EVT-0024",
+      "EVT-0025",
+      "EVT-0026"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110",
+      "rationale": "Repeated failed login attempts and retry exhaustion are consistent with brute-force or password guessing against SSH.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012",
+        "EVT-0025",
+        "EVT-0026"
+      ]
+    },
+    {
+      "technique_id": "T1021.004",
+      "rationale": "The activity used SSH remote access to target the Linux host and account.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012",
+        "EVT-0024"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Review the source host 192.168.186.185 for authorized activity and any indication of password-guessing tools or scripts.",
+    "Check whether the account kali should remain enabled; if not required, disable it or enforce stronger authentication controls such as MFA and key-based SSH login.",
+    "Harden SSH exposure by restricting source addresses, enforcing rate limiting/fail2ban, and reviewing max retry settings.",
+    "Correlate with authentication logs before and after this window to confirm whether any successful logins occurred from the same source.",
+    "If the source is not trusted, block 192.168.186.185 at the appropriate network control point and monitor for repeat attempts."
+  ],
+  "limitations": [
+    "The provided records only cover authentication-related events in a short time window, so later activity cannot be assessed from this dataset.",
+    "The events show failed authentication and session termination, but they do not establish whether the attempts were automated or whether any successful login occurred outside the supplied records."
+  ]
+}

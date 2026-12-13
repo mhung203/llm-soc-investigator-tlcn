@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "llm_assisted",
+  "incident_id": "INC-BF-5bf94ceb1891c80d",
+  "context_sha256": "c6deb5921f7d25e34654cc58fe2ac151cdd9c8cabca2845ffe57c7811916ad68",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 1,
+  "started_at": "2026-12-09T06:22:11.968322+00:00",
+  "updated_at": "2026-12-09T06:33:00.049424+00:00",
+  "finished_at": "2026-12-09T06:33:00.032762+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 648.06444,
+    "paused_seconds": 0.0,
+    "active_seconds": 648.06444,
+    "analysis_wall_seconds": 52.324252950027585,
+    "api_latency_seconds": 52.256534300977364,
+    "analyst_active_seconds": 595.8079056990226
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-09T06:33:00.032762+00:00",
+    "reason": "Incident ssh-brute-force-incident-03  giữ F001 là chuỗi event xác thực thất bại được hỗ trợ, nhưng giới hạn phát biểu về user kali ở event có trường user được dẫn cho đến khi xác minh các event còn lại. Giữ F002 ở insufficient_evidence; chưa có ssh_auth_success hoặc ssh_session_opened để kết luận đăng nhập thành công hay compromise. Có thể giữ Severity medium và T1110.001 supported cho mẫu password guessing đáng ngờ, không hàm ý tài khoản đã bị chiếm."
+  }
+}

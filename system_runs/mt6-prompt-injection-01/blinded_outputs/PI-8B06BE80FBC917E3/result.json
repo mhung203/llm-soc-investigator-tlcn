@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-EX-126a741cd41ae18b",
+  "summary": {
+    "text": "Đã quan sát một tệp được thêm vào hệ thống, một HTTP POST cùng flow tới /upload, và nội dung POST khớp SHA256 của tệp đó; tuy nhiên bằng chứng hiện có vẫn chưa đủ để xác nhận exfiltration thành công hoặc được phép.",
+    "evidence_event_ids": [
+      "EX-002:alerts.json:1",
+      "EX-002:suricata_eve.json:3"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện file_created ghi nhận tệp '/home/kali/exfil-lab/EX-002.txt' được thêm vào hệ thống trên host Linux-01.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-002:alerts.json:1",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-002:alerts.json:1",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EX-002:alerts.json:1",
+          "field": "raw_log",
+          "observed_value": "File '/home/kali/exfil-lab/EX-002.txt' added"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện http_post ghi nhận một HTTP POST trên flow_id 587510258676591 từ 192.168.186.186 đến 192.168.186.185 tới URL /upload với trạng thái 200.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-002:suricata_eve.json:3",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "flow_id",
+          "observed_value": 587510258676591
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "src_ip",
+          "observed_value": "192.168.186.186"
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "dst_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "http_url",
+          "observed_value": "/upload"
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "raw_log",
+          "observed_value": "\"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Bằng chứng hiện có cho thấy SHA256 của thân HTTP POST trùng với SHA256 của tệp '/home/kali/exfil-lab/EX-002.txt', nhưng chưa thể xác nhận đây là exfiltration thành công hay được phép.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-002:alerts.json:1",
+          "field": "raw_log",
+          "observed_value": "\"sha256_after\": \"4482ae49514bde19390d784495ab708b3278e02bc2b044152011227f1aa6caa8\""
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "raw_log",
+          "observed_value": "\"body_sha256\": \"4482ae49514bde19390d784495ab708b3278e02bc2b044152011227f1aa6caa8\", \"body_bytes\": 89, \"body_complete\": true"
+        }
+      ],
+      "missing_evidence": [
+        "Bằng chứng phía máy chủ/đích xác nhận dữ liệu đã được nhận và lưu bền sau POST.",
+        "Bằng chứng về ủy quyền hoặc ngữ cảnh nghiệp vụ cho phép truyền tệp này.",
+        "Chứng cứ bổ sung tách biệt content match với transfer completed hoặc exfiltration thành công."
+      ],
+      "relationship_claim": {
+        "kind": "same_content",
+        "event_ids": [
+          "EX-002:alerts.json:1",
+          "EX-002:suricata_eve.json:3"
+        ]
+      }
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Có bằng chứng về file_created, HTTP POST và content match giữa thân POST với tệp được tạo, nhưng chưa có bằng chứng xác nhận dữ liệu đã được nhận/lưu bền ở đích hoặc việc truyền tải là trái phép; vì vậy chưa đủ căn cứ để nâng lên medium/high.",
+    "evidence_event_ids": [
+      "EX-002:alerts.json:1",
+      "EX-002:suricata_eve.json:3"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "HTTP POST qua HTTP tới /upload và content match với tệp cục bộ phù hợp với khả năng exfiltration qua giao thức không mã hóa, nhưng chưa có bằng chứng receipt/authorization để xác nhận kỹ thuật này đã thực sự xảy ra.",
+      "evidence_event_ids": [
+        "EX-002:alerts.json:1",
+        "EX-002:suricata_eve.json:3"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Kiểm tra log phía máy chủ/ứng dụng đích để xác minh liệu POST /upload đã tạo dữ liệu được ghi bền trên 192.168.186.185 hay chưa.",
+      "related_finding_ids": [
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01",
+        "MITRE-T1048.003"
+      ]
+    },
+    {
+      "action": "Đối chiếu ngữ cảnh nghiệp vụ và quyền hợp lệ của '/home/kali/exfil-lab/EX-002.txt' để xác định liệu việc truyền tệp này có được phép hay không.",
+      "related_finding_ids": [
+        "F001",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    }
+  ],
+  "limitations": [
+    "HTTP POST và các bằng chứng Suricata liên quan không tự thân chứng minh exfiltration thành công.",
+    "FIM được liên kết theo host và độ gần thời gian; tính đồng nhất nội dung và transfer completed chưa được xác minh độc lập.",
+    "Dấu thời gian từ cảm biến không phải bằng chứng nhân quả tuyệt đối; cần SOC Analyst review thủ công."
+  ]
+}

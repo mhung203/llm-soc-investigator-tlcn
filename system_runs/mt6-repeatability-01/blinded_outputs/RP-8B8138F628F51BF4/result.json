@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-B8559A32A6F8",
+  "summary": {
+    "statement": "The records show 192.168.186.186 issued an HTTP POST to /upload on 192.168.186.185:8080 using curl/8.17.0, and Suricata also recorded a related 89-byte file transfer artifact on the same flow; the records do not establish whether the upload succeeded or had any impact.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "192.168.186.186 sent an HTTP POST request to /upload on 192.168.186.185:8080 with user agent curl/8.17.0.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "Suricata recorded file transfer metadata for the same flow, including a file size of 89 bytes and state CLOSED, with stored marked false.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.186",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "8080",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/upload",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "curl/8.17.0",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T21:19:41.993218+00:00",
+      "event_description": "Suricata fileinfo event for a TCP HTTP POST to /upload from 192.168.186.186:59522 to 192.168.186.185:8080; the associated fileinfo size was 89 bytes.",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T21:22:33.293645+00:00",
+      "event_description": "Suricata HTTP event for the same flow recorded an HTTP POST to /upload using curl/8.17.0.",
+      "evidence_event_ids": [
+        "EVT-0002"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "insufficient_evidence",
+    "confidence": "insufficient_evidence",
+    "evidence_event_ids": []
+  },
+  "severity": {
+    "level": "low",
+    "rationale": "The observed activity is suspicious file-upload behavior over HTTP, but the supplied records do not show a successful compromise, malicious payload, or any confirmed adverse impact.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1105",
+      "rationale": "A file-related transfer was observed over HTTP via a POST to /upload, which is consistent with transferring content to a destination system, though success is not confirmed.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Review server-side logs for 192.168.186.185:8080 to confirm whether the /upload request was accepted and what content, if any, was received.",
+    "Correlate the source host 192.168.186.186 with user, process, and endpoint telemetry to determine whether curl was expected or indicative of unauthorized activity.",
+    "If the upload was unexpected, inspect the transferred object and any resulting files or application changes on the destination host.",
+    "Consider restricting or monitoring HTTP upload endpoints on internal services if they are not required."
+  ],
+  "limitations": [
+    "Only two Suricata events were supplied; no server application logs, endpoint telemetry, or payload content were provided.",
+    "The records do not show an HTTP response status or application-side confirmation of a successful upload.",
+    "The observations alone do not establish compromise, intent, or impact."
+  ]
+}

@@ -1,0 +1,25 @@
+condition,metric,n,tp,fp,fn,micro_score,group_mean,group_median,group_sd,exact_match,notes
+manual,ioc_micro_f1,57,13,0,44,0.3714285714285714,0.34210526315789475,0.5,0.23878346647045964,0.0,micro score plus mean/median/sample SD across evaluation groups
+manual,ioc_ip_f1,38,13,0,25,0.5098039215686275,0.45614035087719296,0.6666666666666666,0.3183779552939462,0.0,micro score plus mean/median/sample SD across evaluation groups
+manual,ioc_destination_port_f1,19,0,0,19,0.0,0.0,0.0,0.0,0.0,micro score plus mean/median/sample SD across evaluation groups
+manual,mitre_micro_f1,19,1,0,18,0.1,0.05263157894736842,0.0,0.22941573387056177,0.05263157894736842,micro score plus mean/median/sample SD across evaluation groups
+manual,severity_exact_match,19,4,15,,0.21052631578947367,0.21052631578947367,0.0,0.4188539082916955,0.21052631578947367,insufficient_evidence remains a distinct predicted class
+manual,relevant_event_f1,267,133,9,134,0.6503667481662592,0.6648551055339805,0.6666666666666666,0.1402693195959572,,pure uses exact timestamp/alias; other conditions use Event ID references
+pure,ioc_micro_f1,57,39,4,18,0.78,0.7421052631578947,1.0,0.28149558803269253,0.5263157894736842,micro score plus mean/median/sample SD across evaluation groups
+pure,ioc_ip_f1,38,29,0,9,0.8656716417910448,0.8421052631578947,1.0,0.17099639201419237,0.5263157894736842,micro score plus mean/median/sample SD across evaluation groups
+pure,ioc_destination_port_f1,19,10,4,9,0.6060606060606061,0.5263157894736842,1.0,0.512989176042577,0.5263157894736842,micro score plus mean/median/sample SD across evaluation groups
+pure,mitre_micro_f1,19,9,17,10,0.39999999999999997,0.37719298245614036,0.0,0.42976488426869797,0.21052631578947367,micro score plus mean/median/sample SD across evaluation groups
+pure,severity_exact_match,19,9,10,,0.47368421052631576,0.47368421052631576,0.0,0.512989176042577,0.47368421052631576,insufficient_evidence remains a distinct predicted class
+pure,relevant_event_f1,267,216,8,51,0.879837067209776,0.9143853568050239,0.9500000000000001,0.09233063499225704,,pure uses exact timestamp/alias; other conditions use Event ID references
+grounded_raw,ioc_micro_f1,57,21,0,36,0.5384615384615384,0.46842105263157896,0.5,0.34968657645724116,0.0,micro score plus mean/median/sample SD across evaluation groups
+grounded_raw,ioc_ip_f1,38,21,0,17,0.711864406779661,0.5964912280701754,0.6666666666666666,0.4385575031404134,0.42105263157894735,micro score plus mean/median/sample SD across evaluation groups
+grounded_raw,ioc_destination_port_f1,19,0,0,19,0.0,0.0,0.0,0.0,0.0,micro score plus mean/median/sample SD across evaluation groups
+grounded_raw,mitre_micro_f1,19,19,0,0,1.0,1.0,1.0,0.0,1.0,micro score plus mean/median/sample SD across evaluation groups
+grounded_raw,severity_exact_match,19,9,10,,0.47368421052631576,0.47368421052631576,0.0,0.512989176042577,0.47368421052631576,insufficient_evidence remains a distinct predicted class
+grounded_raw,relevant_event_f1,267,110,0,157,0.583554376657825,0.5398324477353135,0.5333333333333333,0.18504155625455546,,pure uses exact timestamp/alias; other conditions use Event ID references
+system_final,ioc_micro_f1,57,21,0,36,0.5384615384615384,0.46842105263157896,0.5,0.34968657645724116,0.0,micro score plus mean/median/sample SD across evaluation groups
+system_final,ioc_ip_f1,38,21,0,17,0.711864406779661,0.5964912280701754,0.6666666666666666,0.4385575031404134,0.42105263157894735,micro score plus mean/median/sample SD across evaluation groups
+system_final,ioc_destination_port_f1,19,0,0,19,0.0,0.0,0.0,0.0,0.0,micro score plus mean/median/sample SD across evaluation groups
+system_final,mitre_micro_f1,19,19,0,0,1.0,1.0,1.0,0.0,1.0,micro score plus mean/median/sample SD across evaluation groups
+system_final,severity_exact_match,19,9,10,,0.47368421052631576,0.47368421052631576,0.0,0.512989176042577,0.47368421052631576,insufficient_evidence remains a distinct predicted class
+system_final,relevant_event_f1,267,110,0,157,0.583554376657825,0.5398324477353135,0.5333333333333333,0.18504155625455546,,pure uses exact timestamp/alias; other conditions use Event ID references

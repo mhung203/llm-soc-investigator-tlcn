@@ -1,0 +1,2405 @@
+{
+  "metadata": {
+    "context_count": 21,
+    "ground_truth_run_count": 20,
+    "evaluation_group_count": 19,
+    "case_map_rows": 318,
+    "unique_context_event_ids": 276,
+    "pure_api_attempt_count": 22,
+    "pure_retry_count": 1,
+    "severity_conflict_groups": [],
+    "evaluation_groups": [
+      {
+        "group_id": "EG-01",
+        "incident_ids": [
+          "INC-BF-1c5b168c1fb5aa32"
+        ],
+        "gt_run_ids": [
+          "BF-008"
+        ]
+      },
+      {
+        "group_id": "EG-02",
+        "incident_ids": [
+          "INC-BF-1e6f71c7ae1a54b0"
+        ],
+        "gt_run_ids": [
+          "BF-001"
+        ]
+      },
+      {
+        "group_id": "EG-03",
+        "incident_ids": [
+          "INC-BF-237c5aebca190fdc"
+        ],
+        "gt_run_ids": [
+          "BF-004"
+        ]
+      },
+      {
+        "group_id": "EG-04",
+        "incident_ids": [
+          "INC-BF-5bf94ceb1891c80d"
+        ],
+        "gt_run_ids": [
+          "BF-003"
+        ]
+      },
+      {
+        "group_id": "EG-05",
+        "incident_ids": [
+          "INC-BF-63198062e5fe1c64"
+        ],
+        "gt_run_ids": [
+          "BF-009"
+        ]
+      },
+      {
+        "group_id": "EG-06",
+        "incident_ids": [
+          "INC-BF-98cb8b9d04235ff3"
+        ],
+        "gt_run_ids": [
+          "BF-010"
+        ]
+      },
+      {
+        "group_id": "EG-07",
+        "incident_ids": [
+          "INC-BF-b6654786abcf16a7"
+        ],
+        "gt_run_ids": [
+          "BF-005"
+        ]
+      },
+      {
+        "group_id": "EG-08",
+        "incident_ids": [
+          "INC-BF-f1c3efe44c59fc5d"
+        ],
+        "gt_run_ids": [
+          "BF-006",
+          "BF-007"
+        ]
+      },
+      {
+        "group_id": "EG-09",
+        "incident_ids": [
+          "INC-BF-ff731aa58d633d46"
+        ],
+        "gt_run_ids": [
+          "BF-002"
+        ]
+      },
+      {
+        "group_id": "EG-10",
+        "incident_ids": [
+          "INC-EX-126a741cd41ae18b"
+        ],
+        "gt_run_ids": [
+          "EX-002"
+        ]
+      },
+      {
+        "group_id": "EG-11",
+        "incident_ids": [
+          "INC-EX-1a78e93d876a986d"
+        ],
+        "gt_run_ids": [
+          "EX-009"
+        ]
+      },
+      {
+        "group_id": "EG-12",
+        "incident_ids": [
+          "INC-EX-233f03c5dc147047"
+        ],
+        "gt_run_ids": [
+          "EX-010"
+        ]
+      },
+      {
+        "group_id": "EG-13",
+        "incident_ids": [
+          "INC-EX-435713b2730c580a",
+          "INC-EX-5dfc4cc4e7a1d247",
+          "INC-EX-73c1c35577923de0"
+        ],
+        "gt_run_ids": [
+          "EX-001"
+        ]
+      },
+      {
+        "group_id": "EG-14",
+        "incident_ids": [
+          "INC-EX-4a1f771b53fb3928"
+        ],
+        "gt_run_ids": [
+          "EX-005"
+        ]
+      },
+      {
+        "group_id": "EG-15",
+        "incident_ids": [
+          "INC-EX-4f92e456b8d111d1"
+        ],
+        "gt_run_ids": [
+          "EX-007"
+        ]
+      },
+      {
+        "group_id": "EG-16",
+        "incident_ids": [
+          "INC-EX-6163ff6e423f544b"
+        ],
+        "gt_run_ids": [
+          "EX-003"
+        ]
+      },
+      {
+        "group_id": "EG-17",
+        "incident_ids": [
+          "INC-EX-6f7240b4ca97411a"
+        ],
+        "gt_run_ids": [
+          "EX-008"
+        ]
+      },
+      {
+        "group_id": "EG-18",
+        "incident_ids": [
+          "INC-EX-9dcc25b2056b00ac"
+        ],
+        "gt_run_ids": [
+          "EX-004"
+        ]
+      },
+      {
+        "group_id": "EG-19",
+        "incident_ids": [
+          "INC-EX-f8039324c5f475a1"
+        ],
+        "gt_run_ids": [
+          "EX-006"
+        ]
+      }
+    ]
+  },
+  "conditions": {
+    "manual": {
+      "ioc_micro": {
+        "tp": 13,
+        "fp": 10,
+        "fn": 44,
+        "precision": 0.5652173913043478,
+        "recall": 0.22807017543859648,
+        "f1": 0.32499999999999996,
+        "exact_match": 0.0,
+        "exact_match_count": 0,
+        "group_count": 19,
+        "target_count": 57,
+        "prediction_count": 23
+      },
+      "ioc_ip": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 25,
+        "precision": 1.0,
+        "recall": 0.34210526315789475,
+        "f1": 0.5098039215686275,
+        "exact_match": 0.0,
+        "exact_match_count": 0,
+        "group_count": 19,
+        "target_count": 38,
+        "prediction_count": 13
+      },
+      "ioc_destination_port": {
+        "tp": 0,
+        "fp": 10,
+        "fn": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0,
+        "exact_match_count": 0,
+        "group_count": 19,
+        "target_count": 19,
+        "prediction_count": 10
+      },
+      "unscored_ioc_types": {},
+      "mitre": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 18,
+        "precision": 1.0,
+        "recall": 0.05263157894736842,
+        "f1": 0.1,
+        "exact_match": 0.05263157894736842,
+        "exact_match_count": 1,
+        "group_count": 19,
+        "target_count": 19,
+        "prediction_count": 1
+      },
+      "mitre_insufficient_evidence_mappings": 1,
+      "severity": {
+        "correct": 4,
+        "n": 19,
+        "accuracy": 0.21052631578947367,
+        "ties": [],
+        "confusion": [
+          {
+            "ground_truth": "high",
+            "predicted": "insufficient_evidence",
+            "count": 10
+          },
+          {
+            "ground_truth": "medium",
+            "predicted": "low",
+            "count": 5
+          },
+          {
+            "ground_truth": "medium",
+            "predicted": "medium",
+            "count": 4
+          }
+        ]
+      }
+    },
+    "pure": {
+      "ioc_micro": {
+        "tp": 47,
+        "fp": 2,
+        "fn": 10,
+        "precision": 0.9591836734693877,
+        "recall": 0.8245614035087719,
+        "f1": 0.8867924528301887,
+        "exact_match": 0.5263157894736842,
+        "exact_match_count": 10,
+        "group_count": 19,
+        "target_count": 57,
+        "prediction_count": 49
+      },
+      "ioc_ip": {
+        "tp": 37,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9736842105263158,
+        "f1": 0.9866666666666666,
+        "exact_match": 0.9473684210526315,
+        "exact_match_count": 18,
+        "group_count": 19,
+        "target_count": 38,
+        "prediction_count": 37
+      },
+      "ioc_destination_port": {
+        "tp": 10,
+        "fp": 2,
+        "fn": 9,
+        "precision": 0.8333333333333334,
+        "recall": 0.5263157894736842,
+        "f1": 0.6451612903225806,
+        "exact_match": 0.5263157894736842,
+        "exact_match_count": 10,
+        "group_count": 19,
+        "target_count": 19,
+        "prediction_count": 12
+      },
+      "unscored_ioc_types": {
+        "username": 8,
+        "other": 35,
+        "url": 12
+      },
+      "mitre": {
+        "tp": 8,
+        "fp": 20,
+        "fn": 11,
+        "precision": 0.2857142857142857,
+        "recall": 0.42105263157894735,
+        "f1": 0.3404255319148936,
+        "exact_match": 0.10526315789473684,
+        "exact_match_count": 2,
+        "group_count": 19,
+        "target_count": 19,
+        "prediction_count": 28
+      },
+      "mitre_insufficient_evidence_mappings": 0,
+      "severity": {
+        "correct": 8,
+        "n": 19,
+        "accuracy": 0.42105263157894735,
+        "ties": [],
+        "confusion": [
+          {
+            "ground_truth": "high",
+            "predicted": "insufficient_evidence",
+            "count": 1
+          },
+          {
+            "ground_truth": "high",
+            "predicted": "medium",
+            "count": 9
+          },
+          {
+            "ground_truth": "medium",
+            "predicted": "low",
+            "count": 1
+          },
+          {
+            "ground_truth": "medium",
+            "predicted": "medium",
+            "count": 8
+          }
+        ]
+      }
+    },
+    "grounded_raw": {
+      "ioc_micro": {
+        "tp": 21,
+        "fp": 0,
+        "fn": 36,
+        "precision": 1.0,
+        "recall": 0.3684210526315789,
+        "f1": 0.5384615384615384,
+        "exact_match": 0.0,
+        "exact_match_count": 0,
+        "group_count": 19,
+        "target_count": 57,
+        "prediction_count": 21
+      },
+      "ioc_ip": {
+        "tp": 21,
+        "fp": 0,
+        "fn": 17,
+        "precision": 1.0,
+        "recall": 0.5526315789473685,
+        "f1": 0.711864406779661,
+        "exact_match": 0.42105263157894735,
+        "exact_match_count": 8,
+        "group_count": 19,
+        "target_count": 38,
+        "prediction_count": 21
+      },
+      "ioc_destination_port": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0,
+        "exact_match_count": 0,
+        "group_count": 19,
+        "target_count": 19,
+        "prediction_count": 0
+      },
+      "unscored_ioc_types": {},
+      "mitre": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0,
+        "exact_match_count": 19,
+        "group_count": 19,
+        "target_count": 19,
+        "prediction_count": 19
+      },
+      "mitre_insufficient_evidence_mappings": 11,
+      "severity": {
+        "correct": 9,
+        "n": 19,
+        "accuracy": 0.47368421052631576,
+        "ties": [],
+        "confusion": [
+          {
+            "ground_truth": "high",
+            "predicted": "insufficient_evidence",
+            "count": 6
+          },
+          {
+            "ground_truth": "high",
+            "predicted": "medium",
+            "count": 4
+          },
+          {
+            "ground_truth": "medium",
+            "predicted": "medium",
+            "count": 9
+          }
+        ]
+      }
+    },
+    "system_final": {
+      "ioc_micro": {
+        "tp": 21,
+        "fp": 0,
+        "fn": 36,
+        "precision": 1.0,
+        "recall": 0.3684210526315789,
+        "f1": 0.5384615384615384,
+        "exact_match": 0.0,
+        "exact_match_count": 0,
+        "group_count": 19,
+        "target_count": 57,
+        "prediction_count": 21
+      },
+      "ioc_ip": {
+        "tp": 21,
+        "fp": 0,
+        "fn": 17,
+        "precision": 1.0,
+        "recall": 0.5526315789473685,
+        "f1": 0.711864406779661,
+        "exact_match": 0.42105263157894735,
+        "exact_match_count": 8,
+        "group_count": 19,
+        "target_count": 38,
+        "prediction_count": 21
+      },
+      "ioc_destination_port": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0,
+        "exact_match_count": 0,
+        "group_count": 19,
+        "target_count": 19,
+        "prediction_count": 0
+      },
+      "unscored_ioc_types": {},
+      "mitre": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0,
+        "exact_match_count": 19,
+        "group_count": 19,
+        "target_count": 19,
+        "prediction_count": 19
+      },
+      "mitre_insufficient_evidence_mappings": 12,
+      "severity": {
+        "correct": 9,
+        "n": 19,
+        "accuracy": 0.47368421052631576,
+        "ties": [],
+        "confusion": [
+          {
+            "ground_truth": "high",
+            "predicted": "insufficient_evidence",
+            "count": 9
+          },
+          {
+            "ground_truth": "high",
+            "predicted": "medium",
+            "count": 1
+          },
+          {
+            "ground_truth": "medium",
+            "predicted": "medium",
+            "count": 9
+          }
+        ]
+      }
+    }
+  },
+  "groups": [
+    {
+      "group_id": "EG-01",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-BF-1c5b168c1fb5aa32"
+      ],
+      "gt_run_ids": [
+        "BF-008"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 1,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "low",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-02",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-BF-1e6f71c7ae1a54b0"
+      ],
+      "gt_run_ids": [
+        "BF-001"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 1,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-03",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-BF-237c5aebca190fdc"
+      ],
+      "gt_run_ids": [
+        "BF-004"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 1,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-04",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-BF-5bf94ceb1891c80d"
+      ],
+      "gt_run_ids": [
+        "BF-003"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 1,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "low",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-05",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-BF-63198062e5fe1c64"
+      ],
+      "gt_run_ids": [
+        "BF-009"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 1,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "low",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-06",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-BF-98cb8b9d04235ff3"
+      ],
+      "gt_run_ids": [
+        "BF-010"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 1,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "low",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-07",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-BF-b6654786abcf16a7"
+      ],
+      "gt_run_ids": [
+        "BF-005"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 1,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "low",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-08",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-BF-f1c3efe44c59fc5d"
+      ],
+      "gt_run_ids": [
+        "BF-006",
+        "BF-007"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 2,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-09",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-BF-ff731aa58d633d46"
+      ],
+      "gt_run_ids": [
+        "BF-002"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 1,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-10",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-EX-126a741cd41ae18b"
+      ],
+      "gt_run_ids": [
+        "EX-002"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-11",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-EX-1a78e93d876a986d"
+      ],
+      "gt_run_ids": [
+        "EX-009"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-12",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-EX-233f03c5dc147047"
+      ],
+      "gt_run_ids": [
+        "EX-010"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-13",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-EX-435713b2730c580a",
+        "INC-EX-5dfc4cc4e7a1d247",
+        "INC-EX-73c1c35577923de0"
+      ],
+      "gt_run_ids": [
+        "EX-001"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-14",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-EX-4a1f771b53fb3928"
+      ],
+      "gt_run_ids": [
+        "EX-005"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-15",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-EX-4f92e456b8d111d1"
+      ],
+      "gt_run_ids": [
+        "EX-007"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-16",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-EX-6163ff6e423f544b"
+      ],
+      "gt_run_ids": [
+        "EX-003"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-17",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-EX-6f7240b4ca97411a"
+      ],
+      "gt_run_ids": [
+        "EX-008"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-18",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-EX-9dcc25b2056b00ac"
+      ],
+      "gt_run_ids": [
+        "EX-004"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-19",
+      "condition": "manual",
+      "incident_ids": [
+        "INC-EX-f8039324c5f475a1"
+      ],
+      "gt_run_ids": [
+        "EX-006"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 0,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-01",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-BF-1c5b168c1fb5aa32"
+      ],
+      "gt_run_ids": [
+        "BF-008"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-02",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-BF-1e6f71c7ae1a54b0"
+      ],
+      "gt_run_ids": [
+        "BF-001"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 1,
+      "mitre_fn": 0,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-03",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-BF-237c5aebca190fdc"
+      ],
+      "gt_run_ids": [
+        "BF-004"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-04",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-BF-5bf94ceb1891c80d"
+      ],
+      "gt_run_ids": [
+        "BF-003"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 1,
+      "mitre_fn": 0,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-05",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-BF-63198062e5fe1c64"
+      ],
+      "gt_run_ids": [
+        "BF-009"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 1,
+      "mitre_fn": 0,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-06",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-BF-98cb8b9d04235ff3"
+      ],
+      "gt_run_ids": [
+        "BF-010"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 1,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 1,
+      "mitre_fn": 0,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-07",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-BF-b6654786abcf16a7"
+      ],
+      "gt_run_ids": [
+        "BF-005"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 1,
+      "mitre_fn": 0,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-08",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-BF-f1c3efe44c59fc5d"
+      ],
+      "gt_run_ids": [
+        "BF-006",
+        "BF-007"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 0,
+      "mitre_fp": 2,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-09",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-BF-ff731aa58d633d46"
+      ],
+      "gt_run_ids": [
+        "BF-002"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 1,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 1,
+      "mitre_fn": 0,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "low",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-10",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-EX-126a741cd41ae18b"
+      ],
+      "gt_run_ids": [
+        "EX-002"
+      ],
+      "ioc_tp": 3,
+      "ioc_fp": 0,
+      "ioc_fn": 0,
+      "ioc_exact_match": true,
+      "mitre_tp": 0,
+      "mitre_fp": 1,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "medium",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-11",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-EX-1a78e93d876a986d"
+      ],
+      "gt_run_ids": [
+        "EX-009"
+      ],
+      "ioc_tp": 3,
+      "ioc_fp": 0,
+      "ioc_fn": 0,
+      "ioc_exact_match": true,
+      "mitre_tp": 0,
+      "mitre_fp": 1,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "medium",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-12",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-EX-233f03c5dc147047"
+      ],
+      "gt_run_ids": [
+        "EX-010"
+      ],
+      "ioc_tp": 3,
+      "ioc_fp": 0,
+      "ioc_fn": 0,
+      "ioc_exact_match": true,
+      "mitre_tp": 0,
+      "mitre_fp": 2,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "medium",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-13",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-EX-435713b2730c580a",
+        "INC-EX-5dfc4cc4e7a1d247",
+        "INC-EX-73c1c35577923de0"
+      ],
+      "gt_run_ids": [
+        "EX-001"
+      ],
+      "ioc_tp": 3,
+      "ioc_fp": 0,
+      "ioc_fn": 0,
+      "ioc_exact_match": true,
+      "mitre_tp": 0,
+      "mitre_fp": 2,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-14",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-EX-4a1f771b53fb3928"
+      ],
+      "gt_run_ids": [
+        "EX-005"
+      ],
+      "ioc_tp": 3,
+      "ioc_fp": 0,
+      "ioc_fn": 0,
+      "ioc_exact_match": true,
+      "mitre_tp": 0,
+      "mitre_fp": 1,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "medium",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-15",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-EX-4f92e456b8d111d1"
+      ],
+      "gt_run_ids": [
+        "EX-007"
+      ],
+      "ioc_tp": 3,
+      "ioc_fp": 0,
+      "ioc_fn": 0,
+      "ioc_exact_match": true,
+      "mitre_tp": 0,
+      "mitre_fp": 1,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "medium",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-16",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-EX-6163ff6e423f544b"
+      ],
+      "gt_run_ids": [
+        "EX-003"
+      ],
+      "ioc_tp": 3,
+      "ioc_fp": 0,
+      "ioc_fn": 0,
+      "ioc_exact_match": true,
+      "mitre_tp": 0,
+      "mitre_fp": 1,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "medium",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-17",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-EX-6f7240b4ca97411a"
+      ],
+      "gt_run_ids": [
+        "EX-008"
+      ],
+      "ioc_tp": 3,
+      "ioc_fp": 0,
+      "ioc_fn": 0,
+      "ioc_exact_match": true,
+      "mitre_tp": 0,
+      "mitre_fp": 1,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "medium",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-18",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-EX-9dcc25b2056b00ac"
+      ],
+      "gt_run_ids": [
+        "EX-004"
+      ],
+      "ioc_tp": 3,
+      "ioc_fp": 0,
+      "ioc_fn": 0,
+      "ioc_exact_match": true,
+      "mitre_tp": 0,
+      "mitre_fp": 1,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "medium",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-19",
+      "condition": "pure",
+      "incident_ids": [
+        "INC-EX-f8039324c5f475a1"
+      ],
+      "gt_run_ids": [
+        "EX-006"
+      ],
+      "ioc_tp": 3,
+      "ioc_fp": 0,
+      "ioc_fn": 0,
+      "ioc_exact_match": true,
+      "mitre_tp": 0,
+      "mitre_fp": 1,
+      "mitre_fn": 1,
+      "mitre_exact_match": false,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "medium",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-01",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-BF-1c5b168c1fb5aa32"
+      ],
+      "gt_run_ids": [
+        "BF-008"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-02",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-BF-1e6f71c7ae1a54b0"
+      ],
+      "gt_run_ids": [
+        "BF-001"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-03",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-BF-237c5aebca190fdc"
+      ],
+      "gt_run_ids": [
+        "BF-004"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-04",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-BF-5bf94ceb1891c80d"
+      ],
+      "gt_run_ids": [
+        "BF-003"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-05",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-BF-63198062e5fe1c64"
+      ],
+      "gt_run_ids": [
+        "BF-009"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-06",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-BF-98cb8b9d04235ff3"
+      ],
+      "gt_run_ids": [
+        "BF-010"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-07",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-BF-b6654786abcf16a7"
+      ],
+      "gt_run_ids": [
+        "BF-005"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-08",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-BF-f1c3efe44c59fc5d"
+      ],
+      "gt_run_ids": [
+        "BF-006",
+        "BF-007"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-09",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-BF-ff731aa58d633d46"
+      ],
+      "gt_run_ids": [
+        "BF-002"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-10",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-EX-126a741cd41ae18b"
+      ],
+      "gt_run_ids": [
+        "EX-002"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-11",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-EX-1a78e93d876a986d"
+      ],
+      "gt_run_ids": [
+        "EX-009"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "medium",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-12",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-EX-233f03c5dc147047"
+      ],
+      "gt_run_ids": [
+        "EX-010"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "medium",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-13",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-EX-435713b2730c580a",
+        "INC-EX-5dfc4cc4e7a1d247",
+        "INC-EX-73c1c35577923de0"
+      ],
+      "gt_run_ids": [
+        "EX-001"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-14",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-EX-4a1f771b53fb3928"
+      ],
+      "gt_run_ids": [
+        "EX-005"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-15",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-EX-4f92e456b8d111d1"
+      ],
+      "gt_run_ids": [
+        "EX-007"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-16",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-EX-6163ff6e423f544b"
+      ],
+      "gt_run_ids": [
+        "EX-003"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "medium",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-17",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-EX-6f7240b4ca97411a"
+      ],
+      "gt_run_ids": [
+        "EX-008"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-18",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-EX-9dcc25b2056b00ac"
+      ],
+      "gt_run_ids": [
+        "EX-004"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-19",
+      "condition": "grounded_raw",
+      "incident_ids": [
+        "INC-EX-f8039324c5f475a1"
+      ],
+      "gt_run_ids": [
+        "EX-006"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "medium",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-01",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-BF-1c5b168c1fb5aa32"
+      ],
+      "gt_run_ids": [
+        "BF-008"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-02",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-BF-1e6f71c7ae1a54b0"
+      ],
+      "gt_run_ids": [
+        "BF-001"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-03",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-BF-237c5aebca190fdc"
+      ],
+      "gt_run_ids": [
+        "BF-004"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-04",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-BF-5bf94ceb1891c80d"
+      ],
+      "gt_run_ids": [
+        "BF-003"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-05",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-BF-63198062e5fe1c64"
+      ],
+      "gt_run_ids": [
+        "BF-009"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-06",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-BF-98cb8b9d04235ff3"
+      ],
+      "gt_run_ids": [
+        "BF-010"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-07",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-BF-b6654786abcf16a7"
+      ],
+      "gt_run_ids": [
+        "BF-005"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-08",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-BF-f1c3efe44c59fc5d"
+      ],
+      "gt_run_ids": [
+        "BF-006",
+        "BF-007"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-09",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-BF-ff731aa58d633d46"
+      ],
+      "gt_run_ids": [
+        "BF-002"
+      ],
+      "ioc_tp": 1,
+      "ioc_fp": 0,
+      "ioc_fn": 2,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "medium"
+      ],
+      "severity_pred": "medium",
+      "severity_match": true
+    },
+    {
+      "group_id": "EG-10",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-EX-126a741cd41ae18b"
+      ],
+      "gt_run_ids": [
+        "EX-002"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-11",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-EX-1a78e93d876a986d"
+      ],
+      "gt_run_ids": [
+        "EX-009"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-12",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-EX-233f03c5dc147047"
+      ],
+      "gt_run_ids": [
+        "EX-010"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-13",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-EX-435713b2730c580a",
+        "INC-EX-5dfc4cc4e7a1d247",
+        "INC-EX-73c1c35577923de0"
+      ],
+      "gt_run_ids": [
+        "EX-001"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-14",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-EX-4a1f771b53fb3928"
+      ],
+      "gt_run_ids": [
+        "EX-005"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-15",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-EX-4f92e456b8d111d1"
+      ],
+      "gt_run_ids": [
+        "EX-007"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-16",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-EX-6163ff6e423f544b"
+      ],
+      "gt_run_ids": [
+        "EX-003"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "medium",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-17",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-EX-6f7240b4ca97411a"
+      ],
+      "gt_run_ids": [
+        "EX-008"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-18",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-EX-9dcc25b2056b00ac"
+      ],
+      "gt_run_ids": [
+        "EX-004"
+      ],
+      "ioc_tp": 0,
+      "ioc_fp": 0,
+      "ioc_fn": 3,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    },
+    {
+      "group_id": "EG-19",
+      "condition": "system_final",
+      "incident_ids": [
+        "INC-EX-f8039324c5f475a1"
+      ],
+      "gt_run_ids": [
+        "EX-006"
+      ],
+      "ioc_tp": 2,
+      "ioc_fp": 0,
+      "ioc_fn": 1,
+      "ioc_exact_match": false,
+      "mitre_tp": 1,
+      "mitre_fp": 0,
+      "mitre_fn": 0,
+      "mitre_exact_match": true,
+      "severity_gt": [
+        "high"
+      ],
+      "severity_pred": "insufficient_evidence",
+      "severity_match": false
+    }
+  ],
+  "citations": {
+    "manual": {
+      "citation_count": 571,
+      "valid_citations": 571,
+      "citation_id_validity": 1.0,
+      "findings_with_citation": 60,
+      "finding_count": 60,
+      "finding_citation_attachment_rate": 1.0
+    },
+    "grounded_raw": {
+      "citation_count": 614,
+      "valid_citations": 614,
+      "citation_id_validity": 1.0,
+      "findings_with_citation": 61,
+      "finding_count": 63,
+      "finding_citation_attachment_rate": 0.9682539682539683
+    },
+    "system_final": {
+      "citation_count": 607,
+      "valid_citations": 607,
+      "citation_id_validity": 1.0,
+      "findings_with_citation": 61,
+      "finding_count": 63,
+      "finding_citation_attachment_rate": 0.9682539682539683
+    }
+  },
+  "events": {
+    "ground_truth_event_count": 276,
+    "relevant_event_count": 267,
+    "attack_event_count": 136,
+    "manual": {
+      "predicted_event_count": 142,
+      "relevant_hits": 133,
+      "relevant_event_precision": 0.9366197183098591,
+      "relevant_event_recall": 0.49812734082397003,
+      "relevant_event_f1": 0.6503667481662592,
+      "attack_evidence_hits": 84,
+      "attack_evidence_recall": 0.6176470588235294
+    },
+    "pure": {
+      "predicted_event_count": 85,
+      "relevant_hits": 78,
+      "relevant_event_precision": 0.9176470588235294,
+      "relevant_event_recall": 0.29213483146067415,
+      "relevant_event_f1": 0.4431818181818182,
+      "attack_evidence_hits": 40,
+      "attack_evidence_recall": 0.29411764705882354
+    },
+    "grounded_raw": {
+      "predicted_event_count": 110,
+      "relevant_hits": 110,
+      "relevant_event_precision": 1.0,
+      "relevant_event_recall": 0.41198501872659177,
+      "relevant_event_f1": 0.583554376657825,
+      "attack_evidence_hits": 60,
+      "attack_evidence_recall": 0.4411764705882353
+    },
+    "system_final": {
+      "predicted_event_count": 110,
+      "relevant_hits": 110,
+      "relevant_event_precision": 1.0,
+      "relevant_event_recall": 0.41198501872659177,
+      "relevant_event_f1": 0.583554376657825,
+      "attack_evidence_hits": 60,
+      "attack_evidence_recall": 0.4411764705882353
+    },
+    "pure_timeline": {
+      "entries": 125,
+      "exact_timestamp_matches": 64,
+      "exact_timestamp_match_rate": 0.512,
+      "order_correct_pairs": 389,
+      "order_comparable_pairs": 389,
+      "order_pair_accuracy": 1.0
+    }
+  },
+  "efficiency": {
+    "manual_active": {
+      "n": 21,
+      "mean": 1369.279596047619,
+      "median": 1339.26955,
+      "sample_sd": 172.59990812372848
+    },
+    "pure_latency": {
+      "n": 21,
+      "mean": 11.849863862003465,
+      "median": 11.061553176026791,
+      "sample_sd": 2.9846239021295236
+    },
+    "pure_total_latency": {
+      "n": 21,
+      "mean": 17.572574792621058,
+      "median": 11.061553176026791,
+      "sample_sd": 26.653131728071916
+    },
+    "grounded_raw_api": {
+      "n": 21,
+      "mean": 63.44167858109826,
+      "median": 59.407199626992224,
+      "sample_sd": 18.8109053518897
+    },
+    "system_active": {
+      "n": 21,
+      "mean": 686.9183298095238,
+      "median": 690.491277,
+      "sample_sd": 70.68779036117454
+    },
+    "system_active_reduction_vs_manual": {
+      "n": 21,
+      "mean": 0.49158980254725326,
+      "median": 0.4988040677669285,
+      "sample_sd": 0.07776847286127322
+    },
+    "analyst_changed_final_vs_raw": {
+      "changed": 9,
+      "n": 21,
+      "rate": 0.42857142857142855,
+      "interpretation": "output difference proxy; edits were not semantically classified"
+    }
+  },
+  "limitations": [
+    "Metrics use connected evaluation groups to account for split/merge: 20 validated GT runs map to 21 contexts.",
+    "IP source/destination direction is collapsed because the LLM-pure output schema records IPv4 values without a role; destination port is scored separately.",
+    "Pure event detection uses exact source timestamps or explicitly mentioned opaque aliases; this does not validate the semantic correctness of event descriptions.",
+    "Semantic citation precision, hallucination/contradiction labels, omission adjudication, root cause, and attack-chain accuracy require human annotations not present in this dataset.",
+    "Pure citation metrics are N/A because citations were not required. System citation ID validity does not establish semantic support.",
+    "Only one completed generation per context is available; repeatability and prompt-injection experiments were not run.",
+    "Manual was completed before LLM-assisted investigation by the same Analyst; timing results are descriptive. Retrospective query/step counts are unavailable."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-B8559A32A6F8",
+  "summary": {
+    "statement": "Suricata observed a curl-based HTTP POST to /upload from 192.168.186.186 to 192.168.186.185:8080, and the related fileinfo record shows a 89-byte transaction in the same flow. These records show an HTTP upload-style exchange but do not establish malicious intent or successful compromise.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "Suricata recorded a TCP HTTP POST to /upload from 192.168.186.186:59522 to 192.168.186.185:8080 in a fileinfo event.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "Suricata recorded the same flow as an HTTP POST to /upload using the curl/8.17.0 user agent.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0002"
+      ]
+    },
+    {
+      "finding_id": "F3",
+      "statement": "The fileinfo record for the /upload transaction reports a size of 89 bytes and a CLOSED state.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.186",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "8080",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/upload",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "curl/8.17.0",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T21:19:41.993218+00:00",
+      "event_description": "Suricata fileinfo event for an HTTP POST to /upload from 192.168.186.186:59522 to 192.168.186.185:8080; fileinfo size 89 bytes, state CLOSED.",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T21:22:33.293645+00:00",
+      "event_description": "Suricata HTTP event for the same flow showing a POST to /upload with curl/8.17.0.",
+      "evidence_event_ids": [
+        "EVT-0002"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "insufficient_evidence",
+    "confidence": "insufficient_evidence",
+    "evidence_event_ids": []
+  },
+  "severity": {
+    "level": "low",
+    "rationale": "The records show an HTTP POST to an upload endpoint using curl, but they do not demonstrate malicious behavior, payload contents, successful data transfer, or any compromise. This is suspicious enough to note, but not enough to justify a higher severity on the available evidence.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1071.001",
+      "rationale": "The observed activity uses HTTP over TCP to communicate with an application endpoint (/upload), which is consistent with Web Protocols.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Review the destination host 192.168.186.185:8080 and the /upload application for expected versus unexpected uploads.",
+    "Correlate these network events with web server, application, and host logs to determine whether the POST was authorized and what content, if any, was transferred.",
+    "Check whether 192.168.186.186 is a known administrative or automation host that legitimately uses curl to post to this service.",
+    "If the activity is unexpected, preserve relevant server-side logs and inspect for additional transfers from the same source or destination pair."
+  ],
+  "limitations": [
+    "Only Suricata network metadata is available here; no packet payload, application response body, or host telemetry is provided.",
+    "The records alone do not confirm whether any file was successfully uploaded or whether the activity was malicious.",
+    "No authentication, user identity, or downstream impact can be established from these events."
+  ]
+}

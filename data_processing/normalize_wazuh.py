@@ -3,9 +3,13 @@
 import re
 import ipaddress
 import argparse
-import json
 from datetime import datetime, timezone
 from pathlib import Path
+
+if __package__:
+    from .jsonl import normalize_jsonl_file
+else:
+    from jsonl import normalize_jsonl_file
 
 
 def normalize_timestamp(value):
@@ -125,32 +129,12 @@ def normalize_event(event, source, line_number, run_id):
 
 
 def normalize_file(input_path, output_path, source, run_id):
-    count = 0
-    skipped = 0
-
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-
-    with input_path.open(encoding="utf-8") as src, \
-         output_path.open("w", encoding="utf-8") as dst:
-
-        for line_number, line in enumerate(src, start=1):
-            if not line.strip():
-                continue
-
-            try:
-                event = json.loads(line)
-                if not isinstance(event, dict):
-                    skipped += 1
-                    continue
-
-                normalized = normalize_event(event, source, line_number, run_id)
-                dst.write(json.dumps(normalized, ensure_ascii=False) + "\n")
-                count += 1
-
-            except json.JSONDecodeError:
-                skipped += 1
-
-    return count, skipped
+    return normalize_jsonl_file(
+        input_path,
+        output_path,
+        lambda event, line_number: normalize_event(
+            event, source, line_number, run_id),
+    )
 
 
 def main():

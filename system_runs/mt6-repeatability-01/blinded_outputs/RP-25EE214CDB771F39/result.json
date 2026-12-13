@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-BB3A6F75A205",
+  "summary": {
+    "statement": "Records show four files were created on Linux-01 under /home/kali/exfil-lab, followed by an HTTP POST from 192.168.186.186 to 192.168.186.185:8081/upload using curl that returned HTTP 200. This is consistent with a file upload or possible exfiltration attempt, but the records do not prove data exfiltration.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0003",
+      "EVT-0005",
+      "EVT-0007",
+      "EVT-0009",
+      "EVT-0011"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "Four files were added on Linux-01: /home/kali/exfil-lab/EX-007.txt, EX-008.txt, EX-009.txt, and EX-010.txt.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0003",
+        "EVT-0005",
+        "EVT-0007"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "Host 192.168.186.186 sent an HTTP POST request to 192.168.186.185:8081/upload using curl/8.17.0 and received an HTTP 200 response.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    },
+    {
+      "finding_id": "F3",
+      "statement": "Suricata identified the service on 192.168.186.185:8081 in the same flow as a Python BaseHTTP ServerBanner.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0010"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.186",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "8081",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/upload",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011",
+        "EVT-0012"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "curl/8.17.0",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-007.txt",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-008.txt",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-009.txt",
+      "evidence_event_ids": [
+        "EVT-0005",
+        "EVT-0006"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-010.txt",
+      "evidence_event_ids": [
+        "EVT-0007",
+        "EVT-0008"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T22:03:10.863000+00:00",
+      "event_description": "A new file, /home/kali/exfil-lab/EX-007.txt, was added on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:03:28.851000+00:00",
+      "event_description": "A new file, /home/kali/exfil-lab/EX-008.txt, was added on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:03:46.839000+00:00",
+      "event_description": "A new file, /home/kali/exfil-lab/EX-009.txt, was added on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0005",
+        "EVT-0006"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:04:04.794000+00:00",
+      "event_description": "A new file, /home/kali/exfil-lab/EX-010.txt, was added on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0007",
+        "EVT-0008"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:04:05.086675+00:00",
+      "event_description": "192.168.186.186 sent an HTTP POST to 192.168.186.185:8081/upload using curl/8.17.0; Suricata logged the flow as allowed and recorded an HTTP 200 response.",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "The most likely immediate cause of the network event was a manual or scripted curl upload from Linux-01 to the /upload endpoint on 192.168.186.185:8081, potentially as part of a file transfer or exfiltration workflow.",
+    "confidence": "medium",
+    "evidence_event_ids": [
+      "EVT-0009",
+      "EVT-0011"
+    ]
+  },
+  "severity": {
+    "level": "medium",
+    "rationale": "The activity includes multiple file creations followed by a successful HTTP POST upload to another host, which is suspicious transfer behavior. However, the records do not show compromise, unauthorized access, or confirmed data exfiltration.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0003",
+      "EVT-0005",
+      "EVT-0007",
+      "EVT-0009",
+      "EVT-0011"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1071.001",
+      "rationale": "An HTTP POST was used to transmit data to /upload over TCP port 8081.",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Confirm whether 192.168.186.185:8081/upload is an authorized service and whether the upload was expected.",
+    "Review host telemetry on Linux-01 to identify the user or process that initiated the curl request around 2026-10-09T22:04:05Z.",
+    "Inspect the contents and provenance of /home/kali/exfil-lab/EX-007.txt through EX-010.txt to determine whether they contain sensitive data.",
+    "Check web server logs and network telemetry for additional uploads or related requests from 192.168.186.186.",
+    "Monitor for repeated HTTP POST uploads or other unusual outbound transfers from Linux-01."
+  ],
+  "limitations": [
+    "The records do not identify the initiating user or process.",
+    "The file contents are not present in the supplied events.",
+    "An HTTP 200 response confirms the request completed, but it does not prove sensitive data was exfiltrated.",
+    "Only one HTTP transfer flow is visible in the supplied data."
+  ]
+}

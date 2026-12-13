@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "llm_assisted",
+  "incident_id": "INC-BF-ff731aa58d633d46",
+  "context_sha256": "6f7e5ef5e34642115765fd81ddae06afd937223d9128ea0255ea84ec4ab8e52a",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 1,
+  "started_at": "2026-12-09T06:10:10.042872+00:00",
+  "updated_at": "2026-12-09T06:22:00.820028+00:00",
+  "finished_at": "2026-12-09T06:22:00.805006+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 710.762134,
+    "paused_seconds": 0.0,
+    "active_seconds": 710.762134,
+    "analysis_wall_seconds": 61.457204711972736,
+    "api_latency_seconds": 61.41708442795789,
+    "analyst_active_seconds": 649.3450495720421
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-09T06:22:00.805006+00:00",
+    "reason": "Incident ssh-brute-force-incident-02  giữ F001–F002 ở supported như các quan sát về xác thực thất bại, đóng phiên ở preauth và vượt ngưỡng retries; giữ F003 ở insufficient_evidence. Severity medium phản ánh hoạt động password guessing đáng ngờ, không hàm ý tài khoản kali đã bị compromise. Chấp nhận T1110.001 supported cho hành vi password guessing. Cần kiểm tra ssh_auth_success hoặc ssh_session_opened trước khi kết luận có đăng nhập thành công."
+  }
+}

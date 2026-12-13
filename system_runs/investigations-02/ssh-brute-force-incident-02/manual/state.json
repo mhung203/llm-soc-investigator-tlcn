@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "manual",
+  "incident_id": "INC-BF-ff731aa58d633d46",
+  "context_sha256": "6f7e5ef5e34642115765fd81ddae06afd937223d9128ea0255ea84ec4ab8e52a",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 6,
+  "started_at": "2026-12-06T16:09:39.029917+00:00",
+  "updated_at": "2026-12-06T16:33:04.316977+00:00",
+  "finished_at": "2026-12-06T16:33:04.311004+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 1405.281087,
+    "paused_seconds": 0.0,
+    "active_seconds": 1405.281087
+  },
+  "draft": {
+    "schema_version": "1.2",
+    "incident_id": "INC-BF-ff731aa58d633d46",
+    "summary": {
+      "text": "Có sáu source event ssh_auth_failure cho user kali từ IP 192.168.186.185, liên quan sshd-session PID 240100; các dòng Failed password ghi nhận source port 35754. PAM tổng kết “4 more authentication failures”, Wazuh ghi nhận vượt ngưỡng retries 5 > 3, rồi kết nối đóng ở trạng thái [preauth]. Mẫu log phù hợp với password guessing. Context không có ssh_auth_success hoặc ssh_session_opened để xác nhận đăng nhập thành công; chưa có căn cứ kết luận tài khoản kali bị compromise.",
+      "evidence_event_ids": [
+        "BF-002:alerts.json:2",
+        "BF-002:alerts.json:3",
+        "BF-002:alerts.json:5",
+        "BF-002:alerts.json:7",
+        "BF-002:alerts.json:9",
+        "BF-002:alerts.json:11",
+        "BF-002:alerts.json:12",
+        "BF-002:archives.json:26",
+        "BF-002:archives.json:28"
+      ]
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Trong khoảng 26 giây, có sáu source event được phân loại ssh_auth_failure cho user kali từ 192.168.186.185, liên quan sshd-session PID 240100. Các dòng Failed password ghi nhận source port 35754.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-002:alerts.json:2",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:16:36 linux-01 sshd-session[240100]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "BF-002:alerts.json:3",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:16:38 linux-01 sshd-session[240100]: Failed password for kali from 192.168.186.185 port 35754 ssh2"
+          },
+          {
+            "event_id": "BF-002:alerts.json:5",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:16:45 linux-01 sshd-session[240100]: Failed password for kali from 192.168.186.185 port 35754 ssh2"
+          },
+          {
+            "event_id": "BF-002:alerts.json:7",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:16:50 linux-01 sshd-session[240100]: Failed password for kali from 192.168.186.185 port 35754 ssh2"
+          },
+          {
+            "event_id": "BF-002:alerts.json:9",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:16:56 linux-01 sshd-session[240100]: Failed password for kali from 192.168.186.185 port 35754 ssh2"
+          },
+          {
+            "event_id": "BF-002:alerts.json:11",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:01 linux-01 sshd-session[240100]: Failed password for kali from 192.168.186.185 port 35754 ssh2"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "statement": "PAM ghi nhận “4 more authentication failures”; log khác ghi “PAM service(sshd) ignoring max retries; 5 > 3”. Cùng sshd-session PID 240100 sau đó đóng kết nối ở trạng thái [preauth]. Các bản ghi cho thấy nhiều lần xác thực thất bại và vượt ngưỡng retries; không xác nhận đăng nhập thành công.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-002:alerts.json:12",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "BF-002:archives.json:26",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: Connection closed by authenticating user kali 192.168.186.185 port 35754 [preauth]"
+          },
+          {
+            "event_id": "BF-002:archives.json:28",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: PAM service(sshd) ignoring max retries; 5 > 3"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "statement": "Các source events trong context này ghi nhận xác thực thất bại và kết nối đóng ở [preauth], nhưng không có sự kiện ssh_auth_success hoặc ssh_session_opened để xác nhận đăng nhập thành công. Chưa đủ căn cứ kết luận tài khoản kali bị compromise.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "BF-002:alerts.json:11",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:01 linux-01 sshd-session[240100]: Failed password for kali from 192.168.186.185 port 35754 ssh2"
+          },
+          {
+            "event_id": "BF-002:alerts.json:12",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "BF-002:archives.json:26",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:17:03 linux-01 sshd-session[240100]: Connection closed by authenticating user kali 192.168.186.185 port 35754 [preauth]"
+          }
+        ],
+        "missing_evidence": [
+          "Sự kiện ssh_auth_success cho user kali từ 192.168.186.185 trong cùng cửa sổ thời gian.",
+          "Sự kiện ssh_session_opened hoặc audit session tương ứng với user, IP nguồn và sshd-session.",
+          "Telemetry sau xác thực để xác định có hoạt động nào diễn ra trong phiên đăng nhập hay không."
+        ],
+        "relationship_claim": null
+      }
+    ],
+    "severity": {
+      "level": "medium",
+      "rationale": "Có nhiều bản ghi xác thực SSH thất bại trong thời gian ngắn, log vượt ngưỡng retries và Wazuh ghi nhận PAM summary ở rule level 10. Chưa có bằng chứng đăng nhập thành công hoặc compromise, nên đánh giá medium cho hoạt động password guessing quan sát được, không phải mức độ tác động của tài khoản đã bị chiếm.",
+      "evidence_event_ids": [
+        "BF-002:alerts.json:2",
+        "BF-002:alerts.json:3",
+        "BF-002:alerts.json:5",
+        "BF-002:alerts.json:7",
+        "BF-002:alerts.json:9",
+        "BF-002:alerts.json:11",
+        "BF-002:alerts.json:12",
+        "BF-002:archives.json:26",
+        "BF-002:archives.json:28"
+      ]
+    },
+    "mitre_attack": [],
+    "recommendations": [],
+    "limitations": [
+      "Log password_check_failure không nhất thiết tương ứng một-một với từng lần thử xác thực.",
+      "Các PAM supporting events được liên kết theo temporal proximity; điều này không chứng minh quan hệ nhân quả tuyệt đối.",
+      "Process PID và quan hệ cha-con chưa được xác minh đầy đủ.",
+      "Context hiện tại không có ssh_auth_success hoặc ssh_session_opened để kết luận compromise."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-BF-ff731aa58d633d46",
+    "output_sha256": "8e0f877c0c39fbbcf293aa071f18180b10bccefe9f1d6a638641ab1db3dcec7a",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "BF-002:alerts.json:2",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/1",
+            "event_id": "BF-002:alerts.json:3",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/2",
+            "event_id": "BF-002:alerts.json:5",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/3",
+            "event_id": "BF-002:alerts.json:7",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/4",
+            "event_id": "BF-002:alerts.json:9",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/5",
+            "event_id": "BF-002:alerts.json:11",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "BF-002:alerts.json:12",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/1",
+            "event_id": "BF-002:archives.json:26",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/2",
+            "event_id": "BF-002:archives.json:28",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "path": "/findings/2",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/2/evidence/0",
+            "event_id": "BF-002:alerts.json:11",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/1",
+            "event_id": "BF-002:alerts.json:12",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/2",
+            "event_id": "BF-002:archives.json:26",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-06T16:33:04.311004+00:00",
+    "reason": "Đã rà soát citations, cửa sổ thời gian và giới hạn của log PAM. Nhận định hỗ trợ password guessing; không kết luận account compromise khi chưa có bằng chứng đăng nhập thành công hoặc session được mở."
+  },
+  "finalization": {
+    "analyst": "Hùng",
+    "at": "2026-12-06T16:33:04.311004+00:00",
+    "reason": "Đã rà soát citations, cửa sổ thời gian và giới hạn của log PAM. Nhận định hỗ trợ password guessing; không kết luận account compromise khi chưa có bằng chứng đăng nhập thành công hoặc session được mở.",
+    "timing": {
+      "wall_seconds": 1405.281087,
+      "paused_seconds": 0.0,
+      "active_seconds": 1405.281087
+    }
+  }
+}

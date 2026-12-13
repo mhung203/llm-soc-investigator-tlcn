@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-669402F286E4",
+  "summary": {
+    "statement": "Suricata recorded an HTTP POST to /upload from 192.168.186.186 to 192.168.186.185:8080 using curl/8.17.0, with an HTTP 200 response and an associated 89-byte file transfer record.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "An HTTP POST request was sent to /upload from 192.168.186.186 to 192.168.186.185:8080 and received an HTTP 200 response.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0002"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "The client user agent for the /upload request was curl/8.17.0.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "finding_id": "F3",
+      "statement": "Suricata fileinfo recorded an associated file transfer for /upload with a size of 89 bytes.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.186",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "8080",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/upload",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "curl/8.17.0",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T21:41:50.724705+00:00",
+      "event_description": "Suricata generated a fileinfo event for an HTTP POST to /upload from 192.168.186.186 to 192.168.186.185:8080; the transaction used curl/8.17.0 and recorded an 89-byte file transfer.",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T21:41:50.725137+00:00",
+      "event_description": "Suricata logged the corresponding HTTP event for the same POST to /upload, with status 200 and length 9.",
+      "evidence_event_ids": [
+        "EVT-0002"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "insufficient_evidence",
+    "confidence": "insufficient_evidence",
+    "evidence_event_ids": []
+  },
+  "severity": {
+    "level": "low",
+    "rationale": "The supplied records show a single successful HTTP upload transaction between internal hosts, but they do not establish malicious intent, compromise, or impact.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1071.001",
+      "rationale": "The observed activity used HTTP as the application-layer protocol, specifically an HTTP POST to /upload over TCP/8080.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Confirm whether the HTTP upload to /upload from 192.168.186.186 was expected and authorized.",
+    "Review server-side logs and application records on 192.168.186.185:8080 to identify what was uploaded and whether the request was accepted by the application.",
+    "Correlate with endpoint telemetry on both hosts to determine the originating process and any subsequent activity.",
+    "If the transfer was unauthorized, contain the source host and review for additional web uploads or related activity."
+  ],
+  "limitations": [
+    "The available evidence is limited to one Suricata HTTP/fileinfo transaction pair, so the purpose of the upload, the file contents, and whether the action was authorized cannot be determined from these records alone."
+  ]
+}

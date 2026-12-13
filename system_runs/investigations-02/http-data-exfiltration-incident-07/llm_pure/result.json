@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-F05CF93D9D8D",
+  "summary": {
+    "statement": "Wazuh recorded creation of three files under /home/kali/exfil-lab on Linux-01, and Suricata later observed an HTTP POST to /upload from 192.168.186.186 to 192.168.186.185:8081 that returned HTTP 200. The records do not establish unauthorized access or confirmed data exfiltration.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0003",
+      "EVT-0005",
+      "EVT-0007",
+      "EVT-0009",
+      "EVT-0010"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "Three files were created under /home/kali/exfil-lab on Linux-01: EX-002.txt, EX-003.txt, and EX-004.txt.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0003",
+        "EVT-0005"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "A host at 192.168.186.186 used curl to send an HTTP POST to /upload on 192.168.186.185:8081, and Suricata recorded a 200 response and file-transfer metadata for the flow.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0007",
+        "EVT-0009",
+        "EVT-0010"
+      ]
+    },
+    {
+      "finding_id": "F3",
+      "statement": "Suricata identified the service on 192.168.186.185:8081 as a Python BaseHTTP server banner.",
+      "confidence": "medium",
+      "evidence_event_ids": [
+        "EVT-0008"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.186",
+      "evidence_event_ids": [
+        "EVT-0007",
+        "EVT-0009"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0007",
+        "EVT-0008",
+        "EVT-0009",
+        "EVT-0010"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "8081",
+      "evidence_event_ids": [
+        "EVT-0007",
+        "EVT-0008",
+        "EVT-0009",
+        "EVT-0010"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/upload",
+      "evidence_event_ids": [
+        "EVT-0007",
+        "EVT-0008",
+        "EVT-0009",
+        "EVT-0010"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-002.txt",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-003.txt",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "/home/kali/exfil-lab/EX-004.txt",
+      "evidence_event_ids": [
+        "EVT-0005",
+        "EVT-0006"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T22:01:41.154000+00:00",
+      "event_description": "Wazuh detected creation of /home/kali/exfil-lab/EX-002.txt on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0001"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:01:59.092000+00:00",
+      "event_description": "Wazuh detected creation of /home/kali/exfil-lab/EX-003.txt on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0003"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:02:17.029000+00:00",
+      "event_description": "Wazuh detected creation of /home/kali/exfil-lab/EX-004.txt on Linux-01.",
+      "evidence_event_ids": [
+        "EVT-0005"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T22:02:17.297098+00:00",
+      "event_description": "Suricata recorded an HTTP POST to /upload from 192.168.186.186 to 192.168.186.185:8081 using curl/8.17.0; the flow completed with HTTP 200 and file-transfer metadata.",
+      "evidence_event_ids": [
+        "EVT-0007",
+        "EVT-0009",
+        "EVT-0010"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "A manual or scripted upload via curl to the /upload endpoint on 192.168.186.185:8081 is the most plausible explanation for the observed network activity.",
+    "confidence": "medium",
+    "evidence_event_ids": [
+      "EVT-0007",
+      "EVT-0008",
+      "EVT-0009",
+      "EVT-0010"
+    ]
+  },
+  "severity": {
+    "level": "low",
+    "rationale": "The records show local file creation and a successful HTTP upload, but they do not show malware, privilege escalation, unauthorized access, or confirmed data loss/exfiltration.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0003",
+      "EVT-0005",
+      "EVT-0007",
+      "EVT-0009",
+      "EVT-0010"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1071.001",
+      "rationale": "The observed transfer used HTTP POST to /upload over TCP, consistent with application-layer web protocol use.",
+      "evidence_event_ids": [
+        "EVT-0007",
+        "EVT-0009",
+        "EVT-0010"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Confirm whether the /upload transaction between 192.168.186.186 and 192.168.186.185:8081 was authorized and expected.",
+    "Review web server logs on 192.168.186.185 for the /upload request, including request body, headers, and any uploaded content.",
+    "Validate the origin and purpose of the files created under /home/kali/exfil-lab on Linux-01.",
+    "If the transfer was not expected, isolate the involved host(s) and preserve logs and file artifacts for further analysis."
+  ],
+  "limitations": [
+    "The telemetry captures file creation and HTTP transfer metadata, but it does not reveal file contents, user intent, or whether any data actually left the environment beyond the observed POST.",
+    "The records do not prove compromise or malicious activity; they only show the documented file and network events."
+  ]
+}

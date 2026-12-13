@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "llm_assisted",
+  "incident_id": "INC-BF-b6654786abcf16a7",
+  "context_sha256": "302cbaab215d0f11fa8e969afce1c413f4f8d14af3c003a0d2a1c5cc36c4f47b",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 1,
+  "started_at": "2026-12-09T06:44:47.546774+00:00",
+  "updated_at": "2026-12-09T06:56:22.971254+00:00",
+  "finished_at": "2026-12-09T06:56:22.957257+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 695.410483,
+    "paused_seconds": 0.0,
+    "active_seconds": 695.410483,
+    "analysis_wall_seconds": 63.722321401990484,
+    "api_latency_seconds": 63.68436076299986,
+    "analyst_active_seconds": 631.7261222370001
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-09T06:56:22.957257+00:00",
+    "reason": "Incident ssh-brute-force-incident-05  giữ F001–F002 ở supported cho số lượng bản ghi theo loại sự kiện, nhưng giới hạn phát biểu về user, host và IP ở những event có các trường đó được dẫn; xác minh các event còn lại trước khi gộp chúng thành cùng chuỗi. Giữ F003 ở insufficient_evidence; chưa có ssh_auth_success hoặc ssh_session_opened để kết luận đăng nhập thành công hay compromise. Severity medium và T1110.001 có thể giữ cho mẫu xác thực thất bại đáng ngờ, không hàm ý tài khoản đã bị chiếm."
+  }
+}

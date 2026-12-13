@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "llm_assisted",
+  "incident_id": "INC-BF-f1c3efe44c59fc5d",
+  "context_sha256": "344da8b53879473a76bbfabebc3bebe708369990d9f9444e9fc6d254bcc98678",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 1,
+  "started_at": "2026-12-09T08:22:14.121051+00:00",
+  "updated_at": "2026-12-09T08:33:27.765251+00:00",
+  "finished_at": "2026-12-09T08:33:27.753993+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 673.632942,
+    "paused_seconds": 0.0,
+    "active_seconds": 673.632942,
+    "analysis_wall_seconds": 55.57747142104199,
+    "api_latency_seconds": 55.5370324930409,
+    "analyst_active_seconds": 618.0959095069591
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-09T08:33:27.753993+00:00",
+    "reason": "Incident ssh-brute-force-incident-06 giữ F001 ở supported cho sự kiện ssh_auth_failure được ghi nhận. Chuyển F002 sang insufficient_evidence đối với nhận định về một chuỗi thống nhất, vì evidence gộp event từ BF-006 và BF-007 nhưng chưa xác minh quan hệ giữa chúng. Giữ F003 ở insufficient_evidence và bổ sung citations cho các event thất bại được xem xét. Tạm đánh giá Severity và T1110.001 là insufficient_evidence cho kết luận gộp; xem xét lại sau khi xác minh timestamp, session và nhóm sự kiện."
+  }
+}

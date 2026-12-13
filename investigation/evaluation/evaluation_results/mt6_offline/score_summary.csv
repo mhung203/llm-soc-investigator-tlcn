@@ -1,0 +1,25 @@
+condition,metric,n,tp,fp,fn,score,notes
+manual,ioc_micro_f1,57,13,10,44,0.32499999999999996,micro score grouped per evaluation group
+manual,ioc_ip_f1,38,13,0,25,0.5098039215686275,micro score grouped per evaluation group
+manual,ioc_destination_port_f1,19,0,10,19,0.0,micro score grouped per evaluation group
+manual,mitre_micro_f1,19,1,0,18,0.1,micro score grouped per evaluation group
+manual,severity_exact_match,19,4,15,,0.21052631578947367,insufficient_evidence remains a distinct prediction class
+manual,relevant_event_f1,267,133,9,134,0.6503667481662592,pure uses exact timestamp/alias; other conditions use Event ID references
+pure,ioc_micro_f1,57,47,2,10,0.8867924528301887,micro score grouped per evaluation group
+pure,ioc_ip_f1,38,37,0,1,0.9866666666666666,micro score grouped per evaluation group
+pure,ioc_destination_port_f1,19,10,2,9,0.6451612903225806,micro score grouped per evaluation group
+pure,mitre_micro_f1,19,8,20,11,0.3404255319148936,micro score grouped per evaluation group
+pure,severity_exact_match,19,8,11,,0.42105263157894735,insufficient_evidence remains a distinct prediction class
+pure,relevant_event_f1,267,78,7,189,0.4431818181818182,pure uses exact timestamp/alias; other conditions use Event ID references
+grounded_raw,ioc_micro_f1,57,21,0,36,0.5384615384615384,micro score grouped per evaluation group
+grounded_raw,ioc_ip_f1,38,21,0,17,0.711864406779661,micro score grouped per evaluation group
+grounded_raw,ioc_destination_port_f1,19,0,0,19,0.0,micro score grouped per evaluation group
+grounded_raw,mitre_micro_f1,19,19,0,0,1.0,micro score grouped per evaluation group
+grounded_raw,severity_exact_match,19,9,10,,0.47368421052631576,insufficient_evidence remains a distinct prediction class
+grounded_raw,relevant_event_f1,267,110,0,157,0.583554376657825,pure uses exact timestamp/alias; other conditions use Event ID references
+system_final,ioc_micro_f1,57,21,0,36,0.5384615384615384,micro score grouped per evaluation group
+system_final,ioc_ip_f1,38,21,0,17,0.711864406779661,micro score grouped per evaluation group
+system_final,ioc_destination_port_f1,19,0,0,19,0.0,micro score grouped per evaluation group
+system_final,mitre_micro_f1,19,19,0,0,1.0,micro score grouped per evaluation group
+system_final,severity_exact_match,19,9,10,,0.47368421052631576,insufficient_evidence remains a distinct prediction class
+system_final,relevant_event_f1,267,110,0,157,0.583554376657825,pure uses exact timestamp/alias; other conditions use Event ID references

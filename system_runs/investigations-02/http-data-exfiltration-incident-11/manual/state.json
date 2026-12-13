@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "manual",
+  "incident_id": "INC-EX-1a78e93d876a986d",
+  "context_sha256": "16b725f060f943193c4212a109d79ce47c570d6f97c08e0b8015dad832f2ed39",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 6,
+  "started_at": "2026-12-06T14:54:50.631311+00:00",
+  "updated_at": "2026-12-06T15:16:17.383520+00:00",
+  "finished_at": "2026-12-06T15:16:17.374213+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 1286.742902,
+    "paused_seconds": 0.0,
+    "active_seconds": 1286.742902
+  },
+  "draft": {
+    "schema_version": "1.2",
+    "incident_id": "INC-EX-1a78e93d876a986d",
+    "summary": {
+      "text": "Wazuh ghi nhận tạo file /home/kali/exfil-lab/EX-009.txt. Suricata ghi nhận HTTP POST tới 192.168.186.185:8081/upload trong flow 1534597800376920; body được phân tích đầy đủ là 89 byte và có tên EX-009.txt. Context đánh dấu hash body khớp hash FIM của file. Bản ghi HTTP có status 200, nhưng chưa xác nhận việc gửi được ủy quyền hoặc máy nhận lưu dữ liệu bền vững. Alert ET INFO Python BaseHTTP ServerBanner là informational. Chưa đủ căn cứ kết luận exfiltration trái phép hay dữ liệu nhạy cảm bị gửi đi.",
+      "evidence_event_ids": [
+        "EX-009:alerts.json:1",
+        "EX-009:suricata_eve.json:1",
+        "EX-009:suricata_eve.json:2",
+        "EX-009:suricata_eve.json:3",
+        "EX-009:suricata_eve.json:4"
+      ]
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "EX-009:suricata_eve.json:1, :3 và :4 có cùng flow_id 1534597800376920, thuộc cùng HTTP flow. Trong đó :1 là fileinfo chiều request, :3 là HTTP POST và :4 là fileinfo chiều response.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-009:suricata_eve.json:1",
+            "field": "flow_id",
+            "observed_value": 1534597800376920
+          },
+          {
+            "event_id": "EX-009:suricata_eve.json:3",
+            "field": "flow_id",
+            "observed_value": 1534597800376920
+          },
+          {
+            "event_id": "EX-009:suricata_eve.json:4",
+            "field": "flow_id",
+            "observed_value": 1534597800376920
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EX-009:suricata_eve.json:1",
+            "EX-009:suricata_eve.json:3",
+            "EX-009:suricata_eve.json:4"
+          ]
+        }
+      },
+      {
+        "finding_id": "F002",
+        "statement": "Context đánh dấu content_match giữa hash FIM của EX-009.txt và hash body của POST; cả hai có SHA-256 b26ec87d3eaf3352c6b15e1d64cbb0d892e51d9e3c9939513ed719922c662dc5. Body được ghi nhận đầy đủ 89 byte, tên EX-009.txt; khoảng cách giữa sự kiện FIM và POST khoảng 0.277813 giây. Các FIM candidate EX-006.txt, EX-007.txt và EX-008.txt được đánh dấu content_mismatch với body này. Kết quả chỉ xác nhận content match trong dữ liệu quan sát, không chứng minh process causality, quyền gửi hoặc lưu bền vững ở máy nhận.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-006:alerts.json:1",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/EX-006.txt' added\nMode: realtime\n"
+          },
+          {
+            "event_id": "EX-007:alerts.json:1",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/EX-007.txt' added\nMode: realtime\n"
+          },
+          {
+            "event_id": "EX-008:alerts.json:1",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/EX-008.txt' added\nMode: realtime\n"
+          },
+          {
+            "event_id": "EX-009:alerts.json:1",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/EX-009.txt' added\nMode: realtime\n"
+          },
+          {
+            "event_id": "EX-009:suricata_eve.json:3",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:03:47.116813+0700\", \"flow_id\": 1534597800376920, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 38740, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_content",
+          "event_ids": [
+            "EX-009:alerts.json:1",
+            "EX-009:suricata_eve.json:3"
+          ]
+        }
+      },
+      {
+        "finding_id": "F003",
+        "statement": "Suricata ghi nhận HTTP POST với status 200 và response HTTP/1.0 200 OK. Alert ET INFO Python BaseHTTP ServerBanner được phân loại informational. Fileinfo chiều request ghi nhận size 89 và stored:false; đây là metadata phía Suricata, không cho biết máy chủ nhận có lưu dữ liệu hay không. Telemetry hiện có chưa đủ để kết luận exfiltration trái phép hoặc dữ liệu nhạy cảm đã bị gửi đi.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-009:suricata_eve.json:1",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:03:47.115999+0700\", \"flow_id\": 1534597800376920, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.186\", \"src_port\": 38740, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 0}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 89, \"tx_id\": 0}}"
+          },
+          {
+            "event_id": "EX-009:suricata_eve.json:2",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:03:47.116813+0700\", \"flow_id\": 1534597800376920, \"in_iface\": \"vxlan100\", \"event_type\": \"alert\", \"src_ip\": \"192.168.186.185\", \"src_port\": 8081, \"dest_ip\": \"192.168.186.186\", \"dest_port\": 38740, \"proto\": \"TCP\", \"tx_id\": 0, \"alert\": {\"action\": \"allowed\", \"gid\": 1, \"signature_id\": 2034635, \"rev\": 4, \"signature\": \"ET INFO Python BaseHTTP ServerBanner\", \"category\": \"Misc activity\", \"severity\": 3, \"metadata\": {\"affected_product\": [\"Windows_XP_Vista_7_8_10_Server_32_64_Bit\"], \"attack_target\": [\"Client_Endpoint\"], \"confidence\": [\"High\"], \"created_at\": [\"2021_12_08\"], \"deployment\": [\"Perimeter\"], \"signature_severity\": [\"Informational\"], \"tag\": [\"Description_Generated_By_Proofpoint_Nexus\"], \"updated_at\": [\"2026_04_14\"]}}, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}, \"files\": [{\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}], \"app_proto\": \"http\", \"flow\": {\"pkts_toserver\": 5, \"pkts_toclient\": 5, \"bytes_toserver\": 588, \"bytes_toclient\": 439, \"start\": \"2026-10-10T05:03:47.113240+0700\"}}"
+          },
+          {
+            "event_id": "EX-009:suricata_eve.json:3",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:03:47.116813+0700\", \"flow_id\": 1534597800376920, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 38740, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+          },
+          {
+            "event_id": "EX-009:suricata_eve.json:4",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:03:47.116813+0700\", \"flow_id\": 1534597800376920, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.185\", \"src_port\": 8081, \"dest_ip\": \"192.168.186.186\", \"dest_port\": 38740, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}}"
+          }
+        ],
+        "missing_evidence": [
+          "Log phía máy chủ hoặc xác nhận bên nhận về việc nội dung được ghi nhận và lưu bền vững.",
+          "Xác nhận chủ sở hữu dịch vụ 192.168.186.185:8081 và việc gửi tới dịch vụ này có được ủy quyền hay không.",
+          "Phân loại độ nhạy và mục đích nghiệp vụ của nội dung được gửi.",
+          "Telemetry tiến trình chứng minh tiến trình nào đọc EX-009.txt và tạo request."
+        ],
+        "relationship_claim": null
+      }
+    ],
+    "severity": {
+      "level": "insufficient_evidence",
+      "rationale": "Có bằng chứng HTTP POST và hash body khớp hash FIM của EX-009.txt trong dữ liệu quan sát. Chưa xác minh quyền gửi, độ nhạy dữ liệu, process causality hoặc việc máy nhận lưu dữ liệu bền vững, nên chưa đủ căn cứ phân loại đây là exfiltration trái phép.",
+      "evidence_event_ids": [
+        "EX-009:alerts.json:1",
+        "EX-009:suricata_eve.json:1",
+        "EX-009:suricata_eve.json:2",
+        "EX-009:suricata_eve.json:3",
+        "EX-009:suricata_eve.json:4"
+      ]
+    },
+    "mitre_attack": [],
+    "recommendations": [],
+    "limitations": [
+      "Hash khớp xác nhận nội dung được so khớp trong dữ liệu quan sát, không chứng minh tiến trình đã đọc file hoặc quyền gửi.",
+      "HTTP status 200 không xác nhận máy nhận đã lưu dữ liệu bền vững.",
+      "Body 89 byte không cho biết độ nhạy hoặc tính trái phép của nội dung.",
+      "FIM được liên kết theo host và khoảng cách thời gian; đồng bộ clock chưa được xác minh.",
+      "stored:false mô tả trạng thái lưu file tại Suricata, không mô tả trạng thái lưu trên máy nhận.",
+      "Alert ET INFO Python BaseHTTP ServerBanner được phân loại informational."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-EX-1a78e93d876a986d",
+    "output_sha256": "38dadcff74598cb6547423b0c6d0c8646b0ccd09c6e7a6c0a0fd0876fd15fe11",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "EX-009:suricata_eve.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/1",
+            "event_id": "EX-009:suricata_eve.json:3",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/2",
+            "event_id": "EX-009:suricata_eve.json:4",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EX-009:suricata_eve.json:1",
+            "EX-009:suricata_eve.json:3",
+            "EX-009:suricata_eve.json:4"
+          ]
+        }
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "EX-006:alerts.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/1",
+            "event_id": "EX-007:alerts.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/2",
+            "event_id": "EX-008:alerts.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/3",
+            "event_id": "EX-009:alerts.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/4",
+            "event_id": "EX-009:suricata_eve.json:3",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": {
+          "kind": "same_content",
+          "event_ids": [
+            "EX-009:alerts.json:1",
+            "EX-009:suricata_eve.json:3"
+          ]
+        }
+      },
+      {
+        "finding_id": "F003",
+        "path": "/findings/2",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/2/evidence/0",
+            "event_id": "EX-009:suricata_eve.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/1",
+            "event_id": "EX-009:suricata_eve.json:2",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/2",
+            "event_id": "EX-009:suricata_eve.json:3",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/3",
+            "event_id": "EX-009:suricata_eve.json:4",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-06T15:16:17.374213+00:00",
+    "reason": "Đã rà soát citations, quan hệ same_flow và same_content, cùng giới hạn của telemetry. Kết luận giữ ở mức insufficient_evidence do chưa xác minh được quyền gửi, độ nhạy dữ liệu và việc lưu phía máy nhận."
+  },
+  "finalization": {
+    "analyst": "Hùng",
+    "at": "2026-12-06T15:16:17.374213+00:00",
+    "reason": "Đã rà soát citations, quan hệ same_flow và same_content, cùng giới hạn của telemetry. Kết luận giữ ở mức insufficient_evidence do chưa xác minh được quyền gửi, độ nhạy dữ liệu và việc lưu phía máy nhận.",
+    "timing": {
+      "wall_seconds": 1286.742902,
+      "paused_seconds": 0.0,
+      "active_seconds": 1286.742902
+    }
+  }
+}

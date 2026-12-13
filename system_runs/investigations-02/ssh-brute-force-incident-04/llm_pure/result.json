@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-0C02DAF9B33D",
+  "summary": {
+    "statement": "The records show repeated failed SSH authentication attempts against user kali on Linux-01 from source IP 192.168.186.185, including one Wazuh alert explicitly categorized as brute-force trying to get access.",
+    "evidence_event_ids": [
+      "EVT-0002",
+      "EVT-0003",
+      "EVT-0013"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "Linux-01 experienced repeated failed SSH password attempts targeting user kali from source IP 192.168.186.185 on port 55518.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0002",
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0006",
+        "EVT-0009",
+        "EVT-0015",
+        "EVT-0017",
+        "EVT-0019",
+        "EVT-0020"
+      ]
+    },
+    {
+      "finding_id": "F2",
+      "statement": "Wazuh classified one of the SSH failures as brute force trying to get access to the system.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0013"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0002",
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0006",
+        "EVT-0009",
+        "EVT-0013",
+        "EVT-0015",
+        "EVT-0017",
+        "EVT-0019",
+        "EVT-0020"
+      ]
+    },
+    {
+      "type": "username",
+      "value": "kali",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0007",
+        "EVT-0008",
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0013",
+        "EVT-0015",
+        "EVT-0017",
+        "EVT-0019",
+        "EVT-0020"
+      ]
+    },
+    {
+      "type": "destination_port",
+      "value": "55518",
+      "evidence_event_ids": [
+        "EVT-0002",
+        "EVT-0004",
+        "EVT-0006",
+        "EVT-0009",
+        "EVT-0013",
+        "EVT-0015",
+        "EVT-0017",
+        "EVT-0019",
+        "EVT-0020"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T19:53:35.000000+00:00",
+      "event_description": "Initial authentication-related failures were logged for user kali, including PAM and unix_chkpwd password check failures.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0001",
+        "EVT-0018",
+        "EVT-0019"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:53:37.000000+00:00",
+      "event_description": "SSH authentication failures continued from 192.168.186.185 against user kali.",
+      "evidence_event_ids": [
+        "EVT-0004",
+        "EVT-0002",
+        "EVT-0020",
+        "EVT-0005",
+        "EVT-0021"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:53:41.000000+00:00",
+      "event_description": "Additional failed SSH password attempts were recorded from the same source IP and target account.",
+      "evidence_event_ids": [
+        "EVT-0006",
+        "EVT-0011"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:53:45.000000+00:00",
+      "event_description": "Wazuh generated a higher-severity archive alert describing brute-force trying to get access to the system.",
+      "evidence_event_ids": [
+        "EVT-0013"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:53:48.000000+00:00",
+      "event_description": "More failed SSH password attempts and unix_chkpwd password check failures were logged for user kali.",
+      "evidence_event_ids": [
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0015",
+        "EVT-0016"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:53:51.000000+00:00",
+      "event_description": "The final recorded SSH authentication failure in the set occurred from 192.168.186.185 against user kali.",
+      "evidence_event_ids": [
+        "EVT-0002",
+        "EVT-0017"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "Most likely, the activity was a password-guessing/brute-force SSH attempt against user kali on Linux-01 originating from 192.168.186.185.",
+    "confidence": "high",
+    "evidence_event_ids": [
+      "EVT-0002",
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0006",
+      "EVT-0009",
+      "EVT-0013",
+      "EVT-0015",
+      "EVT-0017",
+      "EVT-0019",
+      "EVT-0020"
+    ]
+  },
+  "severity": {
+    "level": "medium",
+    "rationale": "The records show a concentrated series of failed SSH authentication attempts and an explicit brute-force detection, indicating active attack activity. The available logs do not show successful access or follow-on activity, so the incident appears limited to attempted authentication.",
+    "evidence_event_ids": [
+      "EVT-0002",
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0006",
+      "EVT-0009",
+      "EVT-0013",
+      "EVT-0015",
+      "EVT-0017",
+      "EVT-0019",
+      "EVT-0020"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "rationale": "Repeated failed SSH password attempts against user kali, along with a Wazuh brute-force classification, are consistent with password guessing.",
+      "evidence_event_ids": [
+        "EVT-0002",
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0006",
+        "EVT-0009",
+        "EVT-0013",
+        "EVT-0015",
+        "EVT-0017",
+        "EVT-0019",
+        "EVT-0020"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Verify whether 192.168.186.185 is an authorized administrative host; block or isolate it if not.",
+    "Review the kali account for unexpected changes and reset credentials if there is any suspicion of exposure.",
+    "Harden SSH by preferring key-based authentication, disabling password login where feasible, and adding rate limiting or lockout controls.",
+    "Check for other authentication alerts on Linux-01 and peer hosts around the same timeframe to see whether the same source attempted broader access.",
+    "Confirm with host and identity logs whether any successful SSH logins occurred for user kali near the incident window."
+  ],
+  "limitations": [
+    "The provided data contains authentication-focused Wazuh alerts and archives only; no packet capture, interactive session, or post-authentication telemetry was supplied.",
+    "The logs support attempted credential attack activity, but they do not by themselves establish successful compromise."
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-E3C74D73E972",
+  "summary": {
+    "statement": "The records show repeated failed SSH authentication and password-check events for user kali on Linux-01 from source IP 192.168.186.185, consistent with attempted password guessing/brute-force activity.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0004",
+      "EVT-0002",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0007",
+      "EVT-0008",
+      "EVT-0009",
+      "EVT-0010",
+      "EVT-0011"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F-1",
+      "statement": "Linux-01 logged repeated failed SSH authentication attempts for user kali from source IP 192.168.186.185.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0007",
+        "EVT-0009",
+        "EVT-0011",
+        "EVT-0013",
+        "EVT-0015"
+      ]
+    },
+    {
+      "finding_id": "F-2",
+      "statement": "Linux-01 logged repeated password check failures for user kali during the same time window.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012",
+        "EVT-0014",
+        "EVT-0016"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0007",
+        "EVT-0009",
+        "EVT-0011",
+        "EVT-0013",
+        "EVT-0015"
+      ]
+    },
+    {
+      "type": "username",
+      "value": "kali",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0007",
+        "EVT-0008",
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012",
+        "EVT-0013",
+        "EVT-0014",
+        "EVT-0015",
+        "EVT-0016",
+        "EVT-0017",
+        "EVT-0018",
+        "EVT-0019",
+        "EVT-0020",
+        "EVT-0021",
+        "EVT-0022"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "Linux-01",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0007",
+        "EVT-0008",
+        "EVT-0009",
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012",
+        "EVT-0013",
+        "EVT-0014",
+        "EVT-0015",
+        "EVT-0016",
+        "EVT-0017",
+        "EVT-0018",
+        "EVT-0019",
+        "EVT-0020",
+        "EVT-0021",
+        "EVT-0022"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T19:54:09.701000+00:00",
+      "event_description": "Initial failed SSH login and password-check events for user kali were recorded on Linux-01 from 192.168.186.185.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0004",
+        "EVT-0016",
+        "EVT-0017"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:54:11.693000+00:00",
+      "event_description": "Additional failed SSH password attempts against user kali continued from 192.168.186.185.",
+      "evidence_event_ids": [
+        "EVT-0002",
+        "EVT-0005",
+        "EVT-0018"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:54:13.694000+00:00",
+      "event_description": "Repeated SSH authentication failures and unix_chkpwd failures continued in rapid succession for user kali.",
+      "evidence_event_ids": [
+        "EVT-0006",
+        "EVT-0007",
+        "EVT-0008",
+        "EVT-0009",
+        "EVT-0019",
+        "EVT-0020",
+        "EVT-0021",
+        "EVT-0022"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T19:54:17.695000+00:00",
+      "event_description": "The failure sequence continued with more password-check and SSH authentication failures for user kali.",
+      "evidence_event_ids": [
+        "EVT-0010",
+        "EVT-0011",
+        "EVT-0012",
+        "EVT-0013",
+        "EVT-0014",
+        "EVT-0015"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "Likely SSH password-guessing/brute-force activity targeting user kali from 192.168.186.185.",
+    "confidence": "medium",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005",
+      "EVT-0007",
+      "EVT-0009",
+      "EVT-0011",
+      "EVT-0013",
+      "EVT-0015",
+      "EVT-0001",
+      "EVT-0002",
+      "EVT-0006",
+      "EVT-0008",
+      "EVT-0010",
+      "EVT-0012",
+      "EVT-0014",
+      "EVT-0016"
+    ]
+  },
+  "severity": {
+    "level": "medium",
+    "rationale": "The records show multiple failed SSH authentication attempts and password-check failures over a short interval, indicating suspicious access attempts, but the supplied events do not establish a successful login or compromise.",
+    "evidence_event_ids": [
+      "EVT-0001",
+      "EVT-0002",
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0005",
+      "EVT-0006",
+      "EVT-0007",
+      "EVT-0008",
+      "EVT-0009",
+      "EVT-0010",
+      "EVT-0011",
+      "EVT-0012",
+      "EVT-0013",
+      "EVT-0014",
+      "EVT-0015",
+      "EVT-0016",
+      "EVT-0017",
+      "EVT-0018",
+      "EVT-0019",
+      "EVT-0020",
+      "EVT-0021",
+      "EVT-0022"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "rationale": "Repeated failed logins for a single account over a short period are consistent with password guessing.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0007",
+        "EVT-0009",
+        "EVT-0011",
+        "EVT-0013",
+        "EVT-0015",
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012",
+        "EVT-0014",
+        "EVT-0016"
+      ]
+    },
+    {
+      "technique_id": "T1021.004",
+      "rationale": "The access attempts were made over SSH, as shown by the sshd-session authentication failures.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0007",
+        "EVT-0009",
+        "EVT-0011",
+        "EVT-0013",
+        "EVT-0015"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Verify whether 192.168.186.185 is a known administrator, scanner, or authorized test host; if not, investigate it as a potential source of unauthorized access attempts.",
+    "Review SSH logs for any successful authentication, session establishment, or lateral movement from the same source and for the same account.",
+    "Consider temporary rate limiting, account lockout tuning, fail2ban, or similar controls for repeated SSH failures.",
+    "If user kali is a valid account, review its credential strength and rotate credentials if appropriate; otherwise disable or rename unnecessary accounts.",
+    "Prefer SSH key-based authentication and restrict or disable password authentication where operationally feasible."
+  ],
+  "limitations": [
+    "The provided records contain authentication failures only; they do not show successful login or post-authentication activity.",
+    "Failed authentication events alone do not prove account compromise or malicious intent.",
+    "No broader host, endpoint, or network telemetry was supplied to assess scope beyond the observed login attempts."
+  ]
+}

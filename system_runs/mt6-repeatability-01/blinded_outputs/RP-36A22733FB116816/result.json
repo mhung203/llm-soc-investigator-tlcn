@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.1",
+  "case_id": "CASE-E4AE1ED2C6C4",
+  "summary": {
+    "statement": "The records show repeated failed SSH/PAM authentication attempts against Linux-01 for user kali from 192.168.186.185, ending with SSH max retries exceeded; the supplied events do not show a successful login.",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0024",
+      "EVT-0026"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F-1",
+      "statement": "Multiple SSH authentication failures targeted user kali on Linux-01 from source IP 192.168.186.185 during the observed window.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012"
+      ]
+    },
+    {
+      "finding_id": "F-2",
+      "statement": "unix_chkpwd recorded repeated password check failures for user kali on Linux-01 during the same window.",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0002",
+        "EVT-0007",
+        "EVT-0009",
+        "EVT-0011"
+      ]
+    },
+    {
+      "finding_id": "F-3",
+      "statement": "The SSH session was closed after PAM reported that max retries were exceeded (5 > 3).",
+      "confidence": "high",
+      "evidence_event_ids": [
+        "EVT-0024",
+        "EVT-0025",
+        "EVT-0026"
+      ]
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "192.168.186.185",
+      "evidence_event_ids": [
+        "EVT-0003"
+      ]
+    },
+    {
+      "type": "username",
+      "value": "kali",
+      "evidence_event_ids": [
+        "EVT-0003"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T18:22:16.242000+00:00",
+      "event_description": "Initial SSH and PAM authentication failures are logged for user kali from 192.168.186.185.",
+      "evidence_event_ids": [
+        "EVT-0001",
+        "EVT-0005"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:18.202000+00:00",
+      "event_description": "Another SSH failed-password event is recorded for the same user and source IP.",
+      "evidence_event_ids": [
+        "EVT-0006"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:22.202000+00:00",
+      "event_description": "A unix_chkpwd password check failure is recorded for user kali.",
+      "evidence_event_ids": [
+        "EVT-0007"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:24.203000+00:00",
+      "event_description": "A further SSH failed-password event occurs from 192.168.186.185.",
+      "evidence_event_ids": [
+        "EVT-0008"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:28.203000+00:00",
+      "event_description": "Another unix_chkpwd password check failure is logged for user kali.",
+      "evidence_event_ids": [
+        "EVT-0009"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:30.204000+00:00",
+      "event_description": "The SSH session continues to receive failed password attempts from the same source IP.",
+      "evidence_event_ids": [
+        "EVT-0010"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:34.205000+00:00",
+      "event_description": "Both unix_chkpwd and sshd report additional failures for user kali.",
+      "evidence_event_ids": [
+        "EVT-0011",
+        "EVT-0012"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:38.223000+00:00",
+      "event_description": "Another password check failure and SSH failed-password event are logged.",
+      "evidence_event_ids": [
+        "EVT-0002",
+        "EVT-0023"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:40.214000+00:00",
+      "event_description": "The SSH session is closed by the authenticating user in pre-authentication state.",
+      "evidence_event_ids": [
+        "EVT-0024"
+      ]
+    },
+    {
+      "timestamp": "2026-10-09T18:22:40.218000+00:00",
+      "event_description": "PAM reports that SSH max retries were exceeded.",
+      "evidence_event_ids": [
+        "EVT-0026"
+      ]
+    }
+  ],
+  "root_cause_hypothesis": {
+    "statement": "The activity is consistent with an SSH password-guessing attempt against user kali from 192.168.186.185, but the records do not establish successful access.",
+    "confidence": "medium",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0025",
+      "EVT-0026"
+    ]
+  },
+  "severity": {
+    "level": "medium",
+    "rationale": "The event set shows a concentrated burst of failed SSH authentication attempts against a specific account from one source IP, plus max retries exceeded, which is consistent with an attempted password attack; however, there is no evidence in the supplied records of successful authentication or demonstrated impact.",
+    "evidence_event_ids": [
+      "EVT-0003",
+      "EVT-0004",
+      "EVT-0026"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "rationale": "Repeated failed password-based SSH logins against the same account from one source over a short period are consistent with password guessing.",
+      "evidence_event_ids": [
+        "EVT-0003",
+        "EVT-0004",
+        "EVT-0005",
+        "EVT-0006",
+        "EVT-0008",
+        "EVT-0010",
+        "EVT-0012",
+        "EVT-0026"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Review whether 192.168.186.185 is an authorized management or admin host; block or restrict it if not.",
+    "Check SSH logs on Linux-01 for any successful authentications for user kali around the same time window and for other source IPs.",
+    "Reset or rotate the password for kali if the account should remain in use, and consider enforcing MFA and/or key-based SSH authentication.",
+    "Increase monitoring for repeated authentication failures and tune alerting or lockout thresholds as appropriate.",
+    "If the source is unauthorized, preserve relevant logs and investigate the originating system for automated login tooling or malicious activity."
+  ],
+  "limitations": [
+    "The supplied evidence is limited to authentication-related alerts and an SSH disconnect; it does not provide broader host, process, or network context beyond those events."
+  ]
+}

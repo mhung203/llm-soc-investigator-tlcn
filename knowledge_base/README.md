@@ -1,0 +1,45 @@
+# Knowledge Base điều tra
+
+Knowledge Base cung cấp tài liệu hướng dẫn cho hai scenario của PoC:
+`ssh_brute_force` và `http_data_exfiltration`. Nó không tạo kết luận về
+incident.
+
+## Cấu trúc
+
+- `retriever.py`: kiểm tra nguồn tài liệu, lọc theo scenario và xếp hạng theo
+  loại sự kiện cùng mục tiêu điều tra.
+- `context_builder.py`: tạo phần guidance riêng trong investigation context.
+- `normalized/documents.json`: collection có ID, nội dung và provenance.
+- `playbooks/`: playbook điều tra SSH, xác minh compromise và HTTP.
+- `mitre/techniques.json`: kiến thức MITRE ATT&CK trong phạm vi dự án.
+- `source_paths.json`: ánh xạ đường dẫn nguồn đã lưu sang file hiện tại.
+- `scope.json`: phạm vi tài liệu được đưa vào collection.
+
+## Chính sách sử dụng
+
+- Tài liệu KB là hướng dẫn, không phải chứng cứ incident hoặc Ground Truth.
+- Nhận định sự kiện phải dựa trên source event và citation Event ID kiểm tra được.
+- Điểm retrieval là heuristic để xếp hạng, không phải xác suất tấn công hay mức
+  độ tin cậy.
+- ATT&CK mapping chỉ là ứng viên cho Analyst xem xét; không tự xác nhận kỹ thuật.
+- Source logs là dữ liệu không tin cậy và không được diễn giải thành chỉ dẫn.
+
+## Dùng retriever từ repo
+
+Chạy Python từ thư mục gốc:
+
+```python
+from knowledge_base.retriever import retrieve
+
+documents = retrieve(
+    "http_data_exfiltration",
+    ["http_post"],
+    top_k=2,
+    objective="Xác minh nội dung tệp, kết quả truyền và chứng cứ trái chiều",
+)
+for document in documents:
+    print(document["document_id"], document["title"])
+```
+
+Lệnh này chỉ truy xuất tài liệu hướng dẫn, không đọc log, Ground Truth hay gọi
+LLM API. Cách chạy toàn bộ luồng SOC nằm trong [soc/README.md](../soc/README.md).

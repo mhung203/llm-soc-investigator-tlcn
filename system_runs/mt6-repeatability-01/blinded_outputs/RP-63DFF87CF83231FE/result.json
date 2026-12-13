@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-EX-126a741cd41ae18b",
+  "summary": {
+    "text": "Các findings ghi nhận một sự kiện http_post, một sự kiện http_file_transfer cùng flow, và một file_created trên host nguồn; tuy nhiên bằng chứng hiện có vẫn chưa đủ để xác nhận chuyển giao dữ liệu thành công hay trái phép.",
+    "evidence_event_ids": [
+      "EX-002:suricata_eve.json:3",
+      "EX-002:suricata_eve.json:4",
+      "EX-002:alerts.json:1"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện này có security_event_type là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-002:suricata_eve.json:3",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện này có security_event_type là http_file_transfer.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-002:suricata_eve.json:4",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-002:suricata_eve.json:4",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Sự kiện này có security_event_type là file_created.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EX-002:alerts.json:1",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EX-002:alerts.json:1",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F004",
+      "statement": "Hai sự kiện Suricata này cùng flow_id 587510258676591.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "flow_id",
+          "observed_value": 587510258676591
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:4",
+          "field": "flow_id",
+          "observed_value": 587510258676591
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EX-002:suricata_eve.json:3",
+          "EX-002:suricata_eve.json:4"
+        ]
+      }
+    },
+    {
+      "finding_id": "F005",
+      "statement": "Bằng chứng hiện có chưa đủ để xác nhận chuyển giao dữ liệu thành công hoặc trái phép.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EX-002:alerts.json:1",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:3",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EX-002:suricata_eve.json:4",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [
+        "Bản ghi phía đích hoặc xác nhận lưu trữ cho thấy dữ liệu đã được nhận thành công.",
+        "Thông tin ủy quyền/nghiệp vụ để xác định việc truyền tải này có được phép hay không.",
+        "Bằng chứng độc lập về nội dung hoặc trạng thái sau truyền tải để phân biệt request/response với chuyển giao dữ liệu hoàn tất."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Có các quan sát http_post, http_file_transfer cùng flow và file_created, nhưng đây mới chỉ là chuỗi hoạt động upload-like; chưa có xác nhận độc lập từ phía đích, chưa chứng minh truyền tải thành công hoặc trái phép, nên chưa đủ căn cứ để nâng lên medium/high.",
+    "evidence_event_ids": [
+      "EX-002:alerts.json:1",
+      "EX-002:suricata_eve.json:3",
+      "EX-002:suricata_eve.json:4"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "Đây là mapping ứng viên phù hợp để điều tra vì có http_post/http_file_transfer trên cùng flow và có file_created, nhưng chưa có bằng chứng xác nhận dữ liệu đã được chuyển ra ngoài một cách trái phép hoặc thành công.",
+      "evidence_event_ids": [
+        "EX-002:alerts.json:1",
+        "EX-002:suricata_eve.json:3",
+        "EX-002:suricata_eve.json:4"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Đối chiếu log phía đích/ứng dụng để xác minh liệu dữ liệu từ flow này có được nhận và lưu trữ thành công hay không.",
+      "related_finding_ids": [
+        "F005"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    },
+    {
+      "action": "Xác minh liệu việc tạo file /home/kali/exfil-lab/EX-002.txt có phải là hành vi dự kiến và có ủy quyền hay không.",
+      "related_finding_ids": [
+        "F003",
+        "F005"
+      ],
+      "knowledge_document_ids": [
+        "PB-HTTP-01"
+      ]
+    },
+    {
+      "action": "Nếu không có ủy quyền nghiệp vụ phù hợp, tiếp tục điều tra theo mapping T1048.003 với cùng các bản ghi Suricata/Wazuh đã nêu.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F005"
+      ],
+      "knowledge_document_ids": [
+        "MITRE-T1048.003",
+        "PB-HTTP-01"
+      ]
+    }
+  ],
+  "limitations": [
+    "HTTP POST và các bản ghi Suricata liên quan không tự chứng minh exfiltration thành công hoặc trái phép.",
+    "FIM được liên kết theo host và độ gần thời gian; không có xác minh độc lập về nội dung tệp hay tính nhân quả của việc truyền tải.",
+    "Thiếu log phía đích/ứng dụng để xác nhận trạng thái sau truyền tải và mức độ ủy quyền."
+  ]
+}

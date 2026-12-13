@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "manual",
+  "incident_id": "INC-EX-126a741cd41ae18b",
+  "context_sha256": "2303026074b3209638d4cd1ea89377e316296acdb23a00fc0b40cb31e7affd3e",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 7,
+  "started_at": "2026-12-05T15:02:01.092227+00:00",
+  "updated_at": "2026-12-05T15:27:54.007653+00:00",
+  "finished_at": "2026-12-05T15:27:53.999463+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 1552.907236,
+    "paused_seconds": 0.0,
+    "active_seconds": 1552.907236
+  },
+  "draft": {
+    "schema_version": "1.2",
+    "incident_id": "INC-EX-126a741cd41ae18b",
+    "summary": {
+      "text": "Wazuh ghi nhận file /home/kali/exfil-lab/EX-002.txt được thêm trên Linux-01. Suricata ghi nhận HTTP POST và fileinfo trên flow_id 587510258676591; context cho biết hash của file FIM và POST body khớp. Log cũng có alert ET INFO Python BaseHTTP ServerBanner. Các bằng chứng này chưa xác minh quan hệ nhân quả từ tiến trình đọc file đến giao dịch, tính trái phép hoặc việc dữ liệu được lưu bền ở đích; chưa đủ căn cứ xác nhận exfiltration độc hại.",
+      "evidence_event_ids": [
+        "EX-002:alerts.json:1",
+        "EX-002:suricata_eve.json:2",
+        "EX-002:suricata_eve.json:3",
+        "EX-002:suricata_eve.json:4"
+      ]
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Wazuh ghi nhận một sự kiện file_created trên Linux-01 cho file /home/kali/exfil-lab/EX-002.txt.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EX-002:alerts.json:1",
+          "field": "security_event_type",
+          "value": "file_created"
+        },
+        "evidence": [
+          {
+            "event_id": "EX-002:alerts.json:1",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EX-002:alerts.json:1",
+            "field": "host",
+            "observed_value": "Linux-01"
+          },
+          {
+            "event_id": "EX-002:alerts.json:1",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/EX-002.txt' added\nMode: realtime\n"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "statement": "Context liên kết file FIM ở EX-002:alerts.json:1 với POST body ở EX-002:suricata_eve.json:3 và ghi nhận hash SHA-256 khớp. Điều này xác nhận content match trong context, không tự chứng minh file-read/process causality hoặc việc truyền được cho phép.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-002:alerts.json:1",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EX-002:suricata_eve.json:3",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_content",
+          "event_ids": [
+            "EX-002:alerts.json:1",
+            "EX-002:suricata_eve.json:3"
+          ]
+        }
+      },
+      {
+        "finding_id": "F003",
+        "statement": "Dù các log Suricata ghi nhận HTTP status 200 và có alert ET INFO Python BaseHTTP ServerBanner, dữ liệu hiện có chưa xác minh giao dịch là trái phép, dữ liệu nhạy cảm hoặc được lưu bền tại đích.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EX-002:suricata_eve.json:2",
+            "field": "signature",
+            "observed_value": "ET INFO Python BaseHTTP ServerBanner"
+          },
+          {
+            "event_id": "EX-002:suricata_eve.json:3",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:01:41.412016+0700\", \"flow_id\": 587510258676591, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 49286, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+          },
+          {
+            "event_id": "EX-002:suricata_eve.json:4",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          }
+        ],
+        "missing_evidence": [
+          "Process/file-read telemetry liên kết tiến trình nguồn với giao dịch POST.",
+          "Log ứng dụng hoặc lưu trữ phía nhận xác nhận dữ liệu được lưu bền.",
+          "Bằng chứng xác định nội dung và độ nhạy cảm của file.",
+          "Chính sách/ngữ cảnh nghiệp vụ xác định việc truyền có được phép hay không.",
+          "Bằng chứng xác nhận kênh truyền là non-C2 nếu muốn xác nhận T1048.003."
+        ],
+        "relationship_claim": null
+      }
+    ],
+    "severity": {
+      "level": "insufficient_evidence",
+      "rationale": "Có quan sát file FIM, POST và hash nội dung khớp trong context, nhưng chưa xác minh file-read/process causality, quyền truyền, độ nhạy cảm của dữ liệu hoặc lưu bền tại đích.",
+      "evidence_event_ids": [
+        "EX-002:alerts.json:1",
+        "EX-002:suricata_eve.json:2",
+        "EX-002:suricata_eve.json:3",
+        "EX-002:suricata_eve.json:4",
+        "EX-002:archives.json:1",
+        "EX-002:suricata_eve.json:1"
+      ]
+    },
+    "mitre_attack": [],
+    "recommendations": [],
+    "limitations": [
+      "FIM được liên kết theo host và thời gian; chưa xác minh tiến trình đọc file gây ra giao dịch.",
+      "Hash khớp cho thấy nội dung quan sát được trùng, không tự chứng minh tính nhân quả hoặc việc truyền được cho phép.",
+      "HTTP status 200 không tự chứng minh dữ liệu đã được lưu bền ở phía nhận.",
+      "Alert ET INFO Python BaseHTTP ServerBanner là alert thông tin, không đặc hiệu cho exfiltration.",
+      "Đồng bộ clock chưa được xác minh.",
+      "Knowledge Base là hướng dẫn điều tra, không phải bằng chứng incident."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-EX-126a741cd41ae18b",
+    "output_sha256": "b56bfc1aa77fb0b34b572b5cab5909014884af7fd5dbe1476edf3e7aded0694f",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "EX-002:alerts.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/1",
+            "event_id": "EX-002:alerts.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/2",
+            "event_id": "EX-002:alerts.json:1",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "EX-002:alerts.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/1",
+            "event_id": "EX-002:suricata_eve.json:3",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": {
+          "kind": "same_content",
+          "event_ids": [
+            "EX-002:alerts.json:1",
+            "EX-002:suricata_eve.json:3"
+          ]
+        }
+      },
+      {
+        "finding_id": "F003",
+        "path": "/findings/2",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/2/evidence/0",
+            "event_id": "EX-002:suricata_eve.json:2",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/1",
+            "event_id": "EX-002:suricata_eve.json:3",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/2",
+            "event_id": "EX-002:suricata_eve.json:4",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "last_action": {
+    "kind": "finalize",
+    "at": "2026-12-05T15:27:53.999463+00:00",
+    "reason": "Đã rà soát Event IDs, citations, quan hệ content_match và giới hạn của telemetry; giữ kết luận ở insufficient_evidence, chưa xác nhận việc truyền trái phép hoặc lưu bền tại đích."
+  },
+  "finalization": {
+    "analyst": "Hùng",
+    "at": "2026-12-05T15:27:53.999463+00:00",
+    "reason": "Đã rà soát Event IDs, citations, quan hệ content_match và giới hạn của telemetry; giữ kết luận ở insufficient_evidence, chưa xác nhận việc truyền trái phép hoặc lưu bền tại đích.",
+    "timing": {
+      "wall_seconds": 1552.907236,
+      "paused_seconds": 0.0,
+      "active_seconds": 1552.907236
+    }
+  }
+}

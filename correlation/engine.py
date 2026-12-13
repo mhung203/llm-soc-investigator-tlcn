@@ -30,7 +30,8 @@ def correlate_events(events, scenario):
 
     if scenario == HTTP_SCENARIO:
         audit = correlate_http_with_audit(events)
-        enriched = correlate_fim_http(events, window_seconds=60)
+        enriched = correlate_fim_http(
+            events, window_seconds=60, flows=audit["resolved_flows"])
 
         # FIM enrichment must preserve all resolved HTTP flows.
         def flow_key(flow):

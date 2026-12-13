@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "description": "Candidate event grouping windows selected from Phase 2 empirical audits.",
+  "description": "Reference description of correlation windows; runtime parameters are defined in correlation rules.",
   "time_basis": "UTC",
-  "grouping_method": "fixed_window_from_first_event",
+  "grouping_method": "SSH process-start anchor; HTTP flow grouping with pre-POST FIM window",
   "scenarios": {
     "ssh_brute_force": {
       "window_seconds": 30,
@@ -27,5 +27,6 @@
       "flow_id_note": "Same-flow records can span multiple time groups. Flow correlation must be handled separately."
     }
   },
-  "ground_truth_used_for_selection": false
+  "ground_truth_used_for_selection": false,
+  "configuration_role": "reference_only"
 }
