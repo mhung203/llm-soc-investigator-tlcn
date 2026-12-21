@@ -1,0 +1,541 @@
+{
+  "incident_id": "INC-BLIND-0012",
+  "status": "analyst_finalized",
+  "finalized_by": "Hùng",
+  "finalized_at": "2026-12-21T03:35:59.720731+00:00",
+  "reason": "Đã đối chiếu source Event IDs; chỉ xác nhận hoạt động POST/fileinfo cùng flow, chưa đủ bằng chứng cho exfiltration thành công.",
+  "source_output_sha256": "ed9c04a5001d577c87335118695d3262369f31844df143730324dd4639fd7eb5",
+  "context_sha256": "48c0d5c7f5c665d1f15782da4d854449fd3129fc30325526b1652af3895fd290",
+  "review_revision": "revision-000019.json",
+  "review_sha256": "b0de9a89c060156af65df3cdf756162b060c5b85c896cb71fc2b0aa5b8ad8826",
+  "result": {
+    "schema_version": "1.2",
+    "incident_id": "INC-BLIND-0012",
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Suricata ghi nhận http_file_transfer trên /upload từ 192.168.186.186:50674 đến 192.168.186.185:8080, với fileinfo size 89 và state CLOSED. Trường stored=false mô tả trạng thái lưu của sensor, không xác định việc server đích đã lưu dữ liệu.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "src_ip",
+            "observed_value": "192.168.186.186"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "dst_ip",
+            "observed_value": "192.168.186.185"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "src_port",
+            "observed_value": 50674
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "dst_port",
+            "observed_value": 8080
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "http_url",
+            "observed_value": "/upload"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "flow_id",
+            "observed_value": 1384299605536744
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "raw_log",
+            "observed_value": "\"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.186\", \"src_port\": 50674, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8080"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "raw_log",
+            "observed_value": "\"state\": \"CLOSED\", \"stored\": false, \"size\": 89"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "statement": "Suricata ghi nhận HTTP POST /upload từ 192.168.186.186:50674 tới 192.168.186.185:8080 qua HTTP/1.1, user-agent curl/8.17.0. Bản ghi này xác nhận request HTTP được quan sát, không xác nhận server đã lưu nội dung hoặc request có được cho phép hay không.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "src_ip",
+            "observed_value": "192.168.186.186"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "dst_ip",
+            "observed_value": "192.168.186.185"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "src_port",
+            "observed_value": 50674
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "dst_port",
+            "observed_value": 8080
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "http_url",
+            "observed_value": "/upload"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "flow_id",
+            "observed_value": 1384299605536744
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "raw_log",
+            "observed_value": "\"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\""
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "statement": "Hai source events 000001 (fileinfo) và 000002 (HTTP POST) cùng có flow_id 1384299605536744; đây là mối liên hệ cùng flow, không tự chứng minh receipt hoặc exfiltration thành công.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "flow_id",
+            "observed_value": 1384299605536744
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "flow_id",
+            "observed_value": 1384299605536744
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EVT-BLIND-0012-000001",
+            "EVT-BLIND-0012-000002"
+          ]
+        }
+      },
+      {
+        "finding_id": "F004",
+        "statement": "Hai event HTTP cùng flow cho thấy hoạt động POST/fileinfo qua /upload, nhưng source logs hiện có không đủ để kết luận dữ liệu đã được nhận hoặc lưu bền ở đích, request có trái phép hay nội dung có nhạy cảm; chưa thể xác nhận exfiltration thành công.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "flow_id",
+            "observed_value": 1384299605536744
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "flow_id",
+            "observed_value": 1384299605536744
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "raw_log",
+            "observed_value": "\"stored\": false, \"size\": 89, \"tx_id\": 0"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "raw_log",
+            "observed_value": "\"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\""
+          }
+        ],
+        "missing_evidence": [
+          "Xác nhận từ ứng dụng/server phía nhận rằng request được tiếp nhận và dữ liệu được lưu bền.",
+          "Log phía server cho biết request POST /upload được xử lý ra sao.",
+          "Ngữ cảnh authorization, mục đích nghiệp vụ và phân loại độ nhạy của dữ liệu."
+        ],
+        "relationship_claim": null
+      }
+    ],
+    "summary": {
+      "text": "Suricata ghi nhận fileinfo và HTTP POST /upload cùng flow_id 1384299605536744, từ 192.168.186.186:50674 đến 192.168.186.185:8080. Hai event xác nhận hoạt động HTTP được quan sát; stored=false là trạng thái lưu của sensor, không cho biết trạng thái phía nhận. Chưa có xác nhận receiver-side, authorization hoặc phân loại dữ liệu để kết luận exfiltration thành công.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0012-000001",
+        "EVT-BLIND-0012-000002"
+      ]
+    },
+    "severity": {
+      "level": "insufficient_evidence",
+      "rationale": "Chỉ có hai quan sát Suricata về HTTP fileinfo và POST cùng flow. Chưa có bằng chứng receiver-side, ngữ cảnh authorization hoặc độ nhạy dữ liệu để đánh giá tác động và phân loại severity của exfiltration.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0012-000001",
+        "EVT-BLIND-0012-000002"
+      ]
+    },
+    "mitre_attack": [
+      {
+        "technique_id": "T1048.003",
+        "status": "insufficient_evidence",
+        "rationale": "HTTP POST/fileinfo trên cùng flow là tín hiệu để xem xét, nhưng T1048.003 là exfiltration qua giao thức không mã hóa ngoài kênh C2. Hai source events chưa xác nhận data theft, mục đích trái phép hoặc rằng flow không phải C2; mapping chưa được xác nhận.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "action": "Đối chiếu flow_id 1384299605536744 với log server/ứng dụng phía nhận để xác minh request được xử lý và nội dung có được lưu hay không.",
+        "related_finding_ids": [
+          "F003",
+          "F004"
+        ],
+        "knowledge_document_ids": [
+          "KB-BLIND-0012-0001",
+          "KB-BLIND-0012-0002"
+        ]
+      },
+      {
+        "action": "Xác minh tính hợp lệ nghiệp vụ của POST /upload, nguồn gốc và độ nhạy dữ liệu trước khi phân loại sự việc.",
+        "related_finding_ids": [
+          "F002",
+          "F004"
+        ],
+        "knowledge_document_ids": [
+          "KB-BLIND-0012-0001"
+        ]
+      },
+      {
+        "action": "Bảo toàn source event và dữ liệu mạng liên quan để phục vụ đối chiếu đầu-cuối và review của Analyst.",
+        "related_finding_ids": [
+          "F001",
+          "F002",
+          "F003",
+          "F004"
+        ],
+        "knowledge_document_ids": [
+          "KB-BLIND-0012-0002"
+        ]
+      }
+    ],
+    "limitations": [
+      "Context chỉ có hai Suricata event; không có log server/ứng dụng phía nhận hoặc tiến trình/người dùng khởi tạo request.",
+      "Suricata ghi stored=false cho fileinfo; trường này không xác nhận trạng thái lưu trữ trên server đích.",
+      "HTTP POST và cùng flow không tự chứng minh receiver receipt, tính trái phép hoặc exfiltration thành công.",
+      "Chưa có bằng chứng về nội dung hoặc độ nhạy dữ liệu và authorization/business purpose."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-BLIND-0012",
+    "output_sha256": "6b77a1becc32e1960748459ad286c0f3a55c620d925b0e08587638dcb2c5d130",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/1",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/2",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/3",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/4",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/5",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/6",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/7",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/8",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/1",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/2",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/3",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/4",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/5",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/6",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/1/evidence/7",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "path": "/findings/2",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/2/evidence/0",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/1",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/2",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/3",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EVT-BLIND-0012-000001",
+            "EVT-BLIND-0012-000002"
+          ]
+        }
+      },
+      {
+        "finding_id": "F004",
+        "path": "/findings/3",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/3/evidence/0",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/3/evidence/1",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/3/evidence/2",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/3/evidence/3",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/3/evidence/4",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/3/evidence/5",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/mitre_attack/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/1",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/2",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "interpretation": "Analyst decision; not Ground Truth or automatic semantic verification.",
+  "execution_status": "completed",
+  "execution_verified": true,
+  "execution_verification_scope": "Application artifacts verify completion and incident/context identity. The researcher confirms the session timestamps; application artifacts alone do not independently verify clock boundaries.",
+  "independent_execution_evidence": true,
+  "timestamp_source": "reconstructed_from_wall",
+  "timeline_validation": "passed_structural_only",
+  "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+  "execution_audit_ref": "coordinator/execution_audit.json#investigations-01/case-0012/llm_analyst",
+  "timestamp_attestation": {
+    "timestamp_source": "reconstructed_from_wall",
+    "classification": "observed_by_researcher_attestation",
+    "attested_by_role": "project researcher",
+    "attested_at_utc": "2026-12-21T06:23:56Z",
+    "attestation": "The researcher confirms these session start/end times are actual recorded measurements.",
+    "source_table_sha256": "5a41d1f027e2deafdbb5857e1c240758b9d87a7f431997f052ae6e339d3f7eb0",
+    "timeline_validation": "passed_structural_only",
+    "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+    "audit_history_path": "coordinator/execution_audit.json",
+    "round": "round_2",
+    "position": 11,
+    "audit_session_key": "investigations-01/case-0012/llm_analyst"
+  }
+}

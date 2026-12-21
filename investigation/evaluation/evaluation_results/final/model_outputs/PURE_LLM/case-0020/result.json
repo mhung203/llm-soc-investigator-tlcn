@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0020",
+  "summary": {
+    "text": "Các finding hiện tại chỉ xác nhận một file_created, một http_post và mối liên hệ cùng flow giữa các sự kiện HTTP liên quan; tuy nhiên chưa đủ dữ liệu để kết luận transfer_completed hoặc exfiltration thành công.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0020-000001",
+      "EVT-BLIND-0020-000003",
+      "EVT-BLIND-0020-000005",
+      "EVT-BLIND-0020-000006"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "EVT-BLIND-0020-000001 có security_event_type là file_created.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0020-000001",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0020-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "EVT-BLIND-0020-000005 có security_event_type là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0020-000005",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0020-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "EVT-BLIND-0020-000003 và EVT-BLIND-0020-000005 cùng có flow_id 689311728079274.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0020-000003",
+          "field": "flow_id",
+          "observed_value": 689311728079274
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000005",
+          "field": "flow_id",
+          "observed_value": 689311728079274
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0020-000003",
+          "EVT-BLIND-0020-000005"
+        ]
+      }
+    },
+    {
+      "finding_id": "F004",
+      "statement": "EVT-BLIND-0020-000005 và EVT-BLIND-0020-000006 cùng thuộc flow_id 689311728079274, nhưng từ các quan sát này chưa thể kết luận transfer_completed hoặc exfiltration thành công.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0020-000005",
+          "field": "flow_id",
+          "observed_value": 689311728079274
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000006",
+          "field": "flow_id",
+          "observed_value": 689311728079274
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000006",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [
+        "Log phía đích xác nhận file/tệp đã được ghi bền sau HTTP POST.",
+        "Bằng chứng bổ sung chứng minh dữ liệu đã được nhận và lưu ở phía nhận.",
+        "Bản ghi ứng dụng hoặc endpoint cho thấy transfer_completed, thay vì chỉ là quan sát lưu lượng HTTP/fileinfo."
+      ],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0020-000005",
+          "EVT-BLIND-0020-000006"
+        ]
+      }
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Có các quan sát file_created, http_post và http_file_transfer trong cùng nhóm sự kiện, nhưng chưa có bằng chứng nguồn đủ để xác nhận transfer_completed, exfiltration thành công, hay tác động vượt quá mức quan sát lưu lượng. Do đó chưa đủ căn cứ áp dụng mức medium/high/critical.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0020-000001",
+      "EVT-BLIND-0020-000003",
+      "EVT-BLIND-0020-000005",
+      "EVT-BLIND-0020-000006"
+    ]
+  },
+  "mitre_attack": [],
+  "recommendations": [
+    {
+      "action": "Xác minh log phía ứng dụng/dịch vụ nhận upload để kiểm tra tệp có được ghi bền và hoàn tất hay không.",
+      "related_finding_ids": [
+        "F004"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Đối chiếu thêm telemetry phía đích hoặc endpoint để xác nhận có file/tệp được tạo hoặc lưu sau HTTP POST.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F004"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Thu thập thêm bằng chứng nội dung hoặc nhật ký giao dịch nếu cần xác nhận mối liên hệ giữa file_created và HTTP POST.",
+      "related_finding_ids": [
+        "F001",
+        "F003",
+        "F004"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Chỉ sử dụng các source event hiện có trong incident context.",
+    "Temporal/content match không tự chứng minh quan hệ nhân quả hoặc transfer_completed.",
+    "Không có bằng chứng nguồn đủ để xác nhận exfiltration thành công.",
+    "Kết luận cần được SOC Analyst review; chưa giả định đã có kết quả Evidence Validator."
+  ]
+}

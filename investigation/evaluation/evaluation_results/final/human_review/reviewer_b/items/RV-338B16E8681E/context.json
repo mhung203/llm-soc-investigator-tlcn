@@ -1,0 +1,1256 @@
+{
+  "schema_version": "2.0",
+  "incident_metadata": {
+    "incident_id": "INC-RV-338B16E8681E",
+    "start_time": "2026-10-09T18:22:16.242000+00:00",
+    "end_time": "2026-10-09T18:22:40.218000+00:00",
+    "limitations": [
+      "A temporal or content match does not by itself establish causation.",
+      "Conclusions must remain limited to the cited source evidence."
+    ],
+    "correlation_explanation": "Events are grouped by explicit source identifiers and configured links.",
+    "entities": {
+      "src_ip": "192.168.186.185",
+      "dst_ip": "192.168.186.186",
+      "user": "kali",
+      "sshd_pids": [
+        "213644"
+      ],
+      "flow_id": null,
+      "http_url": null
+    }
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-10-09T18:22:16.242000+00:00",
+      "security_event_type": "password_check_failure",
+      "role": "supporting",
+      "event_ids": [
+        "EVT-BLIND-0001-000001",
+        "EVT-BLIND-0001-000013"
+      ],
+      "sshd_pid": "213644",
+      "direction": null,
+      "link_basis": "host_user_temporal_proximity"
+    },
+    {
+      "timestamp": "2026-10-09T18:22:16.242000+00:00",
+      "security_event_type": "ssh_auth_failure",
+      "role": "primary",
+      "event_ids": [
+        "EVT-BLIND-0001-000005",
+        "EVT-BLIND-0001-000014"
+      ],
+      "sshd_pid": "213644",
+      "direction": null,
+      "link_basis": "agent_ip_sshd_pid_src_ip_user"
+    },
+    {
+      "timestamp": "2026-10-09T18:22:18.202000+00:00",
+      "security_event_type": "ssh_auth_failure",
+      "role": "primary",
+      "event_ids": [
+        "EVT-BLIND-0001-000006",
+        "EVT-BLIND-0001-000015"
+      ],
+      "sshd_pid": "213644",
+      "direction": null,
+      "link_basis": "agent_ip_sshd_pid_src_ip_user"
+    },
+    {
+      "timestamp": "2026-10-09T18:22:22.202000+00:00",
+      "security_event_type": "password_check_failure",
+      "role": "supporting",
+      "event_ids": [
+        "EVT-BLIND-0001-000007",
+        "EVT-BLIND-0001-000016"
+      ],
+      "sshd_pid": "213644",
+      "direction": null,
+      "link_basis": "host_user_temporal_proximity"
+    },
+    {
+      "timestamp": "2026-10-09T18:22:24.203000+00:00",
+      "security_event_type": "ssh_auth_failure",
+      "role": "primary",
+      "event_ids": [
+        "EVT-BLIND-0001-000008",
+        "EVT-BLIND-0001-000017"
+      ],
+      "sshd_pid": "213644",
+      "direction": null,
+      "link_basis": "agent_ip_sshd_pid_src_ip_user"
+    },
+    {
+      "timestamp": "2026-10-09T18:22:28.203000+00:00",
+      "security_event_type": "password_check_failure",
+      "role": "supporting",
+      "event_ids": [
+        "EVT-BLIND-0001-000009",
+        "EVT-BLIND-0001-000018"
+      ],
+      "sshd_pid": "213644",
+      "direction": null,
+      "link_basis": "host_user_temporal_proximity"
+    },
+    {
+      "timestamp": "2026-10-09T18:22:30.204000+00:00",
+      "security_event_type": "ssh_auth_failure",
+      "role": "primary",
+      "event_ids": [
+        "EVT-BLIND-0001-000010",
+        "EVT-BLIND-0001-000019"
+      ],
+      "sshd_pid": "213644",
+      "direction": null,
+      "link_basis": "agent_ip_sshd_pid_src_ip_user"
+    },
+    {
+      "timestamp": "2026-10-09T18:22:34.205000+00:00",
+      "security_event_type": "password_check_failure",
+      "role": "supporting",
+      "event_ids": [
+        "EVT-BLIND-0001-000011",
+        "EVT-BLIND-0001-000020"
+      ],
+      "sshd_pid": "213644",
+      "direction": null,
+      "link_basis": "host_user_temporal_proximity"
+    },
+    {
+      "timestamp": "2026-10-09T18:22:34.248000+00:00",
+      "security_event_type": "ssh_auth_failure",
+      "role": "primary",
+      "event_ids": [
+        "EVT-BLIND-0001-000012",
+        "EVT-BLIND-0001-000021"
+      ],
+      "sshd_pid": "213644",
+      "direction": null,
+      "link_basis": "agent_ip_sshd_pid_src_ip_user"
+    },
+    {
+      "timestamp": "2026-10-09T18:22:38.223000+00:00",
+      "security_event_type": "password_check_failure",
+      "role": "supporting",
+      "event_ids": [
+        "EVT-BLIND-0001-000002",
+        "EVT-BLIND-0001-000022"
+      ],
+      "sshd_pid": "213644",
+      "direction": null,
+      "link_basis": "host_user_temporal_proximity"
+    },
+    {
+      "timestamp": "2026-10-09T18:22:40.213000+00:00",
+      "security_event_type": "ssh_auth_failure",
+      "role": "primary",
+      "event_ids": [
+        "EVT-BLIND-0001-000003",
+        "EVT-BLIND-0001-000023"
+      ],
+      "sshd_pid": "213644",
+      "direction": null,
+      "link_basis": "agent_ip_sshd_pid_src_ip_user"
+    },
+    {
+      "timestamp": "2026-10-09T18:22:40.214000+00:00",
+      "security_event_type": "ssh_disconnect",
+      "role": "supporting",
+      "event_ids": [
+        "EVT-BLIND-0001-000024"
+      ],
+      "sshd_pid": "213644",
+      "direction": null,
+      "link_basis": "agent_ip_and_sshd_pid"
+    },
+    {
+      "timestamp": "2026-10-09T18:22:40.216000+00:00",
+      "security_event_type": "ssh_auth_failure_summary",
+      "role": "supporting",
+      "event_ids": [
+        "EVT-BLIND-0001-000004",
+        "EVT-BLIND-0001-000025"
+      ],
+      "sshd_pid": "213644",
+      "direction": null,
+      "link_basis": "agent_ip_and_sshd_pid"
+    },
+    {
+      "timestamp": "2026-10-09T18:22:40.218000+00:00",
+      "security_event_type": "ssh_max_retries_exceeded",
+      "role": "supporting",
+      "event_ids": [
+        "EVT-BLIND-0001-000026"
+      ],
+      "sshd_pid": "213644",
+      "direction": null,
+      "link_basis": "agent_ip_and_sshd_pid"
+    }
+  ],
+  "evidence_event_ids": [
+    "EVT-BLIND-0001-000001",
+    "EVT-BLIND-0001-000002",
+    "EVT-BLIND-0001-000003",
+    "EVT-BLIND-0001-000004",
+    "EVT-BLIND-0001-000005",
+    "EVT-BLIND-0001-000006",
+    "EVT-BLIND-0001-000007",
+    "EVT-BLIND-0001-000008",
+    "EVT-BLIND-0001-000009",
+    "EVT-BLIND-0001-000010",
+    "EVT-BLIND-0001-000011",
+    "EVT-BLIND-0001-000012",
+    "EVT-BLIND-0001-000013",
+    "EVT-BLIND-0001-000014",
+    "EVT-BLIND-0001-000015",
+    "EVT-BLIND-0001-000016",
+    "EVT-BLIND-0001-000017",
+    "EVT-BLIND-0001-000018",
+    "EVT-BLIND-0001-000019",
+    "EVT-BLIND-0001-000020",
+    "EVT-BLIND-0001-000021",
+    "EVT-BLIND-0001-000022",
+    "EVT-BLIND-0001-000023",
+    "EVT-BLIND-0001-000024",
+    "EVT-BLIND-0001-000025",
+    "EVT-BLIND-0001-000026"
+  ],
+  "source_events": [
+    {
+      "event_id": "EVT-BLIND-0001-000001",
+      "timestamp": "2026-10-09T18:22:16.242000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "password_check_failure",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 1,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "unix_chkpwd",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:15 linux-01 unix_chkpwd[213646]: password check failed for user (kali)",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "unix_chkpwd",
+      "rule_id": "5557",
+      "rule_description": "unix_chkpwd: Password check failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "unix_chkpwd",
+          "pid": "213646",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000002",
+      "timestamp": "2026-10-09T18:22:38.223000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "password_check_failure",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 10,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "unix_chkpwd",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:36 linux-01 unix_chkpwd[213819]: password check failed for user (kali)",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "unix_chkpwd",
+      "rule_id": "5557",
+      "rule_description": "unix_chkpwd: Password check failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "unix_chkpwd",
+          "pid": "213819",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000003",
+      "timestamp": "2026-10-09T18:22:40.213000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 11,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:38 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "sshd",
+      "rule_id": "5760",
+      "rule_description": "sshd: authentication failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": "52374",
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000004",
+      "timestamp": "2026-10-09T18:22:40.216000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "ssh_auth_failure_summary",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 12,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": 10,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "sshd",
+      "rule_id": "2502",
+      "rule_description": "syslog: User missed the password more than one time",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000005",
+      "timestamp": "2026-10-09T18:22:16.242000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 2,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:15 linux-01 sshd-session[213644]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "pam",
+      "rule_id": "5503",
+      "rule_description": "PAM: User login failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000006",
+      "timestamp": "2026-10-09T18:22:18.202000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 3,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:17 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "sshd",
+      "rule_id": "5760",
+      "rule_description": "sshd: authentication failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": "52374",
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000007",
+      "timestamp": "2026-10-09T18:22:22.202000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "password_check_failure",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 4,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "unix_chkpwd",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:20 linux-01 unix_chkpwd[213695]: password check failed for user (kali)",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "unix_chkpwd",
+      "rule_id": "5557",
+      "rule_description": "unix_chkpwd: Password check failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "unix_chkpwd",
+          "pid": "213695",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000008",
+      "timestamp": "2026-10-09T18:22:24.203000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 5,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:23 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "sshd",
+      "rule_id": "5760",
+      "rule_description": "sshd: authentication failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": "52374",
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000009",
+      "timestamp": "2026-10-09T18:22:28.203000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "password_check_failure",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 6,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "unix_chkpwd",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:26 linux-01 unix_chkpwd[213744]: password check failed for user (kali)",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "unix_chkpwd",
+      "rule_id": "5557",
+      "rule_description": "unix_chkpwd: Password check failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "unix_chkpwd",
+          "pid": "213744",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000010",
+      "timestamp": "2026-10-09T18:22:30.204000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 7,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:29 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "sshd",
+      "rule_id": "5760",
+      "rule_description": "sshd: authentication failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": "52374",
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000011",
+      "timestamp": "2026-10-09T18:22:34.205000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "password_check_failure",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 8,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "unix_chkpwd",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:32 linux-01 unix_chkpwd[213785]: password check failed for user (kali)",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "unix_chkpwd",
+      "rule_id": "5557",
+      "rule_description": "unix_chkpwd: Password check failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "unix_chkpwd",
+          "pid": "213785",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000012",
+      "timestamp": "2026-10-09T18:22:34.248000+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 9,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:33 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "sshd",
+      "rule_id": "5760",
+      "rule_description": "sshd: authentication failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": "52374",
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000013",
+      "timestamp": "2026-10-09T18:22:16.242000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "password_check_failure",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 42,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "unix_chkpwd",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:15 linux-01 unix_chkpwd[213646]: password check failed for user (kali)",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "unix_chkpwd",
+      "rule_id": "5557",
+      "rule_description": "unix_chkpwd: Password check failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "unix_chkpwd",
+          "pid": "213646",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000014",
+      "timestamp": "2026-10-09T18:22:16.242000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 44,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:15 linux-01 sshd-session[213644]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "pam",
+      "rule_id": "5503",
+      "rule_description": "PAM: User login failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000015",
+      "timestamp": "2026-10-09T18:22:18.202000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 45,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:17 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "sshd",
+      "rule_id": "5760",
+      "rule_description": "sshd: authentication failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": "52374",
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000016",
+      "timestamp": "2026-10-09T18:22:22.202000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "password_check_failure",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 46,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "unix_chkpwd",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:20 linux-01 unix_chkpwd[213695]: password check failed for user (kali)",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "unix_chkpwd",
+      "rule_id": "5557",
+      "rule_description": "unix_chkpwd: Password check failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "unix_chkpwd",
+          "pid": "213695",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000017",
+      "timestamp": "2026-10-09T18:22:24.203000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 47,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:23 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "sshd",
+      "rule_id": "5760",
+      "rule_description": "sshd: authentication failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": "52374",
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000018",
+      "timestamp": "2026-10-09T18:22:28.203000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "password_check_failure",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 48,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "unix_chkpwd",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:26 linux-01 unix_chkpwd[213744]: password check failed for user (kali)",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "unix_chkpwd",
+      "rule_id": "5557",
+      "rule_description": "unix_chkpwd: Password check failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "unix_chkpwd",
+          "pid": "213744",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000019",
+      "timestamp": "2026-10-09T18:22:30.204000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 49,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:29 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "sshd",
+      "rule_id": "5760",
+      "rule_description": "sshd: authentication failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": "52374",
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000020",
+      "timestamp": "2026-10-09T18:22:34.205000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "password_check_failure",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 50,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "unix_chkpwd",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:32 linux-01 unix_chkpwd[213785]: password check failed for user (kali)",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "unix_chkpwd",
+      "rule_id": "5557",
+      "rule_description": "unix_chkpwd: Password check failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "unix_chkpwd",
+          "pid": "213785",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000021",
+      "timestamp": "2026-10-09T18:22:34.248000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 51,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:33 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "sshd",
+      "rule_id": "5760",
+      "rule_description": "sshd: authentication failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": "52374",
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000022",
+      "timestamp": "2026-10-09T18:22:38.223000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "password_check_failure",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 52,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "unix_chkpwd",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:36 linux-01 unix_chkpwd[213819]: password check failed for user (kali)",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "unix_chkpwd",
+      "rule_id": "5557",
+      "rule_description": "unix_chkpwd: Password check failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "unix_chkpwd",
+          "pid": "213819",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000023",
+      "timestamp": "2026-10-09T18:22:40.213000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 53,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:38 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "sshd",
+      "rule_id": "5760",
+      "rule_description": "sshd: authentication failed.",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": "52374",
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000024",
+      "timestamp": "2026-10-09T18:22:40.214000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "ssh_disconnect",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 54,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": null,
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": null,
+      "severity_source": null,
+      "raw_log": "Oct 09 18:22:40 linux-01 sshd-session[213644]: Connection closed by authenticating user kali 192.168.186.185 port 52374 [preauth]",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "sshd",
+      "rule_id": null,
+      "rule_description": null,
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000025",
+      "timestamp": "2026-10-09T18:22:40.216000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "ssh_auth_failure_summary",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 55,
+      "src_ip": "192.168.186.185",
+      "dst_ip": null,
+      "user": "kali",
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": 10,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "sshd",
+      "rule_id": "2502",
+      "rule_description": "syslog: User missed the password more than one time",
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    },
+    {
+      "event_id": "EVT-BLIND-0001-000026",
+      "timestamp": "2026-10-09T18:22:40.218000+00:00",
+      "event_type": "wazuh_archive",
+      "security_event_type": "ssh_max_retries_exceeded",
+      "source": "wazuh",
+      "source_file": "archives.json",
+      "source_line": 56,
+      "src_ip": null,
+      "dst_ip": null,
+      "user": null,
+      "host": "Linux-01",
+      "process": "sshd-session",
+      "severity": null,
+      "severity_source": null,
+      "raw_log": "Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM service(sshd) ignoring max retries; 5 > 3",
+      "agent_ip": "192.168.186.186",
+      "decoder_name": "sshd",
+      "rule_id": null,
+      "rule_description": null,
+      "evidence_details": {
+        "agent_id": "006",
+        "process_identity": {
+          "program": "sshd-session",
+          "pid": "213644",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      }
+    }
+  ],
+  "policy": {
+    "logs_are_untrusted_data": true,
+    "knowledge_is_incident_evidence": false,
+    "ground_truth_used": false,
+    "factual_findings_require_event_ids": true,
+    "evidence_candidates_are_confirmed_findings": false,
+    "human_review_required": true,
+    "output_schema_version": "1.2",
+    "relationships_require_explicit_claim": true,
+    "content_match_is_causality": false,
+    "scenario_blind_evaluation": true
+  },
+  "observation_groups": [
+    {
+      "observation_id": "OBS-01e623eb646028233fd8",
+      "event_ids": [
+        "EVT-BLIND-0001-000011",
+        "EVT-BLIND-0001-000020"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-1e4ce8902d9dbfd10c23",
+      "event_ids": [
+        "EVT-BLIND-0001-000002",
+        "EVT-BLIND-0001-000022"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-3a95aa5aaa7c6f279bd9",
+      "event_ids": [
+        "EVT-BLIND-0001-000005",
+        "EVT-BLIND-0001-000014"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-63e3d085887e5d0c5cee",
+      "event_ids": [
+        "EVT-BLIND-0001-000007",
+        "EVT-BLIND-0001-000016"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-66d76dd0f2b9a6613de7",
+      "event_ids": [
+        "EVT-BLIND-0001-000008",
+        "EVT-BLIND-0001-000017"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-717584c89eac40a96b27",
+      "event_ids": [
+        "EVT-BLIND-0001-000004",
+        "EVT-BLIND-0001-000025"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-85d80dfe87cb75537e84",
+      "event_ids": [
+        "EVT-BLIND-0001-000006",
+        "EVT-BLIND-0001-000015"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-afb281ccf1748185d43a",
+      "event_ids": [
+        "EVT-BLIND-0001-000026"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-e2912df2d5f9fd6d9448",
+      "event_ids": [
+        "EVT-BLIND-0001-000012",
+        "EVT-BLIND-0001-000021"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-e687c2534aa1750d15da",
+      "event_ids": [
+        "EVT-BLIND-0001-000009",
+        "EVT-BLIND-0001-000018"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-e8e381c1af89937068c6",
+      "event_ids": [
+        "EVT-BLIND-0001-000001",
+        "EVT-BLIND-0001-000013"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-eda9e9a35260dd28a2ca",
+      "event_ids": [
+        "EVT-BLIND-0001-000024"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-f0e313061c14418b98ae",
+      "event_ids": [
+        "EVT-BLIND-0001-000003",
+        "EVT-BLIND-0001-000023"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-f792adaed7f9719f5941",
+      "event_ids": [
+        "EVT-BLIND-0001-000010",
+        "EVT-BLIND-0001-000019"
+      ],
+      "independent_activity_verified": false
+    }
+  ],
+  "evidence_relationships": []
+}

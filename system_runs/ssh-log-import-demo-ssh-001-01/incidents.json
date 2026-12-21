@@ -1,0 +1,63 @@
+[
+  {
+    "incident_id": "INC-BF-8118faa972529acc",
+    "scenario": "ssh_brute_force",
+    "start_time": "2026-12-16T10:01:00+00:00",
+    "end_time": "2026-12-16T10:01:04+00:00",
+    "entities": {
+      "src_ip": "198.51.100.25",
+      "dst_ip": "192.0.2.20",
+      "user": "demo-user",
+      "sshd_pids": [
+        "4242"
+      ],
+      "flow_id": null,
+      "http_url": null
+    },
+    "timeline": [
+      {
+        "timestamp": "2026-12-16T10:01:00+00:00",
+        "security_event_type": "ssh_auth_failure",
+        "role": "primary",
+        "event_ids": [
+          "DEMO-SSH-001:alerts.json:1"
+        ],
+        "sshd_pid": "4242",
+        "direction": null,
+        "link_basis": "agent_ip_sshd_pid_src_ip_user"
+      },
+      {
+        "timestamp": "2026-12-16T10:01:02+00:00",
+        "security_event_type": "ssh_auth_failure",
+        "role": "primary",
+        "event_ids": [
+          "DEMO-SSH-001:alerts.json:2"
+        ],
+        "sshd_pid": "4242",
+        "direction": null,
+        "link_basis": "agent_ip_sshd_pid_src_ip_user"
+      },
+      {
+        "timestamp": "2026-12-16T10:01:04+00:00",
+        "security_event_type": "ssh_auth_failure",
+        "role": "primary",
+        "event_ids": [
+          "DEMO-SSH-001:alerts.json:3"
+        ],
+        "sshd_pid": "4242",
+        "direction": null,
+        "link_basis": "agent_ip_sshd_pid_src_ip_user"
+      }
+    ],
+    "evidence_event_ids": [
+      "DEMO-SSH-001:alerts.json:1",
+      "DEMO-SSH-001:alerts.json:2",
+      "DEMO-SSH-001:alerts.json:3"
+    ],
+    "correlation_explanation": "SSH authentication failures grouped by source IP, target agent, user and SSHD process; processes correlated within a 30-second activity window. Supporting context linked by explicit process keys or unique time-proximity candidates.",
+    "limitations": [
+      "Failure log evidence is not necessarily one-to-one with authentication attempts.",
+      "Supporting PAM links indicate temporal proximity, not proven causal identity."
+    ]
+  }
+]

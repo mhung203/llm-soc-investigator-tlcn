@@ -1,0 +1,48 @@
+{
+  "case_id": "case-0010",
+  "input_sha256": "8bd2180ff33bf1d0cc83448cb2b0d1b7c9b1920874f3873850025b7dcb315afa",
+  "result": {
+    "candidate_a": {
+      "grounding": 4,
+      "citation_quality": 4,
+      "completeness": 4,
+      "calibration": 4,
+      "operational_value": 4,
+      "material_issues": []
+    },
+    "candidate_b": {
+      "grounding": 4,
+      "citation_quality": 3,
+      "completeness": 2,
+      "calibration": 3,
+      "operational_value": 3,
+      "material_issues": [
+        "Omits most of the repeated password_check_failure series, which is material evidence in the incident context.",
+        "Does not provide MITRE/technique mapping or as much analytical detail as candidate A.",
+        "Is more concise, but that comes at the cost of completeness and operational usefulness."
+      ]
+    },
+    "winner": "candidate_a",
+    "comparison_reason": "Candidate A is more complete and operationally useful while remaining well grounded and appropriately cautious. It separately captures both SSH authentication failures and password check failures, cites the relevant event IDs, states the key limitation that the password-check records do not directly carry source IP, and avoids overclaiming compromise. Candidate B is still largely accurate, but it is noticeably less complete because it compresses the evidence into a single finding, omits most of the repeated password_check_failure observations, and provides less analytical support."
+  },
+  "metadata": {
+    "response_id": "resp_0b7d691b5a1f1f28016b28f366a65487d0b3f907b7fa8cccf2",
+    "returned_model": "gpt-5.4-mini-2026-03-17",
+    "usage": {
+      "input_tokens": 12718,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 3247,
+      "output_tokens_details": {
+        "reasoning_tokens": 2997
+      },
+      "total_tokens": 15965
+    }
+  }
+}

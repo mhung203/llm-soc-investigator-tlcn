@@ -10,7 +10,8 @@ Chạy các lệnh tại thư mục gốc repo. CLI và Streamlit dùng chung pi
   quy trình Manual và LLM + Analyst.
 - **CLI:** chuẩn bị phiên, điều tra một incident, xem kết quả, ghi quyết định và
   khóa báo cáo cuối.
-- **MT6 evaluation:** công cụ nghiên cứu riêng; hướng dẫn trong
+- **Đánh giá offline:** công cụ nghiên cứu tách khỏi runtime SOC; trạng thái
+  script và artifact hiện hành nằm trong
   [`investigation/evaluation/README.md`](../investigation/evaluation/README.md).
 
 Chạy giao diện local:
@@ -32,11 +33,22 @@ không nhận tệp trực tiếp từ trình duyệt.
 .venv/bin/python -B -m soc prepare --top-k 2
 ```
 
-Luồng này đọc `data_processing/normalized/incident_correlation_baseline/incidents.json`,
-`classified_events.jsonl` và các source log tương ứng. Những dữ liệu này bị loại
-khỏi Git; bản clone mới không có chúng. Chỉ dùng snapshot đã được cấp cho bạn.
-Không chạy lại data generation, normalization hay correlation để tái tạo baseline
-đã nghiệm thu.
+Luồng hiện hành đọc `data_processing/normalized/incident_correlation_baseline_v2/`,
+gồm `incidents.json`, 20 tập `classified_events.jsonl` và các source log tương
+ứng. Baseline v2 được dựng lại từ log nguồn bằng lệnh:
+
+```bash
+.venv/bin/python -B -m scripts.rebuild_versioned_baseline
+```
+
+Baseline đang dùng là bản 22 incident duy nhất tại thư mục trên. Lệnh chỉ đọc
+`alerts.json`, `archives.json` và `suricata_eve.json`; không đọc event labels
+hoặc Ground Truth. Nó từ chối ghi đè baseline đã tồn tại.
+
+Mỗi lần `prepare` tạo đúng một context ẩn nhãn cho mỗi incident, đặt trong
+`case-0001`, `case-0002`, ... . Luồng Manual, LLM và gói input đánh giá đọc cùng
+context này; không dựng lại context lần hai từ baseline. Alias map nằm riêng
+dưới `coordinator/scenario_blind_aliases/` để phục vụ đối chiếu ngoại tuyến.
 
 ### Nhập log mới vào phiên riêng
 
@@ -148,9 +160,11 @@ các quyết định Analyst trong `system_runs/<run>/`. Phân tích LLM còn l�
 attempt, validation và telemetry. Không commit thư mục phiên nếu chưa rà soát
 quyền chia sẻ và dữ liệu bên trong.
 
-Mã hiện tại chỉ cho phân tích/review tiếp các phiên `integrated-4.0`. Phiên
-`integrated-3.0` được giữ để đọc; hãy tạo phiên mới nếu cần chạy lại theo mã hiện
-tại. Không sửa artifact đã khóa để làm cho chúng khớp code mới.
+Mã hiện tại chỉ cho phân tích/review tiếp các phiên `integrated-4.3` có snapshot
+khớp. Phiên `integrated-4.2`, `integrated-4.1`, `integrated-4.0` và `integrated-3.0` được giữ để
+đọc; hãy tạo phiên mới nếu cần
+chạy lại theo mã hiện tại. Không sửa artifact đã khóa để làm cho chúng khớp
+code mới.
 
 Một số giới hạn cần giữ khi kết luận:
 

@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-RV-F1794F699E9B",
+  "summary": {
+    "text": "Đã quan sát một sự kiện http_file_transfer và một sự kiện http_post trên cùng một flow, nhưng dữ liệu hiện có chưa đủ để kết luận việc truyền dữ liệu trái phép hoặc việc nhận dữ liệu đã hoàn tất.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0012-000001",
+      "EVT-BLIND-0012-000002"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện EVT-BLIND-0012-000001 được phân loại là http_file_transfer.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0012-000001",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0012-000001",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện EVT-BLIND-0012-000002 được phân loại là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0012-000002",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0012-000002",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Hai sự kiện EVT-BLIND-0012-000001 và EVT-BLIND-0012-000002 có cùng flow_id 1384299605536744.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0012-000001",
+          "field": "flow_id",
+          "observed_value": 1384299605536744
+        },
+        {
+          "event_id": "EVT-BLIND-0012-000002",
+          "field": "flow_id",
+          "observed_value": 1384299605536744
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ]
+      }
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Chỉ có bằng chứng về một bản ghi http_file_transfer và một bản ghi http_post trên cùng flow_id 1384299605536744; chưa có bằng chứng về nội dung dữ liệu, đích nhận trái phép, phản hồi máy chủ, hay việc truyền/nhận hoàn tất để áp dụng rõ medium, high hoặc critical.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0012-000001",
+      "EVT-BLIND-0012-000002"
+    ]
+  },
+  "mitre_attack": [],
+  "recommendations": [
+    {
+      "action": "Thu thập và đối chiếu log phía máy chủ/ứng dụng cho endpoint /upload để xác minh có phản hồi hợp lệ, lưu file hoặc hành vi xử lý nào diễn ra tương ứng với POST này hay không.",
+      "related_finding_ids": [
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Bổ sung bằng chứng về dữ liệu đích nhận hoặc trạng thái lưu trữ để xác định liệu request trong flow này có thực sự được nhận và lưu bền hay không.",
+      "related_finding_ids": [
+        "F001",
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Context hiện chỉ cho thấy các quan sát HTTP trên cùng flow; không đủ để xác minh ủy quyền, file read, phản hồi máy chủ hoặc việc nhận dữ liệu bền vững ở đích.",
+    "Mọi kết luận phải giới hạn trong các source events được trích dẫn; temporal match hoặc cùng flow không tự thân chứng minh quan hệ nhân quả hay exfiltration thành công.",
+    "Không có knowledge document trong context này, nên không có mapping ATT&CK nào được xác nhận từ tài liệu bổ sung."
+  ]
+}

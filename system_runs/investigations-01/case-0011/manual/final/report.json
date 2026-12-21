@@ -1,0 +1,182 @@
+{
+  "incident_id": "INC-BLIND-0011",
+  "workflow_mode": "manual",
+  "status": "manual_finalized",
+  "finalized_by": "Hùng",
+  "finalized_at": "2026-12-20T02:47:02.150731+00:00",
+  "reason": "Đã rà từng source event; giới hạn kết luận do thiếu receipt, authorization và chênh lệch timestamp.",
+  "context_sha256": "41c41f201e81f864714d15b6c0cbc9e5e2bab421d8447aa2055749bfc81b39c7",
+  "source_output_sha256": null,
+  "manual_revision": 3,
+  "result": {
+    "schema_version": "1.2",
+    "incident_id": "INC-BLIND-0011",
+    "summary": {
+      "text": "Suricata ghi nhận một fileinfo event và một HTTP POST event riêng cho endpoint /upload; timestamp của hai source event cách nhau khoảng 171,3 giây. Các record hiện có chưa xác lập server nhận/lưu bền payload, file-read hoặc authorization.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0011-000001",
+        "EVT-BLIND-0011-000002"
+      ]
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Suricata ghi nhận fileinfo event lúc 2026-10-09 21:19:41.993218 UTC cho endpoint 192.168.186.186:59522 → 192.168.186.185:8080, URL /upload. Bản ghi nêu state=CLOSED, stored=false và size=89.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0011-000001",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T04:19:41.993218+0700\", \"flow_id\": 469439295114597, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.186\", \"src_port\": 59522, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8080, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8080, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"length\": 0}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 89, \"tx_id\": 0}}"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "statement": "Suricata ghi nhận HTTP POST tới /upload từ 192.168.186.186:59522 đến 192.168.186.185:8080 trong flow 469439295114597 lúc 2026-10-09 21:22:33.293645 UTC.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0011-000002",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T04:22:33.293645+0700\", \"flow_id\": 469439295114597, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 59522, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8080, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8080, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"length\": 0}}"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      }
+    ],
+    "severity": {
+      "level": "insufficient_evidence",
+      "rationale": "Hai observation chưa xác lập response được chấp nhận/lưu bền, file-read, authorization hoặc tác động; timestamp giữa hai record chưa đồng nhất.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0011-000001",
+        "EVT-BLIND-0011-000002"
+      ]
+    },
+    "mitre_attack": [],
+    "recommendations": [
+      {
+        "action": "Đối chiếu PCAP ex001.pcap và application/server access logs để giải quyết chênh lệch timestamp, xác minh response/receipt; kiểm tra audit tiến trình và authorization trên Linux-01.",
+        "related_finding_ids": [
+          "F001",
+          "F002"
+        ],
+        "knowledge_document_ids": [
+          "KB-BLIND-0011-0001",
+          "KB-BLIND-0011-0002"
+        ]
+      }
+    ],
+    "limitations": [
+      "HTTP POST không tự chứng minh server đã lưu payload hoặc hành động là trái phép.",
+      "Fileinfo state=CLOSED không tự chứng minh file đã được đọc hoặc nội dung đã được lưu tại đích.",
+      "Hai source event có timestamp cách nhau khoảng 171,3 giây; cần đối chiếu nguồn thời gian và PCAP.",
+      "Kết luận chỉ áp dụng cho các source events có trong context hiện tại."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-BLIND-0011",
+    "output_sha256": "0148ff79f242b2e59a0c444f08251fe425cea37468ecccd9375b05f3eae356b4",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "EVT-BLIND-0011-000001",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "EVT-BLIND-0011-000002",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "timing": {
+    "wall_seconds": 1712.11,
+    "paused_seconds": 0.0,
+    "active_seconds": 1712.11
+  },
+  "interpretation": "Manual Analyst decision; not Ground Truth or automatic semantic verification.",
+  "execution_status": "completed",
+  "execution_verified": true,
+  "execution_verification_scope": "Application artifacts verify completion and incident/context identity. The researcher confirms the session timestamps; application artifacts alone do not independently verify clock boundaries.",
+  "independent_execution_evidence": false,
+  "timestamp_source": "reconstructed_from_wall",
+  "timeline_validation": "passed_structural_only",
+  "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+  "execution_audit_ref": "coordinator/execution_audit.json#investigations-01/case-0011/manual",
+  "timestamp_attestation": {
+    "timestamp_source": "reconstructed_from_wall",
+    "classification": "observed_by_researcher_attestation",
+    "attested_by_role": "project researcher",
+    "attested_at_utc": "2026-12-21T06:23:56Z",
+    "attestation": "The researcher confirms these session start/end times are actual recorded measurements.",
+    "source_table_sha256": "5a41d1f027e2deafdbb5857e1c240758b9d87a7f431997f052ae6e339d3f7eb0",
+    "timeline_validation": "passed_structural_only",
+    "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+    "audit_history_path": "coordinator/execution_audit.json",
+    "round": "round_1",
+    "position": 7,
+    "audit_session_key": "investigations-01/case-0011/manual"
+  }
+}

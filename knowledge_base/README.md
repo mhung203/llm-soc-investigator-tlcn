@@ -9,6 +9,8 @@ incident.
 - `retriever.py`: kiểm tra nguồn tài liệu, lọc theo scenario và xếp hạng theo
   loại sự kiện cùng mục tiêu điều tra.
 - `context_builder.py`: tạo phần guidance riêng trong investigation context.
+- `retrieval_evaluation.py` và `retrieval_benchmark.json`: bộ đo retrieval
+  offline hiện tại với nhãn relevance sơ bộ.
 - `normalized/documents.json`: collection có ID, nội dung và provenance.
 - `playbooks/`: playbook điều tra SSH, xác minh compromise và HTTP.
 - `mitre/techniques.json`: kiến thức MITRE ATT&CK trong phạm vi dự án.
@@ -43,3 +45,17 @@ for document in documents:
 
 Lệnh này chỉ truy xuất tài liệu hướng dẫn, không đọc log, Ground Truth hay gọi
 LLM API. Cách chạy toàn bộ luồng SOC nằm trong [soc/README.md](../soc/README.md).
+
+## Đánh giá scenario-blind
+
+`investigation.runtime.core.scenario_blind.build_scenario_blind_context` tạo
+context đã ẩn scenario, run ID và incident/Event/Knowledge IDs; hàm trả alias
+map riêng để chấm output offline. Chỉ gửi context vào model, không gửi alias
+map. Retrieval pilot hiện chạy bằng lệnh:
+
+```bash
+.venv/bin/python -m knowledge_base.retrieval_evaluation
+```
+
+Benchmark có bốn query, nhãn relevance một người duyệt và chưa có technique
+held-out; các điểm số chỉ là sanity check, không phải đánh giá ngữ nghĩa độc lập.

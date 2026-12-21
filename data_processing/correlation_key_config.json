@@ -1,6 +1,11 @@
 {
   "version": "1.0",
   "ground_truth_used_for_selection": false,
+  "run_scope": {
+    "source": "normalized_event_id_prefix",
+    "mixed_scoped_and_unscoped_batch": "reject",
+    "runtime_enforced_by": "correlation/engine.py"
+  },
   "ssh_brute_force": {
     "window_seconds": 30,
     "primary_keys": [

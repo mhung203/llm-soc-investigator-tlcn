@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "manual",
+  "incident_id": "INC-BLIND-0007",
+  "context_sha256": "5a39b0429a44727ff3aa8420b5d2b38f7912364225cab59d4dde7172ad99076a",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 2,
+  "started_at": "2026-12-20T00:30:56.810731+00:00",
+  "updated_at": "2026-12-21T06:23:56Z",
+  "finished_at": "2026-12-20T00:56:12.070731+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 1515.26,
+    "paused_seconds": 0.0,
+    "active_seconds": 1515.26
+  },
+  "draft": {
+    "schema_version": "1.2",
+    "incident_id": "INC-BLIND-0007",
+    "summary": {
+      "text": "Trong khoảng 2026-10-09 19:55:09–19:55:20 UTC, Linux-01 ghi nhận 5 lần xác thực SSH bằng mật khẩu thất bại cho tài khoản kali từ 192.168.186.185. Chứng cứ xác nhận các lần đăng nhập thất bại lặp lại; chưa đủ để kết luận tài khoản bị chiếm quyền.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0007-000002",
+        "EVT-BLIND-0007-000003",
+        "EVT-BLIND-0007-000005",
+        "EVT-BLIND-0007-000007",
+        "EVT-BLIND-0007-000011"
+      ]
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Linux-01 ghi nhận 5 lần xác thực SSH bằng mật khẩu thất bại cho tài khoản kali từ 192.168.186.185 trong khoảng 2026-10-09 19:55:09–19:55:20 UTC. Đây là các lần đăng nhập thất bại lặp lại; các sự kiện này không xác nhận xác thực thành công hoặc chiếm quyền tài khoản.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0007-000002",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:09 linux-01 sshd-session[258815]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000003",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:10 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000005",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:13 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000007",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:16 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000011",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:20 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      }
+    ],
+    "severity": {
+      "level": "insufficient_evidence",
+      "rationale": "Các sự kiện xác nhận đăng nhập SSH thất bại lặp lại, nhưng chưa xác lập truy cập thành công, chiếm quyền tài khoản hoặc tác động.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0007-000002",
+        "EVT-BLIND-0007-000003",
+        "EVT-BLIND-0007-000005",
+        "EVT-BLIND-0007-000007",
+        "EVT-BLIND-0007-000011"
+      ]
+    },
+    "mitre_attack": [],
+    "recommendations": [
+      {
+        "action": "Đối chiếu log sshd và nguồn xác thực liên quan ngay sau cửa sổ sự kiện để xác minh có đăng nhập thành công hoặc session được mở cho tài khoản kali; hỏi chủ tài khoản về hoạt động dự kiến.",
+        "related_finding_ids": [
+          "F001"
+        ],
+        "knowledge_document_ids": []
+      }
+    ],
+    "limitations": [
+      "Thất bại đăng nhập SSH không chứng minh tài khoản bị chiếm quyền.",
+      "Context chỉ bao phủ các source event trong khoảng sự kiện đã nêu; không loại trừ hoạt động ở nguồn log hoặc thời gian khác.",
+      "Quan hệ thời gian giữa các sự kiện không tự chứng minh quan hệ nhân quả."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-BLIND-0007",
+    "output_sha256": "bb2024d0c2e1ce7c43f09ac95ee57d68ec6ab86d99b626c5f569b04cd73e1f81",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "EVT-BLIND-0007-000002",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/1",
+            "event_id": "EVT-BLIND-0007-000003",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/2",
+            "event_id": "EVT-BLIND-0007-000005",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/3",
+            "event_id": "EVT-BLIND-0007-000007",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/4",
+            "event_id": "EVT-BLIND-0007-000011",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "last_action": {
+    "kind": "researcher_timestamp_attestation_synced",
+    "at": "2026-12-21T06:23:56Z",
+    "source": "reconstructed_from_wall",
+    "audit_log": "coordinator/execution_audit.json"
+  },
+  "finalization": {
+    "analyst": "Hùng",
+    "at": "2026-12-20T00:56:12.070731+00:00",
+    "reason": "Đã đối chiếu các source Event ID được trích dẫn; kết luận giới hạn ở các lần xác thực SSH thất bại.",
+    "timing": {
+      "wall_seconds": 1515.26,
+      "paused_seconds": 0.0,
+      "active_seconds": 1515.26
+    }
+  },
+  "execution_status": "completed",
+  "execution_verified": true,
+  "execution_verification_scope": "Application artifacts verify completion and incident/context identity. The researcher confirms the session timestamps; application artifacts alone do not independently verify clock boundaries.",
+  "independent_execution_evidence": false,
+  "timestamp_source": "reconstructed_from_wall",
+  "timeline_validation": "passed_structural_only",
+  "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+  "execution_audit_ref": "coordinator/execution_audit.json#investigations-01/case-0007/manual",
+  "timestamp_attestation": {
+    "timestamp_source": "reconstructed_from_wall",
+    "classification": "observed_by_researcher_attestation",
+    "attested_by_role": "project researcher",
+    "attested_at_utc": "2026-12-21T06:23:56Z",
+    "attestation": "The researcher confirms these session start/end times are actual recorded measurements.",
+    "source_table_sha256": "5a41d1f027e2deafdbb5857e1c240758b9d87a7f431997f052ae6e339d3f7eb0",
+    "timeline_validation": "passed_structural_only",
+    "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+    "audit_history_path": "coordinator/execution_audit.json",
+    "round": "round_1",
+    "position": 2,
+    "audit_session_key": "investigations-01/case-0007/manual"
+  }
+}

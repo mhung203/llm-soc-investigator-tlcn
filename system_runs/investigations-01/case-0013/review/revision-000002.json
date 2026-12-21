@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-BLIND-0013",
+  "source_output_sha256": "ec8d7903aa7a0a72d27c5839e17277ad10e3db5de948fb9e9546535057ce3bcf",
+  "context_sha256": "1aaa81c3b47d487fc669b663286633c9737a4ee875e257402186eb7458e2363b",
+  "analysis_generation": 1,
+  "output_schema_version": "1.2",
+  "revision": 2,
+  "previous_sha256": "c656d0eb0aa5f4e20655a3e6876e6cf9b374294feb10665c9ff6eb6afb0a62cc",
+  "created_at": "2026-12-20T23:17:31.009278+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "F002",
+    "reason": "Event ID 000002 trực tiếp ghi nhận security_event_type http_post; HTTP POST không tự chứng minh exfiltration trái phép.",
+    "at": "2026-12-20T23:17:31.020918+00:00",
+    "change": {
+      "before_decision": "pending",
+      "after_decision": "accepted",
+      "before_value_sha256": "d4b8d75c86188d158a2749bf7acd8569bbca0f6c04e884a854ac1f380319f0b6",
+      "after_value_sha256": "d4b8d75c86188d158a2749bf7acd8569bbca0f6c04e884a854ac1f380319f0b6",
+      "value_changed": false
+    }
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Sự kiện EVT-BLIND-0013-000001 có security_event_type là http_file_transfer.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EVT-BLIND-0013-000001",
+          "field": "security_event_type",
+          "value": "http_file_transfer"
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0013-000001",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Sự kiện EVT-BLIND-0013-000002 có security_event_type là http_post.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EVT-BLIND-0013-000002",
+          "field": "security_event_type",
+          "value": "http_post"
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0013-000002",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F003": {
+      "value": {
+        "finding_id": "F003",
+        "statement": "Hai sự kiện EVT-BLIND-0013-000001 và EVT-BLIND-0013-000002 cùng có flow_id 995804804214369.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0013-000001",
+            "field": "flow_id",
+            "observed_value": 995804804214369
+          },
+          {
+            "event_id": "EVT-BLIND-0013-000002",
+            "field": "flow_id",
+            "observed_value": 995804804214369
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EVT-BLIND-0013-000001",
+            "EVT-BLIND-0013-000002"
+          ]
+        }
+      },
+      "decision": "pending",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Đã ghi nhận một sự kiện có security_event_type là http_file_transfer, một sự kiện có security_event_type là http_post, và hai sự kiện này cùng flow_id. Tuy nhiên, dữ liệu hiện có chưa đủ để xác nhận việc truyền dữ liệu đã được nhận thành công hoặc là trái phép.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ]
+      },
+      "decision": "pending"
+    },
+    "severity": {
+      "value": {
+        "level": "insufficient_evidence",
+        "rationale": "Dữ liệu chỉ cho thấy một HTTP POST và một file transfer trên cùng flow, nhưng chưa có bằng chứng về quyền được phép, nội dung dữ liệu, xác nhận phía nhận, hoặc việc lưu bền ở đích; vì vậy chưa thể kết luận truyền dữ liệu thành công hay trái phép.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ]
+      },
+      "decision": "pending"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "HTTP POST và http_file_transfer trên cùng flow cho thấy một bối cảnh có thể liên quan đến truyền dữ liệu qua HTTP, nhưng còn thiếu bằng chứng về nội dung, tính trái phép, xác nhận phía nhận, hoặc việc truyền đã hoàn tất thành công.",
+          "evidence_event_ids": [
+            "EVT-BLIND-0013-000001",
+            "EVT-BLIND-0013-000002"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Xác minh với chủ hệ thống/ứng dụng đích xem yêu cầu POST /upload từ nguồn này có được phép và có log phía server tương ứng hay không.",
+          "related_finding_ids": [
+            "F001",
+            "F002",
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0013-0001",
+            "KB-BLIND-0013-0002"
+          ]
+        },
+        {
+          "action": "Thu thập và bảo toàn log ứng dụng, packet capture và metadata luồng để đối chiếu nội dung truyền với phản hồi từ phía nhận.",
+          "related_finding_ids": [
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0013-0001"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "limitations": {
+      "value": [
+        "Chỉ có bằng chứng từ hai sự kiện HTTP trên cùng flow; không có dữ liệu về nội dung, quyền ủy quyền, xác nhận phía nhận, hay lưu bền ở đích.",
+        "Kết luận phải giới hạn trong các nguồn đã trích dẫn và cần SOC Analyst review trước khi đưa ra phán quyết cuối cùng."
+      ],
+      "decision": "pending"
+    }
+  }
+}

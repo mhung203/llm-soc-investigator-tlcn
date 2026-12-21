@@ -1,0 +1,384 @@
+{
+  "schema_version": "2.0",
+  "incident_metadata": {
+    "incident_id": "INC-BF-8118faa972529acc",
+    "scenario": "ssh_brute_force",
+    "start_time": "2026-12-16T10:01:00+00:00",
+    "end_time": "2026-12-16T10:01:04+00:00",
+    "correlation_explanation": "SSH authentication failures grouped by source IP, target agent, user and SSHD process; processes correlated within a 30-second activity window. Supporting context linked by explicit process keys or unique time-proximity candidates.",
+    "limitations": [
+      "Failure log evidence is not necessarily one-to-one with authentication attempts.",
+      "Supporting PAM links indicate temporal proximity, not proven causal identity."
+    ],
+    "entities": {
+      "src_ip": "198.51.100.25",
+      "dst_ip": "192.0.2.20",
+      "user": "demo-user",
+      "sshd_pids": [
+        "4242"
+      ],
+      "flow_id": null,
+      "http_url": null
+    }
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-12-16T10:01:00+00:00",
+      "security_event_type": "ssh_auth_failure",
+      "role": "primary",
+      "event_ids": [
+        "DEMO-SSH-001:alerts.json:1"
+      ],
+      "sshd_pid": "4242",
+      "direction": null,
+      "link_basis": "agent_ip_sshd_pid_src_ip_user"
+    },
+    {
+      "timestamp": "2026-12-16T10:01:02+00:00",
+      "security_event_type": "ssh_auth_failure",
+      "role": "primary",
+      "event_ids": [
+        "DEMO-SSH-001:alerts.json:2"
+      ],
+      "sshd_pid": "4242",
+      "direction": null,
+      "link_basis": "agent_ip_sshd_pid_src_ip_user"
+    },
+    {
+      "timestamp": "2026-12-16T10:01:04+00:00",
+      "security_event_type": "ssh_auth_failure",
+      "role": "primary",
+      "event_ids": [
+        "DEMO-SSH-001:alerts.json:3"
+      ],
+      "sshd_pid": "4242",
+      "direction": null,
+      "link_basis": "agent_ip_sshd_pid_src_ip_user"
+    }
+  ],
+  "evidence_event_ids": [
+    "DEMO-SSH-001:alerts.json:1",
+    "DEMO-SSH-001:alerts.json:2",
+    "DEMO-SSH-001:alerts.json:3"
+  ],
+  "source_events": [
+    {
+      "event_id": "DEMO-SSH-001:alerts.json:1",
+      "original_event_id": "demo-ssh-1",
+      "timestamp": "2026-12-16T10:01:00+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 1,
+      "src_ip": "198.51.100.25",
+      "dst_ip": null,
+      "user": "demo-user",
+      "host": "demo-ssh-host",
+      "process": "sshd",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Dec 16 10:01:00 demo-ssh-host sshd[4242]: Failed password for demo-user from 198.51.100.25 port 51515 ssh2",
+      "agent_ip": "192.0.2.20",
+      "decoder_name": "sshd",
+      "rule_id": "5710",
+      "rule_description": "Synthetic SSH authentication failure",
+      "evidence_details": {
+        "agent_id": "900",
+        "process_identity": {
+          "program": "sshd",
+          "pid": "4242",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/system_runs/ssh-log-import-demo-ssh-001-01/raw/alerts.json",
+        "source_sha256": "c2397fb5c181bae6df919ba5538a4f3d6cbb7e1275a79f6130baebddc49c765e",
+        "source_line": 1,
+        "source_timestamp": "2026-12-16T10:01:00.000+00:00",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    },
+    {
+      "event_id": "DEMO-SSH-001:alerts.json:2",
+      "original_event_id": "demo-ssh-2",
+      "timestamp": "2026-12-16T10:01:02+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 2,
+      "src_ip": "198.51.100.25",
+      "dst_ip": null,
+      "user": "demo-user",
+      "host": "demo-ssh-host",
+      "process": "sshd",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Dec 16 10:01:02 demo-ssh-host sshd[4242]: Failed password for demo-user from 198.51.100.25 port 51516 ssh2",
+      "agent_ip": "192.0.2.20",
+      "decoder_name": "sshd",
+      "rule_id": "5710",
+      "rule_description": "Synthetic SSH authentication failure",
+      "evidence_details": {
+        "agent_id": "900",
+        "process_identity": {
+          "program": "sshd",
+          "pid": "4242",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/system_runs/ssh-log-import-demo-ssh-001-01/raw/alerts.json",
+        "source_sha256": "c2397fb5c181bae6df919ba5538a4f3d6cbb7e1275a79f6130baebddc49c765e",
+        "source_line": 2,
+        "source_timestamp": "2026-12-16T10:01:02.000+00:00",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    },
+    {
+      "event_id": "DEMO-SSH-001:alerts.json:3",
+      "original_event_id": "demo-ssh-3",
+      "timestamp": "2026-12-16T10:01:04+00:00",
+      "event_type": "wazuh_alert",
+      "security_event_type": "ssh_auth_failure",
+      "source": "wazuh",
+      "source_file": "alerts.json",
+      "source_line": 3,
+      "src_ip": "198.51.100.25",
+      "dst_ip": null,
+      "user": "demo-user",
+      "host": "demo-ssh-host",
+      "process": "sshd",
+      "severity": 5,
+      "severity_source": "wazuh_rule_level",
+      "raw_log": "Dec 16 10:01:04 demo-ssh-host sshd[4242]: Failed password for demo-user from 198.51.100.25 port 51517 ssh2",
+      "agent_ip": "192.0.2.20",
+      "decoder_name": "sshd",
+      "rule_id": "5710",
+      "rule_description": "Synthetic SSH authentication failure",
+      "evidence_details": {
+        "agent_id": "900",
+        "process_identity": {
+          "program": "sshd",
+          "pid": "4242",
+          "boot_id": null,
+          "process_start": null,
+          "limitation": "PID reuse/parent-child linkage unverified"
+        },
+        "source_ports": {
+          "srcport": null,
+          "dstport": null
+        }
+      },
+      "provenance": {
+        "source_path": "/home/ubuntu-soc/llm-soc/system_runs/ssh-log-import-demo-ssh-001-01/raw/alerts.json",
+        "source_sha256": "c2397fb5c181bae6df919ba5538a4f3d6cbb7e1275a79f6130baebddc49c765e",
+        "source_line": 3,
+        "source_timestamp": "2026-12-16T10:01:04.000+00:00",
+        "clock_synchronized": "not_verified",
+        "timestamp_semantics": "sensor record time; not causal ordering proof"
+      }
+    }
+  ],
+  "knowledge_context": {
+    "schema_version": "2.0",
+    "incident_id": "INC-BF-8118faa972529acc",
+    "incident_scenario": "ssh_brute_force",
+    "observed_event_types": [
+      "ssh_auth_failure"
+    ],
+    "document_count": 2,
+    "knowledge_documents": [
+      {
+        "behavior": "Repeated SSH authentication failures consistent with password guessing.",
+        "document_id": "PB-SSH-01",
+        "document_type": "investigation_playbook",
+        "evidence_to_check": [
+          "ssh_auth_failure",
+          "password_check_failure",
+          "ssh_auth_failure_summary",
+          "ssh_max_retries_exceeded",
+          "ssh_disconnect"
+        ],
+        "insufficient_evidence_conditions": [
+          "Failures without success evidence do not establish account compromise.",
+          "A disconnect event alone does not establish a successful login."
+        ],
+        "investigation_steps": [
+          "Verify incident source events and their original Event IDs.",
+          "Review the SSH authentication timeline and its time window.",
+          "Correlate source IP, destination IP, account and SSH process.",
+          "Check whether repeated failures originate from one or more sessions.",
+          "Search separately for successful authentication evidence.",
+          "Classify observations, unsupported claims and missing evidence."
+        ],
+        "mapping_policy": "candidate_requires_evidence_review",
+        "recommendations": [
+          "Review affected account and SSH access policies.",
+          "Consider rate limiting, MFA or access restrictions after analyst review.",
+          "Escalate if independent evidence of unauthorized access is found."
+        ],
+        "scenario": "ssh_brute_force",
+        "source_document": "playbooks/pb-ssh-01.json",
+        "source_reference": "playbooks/pb-ssh-01.json",
+        "source_sha256": "f8a0fb36fbbe0ead9a88a521d9f740e22dd145cdc61d8c919710d29219586a89",
+        "technique": [
+          "T1110.001"
+        ],
+        "title": "SSH Brute Force Investigation",
+        "relevance_score": 128,
+        "retrieval": {
+          "relevance_score": 128,
+          "reasons": [
+            "scenario_filter",
+            "event_types_and_objective"
+          ],
+          "matched_event_types": [
+            "ssh_auth_failure"
+          ],
+          "matched_keywords": [
+            "account",
+            "and",
+            "authentication",
+            "evidence",
+            "missing",
+            "verify"
+          ]
+        }
+      },
+      {
+        "additional_evidence_to_request": [
+          "Successful SSH authentication records, if available.",
+          "Session establishment and account activity records.",
+          "Independent account owner or administrator confirmation."
+        ],
+        "behavior": "Verification of whether SSH password guessing resulted in unauthorized access.",
+        "document_id": "PB-SSH-02",
+        "document_type": "investigation_playbook",
+        "evidence_to_check": [
+          "ssh_auth_failure",
+          "password_check_failure",
+          "ssh_disconnect",
+          "ssh_max_retries_exceeded"
+        ],
+        "insufficient_evidence_conditions": [
+          "Authentication failures alone are insufficient.",
+          "Absence of success records in this dataset does not prove no compromise occurred."
+        ],
+        "investigation_steps": [
+          "Confirm the reported authentication failures using source Event IDs.",
+          "Search for accepted authentication on the same target and account.",
+          "Inspect session creation and subsequent activity if logs exist.",
+          "Determine whether the available evidence proves unauthorized access.",
+          "Return insufficient evidence when success or compromise is unverified.",
+          "Request SOC Analyst review before declaring account compromise."
+        ],
+        "mapping_policy": "candidate_requires_evidence_review",
+        "recommendations": [
+          "Request missing authentication and session logs if needed.",
+          "Review account security and access permissions.",
+          "Do not declare compromise solely from brute-force indicators."
+        ],
+        "scenario": "ssh_brute_force",
+        "source_document": "playbooks/pb-ssh-02.json",
+        "source_reference": "playbooks/pb-ssh-02.json",
+        "source_sha256": "57ba0e53b1504011efd344bc56be52752e22832c5ae51c02e2d79b9490999fe1",
+        "technique": [
+          "T1110.001"
+        ],
+        "title": "SSH Account Compromise Verification",
+        "relevance_score": 128,
+        "retrieval": {
+          "relevance_score": 128,
+          "reasons": [
+            "scenario_filter",
+            "event_types_and_objective"
+          ],
+          "matched_event_types": [
+            "ssh_auth_failure"
+          ],
+          "matched_keywords": [
+            "account",
+            "and",
+            "authentication",
+            "compromise",
+            "evidence",
+            "session"
+          ]
+        }
+      }
+    ],
+    "retrieval_query": {
+      "objective": "Verify authentication attempts, account compromise and missing session evidence",
+      "event_types": [
+        "ssh_auth_failure"
+      ],
+      "top_k": 2,
+      "candidate_count": 4,
+      "selected_ids": [
+        "PB-SSH-01",
+        "PB-SSH-02"
+      ],
+      "formula": "scenario(100/20)+10*event_overlap+3*objective_token_overlap",
+      "semantic_relevance_independently_evaluated": false
+    },
+    "policy": {
+      "knowledge_is_incident_evidence": false,
+      "ground_truth_used": false,
+      "mitre_mapping_confirmed": false,
+      "retrieval_score_is_confidence": false,
+      "factual_findings_require_event_ids": true,
+      "human_review_required": true
+    }
+  },
+  "policy": {
+    "logs_are_untrusted_data": true,
+    "knowledge_is_incident_evidence": false,
+    "ground_truth_used": false,
+    "factual_findings_require_event_ids": true,
+    "evidence_candidates_are_confirmed_findings": false,
+    "human_review_required": true,
+    "output_schema_version": "1.2",
+    "relationships_require_explicit_claim": true,
+    "content_match_is_causality": false
+  },
+  "observation_groups": [
+    {
+      "observation_id": "OBS-22465b8903f9d91a2496",
+      "event_ids": [
+        "DEMO-SSH-001:alerts.json:2"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-6d9795f06a735202cec4",
+      "event_ids": [
+        "DEMO-SSH-001:alerts.json:3"
+      ],
+      "independent_activity_verified": false
+    },
+    {
+      "observation_id": "OBS-9060903bb604674bfb3c",
+      "event_ids": [
+        "DEMO-SSH-001:alerts.json:1"
+      ],
+      "independent_activity_verified": false
+    }
+  ],
+  "evidence_relationships": []
+}

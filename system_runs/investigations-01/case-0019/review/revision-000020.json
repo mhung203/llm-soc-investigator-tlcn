@@ -1,0 +1,396 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-BLIND-0019",
+  "source_output_sha256": "ac6dc55b75140c16ff2506e90b3b1260b29af07ba95885d28b3ad61fe30f98f0",
+  "context_sha256": "1366d64d17c917d6321d0c5ebbf9c5bbfc6070db696ea94c43dd92941fbfe88e",
+  "analysis_generation": 1,
+  "output_schema_version": "1.2",
+  "revision": 20,
+  "previous_sha256": "7ae32cf93d16dee5db9c81b3c24c536197db23a31a94e4cfdea350e6612949dd",
+  "created_at": "2026-12-21T01:10:19.458528+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "/limitations",
+    "reason": "Chấp nhận limitations sau khi kiểm tra nhất quán với findings và Event IDs.",
+    "at": "2026-12-21T01:10:19.836118+00:00",
+    "change": {
+      "before_decision": "pending",
+      "after_decision": "accepted",
+      "before_value_sha256": "7be94d2e06fa52959edbc07c290a39606b7a9cd1a8ca11da30c8c61a62fc2ebf",
+      "after_value_sha256": "7be94d2e06fa52959edbc07c290a39606b7a9cd1a8ca11da30c8c61a62fc2ebf",
+      "value_changed": false
+    }
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Wazuh ghi nhận file_created cho /home/kali/exfil-lab/RUN-BLIND-0019-0001.txt. Event 000001 (alerts) và 000002 (archives) có cùng timestamp và raw_log, nên là hai bản ghi của cùng một quan sát, không phải bằng chứng về hai lần tạo file độc lập.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0019-000001",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000001",
+            "field": "event_type",
+            "observed_value": "wazuh_alert"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000002",
+            "field": "event_type",
+            "observed_value": "wazuh_archive"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000001",
+            "field": "timestamp",
+            "observed_value": "2026-10-09T22:03:10.863000+00:00"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000002",
+            "field": "timestamp",
+            "observed_value": "2026-10-09T22:03:10.863000+00:00"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000001",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0019-0001.txt' added"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000002",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0019-0001.txt' added"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Suricata ghi nhận HTTP POST /upload từ 192.168.186.186:59896 tới 192.168.186.185:8081; HTTP transaction có status 200 và length 9. Đây là một request/response được ghi nhận, không tự xác định tính hợp lệ hoặc mục đích của việc gửi dữ liệu.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "src_ip",
+            "observed_value": "192.168.186.186"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "dst_ip",
+            "observed_value": "192.168.186.185"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "src_port",
+            "observed_value": 59896
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "dst_port",
+            "observed_value": 8081
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "http_url",
+            "observed_value": "/upload"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "flow_id",
+            "observed_value": 168153952753815
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "raw_log",
+            "observed_value": "\"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F003": {
+      "value": {
+        "finding_id": "F003",
+        "statement": "Suricata fileinfo/HTTP events 000003, 000005 và 000006 cùng có flow_id 168153952753815. Đây là liên hệ cùng flow; không tự chứng minh request được cho phép hoặc receiver lưu bền dữ liệu.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0019-000003",
+            "field": "flow_id",
+            "observed_value": 168153952753815
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000003",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "flow_id",
+            "observed_value": 168153952753815
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000006",
+            "field": "flow_id",
+            "observed_value": 168153952753815
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000006",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EVT-BLIND-0019-000003",
+            "EVT-BLIND-0019-000005",
+            "EVT-BLIND-0019-000006"
+          ]
+        }
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F004": {
+      "value": {
+        "finding_id": "F004",
+        "statement": "Wazuh file_created event 000001 và Suricata HTTP POST body trong event 000005 có cùng full-content SHA-256. Metadata của hai source event xác nhận nội dung trùng khớp; riêng điều này không chứng minh process đã đọc file để tạo request hay việc truyền có được cho phép.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0019-000001",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000001",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0019-0001.txt' added"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "flow_id",
+            "observed_value": 168153952753815
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "raw_log",
+            "observed_value": "\"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_content",
+          "event_ids": [
+            "EVT-BLIND-0019-000001",
+            "EVT-BLIND-0019-000005"
+          ]
+        }
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F005": {
+      "value": {
+        "finding_id": "F005",
+        "statement": "Dù source events xác nhận HTTP POST có status 200 và nội dung body khớp file_created, chưa có bằng chứng authorization/business purpose, độ nhạy dữ liệu hoặc durable receipt phía nhận. Chưa đủ căn cứ kết luận đây là exfiltration trái phép/thành công ở phía nhận.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0019-000001",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000003",
+            "field": "flow_id",
+            "observed_value": 168153952753815
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "flow_id",
+            "observed_value": 168153952753815
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000006",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000005",
+            "field": "raw_log",
+            "observed_value": "\"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9"
+          },
+          {
+            "event_id": "EVT-BLIND-0019-000006",
+            "field": "raw_log",
+            "observed_value": "\"stored\": false, \"size\": 9, \"tx_id\": 0"
+          }
+        ],
+        "missing_evidence": [
+          "Ngữ cảnh authorization và business purpose của HTTP POST.",
+          "Bằng chứng về độ nhạy/phân loại dữ liệu được gửi.",
+          "Log server/ứng dụng phía nhận xác nhận durable receipt hoặc lưu trữ nội dung."
+        ],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "analyst"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Wazuh ghi nhận file_created; alerts/archive là hai bản ghi trùng của cùng một quan sát. Suricata ghi nhận POST /upload với status 200 và fileinfo events cùng flow. Hash của file_created khớp HTTP POST body, xác nhận nội dung trùng trong hai event. Chưa có căn cứ về authorization, độ nhạy dữ liệu hoặc durable receipt phía nhận để kết luận exfiltration trái phép/thành công.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000002",
+          "EVT-BLIND-0019-000003",
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "insufficient_evidence",
+        "rationale": "Content match và HTTP status 200 cho thấy nội dung trùng khớp xuất hiện trong request/response context, nhưng authorization, dữ liệu nhạy cảm và durable receipt phía nhận chưa được xác định. Chưa đủ cơ sở xếp mức severity của hành vi exfiltration.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000003",
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "HTTP POST và full-content match được quan sát, nhưng T1048.003 mô tả exfiltration qua giao thức không mã hóa ngoài kênh C2. Event hiện có chưa xác nhận data theft, tính trái phép hoặc flow không phải C2; mapping chưa được xác nhận.",
+          "evidence_event_ids": [
+            "EVT-BLIND-0019-000001",
+            "EVT-BLIND-0019-000003",
+            "EVT-BLIND-0019-000005",
+            "EVT-BLIND-0019-000006"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Đối chiếu log ứng dụng/server phía nhận để xác minh xử lý request và durable receipt; kiểm tra authorization/business purpose trước khi phân loại exfiltration.",
+          "related_finding_ids": [
+            "F004",
+            "F005"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0019-0002"
+          ]
+        },
+        {
+          "action": "Xác minh nguồn gốc, process khởi tạo POST và phân loại độ nhạy của file trước khi đánh giá tác động.",
+          "related_finding_ids": [
+            "F001",
+            "F002",
+            "F005"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0019-0002"
+          ]
+        },
+        {
+          "action": "Bảo toàn PCAP, HTTP metadata và file metadata; đối chiếu flow và content hash nhưng không suy diễn quan hệ nhân quả từ hash match đơn lẻ.",
+          "related_finding_ids": [
+            "F003",
+            "F004",
+            "F005"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0019-0001"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "limitations": {
+      "value": [
+        "Alerts và archives chứa cùng raw_log, timestamp và file path; không tính là hai lần tạo file độc lập.",
+        "Full-content hash match xác nhận nội dung trùng giữa file metadata và POST body nhưng không tự chứng minh file được đọc để tạo request hoặc truyền trái phép.",
+        "HTTP status 200 không tự chứng minh dữ liệu được lưu bền ở endpoint nhận.",
+        "Suricata stored=false mô tả trạng thái lưu của sensor, không trạng thái lưu trữ phía nhận.",
+        "Source events không xác định process/user, authorization, business purpose hoặc độ nhạy của dữ liệu."
+      ],
+      "decision": "accepted"
+    }
+  }
+}

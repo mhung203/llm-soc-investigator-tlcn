@@ -9,6 +9,56 @@ from collections import defaultdict
 SSH_PID_PATTERN = re.compile(
     r"\bsshd(?:-session)?\[(\d+)\]:"
 )
+SOURCE_RUN_PREFIX = re.compile(r"^([A-Za-z0-9][A-Za-z0-9_-]{0,63}):")
+
+
+def event_source_run_id(event):
+    """Return the normalized source-run namespace without reading Ground Truth."""
+    event_id = event.get("event_id")
+    if not isinstance(event_id, str) or not event_id:
+        raise ValueError("Correlation event requires a nonempty event_id")
+    match = SOURCE_RUN_PREFIX.match(event_id)
+    id_run = match.group(1) if match else None
+    explicit_run = event.get("run_id")
+    if explicit_run is not None:
+        if not isinstance(explicit_run, str) or not explicit_run.strip():
+            raise ValueError(f"Invalid run_id for event {event_id}")
+        explicit_run = explicit_run.strip()
+        if id_run is not None and explicit_run != id_run:
+            raise ValueError(f"run_id and Event ID prefix disagree: {event_id}")
+        return explicit_run
+    return id_run
+
+
+def partition_events_by_source_run(events):
+    """Group normalized events by source run, failing closed on mixed scope."""
+    if not isinstance(events, (list, tuple)):
+        raise ValueError("Correlation events must be a list or tuple")
+    partitions = defaultdict(list)
+    unscoped = []
+    for event in events:
+        if not isinstance(event, dict):
+            raise ValueError("Correlation event must be an object")
+        run_id = event_source_run_id(event)
+        if run_id is None:
+            unscoped.append(event)
+        else:
+            partitions[run_id].append(event)
+    if unscoped and partitions:
+        raise ValueError("Cannot mix run-scoped and unscoped events")
+    if unscoped:
+        return [(None, unscoped)]
+    if not partitions:
+        return [(None, [])]
+    return [(run_id, partitions[run_id]) for run_id in sorted(partitions)]
+
+
+def require_single_source_run(events):
+    """Reject helper calls that could correlate multiple source runs."""
+    partitions = partition_events_by_source_run(events)
+    if len(partitions) > 1:
+        raise ValueError("Correlation helper accepts only one source run")
+    return partitions[0][0]
 
 def extract_context(event):
     """Extract correlation context without modifying the input event."""

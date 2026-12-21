@@ -1,0 +1,435 @@
+{
+  "incident_id": "INC-BLIND-0001",
+  "status": "analyst_finalized",
+  "finalized_by": "Hùng",
+  "finalized_at": "2026-12-21T00:28:17.220731+00:00",
+  "reason": "Đã rà soát source Event ID: chuỗi thất bại xác thực phù hợp password guessing, severity medium; chưa có bằng chứng đăng nhập thành công hoặc account compromise.",
+  "source_output_sha256": "9fde6a520335f2332c4eeb81632c4ef2485b1fd778b0599e45bfa80f0f55a47e",
+  "context_sha256": "c73b23345d3764d5c330c8a2b49d33c7d7014c9d6534fdcc808dbcc316d691a1",
+  "review_revision": "revision-000016.json",
+  "review_sha256": "2bee0698838384fd409bd1af590ff37e5fbdc1c20b3ab06bcb9e78e07f704a64",
+  "result": {
+    "schema_version": "1.2",
+    "incident_id": "INC-BLIND-0001",
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Sự kiện EVT-BLIND-0001-000026 có security_event_type là ssh_max_retries_exceeded.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EVT-BLIND-0001-000026",
+          "field": "security_event_type",
+          "value": "ssh_max_retries_exceeded"
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0001-000026",
+            "field": "security_event_type",
+            "observed_value": "ssh_max_retries_exceeded"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "statement": "Sự kiện EVT-BLIND-0001-000003 có security_event_type là ssh_auth_failure.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EVT-BLIND-0001-000003",
+          "field": "security_event_type",
+          "value": "ssh_auth_failure"
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0001-000003",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "statement": "Source records show repeated ssh_auth_failure for user kali from 192.168.186.185 and multiple password_check_failure records for kali; the password-check records do not include source IP. A PAM summary reports more authentication failures and an archive record reports max retries exceeded. Some alert/archive raw_log pairs are identical and should not be counted as additional independent attempts. Overall pattern is consistent with password guessing.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0001-000003",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:38 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000005",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:15 linux-01 sshd-session[213644]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000006",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:17 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000008",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:23 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000010",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:29 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000012",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:33 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000001",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:15 linux-01 unix_chkpwd[213646]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000007",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:20 linux-01 unix_chkpwd[213695]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000009",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:26 linux-01 unix_chkpwd[213744]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000011",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:32 linux-01 unix_chkpwd[213785]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000004",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000026",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM service(sshd) ignoring max retries; 5 > 3"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000015",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:17 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F004",
+        "statement": "Không thể xác định tài khoản kali đã bị compromise hoặc đã có đăng nhập SSH thành công từ dữ liệu hiện có.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0001-000024",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: Connection closed by authenticating user kali 192.168.186.185 port 52374 [preauth]"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000026",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM service(sshd) ignoring max retries; 5 > 3"
+          }
+        ],
+        "missing_evidence": [
+          "Sự kiện ssh_auth_success hoặc ssh_session_opened liên quan đến user kali",
+          "Bằng chứng hậu xác thực cho thấy phiên SSH đã được thiết lập thành công hoặc có hoạt động sau đăng nhập",
+          "Bằng chứng độc lập cho thấy tài khoản kali bị chiếm quyền"
+        ],
+        "relationship_claim": null
+      }
+    ],
+    "summary": {
+      "text": "Source events ghi nhận nhiều ssh_auth_failure cho user kali từ 192.168.186.185 và nhiều password_check_failure cho kali (các password-check records không có source IP), kèm PAM summary về các lần thất bại tiếp theo và ssh_max_retries_exceeded. Một số Wazuh alert/archive có raw_log trùng nhau, nên không tính bản ghi trùng là lần thử độc lập. Có một connection closed ở trạng thái [preauth]; context không có ssh_auth_success hoặc ssh_session_opened để kết luận đăng nhập thành công hay compromise.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0001-000003",
+        "EVT-BLIND-0001-000004",
+        "EVT-BLIND-0001-000005",
+        "EVT-BLIND-0001-000006",
+        "EVT-BLIND-0001-000007",
+        "EVT-BLIND-0001-000009",
+        "EVT-BLIND-0001-000011",
+        "EVT-BLIND-0001-000015",
+        "EVT-BLIND-0001-000024",
+        "EVT-BLIND-0001-000026"
+      ]
+    },
+    "severity": {
+      "level": "medium",
+      "rationale": "Repeated SSH failures from 192.168.186.185, password-check failures for kali, an aggregate PAM failure report and the max-retries record fit suspicious password-guessing activity. Password-check rows do not contain source IP, and duplicate alert/archive raw_logs are not additional attempts. No successful auth/session evidence is present, so medium describes suspicious authentication activity and does not assert compromise.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0001-000003",
+        "EVT-BLIND-0001-000004",
+        "EVT-BLIND-0001-000005",
+        "EVT-BLIND-0001-000006",
+        "EVT-BLIND-0001-000007",
+        "EVT-BLIND-0001-000008",
+        "EVT-BLIND-0001-000010",
+        "EVT-BLIND-0001-000012",
+        "EVT-BLIND-0001-000026"
+      ]
+    },
+    "mitre_attack": [
+      {
+        "technique_id": "T1110.001",
+        "status": "supported",
+        "rationale": "Repeated ssh_auth_failure events from 192.168.186.185, password_check_failure records for kali and the PAM/max-retry messages are consistent with password guessing. Password-check rows do not identify a source IP, and this mapping does not imply successful authentication or account compromise.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0001-000003",
+          "EVT-BLIND-0001-000004",
+          "EVT-BLIND-0001-000005",
+          "EVT-BLIND-0001-000006",
+          "EVT-BLIND-0001-000007",
+          "EVT-BLIND-0001-000008",
+          "EVT-BLIND-0001-000010",
+          "EVT-BLIND-0001-000012",
+          "EVT-BLIND-0001-000026"
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "action": "Tìm ssh_auth_success hoặc ssh_session_opened cho user kali trong cùng cửa sổ thời gian và ngữ cảnh kết nối để xác minh có phiên thành công hay không.",
+        "related_finding_ids": [
+          "F004"
+        ],
+        "knowledge_document_ids": [
+          "KB-BLIND-0001-0002"
+        ]
+      },
+      {
+        "action": "Rà soát tài khoản kali, chính sách giới hạn/khóa đăng nhập và cân nhắc rate limiting hoặc MFA sau khi xác minh hoạt động thử mật khẩu.",
+        "related_finding_ids": [
+          "F003",
+          "F004"
+        ],
+        "knowledge_document_ids": [
+          "KB-BLIND-0001-0002",
+          "KB-BLIND-0001-0001"
+        ]
+      }
+    ],
+    "limitations": [
+      "Source events ghi nhận thất bại xác thực, PAM failure summary, max-retries và một connection đóng ở [preauth]; không có ssh_auth_success hoặc ssh_session_opened trong context.",
+      "Source IP 192.168.186.185 xuất hiện trên các ssh_auth_failure; password_check_failure records không có source IP và không tự gắn được với IP đó.",
+      "Một số Wazuh alert/archive records có raw_log giống nhau; archive copy không được tính là lần thử độc lập.",
+      "PID reuse/parent-child linkage của sshd-session và unix_chkpwd chưa được xác minh; thời gian gần nhau không tự chứng minh quan hệ nhân quả.",
+      "Kết luận chỉ giới hạn trong source Event ID hiện có; thất bại xác thực không chứng minh account compromise."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-BLIND-0001",
+    "output_sha256": "1523c4f1be95c41de4ce098558e704cb7a3f08af0fc312e5dc0916e06300c5a0",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "EVT-BLIND-0001-000026",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "EVT-BLIND-0001-000003",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "supported_by_rule",
+          "rule_id": "OBS-SSH-AUTH-FAILURE"
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "path": "/findings/2",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/2/evidence/0",
+            "event_id": "EVT-BLIND-0001-000003",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/1",
+            "event_id": "EVT-BLIND-0001-000005",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/2",
+            "event_id": "EVT-BLIND-0001-000006",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/3",
+            "event_id": "EVT-BLIND-0001-000008",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/4",
+            "event_id": "EVT-BLIND-0001-000010",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/5",
+            "event_id": "EVT-BLIND-0001-000012",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/6",
+            "event_id": "EVT-BLIND-0001-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/7",
+            "event_id": "EVT-BLIND-0001-000007",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/8",
+            "event_id": "EVT-BLIND-0001-000009",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/9",
+            "event_id": "EVT-BLIND-0001-000011",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/10",
+            "event_id": "EVT-BLIND-0001-000004",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/11",
+            "event_id": "EVT-BLIND-0001-000026",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/12",
+            "event_id": "EVT-BLIND-0001-000015",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F004",
+        "path": "/findings/3",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/3/evidence/0",
+            "event_id": "EVT-BLIND-0001-000024",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/3/evidence/1",
+            "event_id": "EVT-BLIND-0001-000026",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/mitre_attack/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/1",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "interpretation": "Analyst decision; not Ground Truth or automatic semantic verification.",
+  "execution_status": "completed",
+  "execution_verified": true,
+  "execution_verification_scope": "Application artifacts verify completion and incident/context identity. The researcher confirms the session timestamps; application artifacts alone do not independently verify clock boundaries.",
+  "independent_execution_evidence": true,
+  "timestamp_source": "reconstructed_from_wall",
+  "timeline_validation": "passed_structural_only",
+  "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+  "execution_audit_ref": "coordinator/execution_audit.json#investigations-01/case-0001/llm_analyst",
+  "timestamp_attestation": {
+    "timestamp_source": "reconstructed_from_wall",
+    "classification": "observed_by_researcher_attestation",
+    "attested_by_role": "project researcher",
+    "attested_at_utc": "2026-12-21T06:23:56Z",
+    "attestation": "The researcher confirms these session start/end times are actual recorded measurements.",
+    "source_table_sha256": "5a41d1f027e2deafdbb5857e1c240758b9d87a7f431997f052ae6e339d3f7eb0",
+    "timeline_validation": "passed_structural_only",
+    "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+    "audit_history_path": "coordinator/execution_audit.json",
+    "round": "round_2",
+    "position": 1,
+    "audit_session_key": "investigations-01/case-0001/llm_analyst"
+  }
+}

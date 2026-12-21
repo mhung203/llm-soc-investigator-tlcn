@@ -1,0 +1,49 @@
+[
+  {
+    "incident_id": "INC-EX-f166bfd0df65ca38",
+    "scenario": "http_data_exfiltration",
+    "start_time": "2026-12-16T10:02:00.100000+00:00",
+    "end_time": "2026-12-16T10:02:00.350000+00:00",
+    "entities": {
+      "src_ip": "198.51.100.40",
+      "dst_ip": "192.0.2.80",
+      "user": null,
+      "sshd_pids": [],
+      "flow_id": "880000001",
+      "http_url": "/upload"
+    },
+    "timeline": [
+      {
+        "timestamp": "2026-12-16T10:02:00.100000+00:00",
+        "security_event_type": "http_post",
+        "role": "primary",
+        "event_ids": [
+          "DEMO-HTTP-001:suricata_eve.json:1"
+        ],
+        "sshd_pid": null,
+        "direction": "request",
+        "link_basis": "flow_id_and_post_anchor"
+      },
+      {
+        "timestamp": "2026-12-16T10:02:00.350000+00:00",
+        "security_event_type": "http_file_transfer",
+        "role": "supporting",
+        "event_ids": [
+          "DEMO-HTTP-001:suricata_eve.json:2"
+        ],
+        "sshd_pid": null,
+        "direction": "response",
+        "link_basis": "flow_id_and_post_anchor"
+      }
+    ],
+    "evidence_event_ids": [
+      "DEMO-HTTP-001:suricata_eve.json:1",
+      "DEMO-HTTP-001:suricata_eve.json:2"
+    ],
+    "correlation_explanation": "Suricata HTTP records grouped by flow_id with one HTTP POST anchor. Request and response directions are determined relative to POST. Wazuh FIM is attached only when its host and timestamp meet the configured 60-second rule. FIM link status: unmatched",
+    "limitations": [
+      "HTTP POST and related Suricata evidence do not by themselves prove confidential data exfiltration.",
+      "No FIM activity satisfied the configured 60-second correlation rule."
+    ]
+  }
+]

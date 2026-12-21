@@ -42,6 +42,7 @@ def _validate_observations(context, llm_output):
         "context_valid": None,
         "status": "invalid",
         "issues": [],
+        "review_warnings": [],
         "findings": [],
         "sections": [],
         "semantic_validation_performed": False,
@@ -184,6 +185,22 @@ def _validate_observations(context, llm_output):
             issue("claim_citation_missing", path,
                   "Observation claim requires an identical valid evidence citation.")
             result["status"] = "invalid"
+        elif result["status"] != "invalid":
+            # An event_observation is one exact source-field claim. Other
+            # fields belong in separate observation findings or in an
+            # investigation_assessment with its own semantic review.
+            for index, (evidence, citation) in enumerate(zip(finding["evidence"], citations)):
+                same_claim = (
+                    evidence["event_id"] == claim["event_id"]
+                    and evidence["field"] == claim["field"]
+                    and type(evidence["observed_value"]) is type(claim["value"])
+                    and evidence["observed_value"] == claim["value"]
+                )
+                if citation["status"] == "valid" and not same_claim:
+                    issue("observation_evidence_outside_claim", f"{path}/evidence/{index}",
+                          "An event_observation may cite only its exact claim field and value; "
+                          "split other observations into separate findings or use an assessment.")
+                    result["status"] = "invalid"
         if (result["status"] != "invalid" and claim["field"] == "security_event_type"
                 and isinstance(claim["value"], str) and claim["value"] in OBSERVATION_RULES):
             result.update(status="supported_by_rule", rule_id=OBSERVATION_RULES[claim["value"]])
@@ -241,7 +258,11 @@ def _validate_observations(context, llm_output):
     for index, mapping in enumerate(llm_output["mitre_attack"]):
         path = f"/mitre_attack/{index}"
         start = section(path, mapping, mapping["status"] == "supported")
-        if mapping["technique_id"] not in techniques:
+        # PURE_LLM intentionally receives no KB documents, so the absence of a
+        # technique from an empty KB is not evidence that the candidate is
+        # invalid. Its support remains unverified and requires human review.
+        # When documents are supplied, retain the grounded-condition check.
+        if knowledge["knowledge_documents"] and mapping["technique_id"] not in techniques:
             issue("technique_not_in_knowledge", path + "/technique_id",
                   "Technique ID is absent from the supplied knowledge context.")
         finish_section(path, start)
@@ -260,6 +281,37 @@ def _validate_observations(context, llm_output):
                 issue("unknown_knowledge_reference", f"{path}/knowledge_document_ids/{n}",
                       "Recommendation refers to an unknown knowledge document.")
         finish_section(path, start)
+
+    # Surface one narrowly defined completeness cue from the adjudicated P0
+    # review. This is advisory only: it does not establish semantic omission,
+    # successful authentication, or incident impact, and it never changes the
+    # structural validation status.
+    referenced_ids = {
+        evidence["event_id"]
+        for finding in llm_output["findings"]
+        for evidence in finding["evidence"]
+    }
+    referenced_ids.update(llm_output["summary"]["evidence_event_ids"])
+    referenced_ids.update(llm_output["severity"]["evidence_event_ids"])
+    for mapping in llm_output["mitre_attack"]:
+        referenced_ids.update(mapping["evidence_event_ids"])
+    for index, event in enumerate(source):
+        raw_log = event.get("raw_log")
+        if (event.get("security_event_type") == "ssh_disconnect"
+                and isinstance(raw_log, str)
+                and "[preauth]" in raw_log.casefold()
+                and event["event_id"] not in referenced_ids):
+            report["review_warnings"].append({
+                "code": "candidate_unreferenced_ssh_preauth_disconnect",
+                "path": f"/source_events/{index}",
+                "event_id": event["event_id"],
+                "reason": (
+                    "Context contains an SSH disconnect marked [preauth] that "
+                    "the report does not cite. Analyst should decide whether "
+                    "it is material and state its limits; this cue does not "
+                    "prove a missing fact or successful login."
+                ),
+            })
     report["status"] = "invalid" if report["issues"] else "requires_review"
     return report
 

@@ -61,10 +61,11 @@ def build_ssh_incidents(result):
     incidents = []
     process_to_group = {}
 
-    # Index processes without using experiment run identifiers.
+    # Process IDs may repeat across isolated source runs.
     for index, group in enumerate(groups):
         for process in group["process_groups"]:
-            key = (group["agent_ip"], str(process["sshd_pid"]))
+            key = (group.get("run_id"), group["agent_ip"],
+                   str(process["sshd_pid"]))
             if key in process_to_group:
                 raise ValueError("Ambiguous SSH process across activity groups")
             process_to_group[key] = index
@@ -96,7 +97,7 @@ def build_ssh_incidents(result):
             agent_ip = process.get("agent_ip", evidence.get("agent_ip"))
             pid = process.get("sshd_pid", evidence.get("sshd_pid"))
 
-            key = (agent_ip, str(pid))
+            key = (evidence.get("run_id"), agent_ip, str(pid))
             if key not in process_to_group:
                 raise ValueError(
                     "Supporting evidence refers to an unknown SSH process"
@@ -136,6 +137,8 @@ def build_ssh_incidents(result):
             "start_time": group["start_time"],
             "sshd_pids": pids,
         }
+        if group.get("run_id") is not None:
+            identity["run_id"] = group["run_id"]
 
         digest = _identity_digest(identity)
 
@@ -278,6 +281,8 @@ def build_http_incidents(result):
             "request_dst_port": str(flow["request_dst_port"]),
             "post_time": post_time,
         }
+        if flow.get("run_id") is not None:
+            identity["run_id"] = flow["run_id"]
 
         digest = _identity_digest(identity)
 

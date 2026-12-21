@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-BLIND-0005",
+  "source_output_sha256": "9afadbe099028c4a108db30b9bc2a99a4ebfc3cd4682504ef434bd82ab502652",
+  "context_sha256": "1762c0af420e599777b677f35d638909cac176a2ca9aa255cf9e8c3af5e987cb",
+  "analysis_generation": 1,
+  "output_schema_version": "1.2",
+  "revision": 6,
+  "previous_sha256": "9214cd505970243a4f8f9bf911c1d68a27483271b98654e20113cb212108c7e7",
+  "created_at": "2026-12-20T23:42:15.602688+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "/recommendations",
+    "reason": "Các khuyến nghị tìm success/session evidence, rà soát chính sách tài khoản và cân nhắc bảo vệ sau khi xác minh là phù hợp.",
+    "at": "2026-12-20T23:42:15.712541+00:00",
+    "change": {
+      "before_decision": "pending",
+      "after_decision": "accepted",
+      "before_value_sha256": "b001995949344839c08cdeb1ea5e704c8e2afd638b01f1fe1e9b40f64e22926c",
+      "after_value_sha256": "b001995949344839c08cdeb1ea5e704c8e2afd638b01f1fe1e9b40f64e22926c",
+      "value_changed": false
+    }
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Dữ liệu nguồn cho thấy các sự kiện ssh_auth_failure và password_check_failure lặp lại đối với user kali.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0005-000004",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "EVT-BLIND-0005-000004",
+            "field": "user",
+            "observed_value": "kali"
+          },
+          {
+            "event_id": "EVT-BLIND-0005-000005",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "EVT-BLIND-0005-000005",
+            "field": "user",
+            "observed_value": "kali"
+          },
+          {
+            "event_id": "EVT-BLIND-0005-000001",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          },
+          {
+            "event_id": "EVT-BLIND-0005-000001",
+            "field": "user",
+            "observed_value": "kali"
+          },
+          {
+            "event_id": "EVT-BLIND-0005-000006",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          },
+          {
+            "event_id": "EVT-BLIND-0005-000006",
+            "field": "user",
+            "observed_value": "kali"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Chuỗi thất bại này chưa đủ để kết luận tài khoản kali hoặc phiên SSH đã bị compromise.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0005-000004",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "EVT-BLIND-0005-000004",
+            "field": "user",
+            "observed_value": "kali"
+          },
+          {
+            "event_id": "EVT-BLIND-0005-000005",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "EVT-BLIND-0005-000005",
+            "field": "user",
+            "observed_value": "kali"
+          },
+          {
+            "event_id": "EVT-BLIND-0005-000001",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          },
+          {
+            "event_id": "EVT-BLIND-0005-000001",
+            "field": "user",
+            "observed_value": "kali"
+          },
+          {
+            "event_id": "EVT-BLIND-0005-000006",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          },
+          {
+            "event_id": "EVT-BLIND-0005-000006",
+            "field": "user",
+            "observed_value": "kali"
+          }
+        ],
+        "missing_evidence": [
+          "Sự kiện ssh_auth_success cho cùng user/source tương ứng trong cùng khoảng thời gian.",
+          "Sự kiện ssh_session_opened hoặc bằng chứng hoạt động sau xác thực cho user kali.",
+          "Bằng chứng bổ sung để liên kết chuỗi thất bại với truy cập trái phép hoặc compromise thực sự."
+        ],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Các phát hiện ghi nhận các sự kiện ssh_auth_failure và password_check_failure lặp lại đối với user kali; tuy nhiên, dữ liệu hiện có chưa đủ để kết luận tài khoản hoặc phiên SSH đã bị compromise.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000001",
+          "EVT-BLIND-0005-000006"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "medium",
+        "rationale": "Có nhiều sự kiện ssh_auth_failure và password_check_failure lặp lại đối với user kali, phù hợp với chuỗi thử mật khẩu qua SSH; tuy nhiên chưa có bằng chứng xác thực thành công hoặc phiên SSH được mở, nên chưa đủ căn cứ để đánh giá cao hơn.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000001",
+          "EVT-BLIND-0005-000006"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1110.001",
+          "status": "supported",
+          "rationale": "Nhiều lần ssh_auth_failure và password_check_failure đối với user kali phù hợp với hành vi password guessing qua SSH.",
+          "evidence_event_ids": [
+            "EVT-BLIND-0005-000004",
+            "EVT-BLIND-0005-000005",
+            "EVT-BLIND-0005-000001",
+            "EVT-BLIND-0005-000006"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Xác minh trạng thái tài khoản kali, chính sách khóa tài khoản và giới hạn thử đăng nhập trên SSH.",
+          "related_finding_ids": [
+            "F001",
+            "F002"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0005-0001"
+          ]
+        },
+        {
+          "action": "Tìm kiếm trong cùng khoảng thời gian các sự kiện ssh_auth_success, ssh_session_opened hoặc hoạt động sau xác thực liên quan đến user kali.",
+          "related_finding_ids": [
+            "F002"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0005-0001",
+            "KB-BLIND-0005-0002"
+          ]
+        },
+        {
+          "action": "Nếu xác minh được hành vi thử mật khẩu từ nguồn này, xem xét rate limiting hoặc MFA theo đánh giá của SOC Analyst.",
+          "related_finding_ids": [
+            "F001"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0005-0001"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "limitations": {
+      "value": [
+        "Chưa có sự kiện ssh_auth_success hoặc ssh_session_opened trong source_events được cung cấp để xác minh kết quả của chuỗi thất bại.",
+        "Các quan sát hiện chỉ hỗ trợ hành vi thất bại xác thực; chưa đủ để kết luận truy cập trái phép hoặc compromise.",
+        "Cần SOC Analyst review để xác nhận ngữ cảnh và mức độ ảnh hưởng."
+      ],
+      "decision": "pending"
+    }
+  }
+}

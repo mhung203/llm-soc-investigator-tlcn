@@ -1,0 +1,134 @@
+[
+  {
+    "event_id": "DEMO-SSH-001:alerts.json:1",
+    "original_event_id": "demo-ssh-1",
+    "timestamp": "2026-12-16T10:01:00+00:00",
+    "event_type": "wazuh_alert",
+    "src_ip": "198.51.100.25",
+    "dst_ip": null,
+    "user": "demo-user",
+    "host": "demo-ssh-host",
+    "process": "sshd",
+    "decoder_name": "sshd",
+    "severity": 5,
+    "severity_source": "wazuh_rule_level",
+    "raw_log": "Dec 16 10:01:00 demo-ssh-host sshd[4242]: Failed password for demo-user from 198.51.100.25 port 51515 ssh2",
+    "source": "wazuh",
+    "source_file": "alerts.json",
+    "source_line": 1,
+    "agent_ip": "192.0.2.20",
+    "rule_id": "5710",
+    "rule_description": "Synthetic SSH authentication failure",
+    "security_event_type": "ssh_auth_failure",
+    "provenance": {
+      "source_path": "/home/ubuntu-soc/llm-soc/system_runs/ssh-log-import-demo-ssh-001-01/raw/alerts.json",
+      "source_sha256": "c2397fb5c181bae6df919ba5538a4f3d6cbb7e1275a79f6130baebddc49c765e",
+      "source_line": 1,
+      "source_timestamp": "2026-12-16T10:01:00.000+00:00",
+      "clock_synchronized": "not_verified",
+      "timestamp_semantics": "sensor record time; not causal ordering proof"
+    },
+    "evidence_details": {
+      "agent_id": "900",
+      "process_identity": {
+        "program": "sshd",
+        "pid": "4242",
+        "boot_id": null,
+        "process_start": null,
+        "limitation": "PID reuse/parent-child linkage unverified"
+      },
+      "source_ports": {
+        "srcport": null,
+        "dstport": null
+      }
+    }
+  },
+  {
+    "event_id": "DEMO-SSH-001:alerts.json:2",
+    "original_event_id": "demo-ssh-2",
+    "timestamp": "2026-12-16T10:01:02+00:00",
+    "event_type": "wazuh_alert",
+    "src_ip": "198.51.100.25",
+    "dst_ip": null,
+    "user": "demo-user",
+    "host": "demo-ssh-host",
+    "process": "sshd",
+    "decoder_name": "sshd",
+    "severity": 5,
+    "severity_source": "wazuh_rule_level",
+    "raw_log": "Dec 16 10:01:02 demo-ssh-host sshd[4242]: Failed password for demo-user from 198.51.100.25 port 51516 ssh2",
+    "source": "wazuh",
+    "source_file": "alerts.json",
+    "source_line": 2,
+    "agent_ip": "192.0.2.20",
+    "rule_id": "5710",
+    "rule_description": "Synthetic SSH authentication failure",
+    "security_event_type": "ssh_auth_failure",
+    "provenance": {
+      "source_path": "/home/ubuntu-soc/llm-soc/system_runs/ssh-log-import-demo-ssh-001-01/raw/alerts.json",
+      "source_sha256": "c2397fb5c181bae6df919ba5538a4f3d6cbb7e1275a79f6130baebddc49c765e",
+      "source_line": 2,
+      "source_timestamp": "2026-12-16T10:01:02.000+00:00",
+      "clock_synchronized": "not_verified",
+      "timestamp_semantics": "sensor record time; not causal ordering proof"
+    },
+    "evidence_details": {
+      "agent_id": "900",
+      "process_identity": {
+        "program": "sshd",
+        "pid": "4242",
+        "boot_id": null,
+        "process_start": null,
+        "limitation": "PID reuse/parent-child linkage unverified"
+      },
+      "source_ports": {
+        "srcport": null,
+        "dstport": null
+      }
+    }
+  },
+  {
+    "event_id": "DEMO-SSH-001:alerts.json:3",
+    "original_event_id": "demo-ssh-3",
+    "timestamp": "2026-12-16T10:01:04+00:00",
+    "event_type": "wazuh_alert",
+    "src_ip": "198.51.100.25",
+    "dst_ip": null,
+    "user": "demo-user",
+    "host": "demo-ssh-host",
+    "process": "sshd",
+    "decoder_name": "sshd",
+    "severity": 5,
+    "severity_source": "wazuh_rule_level",
+    "raw_log": "Dec 16 10:01:04 demo-ssh-host sshd[4242]: Failed password for demo-user from 198.51.100.25 port 51517 ssh2",
+    "source": "wazuh",
+    "source_file": "alerts.json",
+    "source_line": 3,
+    "agent_ip": "192.0.2.20",
+    "rule_id": "5710",
+    "rule_description": "Synthetic SSH authentication failure",
+    "security_event_type": "ssh_auth_failure",
+    "provenance": {
+      "source_path": "/home/ubuntu-soc/llm-soc/system_runs/ssh-log-import-demo-ssh-001-01/raw/alerts.json",
+      "source_sha256": "c2397fb5c181bae6df919ba5538a4f3d6cbb7e1275a79f6130baebddc49c765e",
+      "source_line": 3,
+      "source_timestamp": "2026-12-16T10:01:04.000+00:00",
+      "clock_synchronized": "not_verified",
+      "timestamp_semantics": "sensor record time; not causal ordering proof"
+    },
+    "evidence_details": {
+      "agent_id": "900",
+      "process_identity": {
+        "program": "sshd",
+        "pid": "4242",
+        "boot_id": null,
+        "process_start": null,
+        "limitation": "PID reuse/parent-child linkage unverified"
+      },
+      "source_ports": {
+        "srcport": null,
+        "dstport": null
+      }
+    }
+  }
+]

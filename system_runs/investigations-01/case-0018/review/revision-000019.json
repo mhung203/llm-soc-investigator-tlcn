@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-BLIND-0018",
+  "source_output_sha256": "cfad7f06e4a2ade86103dcde4a67bec2257e192d692173001109f9832ae4762e",
+  "context_sha256": "149d40a666faa57a2572761654537e15b22a4d617623549fab4e8c7401baaa0b",
+  "analysis_generation": 1,
+  "output_schema_version": "1.2",
+  "revision": 19,
+  "previous_sha256": "64718742698d62025854a66f0076bdd086b7fb994019b5e7c5a1c8968c1b1daa",
+  "created_at": "2026-12-21T00:32:22.840215+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "/limitations",
+    "reason": "Giới hạn tách bạch hash match, transmission, authorization và receiver persistence.",
+    "at": "2026-12-21T00:32:23.223442+00:00",
+    "change": {
+      "before_decision": "pending",
+      "after_decision": "accepted",
+      "before_value_sha256": "32bb2b7986e439b46ca7e0b7db1ec1307cc1604a11475a86914384c4cfb2d3b8",
+      "after_value_sha256": "32bb2b7986e439b46ca7e0b7db1ec1307cc1604a11475a86914384c4cfb2d3b8",
+      "value_changed": false
+    }
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Wazuh alert EVT-BLIND-0018-000001 và archive EVT-BLIND-0018-000002 có cùng raw_log và file hash cho file /home/kali/exfil-lab/RUN-BLIND-0018-0001.txt; đây là hai bản ghi của cùng một quan sát file_created, không phải hai lần tạo file độc lập.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0018-000001",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EVT-BLIND-0018-000002",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EVT-BLIND-0018-000001",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0018-0001.txt' added\nMode: realtime\n"
+          },
+          {
+            "event_id": "EVT-BLIND-0018-000002",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0018-0001.txt' added\nMode: realtime\n"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_content",
+          "event_ids": [
+            "EVT-BLIND-0018-000001",
+            "EVT-BLIND-0018-000002"
+          ]
+        }
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "EVT-BLIND-0018-000005 có security_event_type là http_post.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EVT-BLIND-0018-000005",
+          "field": "security_event_type",
+          "value": "http_post"
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0018-000005",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F003": {
+      "value": {
+        "finding_id": "F003",
+        "statement": "Bốn Suricata events EVT-BLIND-0018-000003, -000004, -000005 và -000006 cùng thuộc flow_id 851141798510889.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0018-000003",
+            "field": "flow_id",
+            "observed_value": 851141798510889
+          },
+          {
+            "event_id": "EVT-BLIND-0018-000004",
+            "field": "flow_id",
+            "observed_value": 851141798510889
+          },
+          {
+            "event_id": "EVT-BLIND-0018-000005",
+            "field": "flow_id",
+            "observed_value": 851141798510889
+          },
+          {
+            "event_id": "EVT-BLIND-0018-000006",
+            "field": "flow_id",
+            "observed_value": 851141798510889
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EVT-BLIND-0018-000003",
+            "EVT-BLIND-0018-000004",
+            "EVT-BLIND-0018-000005",
+            "EVT-BLIND-0018-000006"
+          ]
+        }
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F004": {
+      "value": {
+        "finding_id": "F004",
+        "statement": "Suricata ghi nhận POST /upload với HTTP status 200; request body capture hoàn chỉnh có hash khớp file FIM. Tuy nhiên context không xác nhận quyền hạn hoặc lưu bền tại phía nhận, nên chưa đủ kết luận exfiltration trái phép thành công. Suricata fileinfo stored=false là trạng thái của sensor, không phải xác nhận server không lưu file.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0018-000001",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EVT-BLIND-0018-000003",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:02:53.119340+0700\", \"flow_id\": 851141798510889, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.186\", \"src_port\": 37594, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 0}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 89, \"tx_id\": 0}}"
+          },
+          {
+            "event_id": "EVT-BLIND-0018-000004",
+            "field": "signature",
+            "observed_value": "ET INFO Python BaseHTTP ServerBanner"
+          },
+          {
+            "event_id": "EVT-BLIND-0018-000005",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EVT-BLIND-0018-000005",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:02:53.119920+0700\", \"flow_id\": 851141798510889, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 37594, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+          },
+          {
+            "event_id": "EVT-BLIND-0018-000006",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:02:53.119920+0700\", \"flow_id\": 851141798510889, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.185\", \"src_port\": 8081, \"dest_ip\": \"192.168.186.186\", \"dest_port\": 37594, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}}"
+          }
+        ],
+        "missing_evidence": [
+          "Log phía nhận/ứng dụng xác nhận /upload đã nhận và lưu bền nội dung.",
+          "Ngữ cảnh nghiệp vụ và bằng chứng ủy quyền cho request từ nguồn tới đích.",
+          "Bằng chứng đây là một kênh non-C2 và nội dung được chuyển vượt phạm vi cho phép."
+        ],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F005": {
+      "value": {
+        "finding_id": "F005",
+        "statement": "SHA-256 của file ghi nhận trong EVT-BLIND-0018-000001 khớp SHA-256 của HTTP request body hoàn chỉnh được capture cho EVT-BLIND-0018-000005.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0018-000001",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0018-0001.txt' added\nMode: realtime\n"
+          },
+          {
+            "event_id": "EVT-BLIND-0018-000005",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:02:53.119920+0700\", \"flow_id\": 851141798510889, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 37594, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_content",
+          "event_ids": [
+            "EVT-BLIND-0018-000001",
+            "EVT-BLIND-0018-000005"
+          ]
+        }
+      },
+      "decision": "accepted",
+      "origin": "analyst"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Wazuh alert/archive ghi nhận cùng một quan sát file_created cho /home/kali/exfil-lab/RUN-BLIND-0018-0001.txt. Bốn Suricata records thuộc flow_id 851141798510889, gồm POST /upload với HTTP status 200 và một alert informational ET INFO Python BaseHTTP ServerBanner. Capture metadata cho biết request body hoàn chỉnh có hash khớp file FIM; đây là content match, nhưng không chứng minh exfiltration trái phép hay lưu bền ở đích. Suricata fileinfo stored=false mô tả trạng thái sensor, không phải server.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0018-000001",
+          "EVT-BLIND-0018-000002",
+          "EVT-BLIND-0018-000003",
+          "EVT-BLIND-0018-000004",
+          "EVT-BLIND-0018-000005",
+          "EVT-BLIND-0018-000006"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "insufficient_evidence",
+        "rationale": "Capture metadata shows a complete HTTP request body with SHA-256 matching the local FIM file, but the source context does not establish authorization, data sensitivity, a non-C2 channel, or durable receiver-side storage. HTTP 200 and Suricata fileinfo stored=false do not resolve receiver persistence; severity for unauthorized exfiltration remains insufficient_evidence.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0018-000001",
+          "EVT-BLIND-0018-000003",
+          "EVT-BLIND-0018-000004",
+          "EVT-BLIND-0018-000005",
+          "EVT-BLIND-0018-000006"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "The complete HTTP POST body hash matches the local FIM file, making T1048.003 a candidate for review. The relationship is a content match and context explicitly does not establish file transmission; there is no evidence of a non-C2 channel, unauthorized activity, or durable receipt, so the technique is not confirmed.",
+          "evidence_event_ids": [
+            "EVT-BLIND-0018-000001",
+            "EVT-BLIND-0018-000003",
+            "EVT-BLIND-0018-000005",
+            "EVT-BLIND-0018-000006"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Đối chiếu log phía đích/ứng dụng liên quan đến /upload để xác minh server đã nhận và lưu bền dữ liệu hay chỉ trả response.",
+          "related_finding_ids": [
+            "F004"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0018-0002"
+          ]
+        },
+        {
+          "action": "Xác minh mục đích nghiệp vụ, authorization và vai trò của nguồn/đích trước khi phân loại request là exfiltration.",
+          "related_finding_ids": [
+            "F004"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0018-0002",
+            "KB-BLIND-0018-0001"
+          ]
+        },
+        {
+          "action": "Bảo toàn traffic.pcap, flow và file metadata; so sánh hash phía nhận nếu có trước khi ra quyết định containment.",
+          "related_finding_ids": [
+            "F003",
+            "F004",
+            "F005"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0018-0002"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "limitations": {
+      "value": [
+        "Wazuh alert/archive có raw_log và file hash giống nhau; đó là hai bản ghi của cùng một file_created observation.",
+        "FIM file hash khớp HTTP request-body hash hoàn chỉnh; context phân loại mối liên hệ là content_match và supports_file_transmission=false, nên không suy ra quan hệ nhân quả hoặc transmission chỉ từ hash.",
+        "HTTP status 200 là response observation, không xác nhận authorization hoặc durable receipt của ứng dụng đích.",
+        "Suricata fileinfo stored=false mô tả trạng thái lưu file ở sensor, không cho biết server phía nhận có lưu file hay không.",
+        "Chưa có ngữ cảnh về tính nhạy cảm, ủy quyền hoặc việc flow dùng kênh non-C2; knowledge documents chỉ là hướng dẫn, không phải incident evidence."
+      ],
+      "decision": "accepted"
+    }
+  }
+}

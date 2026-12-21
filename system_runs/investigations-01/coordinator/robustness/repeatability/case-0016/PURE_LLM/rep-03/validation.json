@@ -1,0 +1,171 @@
+{
+  "incident_id": "INC-BLIND-0016",
+  "output_sha256": "d7df47443ff96471aca3f937c8628a4414a373ddd36acaec1bdf4d15eb8c6fd6",
+  "schema_valid": true,
+  "context_valid": true,
+  "status": "invalid",
+  "issues": [
+    {
+      "code": "technique_not_in_knowledge",
+      "path": "/mitre_attack/0/technique_id",
+      "reason": "Technique ID is absent from the supplied knowledge context."
+    },
+    {
+      "code": "relationship_claim_required",
+      "path": "/findings/2/relationship_claim",
+      "reason": "Potential relationship assertion needs an explicit structured claim or insufficient_evidence."
+    },
+    {
+      "code": "relationship_claim_required",
+      "path": "/findings/3/relationship_claim",
+      "reason": "Potential relationship assertion needs an explicit structured claim or insufficient_evidence."
+    }
+  ],
+  "review_warnings": [],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "path": "/findings/0",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/0/evidence/0",
+          "event_id": "EVT-BLIND-0016-000001",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "path": "/findings/1",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/1/evidence/0",
+          "event_id": "EVT-BLIND-0016-000005",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "path": "/findings/2",
+      "status": "invalid",
+      "citations": [
+        {
+          "path": "/findings/2/evidence/0",
+          "event_id": "EVT-BLIND-0016-000003",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F004",
+      "path": "/findings/3",
+      "status": "invalid",
+      "citations": [
+        {
+          "path": "/findings/3/evidence/0",
+          "event_id": "EVT-BLIND-0016-000006",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F005",
+      "path": "/findings/4",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/4/evidence/0",
+          "event_id": "EVT-BLIND-0016-000003",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/4/evidence/1",
+          "event_id": "EVT-BLIND-0016-000004",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/4/evidence/2",
+          "event_id": "EVT-BLIND-0016-000005",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/4/evidence/3",
+          "event_id": "EVT-BLIND-0016-000006",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0016-000003",
+          "EVT-BLIND-0016-000004",
+          "EVT-BLIND-0016-000005",
+          "EVT-BLIND-0016-000006"
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "path": "/summary",
+      "status": "requires_review"
+    },
+    {
+      "path": "/severity",
+      "status": "requires_review"
+    },
+    {
+      "path": "/mitre_attack/0",
+      "status": "invalid"
+    },
+    {
+      "path": "/recommendations/0",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/1",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/2",
+      "status": "requires_review"
+    }
+  ],
+  "semantic_validation_performed": false,
+  "structured_claim_validation_performed": true,
+  "human_review_required": true,
+  "relationship_validation_performed": true,
+  "validated_output_sha256": "7e7289123e19bd29c121de960533431cfd9aab52c5a5b3f7fc6f235cb56fe5a9",
+  "repeatability_key": {
+    "case_id": "case-0016",
+    "condition": "PURE_LLM",
+    "repetition": 3
+  }
+}

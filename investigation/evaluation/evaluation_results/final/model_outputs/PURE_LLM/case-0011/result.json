@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0011",
+  "summary": {
+    "text": "Các bằng chứng hiện có ghi nhận một sự kiện http_file_transfer và một sự kiện http_post trên cùng flow_id, nhưng chưa đủ để xác nhận chuyển dữ liệu thành công, được ủy quyền hay có tác động đáng kể. Các quan sát cũng nêu rõ đây là plaintext bytes và không phải bằng chứng về quyền cho phép, việc đọc tệp hay việc nhận bền vững ở đích.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0011-000001",
+      "EVT-BLIND-0011-000002"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện EVT-BLIND-0011-000001 được phân loại là http_file_transfer.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0011-000001",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0011-000001",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện EVT-BLIND-0011-000002 được phân loại là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0011-000002",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0011-000002",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Hai sự kiện EVT-BLIND-0011-000001 và EVT-BLIND-0011-000002 có cùng flow_id 469439295114597.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0011-000001",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        },
+        {
+          "event_id": "EVT-BLIND-0011-000002",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0011-000001",
+          "EVT-BLIND-0011-000002"
+        ]
+      }
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Chỉ có các quan sát http_file_transfer và http_post trên cùng flow_id; điều này chưa đủ để xác nhận chuyển dữ liệu thành công, tính trái phép hay tác động đáng kể. Ghi chú nguồn còn nêu rõ plaintext bytes không phải bằng chứng của ủy quyền, file read hay durable receipt, nên chưa thể áp dụng rõ mức medium/high/critical theo rubric.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0011-000001",
+      "EVT-BLIND-0011-000002"
+    ]
+  },
+  "mitre_attack": [],
+  "recommendations": [
+    {
+      "action": "Xác minh trên dịch vụ đích /upload xem yêu cầu POST này có được phép hay không, và đối chiếu nội dung body 89 byte với dữ liệu hợp lệ hoặc mục đích nghiệp vụ đã biết.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Thu thập thêm log phía máy chủ hoặc ứng dụng để kiểm tra phản hồi HTTP, trạng thái lưu trữ và việc có tồn tại bằng chứng nhận dữ liệu ở phía đích hay không trước khi kết luận exfiltration.",
+      "related_finding_ids": [
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Chỉ có hai sự kiện HTTP liên quan; không có phản hồi máy chủ, log ứng dụng hoặc bằng chứng nhận bền vững ở đích trong context này.",
+    "Mọi kết luận phải giới hạn trong các trường nguồn đã trích dẫn; temporal match hoặc cùng flow_id không tự chứng minh quan hệ nhân quả hay chuyển dữ liệu thành công."
+  ]
+}

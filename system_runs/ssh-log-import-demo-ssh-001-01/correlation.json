@@ -1,0 +1,61 @@
+{
+  "scenario": "ssh_brute_force",
+  "correlation_window_seconds": 30,
+  "activity_groups": [
+    {
+      "src_ip": "198.51.100.25",
+      "agent_ip": "192.0.2.20",
+      "user": "demo-user",
+      "start_time": "2026-12-16T10:01:00+00:00",
+      "end_time": "2026-12-16T10:01:04+00:00",
+      "sshd_pids": [
+        "4242"
+      ],
+      "unique_failure_evidence": 3,
+      "process_groups": [
+        {
+          "sshd_pid": "4242",
+          "start_time": "2026-12-16T10:01:00+00:00",
+          "end_time": "2026-12-16T10:01:04+00:00",
+          "unique_failure_evidence": 3,
+          "evidence": [
+            {
+              "event_id": "DEMO-SSH-001:alerts.json:1",
+              "event_ids": [
+                "DEMO-SSH-001:alerts.json:1"
+              ],
+              "timestamp": "2026-12-16T10:01:00+00:00"
+            },
+            {
+              "event_id": "DEMO-SSH-001:alerts.json:2",
+              "event_ids": [
+                "DEMO-SSH-001:alerts.json:2"
+              ],
+              "timestamp": "2026-12-16T10:01:02+00:00"
+            },
+            {
+              "event_id": "DEMO-SSH-001:alerts.json:3",
+              "event_ids": [
+                "DEMO-SSH-001:alerts.json:3"
+              ],
+              "timestamp": "2026-12-16T10:01:04+00:00"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ungrouped_ssh_failures": [],
+  "password_evidence": {
+    "linked": [],
+    "unresolved": []
+  },
+  "additional_evidence": {
+    "linked": [],
+    "unresolved": []
+  },
+  "disconnect_evidence": {
+    "linked": [],
+    "unresolved": []
+  }
+}

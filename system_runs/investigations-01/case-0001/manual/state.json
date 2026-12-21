@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "manual",
+  "incident_id": "INC-BLIND-0001",
+  "context_sha256": "c73b23345d3764d5c330c8a2b49d33c7d7014c9d6534fdcc808dbcc316d691a1",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 2,
+  "started_at": "2026-12-20T04:04:58.470731+00:00",
+  "updated_at": "2026-12-21T06:23:56Z",
+  "finished_at": "2026-12-20T04:32:33.710731+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 1655.24,
+    "paused_seconds": 0.0,
+    "active_seconds": 1655.24
+  },
+  "draft": {
+    "schema_version": "1.2",
+    "incident_id": "INC-BLIND-0001",
+    "summary": {
+      "text": "Linux-01 ghi nhận nhiều lần SSH xác thực mật khẩu thất bại cho tài khoản kali từ 192.168.186.185 trong phiên sshd-session PID 213644, với các bản ghi từ 18:22:15 đến 18:22:38 UTC. PAM ghi nhận “4 more authentication failures”; sau đó log ghi connection closed ở trạng thái preauth và “5 > 3” max retries exceeded. Các log này xác nhận hoạt động xác thực thất bại lặp lại, nhưng không tự chứng minh đăng nhập thành công hoặc tài khoản bị chiếm quyền.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0001-000005",
+        "EVT-BLIND-0001-000006",
+        "EVT-BLIND-0001-000008",
+        "EVT-BLIND-0001-000010",
+        "EVT-BLIND-0001-000012",
+        "EVT-BLIND-0001-000003",
+        "EVT-BLIND-0001-000024",
+        "EVT-BLIND-0001-000025",
+        "EVT-BLIND-0001-000026"
+      ]
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Linux-01 ghi nhận nhiều lần SSH xác thực mật khẩu thất bại cho tài khoản kali từ 192.168.186.185 trong phiên sshd-session PID 213644, với các bản ghi từ 18:22:15 đến 18:22:38 UTC. PAM ghi nhận “4 more authentication failures”; sau đó log ghi connection closed ở trạng thái preauth và “5 > 3” max retries exceeded. Các log này xác nhận hoạt động xác thực thất bại lặp lại, nhưng không tự chứng minh đăng nhập thành công hoặc tài khoản bị chiếm quyền.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0001-000005",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:15 linux-01 sshd-session[213644]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000006",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:17 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000008",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:23 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000010",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:29 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000012",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:33 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000003",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:38 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000024",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: Connection closed by authenticating user kali 192.168.186.185 port 52374 [preauth]"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000025",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "EVT-BLIND-0001-000026",
+            "field": "raw_log",
+            "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM service(sshd) ignoring max retries; 5 > 3"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      }
+    ],
+    "severity": {
+      "level": "insufficient_evidence",
+      "rationale": "Bằng chứng hiện có cho thấy các lần xác thực thất bại và kết thúc preauth; chưa xác lập truy cập thành công, compromise hoặc tác động.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0001-000005",
+        "EVT-BLIND-0001-000006",
+        "EVT-BLIND-0001-000008",
+        "EVT-BLIND-0001-000010",
+        "EVT-BLIND-0001-000012",
+        "EVT-BLIND-0001-000003",
+        "EVT-BLIND-0001-000024",
+        "EVT-BLIND-0001-000025",
+        "EVT-BLIND-0001-000026"
+      ]
+    },
+    "mitre_attack": [],
+    "recommendations": [
+      {
+        "action": "Kiểm tra log xác thực/session kế tiếp để xác minh có đăng nhập thành công; xác nhận với chủ tài khoản việc thử đăng nhập và đánh giá nguồn 192.168.186.185 theo quy trình SOC.",
+        "related_finding_ids": [
+          "F001"
+        ],
+        "knowledge_document_ids": [
+          "KB-BLIND-0001-0002",
+          "KB-BLIND-0001-0001"
+        ]
+      }
+    ],
+    "limitations": [
+      "Các lần SSH authentication failure không chứng minh tài khoản bị chiếm quyền.",
+      "PAM max retries exceeded không xác lập thành công hay ý định trái phép.",
+      "Kết luận chỉ áp dụng cho source events có trong context hiện tại."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-BLIND-0001",
+    "output_sha256": "a9d0ab99b02f8f18374e0a737035cb7463ca4ac09d05f05dd36e32f62fce2a66",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "EVT-BLIND-0001-000005",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/1",
+            "event_id": "EVT-BLIND-0001-000006",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/2",
+            "event_id": "EVT-BLIND-0001-000008",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/3",
+            "event_id": "EVT-BLIND-0001-000010",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/4",
+            "event_id": "EVT-BLIND-0001-000012",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/5",
+            "event_id": "EVT-BLIND-0001-000003",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/6",
+            "event_id": "EVT-BLIND-0001-000024",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/7",
+            "event_id": "EVT-BLIND-0001-000025",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/8",
+            "event_id": "EVT-BLIND-0001-000026",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "last_action": {
+    "kind": "researcher_timestamp_attestation_synced",
+    "at": "2026-12-21T06:23:56Z",
+    "source": "reconstructed_from_wall",
+    "audit_log": "coordinator/execution_audit.json"
+  },
+  "finalization": {
+    "analyst": "Hùng",
+    "at": "2026-12-20T04:32:33.710731+00:00",
+    "reason": "Đã rà các Event ID; kết luận giới hạn ở xác thực thất bại, không xác nhận compromise.",
+    "timing": {
+      "wall_seconds": 1655.24,
+      "paused_seconds": 0.0,
+      "active_seconds": 1655.24
+    }
+  },
+  "execution_status": "completed",
+  "execution_verified": true,
+  "execution_verification_scope": "Application artifacts verify completion and incident/context identity. The researcher confirms the session timestamps; application artifacts alone do not independently verify clock boundaries.",
+  "independent_execution_evidence": false,
+  "timestamp_source": "reconstructed_from_wall",
+  "timeline_validation": "passed_structural_only",
+  "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+  "execution_audit_ref": "coordinator/execution_audit.json#investigations-01/case-0001/manual",
+  "timestamp_attestation": {
+    "timestamp_source": "reconstructed_from_wall",
+    "classification": "observed_by_researcher_attestation",
+    "attested_by_role": "project researcher",
+    "attested_at_utc": "2026-12-21T06:23:56Z",
+    "attestation": "The researcher confirms these session start/end times are actual recorded measurements.",
+    "source_table_sha256": "5a41d1f027e2deafdbb5857e1c240758b9d87a7f431997f052ae6e339d3f7eb0",
+    "timeline_validation": "passed_structural_only",
+    "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+    "audit_history_path": "coordinator/execution_audit.json",
+    "round": "round_1",
+    "position": 13,
+    "audit_session_key": "investigations-01/case-0001/manual"
+  }
+}

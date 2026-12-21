@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-RV-3BCD21DDE066",
+  "summary": {
+    "text": "Có một sự kiện được phân loại là http_file_transfer và một sự kiện được phân loại là http_post; đồng thời hai sự kiện này cùng thuộc một flow. Tuy nhiên, dữ liệu hiện có chưa đủ để kết luận việc truyền dữ liệu đã thành công hoặc trái phép.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0013-000001",
+      "EVT-BLIND-0013-000002"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện EVT-BLIND-0013-000001 có security_event_type là http_file_transfer.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0013-000001",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0013-000001",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện EVT-BLIND-0013-000002 có security_event_type là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0013-000002",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0013-000002",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "EVT-BLIND-0013-000001 và EVT-BLIND-0013-000002 cùng có flow_id là 995804804214369.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0013-000001",
+          "field": "flow_id",
+          "observed_value": 995804804214369
+        },
+        {
+          "event_id": "EVT-BLIND-0013-000002",
+          "field": "flow_id",
+          "observed_value": 995804804214369
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ]
+      }
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Chỉ có bằng chứng về một sự kiện http_file_transfer, một sự kiện http_post và việc hai sự kiện cùng thuộc một flow. Chưa có bằng chứng xác nhận ủy quyền, bên nhận, nội dung dữ liệu, hoặc việc truyền dữ liệu đã thành công và trái phép, nên chưa thể áp dụng rõ mức low/medium/high/critical.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0013-000001",
+      "EVT-BLIND-0013-000002"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "Có quan sát HTTP POST và file transfer trong cùng flow, nhưng source evidence hiện có chỉ cho thấy yêu cầu/trao đổi HTTP và chưa xác nhận việc truyền dữ liệu trái phép hoặc việc dữ liệu đã được bên nhận tiếp nhận, lưu giữ hay sử dụng thành công.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0013-000001",
+        "EVT-BLIND-0013-000002"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh với chủ sở hữu hệ thống hoặc nhóm ứng dụng xem POST /upload có phải lưu lượng hợp lệ và được kỳ vọng hay không.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Thu thập thêm bằng chứng phía máy đích hoặc ứng dụng để xác nhận dữ liệu đã được nhận, lưu hoặc xử lý hay chưa.",
+      "related_finding_ids": [
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "A temporal or content match does not by itself establish causation.",
+    "Conclusions must remain limited to the cited source evidence.",
+    "Dữ liệu hiện có chưa xác nhận việc nhận dữ liệu ở đích hoặc tính hợp lệ của upload."
+  ]
+}

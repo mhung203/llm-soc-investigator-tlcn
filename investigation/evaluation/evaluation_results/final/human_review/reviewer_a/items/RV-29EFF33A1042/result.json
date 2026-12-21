@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-RV-29EFF33A1042",
+  "summary": {
+    "text": "Các findings cho thấy nhiều sự kiện ssh_auth_failure và password_check_failure lặp lại trong incident này; tuy nhiên nguồn hiện có chưa đủ để kết luận có đăng nhập thành công hay account compromise, nên đây mới là chuỗi thất bại xác thực đáng ngờ.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0005-000001",
+      "EVT-BLIND-0005-000002",
+      "EVT-BLIND-0005-000003",
+      "EVT-BLIND-0005-000005"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện EVT-BLIND-0005-000003 có security_event_type là ssh_auth_failure.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0005-000003",
+        "field": "security_event_type",
+        "value": "ssh_auth_failure"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0005-000003",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện EVT-BLIND-0005-000002 có security_event_type là password_check_failure.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0005-000002",
+        "field": "security_event_type",
+        "value": "password_check_failure"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0005-000002",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Nguồn hiện có cho thấy các sự kiện ssh_auth_failure và password_check_failure xuất hiện lặp lại trong incident này.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0005-000001",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000002",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000003",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000005",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F004",
+      "statement": "Không thể kết luận có ssh_auth_success, ssh_session_opened, hoặc account compromise từ nguồn hiện có.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0005-000001",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000002",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000003",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000005",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        }
+      ],
+      "missing_evidence": [
+        "Cần có event ssh_auth_success hoặc ssh_session_opened liên quan để xác định đăng nhập thành công.",
+        "Cần thêm ngữ cảnh phiên/xác thực đầy đủ để xác định account compromise hay không."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có chuỗi thất bại xác thực SSH lặp lại, phù hợp hoạt động thử mật khẩu đáng ngờ. Chưa có ssh_auth_success hoặc ssh_session_opened trong nguồn hiện có nên chưa thể xác nhận compromise hoặc nâng lên high.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0005-000001",
+      "EVT-BLIND-0005-000002",
+      "EVT-BLIND-0005-000003",
+      "EVT-BLIND-0005-000005"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "status": "supported",
+      "rationale": "Nhiều sự kiện ssh_auth_failure và password_check_failure lặp lại phù hợp với hành vi Password Guessing; nguồn hiện có chỉ hỗ trợ thất bại xác thực, chưa xác nhận đăng nhập thành công.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0005-000001",
+        "EVT-BLIND-0005-000002",
+        "EVT-BLIND-0005-000003",
+        "EVT-BLIND-0005-000005"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Đối chiếu thêm log SSH/xác thực để tìm ssh_auth_success hoặc ssh_session_opened liên quan trước khi kết luận compromise.",
+      "related_finding_ids": [
+        "F003",
+        "F004"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Xem xét giám sát hoặc hạn chế nguồn kết nối liên quan và kiểm tra chính sách mật khẩu cho tài khoản được nhắc đến trong log.",
+      "related_finding_ids": [
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Chỉ có các sự kiện thất bại xác thực trong nguồn hiện có; không có ssh_auth_success hoặc ssh_session_opened để xác nhận đăng nhập thành công.",
+    "PID reuse/parent-child linkage unverified trong evidence_details, nên không dùng PID làm căn cứ duy nhất để kết luận chuỗi phiên.",
+    "Kết luận phải giới hạn trong evidence được trích và cần SOC Analyst review."
+  ]
+}

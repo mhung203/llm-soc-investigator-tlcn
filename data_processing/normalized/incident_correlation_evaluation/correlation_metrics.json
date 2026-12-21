@@ -1,126 +1,194 @@
 {
-  "baseline_manifest_sha256": "920a902f71b66b83589f4e3aa760e2cc1c9d694d6d8f738f33e94fa6bcd72b87",
-  "evaluation_stage": "Phase 2 - Correlation Baseline Evaluation",
-  "event_count": 903,
-  "event_selection": {
-    "ground_truth_negative": "noise",
-    "ground_truth_positive": [
-      "attack_evidence",
-      "supporting_evidence"
+  "schema_version": "1.0",
+  "baseline_id": "incident_correlation_baseline_v2",
+  "baseline_manifest_sha256": "e1b3f4c61d6939486e878215ae29b350b573400ea624c1f5a73e349d7fec690b",
+  "baseline_incidents_sha256": "ad490d98bd146bfd16762e9b8c4945ff22a9e261887f53ba4e58017f4eed3bc2",
+  "event_label_files_sha256": {
+    "dataset/runs/brute_force/BF-001/event_labels.jsonl": "38888ab936b8bfc99de7f92dd7f178642613f4a840cea5daeb569633acde26dd",
+    "dataset/runs/brute_force/BF-002/event_labels.jsonl": "7bbdde8c93734cb8a7629302a5872ffff4707d6380994a8dcab3ede7e0dcdc76",
+    "dataset/runs/brute_force/BF-003/event_labels.jsonl": "34962e39e38aadab3befb8ada09dd7aa2a7fdc584e2fcc11a037bc99f3c923ab",
+    "dataset/runs/brute_force/BF-004/event_labels.jsonl": "da8ab99449a88907a92df14ad6dea1fe288de4cdad016a2c4d26f7ada9f59586",
+    "dataset/runs/brute_force/BF-005/event_labels.jsonl": "12f8bd575bb695b910e30b2a0e31873571d0ec0f5c78b8c095772eb6e9db3e6b",
+    "dataset/runs/brute_force/BF-006/event_labels.jsonl": "a7ce135960e97f90013a790e9ad631c76463c4d61c733b9557eb47e3fcc8aa65",
+    "dataset/runs/brute_force/BF-007/event_labels.jsonl": "7ea2e1aabfb163195f4980696bf4056c0523bc381a6253dec25f8163520fc78b",
+    "dataset/runs/brute_force/BF-008/event_labels.jsonl": "53f3782a00e86443ad5bf34b66620e7c54379bd62c354cf5b0626ed59ef5f0dd",
+    "dataset/runs/brute_force/BF-009/event_labels.jsonl": "5b059d30bfd024e96178e8b89f82528c15e88eaf96819908575a01fb4aa39476",
+    "dataset/runs/brute_force/BF-010/event_labels.jsonl": "c443f4ffbfe65acdd2f3a6fde34753b07a5dd5f7cb8772a59dd0eed6b2aa34e8",
+    "dataset/runs/data_exfiltration/EX-001/retry-01/event_labels.jsonl": "5f63fc2dcf4d1be4d8188ce372634b7e10c08ae329257724b1a423f2eb25b023",
+    "dataset/runs/data_exfiltration/EX-002/event_labels.jsonl": "6c358f7df3fefb7eae3815072ef5e3f22c9ddc4590621cbde1f09d4d32d29eab",
+    "dataset/runs/data_exfiltration/EX-003/event_labels.jsonl": "e843faf369b42e138c1e71dab1f9574b21f17334b7db33a42783f50581675337",
+    "dataset/runs/data_exfiltration/EX-004/event_labels.jsonl": "5280d2e1bc7298ab6681fb14d2b2c3411e293e91f893e6438b44b41bbf1c76ac",
+    "dataset/runs/data_exfiltration/EX-005/event_labels.jsonl": "f9f7b35f658de69dc8a45f9f26b5619a73b882eb287b0a171b3a155fb2074919",
+    "dataset/runs/data_exfiltration/EX-006/event_labels.jsonl": "60df544b2195fc1d0ce3455e4f433840daa5556c35d6e7d938fb091d6a83f6a7",
+    "dataset/runs/data_exfiltration/EX-007/event_labels.jsonl": "8442c1d0a4076bdf020241c4b25907f2fd242c010c655198702b46a227790471",
+    "dataset/runs/data_exfiltration/EX-008/event_labels.jsonl": "3be5114117fc7fa55f2d7b84d6520ffa6255b9ae11e8be69fbb8e50501efc2a1",
+    "dataset/runs/data_exfiltration/EX-009/event_labels.jsonl": "628b23957bb823dddf92acbd06ca8b388dbf1b938decf91d19df637482fc6d32",
+    "dataset/runs/data_exfiltration/EX-010/event_labels.jsonl": "2b3afc33e0aca876d0859be2eee71891c77762ce5c09e14f397c308c069f3b97"
+  },
+  "evaluation_scope": "unique_event_evidence_inclusion",
+  "evaluation_unit": "unique normalized source event",
+  "label_provenance": {
+    "label_methods": [
+      "human_analyst_adjudication",
+      "independent_human_review_agreement"
     ],
-    "predicted_negative": "Not included in frozen incident",
-    "predicted_positive": "Included in frozen incident",
-    "results": {
-      "ALL": {
-        "FN": 49,
-        "FP": 9,
-        "TN": 578,
-        "TP": 267,
-        "f1": 0.90202703,
-        "precision": 0.9673913,
-        "recall": 0.84493671
-      },
-      "HTTP": {
-        "FN": 4,
-        "FP": 9,
-        "TN": 476,
-        "TP": 51,
-        "f1": 0.88695652,
-        "precision": 0.85,
-        "recall": 0.92727273
-      },
-      "SSH": {
-        "FN": 45,
-        "FP": 0,
-        "TN": 102,
-        "TP": 216,
-        "f1": 0.90566038,
-        "precision": 1.0,
-        "recall": 0.82758621
+    "method_counts": {
+      "human_analyst_adjudication": 16,
+      "independent_human_review_agreement": 887
+    },
+    "status": "independent_human_review_with_human_analyst_adjudication",
+    "independently_reviewed_event_count": 903,
+    "independent_human_reviewer_count": 1,
+    "analyst_adjudicated_event_count": 16,
+    "analyst": "Hùng",
+    "independently_adjudicated": true,
+    "source_runs_with_positive_labels": 20,
+    "benign_source_runs": 0,
+    "historical_188_uncertain_id_list_available": false
+  },
+  "sample": {
+    "source_run_count": 20,
+    "normalized_event_count": 903,
+    "incident_count": 22,
+    "incident_counts_by_scenario": {
+      "http_data_exfiltration": 12,
+      "ssh_brute_force": 10
+    },
+    "timeline_entry_count": 162,
+    "evidence_reference_count": 276,
+    "unique_evidence_event_count": 276,
+    "label_counts": {
+      "attack_evidence": 149,
+      "noise": 575,
+      "supporting_evidence": 179
+    }
+  },
+  "incident_isolation": {
+    "incidents_with_multiple_source_runs": 0,
+    "cross_source_run_evidence_references": 0,
+    "source_runs_with_multiple_incidents": {
+      "EX-001": 3
+    },
+    "interpretation": "Every incident evidence set is restricted to one source run. EX-001 produces three flow-scoped incidents from one source run."
+  },
+  "event_inclusion_metrics": {
+    "overall": {
+      "tp": 276,
+      "tn": 575,
+      "fn": 52,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.8414634146341463,
+      "f1": 0.9139072847682119,
+      "event_count": 903,
+      "cluster_count": 20,
+      "confidence_intervals": {
+        "precision": {
+          "method": "percentile_cluster_bootstrap_by_source_run",
+          "confidence_level": 0.95,
+          "samples": 20000,
+          "seed": 20261220,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "recall": {
+          "method": "percentile_cluster_bootstrap_by_source_run",
+          "confidence_level": 0.95,
+          "samples": 20000,
+          "seed": 20261220,
+          "lower": 0.8217821782178217,
+          "upper": 0.8698630136986302
+        },
+        "f1": {
+          "method": "percentile_cluster_bootstrap_by_source_run",
+          "confidence_level": 0.95,
+          "samples": 20000,
+          "seed": 20261220,
+          "lower": 0.9021739130434783,
+          "upper": 0.9304029304029303
+        }
       }
     },
-    "unit": "Distinct normalized source event",
-    "unresolved_policy": "Predicted negative"
+    "http_data_exfiltration": {
+      "tp": 60,
+      "tn": 474,
+      "fn": 6,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.9090909090909091,
+      "f1": 0.9523809523809523,
+      "event_count": 540,
+      "cluster_count": 10,
+      "confidence_intervals": {
+        "precision": {
+          "method": "percentile_cluster_bootstrap_by_source_run",
+          "confidence_level": 0.95,
+          "samples": 20000,
+          "seed": 20261221,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "recall": {
+          "method": "percentile_cluster_bootstrap_by_source_run",
+          "confidence_level": 0.95,
+          "samples": 20000,
+          "seed": 20261221,
+          "lower": 0.8333333333333334,
+          "upper": 1.0
+        },
+        "f1": {
+          "method": "percentile_cluster_bootstrap_by_source_run",
+          "confidence_level": 0.95,
+          "samples": 20000,
+          "seed": 20261221,
+          "lower": 0.9090909090909091,
+          "upper": 1.0
+        }
+      }
+    },
+    "ssh_brute_force": {
+      "tp": 216,
+      "fn": 46,
+      "tn": 101,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.8244274809160306,
+      "f1": 0.9037656903765691,
+      "event_count": 363,
+      "cluster_count": 10,
+      "confidence_intervals": {
+        "precision": {
+          "method": "percentile_cluster_bootstrap_by_source_run",
+          "confidence_level": 0.95,
+          "samples": 20000,
+          "seed": 20261222,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "recall": {
+          "method": "percentile_cluster_bootstrap_by_source_run",
+          "confidence_level": 0.95,
+          "samples": 20000,
+          "seed": 20261222,
+          "lower": 0.816,
+          "upper": 0.8333333333333334
+        },
+        "f1": {
+          "method": "percentile_cluster_bootstrap_by_source_run",
+          "confidence_level": 0.95,
+          "samples": 20000,
+          "seed": 20261222,
+          "lower": 0.8986784140969163,
+          "upper": 0.9090909090909091
+        }
+      }
+    }
   },
-  "ground_truth_evaluation_sha256": "f68635543f5d6916d09e29627be3c4d8962634809764986e4a794cc99cedf6fa",
-  "ground_truth_label_sha256": {
-    "dataset/runs/brute_force/BF-001/event_labels.jsonl": "e261c89e1cfa19758da52319bafeb76a49e90e68a05a1cc7ae8aea2ec3c6e54d",
-    "dataset/runs/brute_force/BF-002/event_labels.jsonl": "41abe9e902cf59458c56779a6b9c63b8da143601a370ea97429fafca4574c46c",
-    "dataset/runs/brute_force/BF-003/event_labels.jsonl": "4b3cf8afc67cc30c12e44b5722c0a26aff7cb60af00212f3b42f91216d578417",
-    "dataset/runs/brute_force/BF-004/event_labels.jsonl": "3385ec626267068e58a3c8c683e8fafa531622cfb20a638837be5693df9baf0a",
-    "dataset/runs/brute_force/BF-005/event_labels.jsonl": "84e9a3d6e592dbd59c7ec7c3cfe708977ccb832eadcb69415a8b391a392ffaa2",
-    "dataset/runs/brute_force/BF-006/event_labels.jsonl": "a12b88b9e8db43cf132ea12653a51560681813214ce44b2148bd5e0c85a6d5f3",
-    "dataset/runs/brute_force/BF-007/event_labels.jsonl": "eaf65f0adf8a53837326ead6a9ad24092de1c9c97fde39b2700bcea27f75aae4",
-    "dataset/runs/brute_force/BF-008/event_labels.jsonl": "01b2f60724a344e15bdd6ba7abe9352b0472eb0efb02121d4898a79897c6f127",
-    "dataset/runs/brute_force/BF-009/event_labels.jsonl": "4fe3b289b6c8934a7ad6749964fb1fee51f0a9b01f20f913f962b6262bf73d48",
-    "dataset/runs/brute_force/BF-010/event_labels.jsonl": "6fa5a2c1a89a7656c1f08cb933250bea88ffa67b861b36b5b9a661394ee4ead4",
-    "dataset/runs/data_exfiltration/EX-001/retry-01/event_labels.jsonl": "af1e743d2540d55a391e12b1410a0e5ed35d7ea751a845a77eebb26072181ab1",
-    "dataset/runs/data_exfiltration/EX-002/event_labels.jsonl": "d3dcaee01f51fd22fb08d9d8616836343b6b698d15aca229443b26be15b4f981",
-    "dataset/runs/data_exfiltration/EX-003/event_labels.jsonl": "d3b77877aedfe1047fc6bd8d27b7150fbcf5aba8f17a8c5eecf0d62b851d3a92",
-    "dataset/runs/data_exfiltration/EX-004/event_labels.jsonl": "bd2194a84f6562a3771e2bc55501265b33e7c74745fc73d93438d4cda77ebe1c",
-    "dataset/runs/data_exfiltration/EX-005/event_labels.jsonl": "bac5faac1587e41a17cb91be0fa66130e48b0f933b24e4a430496adc9396876e",
-    "dataset/runs/data_exfiltration/EX-006/event_labels.jsonl": "dafebb6895699e2525c80ee7c474d40d09d3b54d0ef4cb6aa23830d03d572c8d",
-    "dataset/runs/data_exfiltration/EX-007/event_labels.jsonl": "7406ed0794d2909a39602f9761d9d38f31f58b7c5a7a37f03c1c9fef24e5d4c8",
-    "dataset/runs/data_exfiltration/EX-008/event_labels.jsonl": "964ec7c7448067645a98af95d98c975678aec1528dc54397ee0d72186571b193",
-    "dataset/runs/data_exfiltration/EX-009/event_labels.jsonl": "1503f7bda646d1979fcfb350c2b96dca476ebca03dd7c515362180c5a15f223d",
-    "dataset/runs/data_exfiltration/EX-010/event_labels.jsonl": "b34b7b68ef95d31b93e7aed5f98c1c0e1c45807081f1cc7f29ebeec17012d267"
-  },
-  "incident_count": 21,
   "limitations": [
-    "Event Selection metrics do not measure pairwise grouping.",
-    "Pairwise grouping covers 141 records, not all 903 events.",
-    "Different SSH PIDs may legitimately belong to one activity incident.",
-    "The 90 pairwise false positives do not establish an activity-level error.",
-    "Some source records can represent the same underlying log occurrence.",
-    "HTTP flow grouping does not independently prove exfiltration success.",
-    "Supporting evidence and shared FIM context are not fully assessed by pairwise metrics.",
-    "These metrics are a Phase 2 baseline and must be reassessed in Gantt 5.4."
-  ],
-  "planned_reassessment": "Gantt 5.4 - Final Correlation Evaluation",
-  "report_version": "2.7.12-v1",
-  "source_identity_pairwise": {
-    "eligible_record_count": 141,
-    "http_reference_identity": "raw Suricata flow_id",
-    "http_tx_id_imputed": false,
-    "known_cross_identity_incident": "INC-BF-f1c3efe44c59fc5d",
-    "known_cross_identity_pairs": 90,
-    "reference_group_count": 22,
-    "results": {
-      "ALL": {
-        "FN": 0,
-        "FP": 90,
-        "TN": 9215,
-        "TP": 565,
-        "candidate_pairs": 9870,
-        "f1": 0.92622951,
-        "precision": 0.86259542,
-        "recall": 1.0,
-        "records": 141
-      },
-      "HTTP": {
-        "FN": 0,
-        "FP": 0,
-        "TN": 498,
-        "TP": 30,
-        "candidate_pairs": 528,
-        "f1": 1.0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "records": 33
-      },
-      "SSH": {
-        "FN": 0,
-        "FP": 90,
-        "TN": 5153,
-        "TP": 535,
-        "candidate_pairs": 5778,
-        "f1": 0.92241379,
-        "precision": 0.856,
-        "recall": 1.0,
-        "records": 108
-      }
-    },
-    "ssh_reference_identity": "agent_ip + raw sshd PID",
-    "unit": "Unordered pair of eligible source records"
-  }
+    "Metrics measure agreement with independently reviewed and Analyst-adjudicated internal event references, not external ground-truth accuracy.",
+    "All source runs contain attack activity; incident-level false-positive rate cannot be estimated.",
+    "The original Event ID list for 188 historical uncertain labels is unavailable; sensitivity on that exact historical subset cannot be reconstructed.",
+    "The event-inclusion score does not measure pairwise incident grouping quality.",
+    "An HTTP POST or transfer record does not by itself prove successful exfiltration."
+  ]
 }

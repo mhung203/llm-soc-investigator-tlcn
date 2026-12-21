@@ -1,0 +1,141 @@
+{
+  "incident_id": "INC-BLIND-0013",
+  "workflow_mode": "manual",
+  "status": "manual_finalized",
+  "finalized_by": "Hùng",
+  "finalized_at": "2026-12-21T01:45:05.520731+00:00",
+  "reason": "Đã rà Event ID; kết luận chỉ xác nhận HTTP transaction trong capture.",
+  "context_sha256": "1aaa81c3b47d487fc669b663286633c9737a4ee875e257402186eb7458e2363b",
+  "source_output_sha256": null,
+  "manual_revision": 2,
+  "result": {
+    "schema_version": "1.2",
+    "incident_id": "INC-BLIND-0013",
+    "summary": {
+      "text": "Suricata ghi nhận một HTTP POST tới /upload từ 192.168.186.186:36528 đến 192.168.186.185:8080 trong flow 995804804214369; bản ghi HTTP nêu status=200 và length=9 (EVT-BLIND-0013-000002). Quan sát này xác nhận HTTP transaction được ghi trong capture; nó không tự chứng minh nội dung được lưu bền ở đích, file-read hoặc hành động trái phép.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0013-000002"
+      ]
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Suricata ghi nhận một HTTP POST tới /upload từ 192.168.186.186:36528 đến 192.168.186.185:8080 trong flow 995804804214369; bản ghi HTTP nêu status=200 và length=9 (EVT-BLIND-0013-000002). Quan sát này xác nhận HTTP transaction được ghi trong capture; nó không tự chứng minh nội dung được lưu bền ở đích, file-read hoặc hành động trái phép.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0013-000002",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T04:41:50.725137+0700\", \"flow_id\": 995804804214369, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 36528, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8080, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8080, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      }
+    ],
+    "severity": {
+      "level": "insufficient_evidence",
+      "rationale": "HTTP status 200 trong capture chưa xác lập durable receipt, authorization hoặc tác động.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0013-000002"
+      ]
+    },
+    "mitre_attack": [],
+    "recommendations": [
+      {
+        "action": "Đối chiếu application/server logs để xác minh request được xử lý/lưu nhận thế nào; kiểm tra audit tiến trình và authorization trước khi kết luận exfiltration.",
+        "related_finding_ids": [
+          "F001"
+        ],
+        "knowledge_document_ids": [
+          "KB-BLIND-0013-0001",
+          "KB-BLIND-0013-0002"
+        ]
+      }
+    ],
+    "limitations": [
+      "HTTP POST và status 200 không tự chứng minh dữ liệu được lưu bền tại đích hoặc hành động là trái phép.",
+      "Context hiện không cung cấp FIM event để xác lập file-read hoặc nguồn nội dung.",
+      "Kết luận chỉ áp dụng cho các source events có trong context hiện tại."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-BLIND-0013",
+    "output_sha256": "da19c06f3698e5af658c7bb2295dcd9356339c7b0ff5fe743bee7057df2d1d66",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "EVT-BLIND-0013-000002",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "timing": {
+    "wall_seconds": 1416.11,
+    "paused_seconds": 0.0,
+    "active_seconds": 1416.11
+  },
+  "interpretation": "Manual Analyst decision; not Ground Truth or automatic semantic verification.",
+  "execution_status": "completed",
+  "execution_verified": true,
+  "execution_verification_scope": "Application artifacts verify completion and incident/context identity. The researcher confirms the session timestamps; application artifacts alone do not independently verify clock boundaries.",
+  "independent_execution_evidence": false,
+  "timestamp_source": "reconstructed_from_wall",
+  "timeline_validation": "passed_structural_only",
+  "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+  "execution_audit_ref": "coordinator/execution_audit.json#investigations-01/case-0013/manual",
+  "timestamp_attestation": {
+    "timestamp_source": "reconstructed_from_wall",
+    "classification": "observed_by_researcher_attestation",
+    "attested_by_role": "project researcher",
+    "attested_at_utc": "2026-12-21T06:23:56Z",
+    "attestation": "The researcher confirms these session start/end times are actual recorded measurements.",
+    "source_table_sha256": "5a41d1f027e2deafdbb5857e1c240758b9d87a7f431997f052ae6e339d3f7eb0",
+    "timeline_validation": "passed_structural_only",
+    "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+    "audit_history_path": "coordinator/execution_audit.json",
+    "round": "round_2",
+    "position": 5,
+    "audit_session_key": "investigations-01/case-0013/manual"
+  }
+}

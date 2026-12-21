@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0016",
+  "summary": {
+    "text": "Các finding cho thấy một sự kiện file_created trên máy nguồn và các sự kiện HTTP liên quan cùng flow_id; dữ liệu hiện có chỉ hỗ trợ quan sát một luồng truyền dữ liệu qua HTTP, nhưng chưa đủ để kết luận đây là exfiltration trái phép hay việc nhận dữ liệu đã hoàn tất ở đích.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0016-000001",
+      "EVT-BLIND-0016-000003",
+      "EVT-BLIND-0016-000005",
+      "EVT-BLIND-0016-000006"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện EVT-BLIND-0016-000001 có security_event_type là file_created.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000001",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện EVT-BLIND-0016-000005 có security_event_type là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000005",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Sự kiện EVT-BLIND-0016-000003 có security_event_type là http_file_transfer.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000003",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F004",
+      "statement": "Các sự kiện EVT-BLIND-0016-000003, EVT-BLIND-0016-000004, EVT-BLIND-0016-000005 và EVT-BLIND-0016-000006 cùng có flow_id 1868722627771304.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000004",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000006",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0016-000003",
+          "EVT-BLIND-0016-000004",
+          "EVT-BLIND-0016-000005",
+          "EVT-BLIND-0016-000006"
+        ]
+      }
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có bằng chứng về một file_created ban đầu và các sự kiện http_post, http_file_transfer cùng flow_id 1868722627771304, cho thấy hoạt động truyền dữ liệu qua HTTP đáng chú ý. Tuy nhiên nguồn dữ liệu hiện có chưa chứng minh được tính trái phép, quyền sở hữu hợp lệ, hay việc dữ liệu đã được nhận bền ở đích, nên chưa thể nâng lên high.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0016-000001",
+      "EVT-BLIND-0016-000003",
+      "EVT-BLIND-0016-000005",
+      "EVT-BLIND-0016-000006"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "HTTP POST và http_file_transfer trên cùng flow_id cho thấy dữ liệu có thể đã được chuyển qua HTTP, nhưng source evidence không chứng minh được đây là exfiltration trái phép, cũng không xác nhận việc nhận bền ở đích hoặc mục đích của việc truyền.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0016-000003",
+        "EVT-BLIND-0016-000005",
+        "EVT-BLIND-0016-000006"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh xem chuỗi file_created và các sự kiện HTTP trên cùng flow_id có phải là hoạt động hợp lệ hay không; nếu không, điều tra nguồn tạo file và mục đích của việc upload.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Kiểm tra log phía máy chủ đích và ứng dụng để xác định dữ liệu đã được tiếp nhận, lưu bền hay bị từ chối, vì hiện tại bằng chứng chưa chứng minh được điều này.",
+      "related_finding_ids": [
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Thu thập thêm ngữ cảnh về tiến trình hoặc phiên liên quan để làm rõ tác nhân tạo file và tác nhân gửi HTTP, vì hiện chưa có bằng chứng đầy đủ về quy trình thực thi.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Dữ liệu hiện có chỉ hỗ trợ quan sát file_created, http_post, http_file_transfer và quan hệ cùng flow; chưa chứng minh được tính trái phép hay exfiltration thành công.",
+    "Không có evidence bổ sung về quy trình, quyền truy cập hoặc trạng thái nhận bền ở đích để kết luận mạnh hơn.",
+    "Mọi kết luận phải được SOC Analyst xem xét thủ công; các mối liên hệ thời gian hoặc cùng flow không tự chứng minh quan hệ nhân quả."
+  ]
+}

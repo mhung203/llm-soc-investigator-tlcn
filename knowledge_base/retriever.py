@@ -29,9 +29,12 @@ def load_knowledge(collection_path=None):
 
 
 def retrieve_with_metadata(incident_type, event_types=None, keywords=None, top_k=2,
-                           collection_path=None, *, objective=None):
-    """Retrieve guidance and report the number of eligible source documents."""
-    if incident_type not in ALLOWED_SCENARIOS:
+                           collection_path=None, *, objective=None,
+                           scenario_blind=False):
+    """Retrieve guidance, optionally ranking without scenario metadata."""
+    if type(scenario_blind) is not bool:
+        raise ValueError('scenario_blind must be a boolean')
+    if not scenario_blind and incident_type not in ALLOWED_SCENARIOS:
         raise ValueError('Unsupported incident type')
     if type(top_k) is not int or not 1 <= top_k <= 6:
         raise ValueError('top_k must be 1..6')
@@ -45,16 +48,23 @@ def retrieve_with_metadata(incident_type, event_types=None, keywords=None, top_k
     result = []
     candidates = 0
     for doc in load_knowledge(collection_path):
-        if doc['scenario'] not in (incident_type, 'both'):
+        if not scenario_blind and doc['scenario'] not in (incident_type, 'both'):
             continue
         candidates += 1
         matched = sorted(types & set(doc['evidence_to_check']))
         searchable = ' '.join([doc['title'], doc['behavior'], *doc['investigation_steps'],
                                *doc.get('additional_evidence_to_request', []), *doc['evidence_to_check']])
         words = sorted(query & tokens(searchable))
-        score = (100 if doc['scenario'] == incident_type else 20) + 10 * len(matched) + 3 * len(words)
+        scenario_score = (
+            0 if scenario_blind else
+            (100 if doc['scenario'] == incident_type else 20)
+        )
+        score = scenario_score + 10 * len(matched) + 3 * len(words)
         doc['relevance_score'] = score
-        doc['retrieval'] = dict(relevance_score=score, reasons=['scenario_filter', 'event_types_and_objective'],
+        reasons = ['event_types_and_objective']
+        if not scenario_blind:
+            reasons.insert(0, 'scenario_filter')
+        doc['retrieval'] = dict(relevance_score=score, reasons=reasons,
                                 matched_event_types=matched, matched_keywords=words)
         result.append(doc)
     selected = sorted(result, key=lambda d: (-d['relevance_score'], d['document_id']))[:top_k]
@@ -62,10 +72,10 @@ def retrieve_with_metadata(incident_type, event_types=None, keywords=None, top_k
 
 
 def retrieve(incident_type, event_types=None, keywords=None, top_k=2,
-             collection_path=None, *, objective=None):
+             collection_path=None, *, objective=None, scenario_blind=False):
     """Return ranked guidance documents, preserving the original API."""
     documents, _ = retrieve_with_metadata(
         incident_type, event_types, keywords, top_k, collection_path,
-        objective=objective,
+        objective=objective, scenario_blind=scenario_blind,
     )
     return documents

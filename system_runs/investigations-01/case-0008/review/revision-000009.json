@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-BLIND-0008",
+  "source_output_sha256": "3af7f4a298aafd135849b1206bbf924615d33c5f4db88007be0b2686d5fcfa1a",
+  "context_sha256": "476b6db65bf80926f6a4d013c86a40ef685cf5c2b55cb8cf4e6f23cd2e7f7035",
+  "analysis_generation": 1,
+  "output_schema_version": "1.2",
+  "revision": 9,
+  "previous_sha256": "9b44b632f4a560960b4f7eba21cef9298573adb839793fd02081f5c2bb92ffdb",
+  "created_at": "2026-12-21T00:02:41.694273+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "accept",
+    "target": "/recommendations",
+    "reason": "Rà soát tài khoản/chính sách, tìm success/session evidence và chỉ cân nhắc biện pháp hạn chế sau khi Analyst xác minh là phù hợp.",
+    "at": "2026-12-21T00:02:41.826105+00:00",
+    "change": {
+      "before_decision": "pending",
+      "after_decision": "accepted",
+      "before_value_sha256": "19b5b282fd1e50de62aa47e6e1189e38f5bdc5057599dcf4d2ccc1551cf7ded0",
+      "after_value_sha256": "19b5b282fd1e50de62aa47e6e1189e38f5bdc5057599dcf4d2ccc1551cf7ded0",
+      "value_changed": false
+    }
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Sự kiện EVT-BLIND-0008-000004 có security_event_type là ssh_auth_failure.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EVT-BLIND-0008-000004",
+          "field": "security_event_type",
+          "value": "ssh_auth_failure"
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0008-000004",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Có chuỗi nhiều sự kiện ssh_auth_failure và password_check_failure liên tiếp liên quan đến user kali trong khoảng thời gian incident; mô hình này phù hợp với thử đoán mật khẩu lặp lại nhưng chưa đủ để kết luận compromise.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0008-000004",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:41 linux-01 sshd-session[259080]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "EVT-BLIND-0008-000005",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:43 linux-01 sshd-session[259080]: Failed password for kali from 192.168.186.185 port 35996 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0008-000006",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:43 linux-01 unix_chkpwd[259099]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "EVT-BLIND-0008-000007",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:45 linux-01 sshd-session[259080]: Failed password for kali from 192.168.186.185 port 35996 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0008-000008",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:45 linux-01 unix_chkpwd[259116]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "EVT-BLIND-0008-000011",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:50 linux-01 sshd-session[259080]: Failed password for kali from 192.168.186.185 port 35996 ssh2"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Source_events ghi nhận nhiều ssh_auth_failure cho user kali từ 192.168.186.185 và nhiều password_check_failure cho user kali trên Linux-01; các password_check_failure không cung cấp source IP. Một số Wazuh alert và archive có raw_log trùng nhau, nên không tính bản ghi trùng như các lần độc lập. Mẫu thất bại xác thực phù hợp với password guessing; không có ssh_auth_success hoặc ssh_session_opened để kết luận đăng nhập thành công hay account compromise.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0008-000001",
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000008",
+          "EVT-BLIND-0008-000011",
+          "EVT-BLIND-0008-000016",
+          "EVT-BLIND-0008-000017"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "medium",
+        "rationale": "Nhiều ssh_auth_failure từ 192.168.186.185 cùng các password_check_failure cho user kali phù hợp mức medium cho hoạt động xác thực đáng ngờ. Các password_check_failure không ghi source IP và các cặp alert/archive trùng raw_log không phải thêm lần độc lập; không có success/session evidence để kết luận compromise hoặc nâng mức.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0008-000001",
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000008",
+          "EVT-BLIND-0008-000011"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1110.001",
+          "status": "supported",
+          "rationale": "Các ssh_auth_failure lặp lại từ 192.168.186.185 cùng password_check_failure cho user kali phù hợp với hành vi password guessing. Password-check records không cung cấp source IP và thất bại xác thực không chứng minh đã có credential hợp lệ hoặc đăng nhập thành công.",
+          "evidence_event_ids": [
+            "EVT-BLIND-0008-000004",
+            "EVT-BLIND-0008-000005",
+            "EVT-BLIND-0008-000006",
+            "EVT-BLIND-0008-000007",
+            "EVT-BLIND-0008-000008",
+            "EVT-BLIND-0008-000011"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Rà soát tài khoản kali, chính sách truy cập SSH và nguồn IP liên quan; đối chiếu với chuỗi thất bại xác thực đã ghi nhận.",
+          "related_finding_ids": [
+            "F002"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0008-0001",
+            "KB-BLIND-0008-0002"
+          ]
+        },
+        {
+          "action": "Tìm kiếm riêng các sự kiện ssh_auth_success hoặc ssh_session_opened trong cùng khoảng thời gian để xác nhận hay loại trừ đăng nhập thành công.",
+          "related_finding_ids": [
+            "F002"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0008-0001",
+            "KB-BLIND-0008-0002"
+          ]
+        },
+        {
+          "action": "Sau khi Analyst xác minh, cân nhắc rate limiting, MFA hoặc các biện pháp hạn chế truy cập SSH phù hợp.",
+          "related_finding_ids": [
+            "F002"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0008-0001"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "limitations": {
+      "value": [
+        "Dữ liệu hiện có chỉ xác nhận các thất bại xác thực; không có bằng chứng ssh_auth_success hoặc ssh_session_opened trong source evidence này.",
+        "A temporal or content match does not by itself establish causation.",
+        "PID reuse/parent-child linkage is unverified for the referenced sshd and unix_chkpwd processes.",
+        "Kết luận phải giới hạn trong các source events đã trích và vẫn cần SOC Analyst review."
+      ],
+      "decision": "pending"
+    }
+  }
+}

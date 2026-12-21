@@ -1,0 +1,332 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-BLIND-0012",
+  "source_output_sha256": "ed9c04a5001d577c87335118695d3262369f31844df143730324dd4639fd7eb5",
+  "context_sha256": "48c0d5c7f5c665d1f15782da4d854449fd3129fc30325526b1652af3895fd290",
+  "analysis_generation": 1,
+  "output_schema_version": "1.2",
+  "revision": 15,
+  "previous_sha256": "0ce8775e10e6bd3b77c08ac61dde1a035eb439be33a1b5d1293290ebb6abe150",
+  "created_at": "2026-12-21T01:07:10.393234+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "edit",
+    "target": "/recommendations",
+    "reason": "Hiệu chỉnh recommendations theo các finding đã đối chiếu.",
+    "at": "2026-12-21T01:07:10.687839+00:00",
+    "change": {
+      "before_decision": "pending",
+      "after_decision": "pending",
+      "before_value_sha256": "b94a1830e8c4b8e22fdb6eca6b64a3af0c5cf613bc5c935c2c8f4fedc3090357",
+      "after_value_sha256": "70f2ad19c3e91efd1ba095f253d5a50ed98b2e07ca613fb00e64d4cfc8cffdfa",
+      "value_changed": true
+    }
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Suricata ghi nhận http_file_transfer trên /upload từ 192.168.186.186:50674 đến 192.168.186.185:8080, với fileinfo size 89 và state CLOSED. Trường stored=false mô tả trạng thái lưu của sensor, không xác định việc server đích đã lưu dữ liệu.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "src_ip",
+            "observed_value": "192.168.186.186"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "dst_ip",
+            "observed_value": "192.168.186.185"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "src_port",
+            "observed_value": 50674
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "dst_port",
+            "observed_value": 8080
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "http_url",
+            "observed_value": "/upload"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "flow_id",
+            "observed_value": 1384299605536744
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "raw_log",
+            "observed_value": "\"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.186\", \"src_port\": 50674, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8080"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "raw_log",
+            "observed_value": "\"state\": \"CLOSED\", \"stored\": false, \"size\": 89"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Suricata ghi nhận HTTP POST /upload từ 192.168.186.186:50674 tới 192.168.186.185:8080 qua HTTP/1.1, user-agent curl/8.17.0. Bản ghi này xác nhận request HTTP được quan sát, không xác nhận server đã lưu nội dung hoặc request có được cho phép hay không.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "src_ip",
+            "observed_value": "192.168.186.186"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "dst_ip",
+            "observed_value": "192.168.186.185"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "src_port",
+            "observed_value": 50674
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "dst_port",
+            "observed_value": 8080
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "http_url",
+            "observed_value": "/upload"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "flow_id",
+            "observed_value": 1384299605536744
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "raw_log",
+            "observed_value": "\"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\""
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F003": {
+      "value": {
+        "finding_id": "F003",
+        "statement": "Hai source events 000001 (fileinfo) và 000002 (HTTP POST) cùng có flow_id 1384299605536744; đây là mối liên hệ cùng flow, không tự chứng minh receipt hoặc exfiltration thành công.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "flow_id",
+            "observed_value": 1384299605536744
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "flow_id",
+            "observed_value": 1384299605536744
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EVT-BLIND-0012-000001",
+            "EVT-BLIND-0012-000002"
+          ]
+        }
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F004": {
+      "value": {
+        "finding_id": "F004",
+        "statement": "Hai event HTTP cùng flow cho thấy hoạt động POST/fileinfo qua /upload, nhưng source logs hiện có không đủ để kết luận dữ liệu đã được nhận hoặc lưu bền ở đích, request có trái phép hay nội dung có nhạy cảm; chưa thể xác nhận exfiltration thành công.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "flow_id",
+            "observed_value": 1384299605536744
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "flow_id",
+            "observed_value": 1384299605536744
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "raw_log",
+            "observed_value": "\"stored\": false, \"size\": 89, \"tx_id\": 0"
+          },
+          {
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "raw_log",
+            "observed_value": "\"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\""
+          }
+        ],
+        "missing_evidence": [
+          "Xác nhận từ ứng dụng/server phía nhận rằng request được tiếp nhận và dữ liệu được lưu bền.",
+          "Log phía server cho biết request POST /upload được xử lý ra sao.",
+          "Ngữ cảnh authorization, mục đích nghiệp vụ và phân loại độ nhạy của dữ liệu."
+        ],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Suricata ghi nhận fileinfo và HTTP POST /upload cùng flow_id 1384299605536744, từ 192.168.186.186:50674 đến 192.168.186.185:8080. Hai event xác nhận hoạt động HTTP được quan sát; stored=false là trạng thái lưu của sensor, không cho biết trạng thái phía nhận. Chưa có xác nhận receiver-side, authorization hoặc phân loại dữ liệu để kết luận exfiltration thành công.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "insufficient_evidence",
+        "rationale": "Chỉ có hai quan sát Suricata về HTTP fileinfo và POST cùng flow. Chưa có bằng chứng receiver-side, ngữ cảnh authorization hoặc độ nhạy dữ liệu để đánh giá tác động và phân loại severity của exfiltration.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "HTTP POST/fileinfo trên cùng flow là tín hiệu để xem xét, nhưng T1048.003 là exfiltration qua giao thức không mã hóa ngoài kênh C2. Hai source events chưa xác nhận data theft, mục đích trái phép hoặc rằng flow không phải C2; mapping chưa được xác nhận.",
+          "evidence_event_ids": [
+            "EVT-BLIND-0012-000001",
+            "EVT-BLIND-0012-000002"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Đối chiếu flow_id 1384299605536744 với log server/ứng dụng phía nhận để xác minh request được xử lý và nội dung có được lưu hay không.",
+          "related_finding_ids": [
+            "F003",
+            "F004"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0012-0001",
+            "KB-BLIND-0012-0002"
+          ]
+        },
+        {
+          "action": "Xác minh tính hợp lệ nghiệp vụ của POST /upload, nguồn gốc và độ nhạy dữ liệu trước khi phân loại sự việc.",
+          "related_finding_ids": [
+            "F002",
+            "F004"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0012-0001"
+          ]
+        },
+        {
+          "action": "Bảo toàn source event và dữ liệu mạng liên quan để phục vụ đối chiếu đầu-cuối và review của Analyst.",
+          "related_finding_ids": [
+            "F001",
+            "F002",
+            "F003",
+            "F004"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0012-0002"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "limitations": {
+      "value": [
+        "Chỉ có hai sự kiện HTTP được quan sát; chưa có bằng chứng xác nhận dữ liệu đã được nhận hoặc lưu ở đích.",
+        "Kết luận phải giới hạn trong các trường và giá trị đã trích dẫn từ source events.",
+        "Chưa có căn cứ để khẳng định tính trái phép, nội dung dữ liệu, hoặc exfiltration thành công."
+      ],
+      "decision": "pending"
+    }
+  }
+}

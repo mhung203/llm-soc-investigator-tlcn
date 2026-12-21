@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-BLIND-0021",
+  "source_output_sha256": "a264351fd9ddc3e5778986092b0960db9ed1c85697522027601cc8a09cf1d486",
+  "context_sha256": "d89e4556486c56ee13baffae98668aeafbfb91f6413e3311c5fd443d3ddcb81c",
+  "analysis_generation": 1,
+  "output_schema_version": "1.2",
+  "revision": 1,
+  "previous_sha256": null,
+  "created_at": "2026-12-21T00:11:45.012091+00:00",
+  "status": "in_review",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "edit",
+    "target": "F001",
+    "reason": "Làm rõ Wazuh alert/archive có raw_log và hash file giống nhau, tránh đếm hai record là hai lần tạo file độc lập.",
+    "at": "2026-12-21T00:11:45.016242+00:00",
+    "change": {
+      "before_decision": "pending",
+      "after_decision": "pending",
+      "before_value_sha256": "0b5e6184679f21321b24f9294e6208644d32c377f9d48ddbdf0e5bc2180010eb",
+      "after_value_sha256": "57930b35f23a2cb43d4edeb1baa8ea55c2325fb98852dba23d356b662c16515a",
+      "value_changed": true
+    }
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Wazuh alert EVT-BLIND-0021-000001 và archive EVT-BLIND-0021-000002 có cùng raw_log về file được thêm tại /home/kali/exfil-lab/RUN-BLIND-0021-0001.txt; đây là hai bản ghi của cùng một quan sát file_created, không phải hai lần tạo độc lập.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0021-000001",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EVT-BLIND-0021-000002",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EVT-BLIND-0021-000001",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0021-0001.txt' added\nMode: realtime\n"
+          },
+          {
+            "event_id": "EVT-BLIND-0021-000002",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0021-0001.txt' added\nMode: realtime\n"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_content",
+          "event_ids": [
+            "EVT-BLIND-0021-000001",
+            "EVT-BLIND-0021-000002"
+          ]
+        }
+      },
+      "decision": "pending",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Sự kiện EVT-BLIND-0021-000005 có security_event_type là http_post.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EVT-BLIND-0021-000005",
+          "field": "security_event_type",
+          "value": "http_post"
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0021-000005",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "pending",
+      "origin": "llm"
+    },
+    "F003": {
+      "value": {
+        "finding_id": "F003",
+        "statement": "Các sự kiện EVT-BLIND-0021-000003, EVT-BLIND-0021-000005 và EVT-BLIND-0021-000006 cùng flow_id 1534597800376920.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0021-000003",
+            "field": "flow_id",
+            "observed_value": 1534597800376920
+          },
+          {
+            "event_id": "EVT-BLIND-0021-000005",
+            "field": "flow_id",
+            "observed_value": 1534597800376920
+          },
+          {
+            "event_id": "EVT-BLIND-0021-000006",
+            "field": "flow_id",
+            "observed_value": 1534597800376920
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EVT-BLIND-0021-000003",
+            "EVT-BLIND-0021-000005",
+            "EVT-BLIND-0021-000006"
+          ]
+        }
+      },
+      "decision": "pending",
+      "origin": "llm"
+    },
+    "F004": {
+      "value": {
+        "finding_id": "F004",
+        "statement": "Chưa thể xác định việc trao đổi HTTP này là exfiltration thành công; bằng chứng hiện có chỉ cho thấy file_created, http_post và http_file_transfer liên quan, nhưng chưa có xác nhận nhận/lưu bền vững ở đích.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0021-000001",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          },
+          {
+            "event_id": "EVT-BLIND-0021-000003",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EVT-BLIND-0021-000005",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          },
+          {
+            "event_id": "EVT-BLIND-0021-000006",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          },
+          {
+            "event_id": "EVT-BLIND-0021-000005",
+            "field": "raw_log",
+            "observed_value": "\"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}"
+          },
+          {
+            "event_id": "EVT-BLIND-0021-000003",
+            "field": "raw_log",
+            "observed_value": "\"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 89, \"tx_id\": 0}"
+          },
+          {
+            "event_id": "EVT-BLIND-0021-000006",
+            "field": "raw_log",
+            "observed_value": "\"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}"
+          }
+        ],
+        "missing_evidence": [
+          "Xác nhận phía đích rằng nội dung đã được lưu hoặc nhận bền vững sau POST /upload.",
+          "Log máy chủ hoặc ứng dụng cho biết /upload đã ghi tệp ra đâu và với trạng thái nào.",
+          "Ngữ cảnh nghiệp vụ/ủy quyền cho lưu lượng POST /upload để phân biệt hoạt động hợp lệ với chuyển dữ liệu trái phép."
+        ],
+        "relationship_claim": null
+      },
+      "decision": "pending",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Đã ghi nhận một sự kiện file_created, một sự kiện http_post và ba sự kiện cùng flow_id 1534597800376920; tuy nhiên bằng chứng hiện có vẫn chưa đủ để kết luận exfiltration thành công vì chưa có xác nhận nhận/lưu bền vững ở đích.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0021-000001",
+          "EVT-BLIND-0021-000003",
+          "EVT-BLIND-0021-000005",
+          "EVT-BLIND-0021-000006"
+        ]
+      },
+      "decision": "pending"
+    },
+    "severity": {
+      "value": {
+        "level": "insufficient_evidence",
+        "rationale": "Không đủ căn cứ để áp dụng rõ mức medium hoặc cao hơn: có quan sát file_created, http_post và http_file_transfer trong cùng ngữ cảnh, nhưng chưa có bằng chứng nguồn về việc dữ liệu đã được nhận/lưu bền vững ở đích hoặc về tính trái phép; các raw_log fileinfo còn cho thấy stored=false.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0021-000001",
+          "EVT-BLIND-0021-000003",
+          "EVT-BLIND-0021-000005",
+          "EVT-BLIND-0021-000006"
+        ]
+      },
+      "decision": "pending"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "HTTP POST tới /upload và các sự kiện http_file_transfer cho thấy một ứng viên phù hợp với T1048.003, nhưng nguồn evidence chưa xác nhận việc truyền đã thành công theo nghĩa nhận/lưu bền vững ở đích hoặc tính trái phép; raw_log fileinfo còn hiển thị stored=false.",
+          "evidence_event_ids": [
+            "EVT-BLIND-0021-000003",
+            "EVT-BLIND-0021-000005",
+            "EVT-BLIND-0021-000006",
+            "EVT-BLIND-0021-000001"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Xác minh log phía đích và trạng thái lưu trữ của /upload để kiểm tra liệu tệp có được nhận và ghi bền vững hay không.",
+          "related_finding_ids": [
+            "F004"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0021-0002"
+          ]
+        },
+        {
+          "action": "Đối chiếu ngữ cảnh nghiệp vụ/ủy quyền của lưu lượng POST /upload trước khi kết luận hành vi exfiltration.",
+          "related_finding_ids": [
+            "F004"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0021-0002",
+            "KB-BLIND-0021-0001"
+          ]
+        }
+      ],
+      "decision": "pending"
+    },
+    "limitations": {
+      "value": [
+        "Chỉ sử dụng source_events của incident hiện tại; knowledge_context và metadata tương quan không phải bằng chứng incident.",
+        "Temporal/content match không tự chứng minh causation hay việc nhận/lưu bền vững ở đích.",
+        "Chưa có bằng chứng về ủy quyền, nội dung hoặc tác động nghiêm trọng trong context hiện có."
+      ],
+      "decision": "pending"
+    }
+  }
+}

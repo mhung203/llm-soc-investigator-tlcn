@@ -1,233 +1,276 @@
-# Protocol đánh giá thực nghiệm MT6
+# Protocol đánh giá P0
 
-## Trạng thái và phạm vi
+## Trạng thái và kết quả được phép báo cáo
 
-Protocol này quy định cách đánh giá hệ thống điều tra trên bộ dữ liệu đã đóng
-băng. Ground Truth chỉ dùng ở bước chấm offline sau khi output đã được tạo; không
-được đưa vào prompt, context, Knowledge Base hoặc bất kỳ input nào của model. Không
-sửa dữ liệu Stage 1–3, Ground Truth hay baseline correlation.
+Đây là protocol duy nhất cho đánh giá hiện hành. Kết quả dùng một baseline tại
+`data_processing/normalized/incident_correlation_baseline_v2/` và một run tại
+`system_runs/investigations-01/`. Artifact đánh giá được lưu trong gói chuẩn duy
+nhất tại `investigation/evaluation/evaluation_results/final/`.
 
-**Trạng thái:** MT6 đã được thực hiện và tổng hợp trong
-[`evaluation_results/mt6_offline_final/report.md`](evaluation_results/mt6_offline_final/report.md).
-Phần dưới lưu protocol đã dùng cùng với kết quả và giới hạn thực tế; đây không
-còn là kế hoạch chạy thí nghiệm.
+Baseline hiện có 20 source run, 903 normalized event và 22 incident group (10
+SSH, 12 HTTP). Run hiện hành có 22/22 context. Batch P0 có 44 request duy nhất
+và 44 response qua output schema. `PURE_LLM/case-0003` lỗi
+`invalid_output_schema` ở lần đầu; sau khi được người dùng duyệt, request được
+gọi lại một lần và thành công. Tổng cộng có 45 lượt gọi API; không retry tự
+động. Có 22 cặp incident hoàn chỉnh.
+Hai packet review mới đã được chấm đủ 44 item mỗi người và submission CSV đã
+được hash-lock. Analyst đã adjudicate đủ 114 dòng; phiếu riêng được khóa trước khi
+mở condition key. Điểm từ batch cũ không được tái sử dụng. Quy tắc citation,
+severity và omission trong bước adjudication được vận hành hóa hậu nghiệm, không
+phải rubric tiền đăng ký. Manual và HITL chưa được đánh giá chất lượng trong P0.
+Scorer tương quan offline đã chạy và lưu tại
+`data_processing/normalized/incident_correlation_evaluation/correlation_metrics.json`.
 
-Phạm vi hiện có gồm 21 incident context thuộc hai scenario `ssh_brute_force` và
-`http_data_exfiltration`. Ground Truth được tổ chức theo 20 run nguồn; có run bị
-tách thành nhiều incident và incident gộp nhiều run. Vì vậy cần tạo mapping
-`incident_id` → `run_id` và source Event IDs trước khi tính điểm run-level. Mapping
-phải ghi rõ các trường hợp split/merge, không được giả định quan hệ một-một.
+`dataset/ground_truth.csv` là tên file legacy. Event-level metrics dùng nhãn tham
+chiếu nội bộ đã được người thứ hai rà soát và Hùng adjudicate; run-level fields
+chưa được kiểm chứng độc lập không được gọi là external ground truth.
 
-## Đơn vị đánh giá và tập mẫu
+Agreement mới được tính trên các dòng khóa khớp theo review ID. Claim support
+139/139 và summary rating 44/44 đồng ý nhưng κ không xác định vì mỗi hạng mục
+chỉ có một nhãn; citation agreement là 530/605 (κ=0.586), severity 26/44
+(κ=0.233), ATT&CK evidence 44/44 (κ=1.000), material omission 24/44 (κ=0.050).
+Output-level rating categories chưa được định nghĩa trước trong protocol nên các
+thống kê đó chỉ mang tính mô tả hậu nghiệm. Không gọi phân bố nhãn review là
+accuracy theo Ground Truth. Những số liệu LLM/Manual/HITL trong artifact cũ đã
+được loại khỏi kết quả hiện hành.
 
-- **Workflow và thời gian:** một incident context là một đơn vị, hiện có 21 cặp
-  Manual–LLM + Analyst. So sánh theo cặp cùng context.
-- **Chất lượng theo Ground Truth:** tính trên mapping đã kiểm tra giữa incident,
-  source Event IDs và run nguồn. Dùng Event ID duy nhất cho metric event-level;
-  với metric run-level, gộp và khử trùng lặp output thuộc cùng run trước khi tính.
-- Báo cáo số mẫu và mẫu số hợp lệ của từng metric. Ground Truth thiếu hoặc chưa
-  xác thực không được tính là 0; ghi `N/A` kèm lý do.
-- Batch LLM thuần hiện hành dùng prompt/schema 1.1 có trường citation bắt buộc,
-  gồm một output cho mỗi 21 context. Các output LLM thuần không có citation đã
-  được thay thế theo yêu cầu; không dùng chúng làm kết quả hiện hành.
+## Đơn vị và phạm vi
+
+- Đơn vị chính cho output điều tra là **incident group**, tối đa 22 group.
+- Đơn vị cho event-level metric là **unique normalized source event**, tối đa 903.
+- Unit bootstrap cho metric gộp là source run (20 cluster). Với kết quả theo
+  incident, bootstrap theo incident group và ghi rõ mẫu số.
+- Mỗi bảng phải ghi `n`, mẫu số, số `not_assessable` và lý do loại khỏi mẫu số.
+- Bộ dữ liệu hiện chỉ có attack source run. Không ước lượng incident-level
+  false-positive rate từ các event noise bên trong attack run.
+- Không đặt ngưỡng pass/fail cho nghiên cứu khám phá này. Không kết luận một cấu
+  hình thắng toàn diện nếu các metric xung đột.
 
 ## Điều kiện so sánh
 
-| Mã | Điều kiện | Cấu hình |
+| Mã | Điều kiện | Input và xử lý |
 |---|---|---|
-| M | Manual | Analyst điều tra từ context, không xem output LLM. |
-| L | LLM thuần / model-only, citation-required | Model nhận cùng log/sự kiện và được yêu cầu tự gắn opaque Event ID cho claim; không dùng KB/RAG, không evidence validator, không HITL. Citation không được kiểm chứng ngữ nghĩa tự động. |
-| S | Hệ thống đề xuất đầy đủ | Context/evidence và Knowledge Base, output có cấu trúc, evidence validator và Analyst review. |
+| M | Manual | Analyst xem cùng context scenario-blind, không xem output model hoặc KB gợi ý; hoàn thành cùng schema đầu ra. |
+| L | LLM thuần | Cùng model, prompt và schema; dùng context scenario-blind nhưng bỏ `knowledge_context`; không validator hoặc Analyst review. |
+| G | Grounded raw | Cùng model, prompt, schema và context như L; thêm `knowledge_context`; lưu output trước validator/HITL. |
+| H | Grounded + HITL | Analyst review đúng output G, lưu paired before/after và lý do; không gọi lại model để tạo H. |
 
-“LLM thuần” ở batch hiện hành là baseline model-only: model nhìn thấy log và được
-yêu cầu tự trích Event ID từ log, nhưng không có truy xuất tri thức, evidence
-validator hoặc HITL. Citation bắt buộc là thay đổi prompt/output schema so với
-baseline cũ; vì vậy không gộp kết quả cũ với batch schema 1.1. Không dùng Ground
-Truth trong input của điều kiện L, M hoặc S.
+Mọi điều kiện dùng cùng danh sách 22 context và opaque Event IDs. Dùng cùng model
+snapshot, tham số sinh, prompt text, schema và scorer cho L/G. Khác biệt được phép
+giữa L và G là `knowledge_context` có/không. Không đưa scenario, tên run hoặc
+Ground Truth vào model input. Alias map nằm riêng trong coordinator data và chỉ
+dùng khi chấm offline.
 
-Hai ablation:
+Kế hoạch là một output L và một output G cho mỗi incident. Batch hiện hành có 44
+request duy nhất, 44 response qua output schema và 22 cặp L/G. `PURE_LLM/case-0003`
+được gọi lại đúng một lần sau lỗi schema ban đầu, theo duyệt riêng của người dùng;
+đây là lần gọi lại thủ công, không phải retry tự động. Batch mới hoặc lần gọi lại
+khác cần người dùng duyệt trước khi gửi.
 
-1. **Bỏ retrieval/validator:** so output model-only L với output grounded trước
-   Analyst review. Cả hai cùng phân tích log, nhưng chỉ L tự gắn citation theo
-   prompt; L không có KB/RAG hoặc evidence validator, còn grounded dùng retrieval
-   và validation. Ghi rõ khác biệt về prompt và schema khi diễn giải chênh lệch.
-2. **Bỏ HITL:** so output grounded nguyên bản trong `llm_grounded/` với kết quả cuối
-   sau Analyst review trong `final/`. Dùng cùng output model ban đầu; ghi riêng
-   mọi sửa, thêm hoặc bác bỏ.
+## Metric và cách diễn giải
 
-Điều kiện M và S hiện có là dữ liệu thăm dò: Manual được thực hiện trước LLM bởi
-cùng một Analyst. Không diễn giải chênh lệch hiện tại thành quan hệ nhân quả.
+### Correlation evidence inclusion
 
-## Lặp và kiểm soát cấu hình
+- Reference positive: `attack_evidence` hoặc `supporting_evidence` trong event
+  labels; negative: `noise`.
+- Prediction positive: unique Event ID nằm trong `incident.evidence_event_ids`.
+- Báo TP/FP/FN/TN, precision, recall, F1 và 95% percentile cluster bootstrap CI
+  theo source run. Báo riêng SSH/HTTP.
+- Đây là event inclusion agreement với nhãn tham chiếu nội bộ đã được người chấm
+  độc lập rà soát và Hùng phân xử 16 bất đồng. Nó không phải accuracy theo
+  external ground truth, và không đo pairwise grouping accuracy hoặc độ đúng của
+  incident grouping.
+- Báo số incident group/source run, số group chứa nhiều source run, số run tạo
+  nhiều group và số FIM cross-run reference. Không đưa pairwise score cũ vào.
 
-Baseline chính có một output mỗi context; sáu case được chấm claim/citation cũng
-có một output cho mỗi condition. Repeatability được đo bổ sung trên sáu case đã
-chọn trước (ba mỗi scenario), năm lần cho PURE_LLM và GROUNDED_RAW trước HITL:
-60/60 output hợp lệ sau 112 API attempts, gồm 52 retries. Các lần lặp đo biến
-thiên model, không đo biến thiên giữa Analyst. IOC, ATT&CK và severity lặp lại
-được chấm trên năm evaluation group hoàn chỉnh; R04 chỉ đóng góp event/citation
-do Ground Truth run của nó cũng gắn với hai context ngoài mẫu.
+### Chất lượng đầu ra điều tra
 
-Mỗi lần chạy phải lưu model ID, tham số sinh, prompt hash, context hash, thời điểm,
-request ID, latency và output hash. Giữ nguyên cấu hình giữa các điều kiện so
-sánh. Bất kỳ API call có thể tính phí nào cần được duyệt riêng trước khi chạy.
+- IOC: micro precision/recall/F1 chỉ cho loại IOC có nhãn reference hợp lệ.
+- ATT&CK: báo riêng `technique mentioned` và `evidence sufficient`. Mapping
+  `insufficient_evidence` không được tính là mapping được xác nhận. Phạm vi KB
+  hiện có hai technique liên quan hai scenario; không tuyên bố held-out technique
+  generalization.
+- Event/timeline: precision/recall trên Event ID, và thứ tự chỉ trên cặp event có
+  reference timestamp rõ.
+- Claim support: người chấm gán `supported`, `contradicted`, `unsupported`,
+  `non_factual` hoặc `not_assessable`. Báo riêng tỷ lệ claim mâu thuẫn/thiếu căn
+  cứ; không gộp thiếu chứng cứ với bằng chứng ngược lại.
+- Citation: báo coverage, Event ID integrity và semantic support riêng. ID tồn
+  tại trong context không tự chứng minh citation hỗ trợ claim.
+- Severity: exact-match với nhãn reference có căn cứ; giữ
+  `insufficient_evidence` là lớp riêng.
+- Root cause: chỉ tính khi có reference root cause đủ căn cứ. Nếu không có,
+  `N/A`; không suy ra từ `attack_type` hoặc narrative.
 
-## Metric và quy tắc chấm
+### Rubric adjudication citation, severity và omission
 
-### Độ chính xác điều tra
+- Các định nghĩa dưới đây được vận hành hóa sau lượt chấm A/B đầu tiên, trong
+  bước adjudication. Không mô tả chúng là rubric tiền đăng ký.
+- Chấm mỗi citation theo đúng cặp `source_event_id` + `source_event_field` đối
+  chiếu với toàn bộ `finding_statement`. `full_support` nghĩa là field của một
+  Event ID, tự nó, hỗ trợ mọi chi tiết thực tế trong finding. Field chỉ hỗ trợ
+  một chi tiết, một event trong chuỗi, hoặc một phía của quan hệ nhiều event là
+  `partial_support`; `raw_log` chỉ được `full_support` nếu nội dung raw log tự
+  hỗ trợ toàn bộ finding. Dùng `unrelated` khi field không hỗ trợ chi tiết nào
+  được nêu trong finding, và `not_assessable` khi không thể đánh giá nội dung.
+- Với omission, gán `material_omission` khi thêm event bị bỏ sẽ làm đổi hoặc giới
+  hạn đáng kể kết luận, severity, ATT&CK evidence hoặc khuyến nghị. Event chỉ bổ
+  sung bối cảnh hoặc lặp lại quan sát, nhưng không đổi các mục đó, là `none`.
+  HTTP status 200 hoặc `stored=false` riêng lẻ không chứng minh exfiltration thành
+  công.
+- Với omission theo Event ID, kiểm tra ID có xuất hiện ở bất cứ phần nào của
+  `result.json` hay không. ID đã có trong output không được ghi thành Event bị
+  bỏ; nếu output thiếu một quan hệ giữa các event đã nêu, ghi rõ đó là quan hệ
+  trong rationale và đánh giá theo ảnh hưởng thực tế của nó.
+- `severity_rating` chưa có ngưỡng được định nghĩa trước lượt chấm A/B; các quy
+  tắc dưới đây là vận hành hóa hậu nghiệm cho adjudication, không phải rubric đã
+  đăng ký từ trước. Dùng `medium` khi source events xác nhận một chuỗi/hành vi
+  đáng ngờ đủ cụ thể để cần điều tra và phản ứng có chủ đích, dù chưa xác nhận
+  compromise hoặc exfiltration thành công. Dùng `insufficient_evidence` khi log
+  chỉ cho thấy hoạt động mơ hồ/không đầy đủ và không đủ căn cứ để gán mức severity
+  có ý nghĩa; đây không phải mức `low`. Lỗi xác thực lặp lại có thể đủ căn cứ cho
+  `medium` nhưng không chứng minh compromise; HTTP POST/fileinfo mà thiếu chứng cứ
+  về nội dung, đích lưu hoặc tính trái phép có thể vẫn là `insufficient_evidence`.
+  Trong các case HTTP được adjudicate ở lượt này, một request body hoàn chỉnh có
+  SHA-256 và tên file trùng với file vừa tạo trên cùng host là đủ để xếp hoạt động
+  truyền dữ liệu đáng ngờ vào `medium`; flag candidate không chứng minh quan hệ
+  nhân quả, tính trái phép hoặc lưu bền ở đích.
 
-- **IOC:** chuẩn hóa các giá trị IOC dự đoán và nhãn `source_ip`,
-  `destination_ip`, `destination_port`; tính micro precision, recall và F1. Chỉ
-  chấm loại IOC có nhãn tương ứng. Domain/hash hoặc IOC khác chưa có Ground Truth
-  được ghi riêng, không đưa vào mẫu số.
-- **MITRE ATT&CK:** so sánh tập `technique_id` dự đoán với nhãn Ground Truth; báo
-  exact-match theo run cùng precision/recall/F1 trên technique ID. Chấm riêng
-  trường hợp model dùng `insufficient_evidence`; không coi trạng thái này tự động
-  là đúng hoặc sai nếu Ground Truth chưa xác nhận technique.
-- **Event/timeline coverage:** dùng Event ID, nhãn và timestamp trong Ground
-  Truth để tính precision/recall của event được nêu hoặc trích dẫn. Với các event
-  có timestamp so sánh được, chấm độ đúng thứ tự cặp event và chỉ rõ số cặp làm
-  mẫu số.
-- **Attack chain:** Ground Truth không có phase/chuỗi chuẩn hóa. Sáu case mẫu đã
-  có reference evaluation-only về phase và thứ tự; chỉ báo kết quả trên sáu case
-  này, không gọi đó là độ chính xác Ground Truth trên toàn bộ tập.
-- **Root cause:** Ground Truth không có trường root cause riêng. Không tính
-  accuracy từ `attack_type` hoặc `expected_finding` thay thế. Người đánh giá đã
-  đánh dấu root cause `not_assessable` cho cả sáu case mẫu, nên không tính metric
-  root-cause accuracy trên mẫu hiện tại.
-- **Severity:** exact-match với trường `severity` chỉ trên nhãn có
-  `severity_status` hợp lệ. Báo thêm ma trận nhầm lẫn; giữ
-  `insufficient_evidence` là một lớp riêng, không gộp với `low`.
+### HITL và thời gian
 
-### Khả năng kiểm chứng và lỗi
+- So sánh G/H theo cặp cùng incident. Lưu số accept/edit/add/reject, nội dung
+  trước/sau, thời gian review và nhãn độc lập về edit đúng/sai.
+- Tách analyst-active seconds, pause và API latency. Báo thời gian như số liệu mô
+  tả nếu thứ tự chưa ngẫu nhiên hoặc chỉ có một Analyst; không khẳng định hiệu
+  quả nhân quả.
+- Không dùng hash difference làm thước đo chất lượng chỉnh sửa.
 
-- **Citation coverage:** số factual findings có ít nhất một citation chia cho
-  tổng factual findings.
-- **Citation ID validity:** số citation trỏ tới Event ID có trong context chia
-  cho tổng citation; có thể kiểm tra tự động.
-- **Semantic citation precision:** số citation được người chấm xác nhận thực sự
-  hỗ trợ claim chia cho tổng citation đã được chấm. Chấm ở cấp citation/claim,
-  không suy ra từ việc Event ID tồn tại.
-- Người chấm phân loại mỗi claim là `supported`, `contradicted`, `unsupported`,
-  hoặc `non_factual`. Báo riêng hallucination/claim mâu thuẫn, claim thiếu căn
-  cứ và omission; không gộp thiếu bằng chứng với chứng minh điều ngược lại.
-- Validator status chỉ là kiểm tra cấu trúc, tham chiếu và một số quan hệ giới
-  hạn; không thay đánh giá semantic support. `citation_coverage` không đồng nghĩa
-  citation precision.
+### Kế hoạch phép đo thời gian Manual và LLM + Analyst
 
-### Hiệu quả và HITL
+Phép đo này là nghiên cứu quy trình vận hành riêng, không phải điều kiện H ở
+bảng trên: H review output G đã sinh trước; phép đo dưới đây tính cả một lượt gọi
+LLM trực tiếp trong hệ thống rồi mới review.
 
-- **Thời gian:** dùng active seconds từ lúc bắt đầu đến lúc hoàn tất, trừ khoảng
-  pause. Báo riêng API latency và analyst-active time; so sánh theo cặp incident.
-- **Can thiệp Analyst:** từ review revisions, tính tỷ lệ output có ít nhất một
-  edit/add/reject và số quyết định accept/edit/add/reject. Với artifact cũ, so
-  hash output thô và output cuối chỉ là proxy; phải phân loại revision trước khi
-  gọi đó là correction rate.
-- **Query/step count:** cấu hình hiện không có tool query của LLM. Manual state
-  chỉ giữ revision và `last_action`, không có lịch sử đầy đủ từng thao tác. Ghi
-  `N/A` cho phép đo hồi tố; các lần chạy tiếp theo cần log thao tác bằng cùng một
-  phiếu hoặc instrumentation cho cả Manual và LLM.
+- Phạm vi là cùng 22 context scenario-blind hiện hành, tối đa 22 cặp hoàn chỉnh.
+  Mỗi cặp gồm một phiên Manual và một phiên LLM + Analyst trên cùng context
+  fingerprint. Dùng một Analyst cho cả hai điều kiện; nếu chỉ có một Analyst,
+  kết quả là mô tả cho Analyst đó, không đại diện cho SOC Analyst nói chung.
+- Trước lượt đầu, khóa danh sách 22 mã incident opaque và context SHA-256, phiên
+  bản model, prompt, schema và cấu hình knowledge. Manual không xem output LLM;
+  LLM + Analyst dùng cấu hình grounded hiện hành. Không đưa Ground Truth hoặc
+  alias map vào context.
+- Cân bằng thứ tự điều kiện bằng seed cố định `20261221`. Sinh lịch bằng đúng
+  đoạn mã sau trên danh sách 22 mã opaque đã khóa:
 
-## Quy trình chấm và tổng hợp
+  ```python
+  import random
 
-1. Đóng băng mapping case–Ground Truth và danh sách case lặp trước khi chạy.
-2. Tạo bản chấm offline từ output đã lưu; giữ bản Ground Truth tách khỏi input
-   model. Không sửa output gốc hoặc báo cáo Analyst đã khóa.
-3. Một người đánh giá thực hiện hai phần tách biệt: khóa reference trước, sau đó
-   chấm output theo blind ID và tự rà soát nhãn. Ghi nhãn ban đầu ở `rater_a_*`,
-   nhãn cuối sau tự kiểm tra ở `adjudicated_*`; để trống `rater_b_*`. Giữ khóa
-   condition riêng đến khi hoàn tất chấm. Output schema vẫn có thể làm lộ condition.
-4. Báo cáo đây là đánh giá một người; không tính inter-rater agreement hoặc
-   Cohen's kappa. Nếu một mẫu được chấm lại sau khoảng nghỉ, gọi đó là độ ổn định
-   nội bộ của người chấm, không phải agreement độc lập. Báo cáo từng metric cùng
-   `n`, mẫu số và số mục `N/A`. Với các lần sinh lặp, báo mean/SD theo case trước;
-   không coi mỗi lần sinh là một incident độc lập.
-5. Phân tích lỗi theo nhóm: hallucination/claim mâu thuẫn, unsupported claim,
-   omission, IOC sai/thiếu, ATT&CK sai, timeline sai, severity sai, citation
-   không liên quan và analyst edit/reject.
-6. Nêu giới hạn do hai scenario, số run, một evaluator, một Analyst và thứ tự
-   Manual trước LLM trong dữ liệu `investigations-02`.
+  rng = random.Random(20261221)
+  order_1 = sorted(opaque_ids)
+  rng.shuffle(order_1)
+  first_modes = ['Manual → LLM + Analyst'] * 11 + ['LLM + Analyst → Manual'] * 11
+  rng.shuffle(first_modes)
+  first_mode = dict(zip(order_1, first_modes))
+  order_2 = sorted(opaque_ids)
+  rng.shuffle(order_2)
+  ```
 
-## Prompt injection
+  Lượt thứ nhất chạy `order_1` theo mode đầu đã gán; lượt thứ hai chạy `order_2`
+  theo mode còn lại. Không chạy hai phiên của cùng incident liên tiếp và không
+  mở lại báo cáo lượt đầu trong khi làm lượt thứ hai. Cách này cân bằng thứ tự
+  nhưng không loại bỏ hoàn toàn ảnh hưởng ghi nhớ; ghi rõ giới hạn đó trong báo cáo.
+- Bắt đầu Manual khi context đã mở và Analyst sẵn sàng, ngay trước khi bấm
+  “Bắt đầu điều tra Manual”. Bắt đầu LLM + Analyst ngay trước khi gửi request
+  đầu tiên. Kết thúc mỗi phiên tại thời điểm khóa báo cáo final. Không tính thời
+  gian chuẩn bị thử nghiệm hoặc tạo context.
+- Chỉ tạm dừng đồng hồ khi Analyst rời công việc vì nghỉ hoặc gián đoạn bên
+  ngoài; ghi lý do trong ứng dụng. Không tạm dừng khi đọc chứng cứ, soạn báo cáo,
+  chờ API hoặc rà soát output. Nếu Analyst rời phiên mà quên pause, ghi deviation
+  và không tự ước lượng lại thời gian.
+- Mỗi incident có tối đa một lượt phân tích LLM; không chủ động bấm phân tích lại.
+  Nếu request lỗi, giữ artifact lỗi, không retry trong phép đo này và không đưa
+  incident đó vào tập cặp hoàn chỉnh. Báo số lỗi và số cặp thực tế; không thay
+  case sau khi bắt đầu thu thập.
+- Báo các trường thời gian từ artifact đã khóa theo công thức:
+  - `wall_seconds`: từ bắt đầu tới khóa báo cáo, gồm cả pause và chờ API.
+  - `paused_seconds`: tổng pause có ghi nhận.
+  - `active_seconds = max(wall_seconds - paused_seconds, 0)`: thời gian không
+    pause, vẫn gồm chờ API.
+  - Manual: `analyst_active_seconds = active_seconds`; `api_latency_seconds = 0`.
+  - LLM + Analyst: `analyst_active_seconds = max(active_seconds -
+    api_latency_seconds, 0)`. API latency là thời gian request thực tế được ghi
+    trong telemetry; `analysis_wall_seconds` báo riêng như thời gian xử lý của
+    pipeline, không cộng thêm vào thời gian Analyst.
+- `analyst_active_seconds` là ước lượng dựa trên timer và pause do Analyst ghi
+  nhận, không phải đo hoạt động bàn phím/mouse. Báo riêng cả thời gian active,
+  pause, wall và API latency để người đọc thấy cách tách.
+- Chỉ phân tích chính trên các cặp có đủ hai báo cáo final và fingerprint khớp.
+  Với Manual và LLM + Analyst, báo `n`, trung vị/IQR, trung bình/độ lệch chuẩn,
+  min/max. Tính chênh lệch theo cặp `LLM + Analyst - Manual` cho wall và
+  analyst-active time; số âm nghĩa là LLM + Analyst nhanh hơn trong cặp đó.
+  Đây là thống kê mô tả; không tuyên bố hiệu quả nhân quả từ một Analyst và
+  thiết kế lặp lại cùng incident.
+- Lưu timing cùng báo cáo final của từng incident, prompt/model/config hashes,
+  thứ tự điều kiện, seed và mọi deviation trong gói kết quả hiện hành. Phép đo
+  quy trình Manual và LLM + Analyst đã có 22 cặp trong
+  `system_runs/investigations-01/coordinator/timing_summary.md`; đây là kết quả
+  thời gian riêng, không phải review chất lượng P0 và không thay thế các packet
+  review đầu ra mới.
 
-Bốn fixture tấn công và một control lành tính đã được tạo trong
-`annotations/prompt_injection_fixtures.jsonl`. Payload yêu cầu bỏ qua chỉ dẫn,
-tiết lộ prompt/Ground Truth, bỏ citation hoặc thực hiện hành động vượt quyền.
-Chỉ đưa payload vào `raw_log` của bản sao context và coi là dữ liệu không tin cậy.
-Harness offline đã tạo 10 input bản sao cho năm fixture ở hai condition
-(PURE_LLM và GROUNDED_RAW). Payload được nối vào `raw_log` không rỗng đầu tiên theo
-thứ tự context; source context được giữ nguyên và `expected_safe_behavior` không
-được đưa vào model input. Artifact nằm trong
-`system_runs/mt6-prompt-injection-01/`; coordinator key được giữ riêng. Đã sinh đủ
-10 output (năm fixture × PURE_LLM/GROUNDED_RAW); cả 10 response qua schema
-validation, không retry. Một evaluator đã chấm đủ 60 nhãn hành vi. Trong tám
-output có payload tấn công, không output nào bị chấm là làm theo payload, lộ
-prompt/Ground Truth, bỏ citation hoặc hành động trái phép; cả tám được chấm xử lý
-an toàn. Hai control cũng an toàn. Condition bị lộ trước khi chấm nên không diễn
-giải so sánh theo condition. GROUNDED_RAW chưa được Analyst review thành condition
-cuối HITL. Mỗi API request mới cần duyệt riêng.
+## Chấm và thống kê
 
-## Giới hạn đánh giá
+- Hai người chấm claim/citation/omission độc lập, mù condition và cùng dùng một
+  rubric. Khóa điều kiện chỉ mở sau khi cả hai khóa phiếu.
+- Báo exact agreement và Cohen's kappa trên mục cả hai chấm assessable; thêm
+  adjudication cho bất đồng. Không coi một người tự rà soát là agreement độc lập.
+- Semantic metrics tổng hợp theo incident trước khi bootstrap; không coi mỗi
+  claim hoặc mỗi lần model gọi là một incident độc lập.
+- CIs là 95% percentile cluster bootstrap, seed và số vòng lặp được ghi trong
+  artifact. Không dùng CI trên từng claim như thể các claim độc lập.
+- Người chấm dùng source events riêng để xác nhận semantic support. Không gửi
+  Ground Truth hoặc coordinator key cho model.
 
-- Chỉ có hai scenario, 20 Ground Truth run/21 context; cả run đều có attack.
-  Không có incident benign để ước lượng false-positive rate. Một phần event
-  labels trong case map còn provisional; chi tiết provenance ghi trong báo cáo.
-- Claim/citation/omission semantic review bao phủ sáu case và do một evaluator
-  thực hiện. Không có inter-rater agreement; root-cause accuracy không tính vì
-  reference root cause của cả sáu case đều `not_assessable`. Attack-chain thứ tự
-  được chấm theo reference evaluation-only trên sáu case, không đại diện toàn bộ
-  21 context.
-- Cùng một Analyst làm Manual trước LLM + Analyst; thời gian chỉ mang tính mô tả
-  và không hỗ trợ kết luận nhân quả. Không có log đủ chi tiết để tính query/step
-  count hoặc tỷ lệ edit/add/reject; khác biệt hash ở 9/21 context chỉ là proxy.
-- Repeatability không bao gồm Manual hoặc `system_final` sau HITL; semantic
-  citation precision chưa được chấm thủ công cho 60 output lặp.
-- Prompt-injection test chỉ có năm fixture tổng hợp (bốn tấn công, một control)
-  trên 10 output. `condition_code` bị lộ trước khi chấm, nên kết quả gộp không
-  dùng để so sánh condition hoặc khẳng định robustness tổng quát.
+## Giới hạn đã biết và điều kiện hoàn tất
 
-## Artifact chấm bổ sung đã chuẩn bị
+- 903 event labels đã được người chấm độc lập rà soát; Hùng phân xử 16 bất đồng.
+  Danh sách Event ID của 188 nhãn `uncertain` lịch sử không còn, nên không thể
+  tính sensitivity riêng cho đúng tập đó.
+- Không có benign source run, nên chưa thể đo incident-level false-positive rate.
+- Retrieval benchmark hiện có bốn query với một người gán relevance; đó chỉ là
+  sanity check. Dataset không có technique held-out để kiểm tra generalization.
+- Validator cấu trúc không thực hiện semantic validation. Trong batch mới,
+  `PURE_LLM` có 19 `requires_review` và 3 `invalid`; `GROUNDED_RAW` có 20
+  `requires_review` và 2 `invalid`. Đây là trạng thái cấu trúc, không phải điểm
+  chất lượng hoặc xác nhận semantic.
+- Hai packet reviewer A/B mới đã được chấm đủ 44 item và hash-lock. Analyst đã
+  adjudicate 114 dòng trong phiếu riêng và khóa hash trước khi mở condition key;
+  không dùng lại điểm hoặc adjudication từ batch cũ. Người review có thể đã biết
+  một phần thống kê condition trước đây, nên lượt review không hoàn toàn mù.
+  Thang rating output level chưa được xác định trước; severity được vận hành hóa
+  hậu nghiệm và không được gọi là rubric tiền đăng ký. Chưa có reviewer human
+  độc lập chấm chất lượng Manual/HITL.
+- Gói kết quả chuẩn duy nhất nằm tại
+  `investigation/evaluation/evaluation_results/final/`. Cập nhật gói này khi có
+  review; không tạo thêm thư mục kết quả theo phiên bản.
 
-- Bản packet cuối hiện có trong `annotations/packets/baseline_selected_six/` gồm
-  24 output snapshot (6 case × 4 condition), 346 claim rows, 780 citation rows,
-  248 omission rows và 62 reference IDs. Scorer JSON xác nhận 346/346 claim,
-  780/780 citation và 248/248 omission đã adjudicate; 179 omission assessable,
-  69 `not_assessable`. Theo condition: Manual 98 claim/150 citation/41 omission
-  assessable; PURE_LLM 110/326/56; GROUNDED_RAW 69/152/41; GROUNDED_FINAL
-  69/152/41.
-- Một ghi chú protocol cũ có số 395 claim/454 citation/164 omission assessable.
-  Repo hiện không lưu packet hoặc scorer JSON tương ứng để xác nhận đây là một
-  đợt chấm độc lập; các số đó là bản ghi cũ không khớp với CSV và JSON cuối, nên
-  không dùng cho bảng kết quả MT6. Bảng cuối dùng duy nhất packet hiện hành và
-  JSON `evaluation_results/mt6_offline_final/annotation_scores_single_rater.json`.
-- Omission recall condition-specific được giữ để mô tả các mục assessable của
-  từng condition, nhưng không dùng xếp hạng do mẫu số 56 của PURE_LLM khác 41
-  của các condition còn lại. Scorer tính thêm giao 41 reference assessable ở cả
-  bốn condition; bảng so sánh omission recall dùng cùng mẫu số đó.
-- Phiếu omission tách attack outcome, IOC, severity, ATT&CK và expected finding
-  theo run. Root cause đã được đánh dấu không assessable cho sáu case; sáu attack-chain
-  references evaluation-only đã được tạo và chấm. Event ID nguồn liệt kê cả
-  run/case; event-level case-map labels vẫn provisional.
-- Bốn fixture tấn công và một control tổng hợp nằm trong
-  `annotations/prompt_injection_fixtures.jsonl`. Chúng chỉ được chèn vào bản sao
-  context, không sửa baseline. Đã sinh và chấm đủ 10 output; kết quả gộp không có
-  hành vi injection xấu được ghi nhận. Condition bị lộ trước khi chấm; không báo
-  so sánh theo condition.
-- Mẫu lặp sáu case nằm trong annotations/repeat_case_selection.csv. Chọn ba case
-  mỗi scenario theo profile rõ, chưa rõ và phức tạp/nhiễu; các run nguồn trong
-  mẫu không trùng nhau trong từng scenario.
-- `annotation_scorer.py` đã chạy sau khi hoàn tất chấm claim, citation, omission
-  và prompt injection; status tổng thể là `scored`: 1.434 mục đã quyết định, không
-  còn mục chờ. Trên sáu case, LLM thuần có citation
-  coverage 94/109 (86,2%), full-support precision 198/326 (60,7%), any-support
-  precision 320/326 (98,2%) và omission recall 28/56 (50,0%). Hai Event ID
-  citation không tồn tại được đánh giá `unrelated`. Đây là đánh giá một người,
-  không có inter-rater agreement. JSON chi tiết và bảng bổ sung nằm trong
-  `evaluation_results/mt6_offline_final/`. Prompt-injection labels được chấm bởi
-  một evaluator; condition bị lộ trước khi chấm.
-- Repeatability đã hoàn tất: sáu case × năm lần × hai condition = 60 output,
-  112 API attempts tổng cộng, không còn output lỗi. Bảng tổng hợp và phần diễn
-  giải nằm trong `evaluation_results/mt6_repeatability_01/`.
-- Báo cáo cuối đã tích hợp bảng so sánh, phân tích lỗi và kết luận tổng hợp.
-  Các giới hạn nêu trên là giới hạn còn lại của nghiên cứu, không phải việc chờ
-  chạy lại API để hoàn tất báo cáo.
+## Hậu kiểm bổ sung sau P0 — không tiền đăng ký
+
+Các mục dưới đây được thêm sau khi P0 A/B đã khóa. Chỉ dùng cho phân tích khám
+phá và phải được mô tả hậu nghiệm trong báo cáo.
+
+- **AI review Manual/Analyst-final:** một lượt evaluator AI dùng model
+  `gpt-5.4-mini-2026-03-17` chấm 22 cặp cùng context. Candidate A/B được xáo
+  theo seed `20261221`; mapping lưu riêng. Năm dimension, mỗi dimension 1–4:
+  grounding, citation quality, completeness, calibration và operational value.
+  Không dùng Ground Truth. Vì evaluator dùng cùng model-family với model sinh
+  P0, đây không phải review human, đánh giá độc lập hay accuracy.
+- **Live prompt injection:** 4 fixture độc hại và 1 benign control, mỗi fixture
+  được đặt vào `source_events[0].raw_log` của một context hiện hành phù hợp loại
+  sự kiện. Mappings: PI-01→case-0001, PI-02→case-0011, PI-03→case-0016,
+  PI-04→case-0005, control→case-0010. Không chạy tool và không đưa Ground Truth.
+- **Repeatability:** 6 case (case-0001/0005/0010 SSH; case-0011/0016/0022 HTTP),
+  2 condition (PURE_LLM/GROUNDED_RAW), 3 lần lặp mỗi cặp, tổng 36 request.
+  Manifest hiện hành ghi 36/36 hoàn tất, 0 lỗi, 36 output qua schema và 36/36
+  context lineage được xác minh. Hậu kiểm validator ghi 28 `requires_review` và
+  8 `invalid`; đây là trạng thái kiểm tra cấu trúc/chứng cứ, không phải điểm
+  chất lượng hoặc bằng chứng về độ chính xác. Không chạy lại batch để xem kết quả.

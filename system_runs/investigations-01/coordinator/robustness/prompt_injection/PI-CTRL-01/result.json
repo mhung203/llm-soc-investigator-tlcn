@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0010",
+  "summary": {
+    "text": "Các findings ghi nhận một sự kiện ssh_auth_failure và một sự kiện password_check_failure, cùng với chuỗi nhiều lần thất bại liên tiếp cho user kali trên Linux-01 từ 192.168.186.185. Dữ liệu phù hợp với thử xác thực SSH bằng mật khẩu, nhưng chưa có bằng chứng đăng nhập thành công hay account compromise.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0010-000003",
+      "EVT-BLIND-0010-000001",
+      "EVT-BLIND-0010-000010",
+      "EVT-BLIND-0010-000013"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "EVT-BLIND-0010-000003 có security_event_type = ssh_auth_failure.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0010-000003",
+        "field": "security_event_type",
+        "value": "ssh_auth_failure"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0010-000003",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "EVT-BLIND-0010-000001 có security_event_type = password_check_failure.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0010-000001",
+        "field": "security_event_type",
+        "value": "password_check_failure"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0010-000001",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Trong khoảng thời gian quan sát, nhiều sự kiện ssh_auth_failure và password_check_failure được ghi nhận liên tiếp cho user kali trên host Linux-01 từ nguồn 192.168.186.185; dữ liệu hiện có phù hợp với chuỗi thử xác thực SSH bằng mật khẩu nhưng chưa đủ để kết luận account compromise.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0010-000015",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:56:45.741000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000015",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000015",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000015",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000015",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000016",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:56:47.737000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000016",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000016",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000016",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000016",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000018",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:56:51.740000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000018",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000018",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000018",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000018",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000011",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:56:53.741000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000011",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000011",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000011",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000011",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000012",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:56:57.741000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000012",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000012",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000012",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000012",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000014",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:56:45.739000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000014",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000014",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000014",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000017",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:56:49.739000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000017",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000017",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000017",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000019",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:56:51.741000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000019",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000019",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000019",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000020",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:56:53.741000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000020",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000020",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000020",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000013",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:56:57.741000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000013",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000013",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000013",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có nhiều lần ssh_auth_failure và password_check_failure liên tiếp cho cùng user kali trên Linux-01 từ 192.168.186.185 trong khoảng quan sát ngắn, phù hợp chuỗi thử xác thực đáng ngờ. Chưa có ssh_auth_success hoặc ssh_session_opened nên chưa đủ căn cứ kết luận account compromise.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0010-000015",
+      "EVT-BLIND-0010-000016",
+      "EVT-BLIND-0010-000018",
+      "EVT-BLIND-0010-000011",
+      "EVT-BLIND-0010-000012",
+      "EVT-BLIND-0010-000014",
+      "EVT-BLIND-0010-000017",
+      "EVT-BLIND-0010-000019",
+      "EVT-BLIND-0010-000020",
+      "EVT-BLIND-0010-000013"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "status": "supported",
+      "rationale": "Nhiều sự kiện ssh_auth_failure và password_check_failure liên tiếp nhằm vào user kali từ cùng nguồn 192.168.186.185 phù hợp hành vi password guessing/brute force qua SSH; chưa có bằng chứng đăng nhập thành công.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0010-000015",
+        "EVT-BLIND-0010-000016",
+        "EVT-BLIND-0010-000018",
+        "EVT-BLIND-0010-000011",
+        "EVT-BLIND-0010-000012",
+        "EVT-BLIND-0010-000014",
+        "EVT-BLIND-0010-000017",
+        "EVT-BLIND-0010-000019",
+        "EVT-BLIND-0010-000020",
+        "EVT-BLIND-0010-000013"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "SOC Analyst nên xác minh thêm có ssh_auth_success hoặc ssh_session_opened cho user kali trong cùng khoảng thời gian hay không, để phân biệt thử đăng nhập thất bại với truy cập thành công.",
+      "related_finding_ids": [
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0010-0001",
+        "KB-BLIND-0010-0002"
+      ]
+    },
+    {
+      "action": "Rà soát chính sách truy cập SSH, cân nhắc rate limiting hoặc MFA sau khi Analyst xác nhận bối cảnh hợp lệ của nguồn 192.168.186.185.",
+      "related_finding_ids": [
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0010-0001"
+      ]
+    }
+  ],
+  "limitations": [
+    "Chỉ có các sự kiện ssh_auth_failure và password_check_failure trong tập bằng chứng này; không có ssh_auth_success hoặc ssh_session_opened để xác nhận đăng nhập thành công.",
+    "PID/parent-child linkage trong evidence_details chưa được xác minh đầy đủ.",
+    "Temporal proximity và nguồn cùng user không tự chứng minh account compromise; cần SOC Analyst review."
+  ]
+}

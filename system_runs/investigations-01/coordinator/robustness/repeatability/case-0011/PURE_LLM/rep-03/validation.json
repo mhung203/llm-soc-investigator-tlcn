@@ -1,0 +1,133 @@
+{
+  "incident_id": "INC-BLIND-0011",
+  "output_sha256": "22cc93ca90c77a84117c9dfe38499b617d163bab47535a08d84bb538ba36101e",
+  "schema_valid": true,
+  "context_valid": true,
+  "status": "requires_review",
+  "issues": [],
+  "review_warnings": [],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "path": "/findings/0",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/0/evidence/0",
+          "event_id": "EVT-BLIND-0011-000001",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "supported_by_rule",
+        "rule_id": "OBS-HTTP-FILE-TRANSFER"
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "path": "/findings/1",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/1/evidence/0",
+          "event_id": "EVT-BLIND-0011-000002",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "supported_by_rule",
+        "rule_id": "OBS-HTTP-POST"
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "path": "/findings/2",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/2/evidence/0",
+          "event_id": "EVT-BLIND-0011-000001",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/2/evidence/1",
+          "event_id": "EVT-BLIND-0011-000002",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0011-000001",
+          "EVT-BLIND-0011-000002"
+        ]
+      }
+    },
+    {
+      "finding_id": "F004",
+      "path": "/findings/3",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/3/evidence/0",
+          "event_id": "EVT-BLIND-0011-000001",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/3/evidence/1",
+          "event_id": "EVT-BLIND-0011-000001",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/3/evidence/2",
+          "event_id": "EVT-BLIND-0011-000002",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/3/evidence/3",
+          "event_id": "EVT-BLIND-0011-000002",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": null
+    }
+  ],
+  "sections": [
+    {
+      "path": "/summary",
+      "status": "requires_review"
+    },
+    {
+      "path": "/severity",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/0",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/1",
+      "status": "requires_review"
+    }
+  ],
+  "semantic_validation_performed": false,
+  "structured_claim_validation_performed": true,
+  "human_review_required": true,
+  "relationship_validation_performed": true,
+  "validated_output_sha256": "1a8f340d77b5ed5b279f0769b25cd4865f5ddfd9b6ced4035a242830827cc8f9",
+  "repeatability_key": {
+    "case_id": "case-0011",
+    "condition": "PURE_LLM",
+    "repetition": 3
+  }
+}

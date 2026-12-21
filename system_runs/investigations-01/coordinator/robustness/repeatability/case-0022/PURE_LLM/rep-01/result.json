@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0022",
+  "summary": {
+    "text": "Quan sát được một sự kiện file_created cho tệp '/home/kali/exfil-lab/RUN-BLIND-0022-0001.txt', một sự kiện http_post và các sự kiện http_file_transfer liên quan, nhưng chưa đủ căn cứ để kết luận đây là exfiltration thành công. Dữ liệu hiện có chưa trực tiếp xác nhận ủy quyền, việc file được đọc ở phía nguồn, hay việc nội dung được nhận và lưu bền ở đích.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0022-000001",
+      "EVT-BLIND-0022-000003",
+      "EVT-BLIND-0022-000005",
+      "EVT-BLIND-0022-000006"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "EVT-BLIND-0022-000001 có security_event_type = file_created.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0022-000001",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "EVT-BLIND-0022-000005 có security_event_type = http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0022-000005",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Chưa thể kết luận rằng hoạt động HTTP quan sát được là exfiltration thành công; source_events hiện chỉ cho thấy file_created, http_post và http_file_transfer, nhưng không trực tiếp xác nhận ủy quyền, việc file được đọc, hay việc nội dung được lưu bền ở đích.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000003",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000006",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [
+        "Log phía đích xác nhận nội dung /upload đã được nhận và lưu bền.",
+        "Chứng cứ trực tiếp về việc yêu cầu POST được ủy quyền hoặc gắn với hành vi hợp lệ.",
+        "Bằng chứng cho thấy nội dung tệp đã được đọc và truyền khỏi hệ thống nguồn."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Các sự kiện nguồn chỉ chứng minh có file_created, http_post và http_file_transfer, nhưng chưa đủ để xác nhận truy cập trái phép hoặc truyền dữ liệu trái phép thành công. Cũng chưa có chứng cứ trực tiếp về ủy quyền, file read, hay việc dữ liệu được lưu bền ở đích; do đó chưa thể áp dụng rõ mức low/medium/high/critical theo rubric.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0022-000001",
+      "EVT-BLIND-0022-000003",
+      "EVT-BLIND-0022-000005",
+      "EVT-BLIND-0022-000006"
+    ]
+  },
+  "mitre_attack": [],
+  "recommendations": [
+    {
+      "action": "Rà soát log phía máy chủ đích để xác nhận endpoint /upload có lưu nội dung hay chỉ trả về phản hồi HTTP 200, và đối chiếu với các sự kiện http_file_transfer.",
+      "related_finding_ids": [
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Kiểm tra nguồn tạo tệp '/home/kali/exfil-lab/RUN-BLIND-0022-0001.txt' và các log tiến trình liên quan để xác định tác nhân đã tạo file trước khi có HTTP POST.",
+      "related_finding_ids": [
+        "F001",
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Thu thập thêm log ứng dụng hoặc web server để xác minh tính hợp lệ của giao dịch HTTP POST và khả năng dữ liệu đã được nhận ở phía đích.",
+      "related_finding_ids": [
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Chỉ sử dụng source_events của incident hiện tại; không có bằng chứng ngoài context.",
+    "Một match theo thời gian hoặc nội dung không tự động chứng minh quan hệ nhân quả.",
+    "Chưa có chứng cứ trực tiếp về ủy quyền, file read hoặc lưu bền ở đích nên chưa thể kết luận exfiltration thành công.",
+    "Kết luận chỉ ở mức đề xuất điều tra và cần SOC Analyst review."
+  ]
+}

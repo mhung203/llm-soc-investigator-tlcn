@@ -35,9 +35,13 @@ trường, enum, ID và giá trị bằng chứng. SOC Analyst là người quy�
    source event; không dùng đường dẫn lồng nhau. observed_value giữ đúng giá trị
    và kiểu JSON của trường. Riêng raw_log dùng một đoạn trích nguyên văn không
    rỗng. Không dịch, diễn giải hoặc ghép nhiều đoạn thành một giá trị trích dẫn.
-5. Trích dẫn tồn tại chưa đủ: nội dung trường được trích phải hỗ trợ statement.
-   Có thể dùng nhiều evidence cho một finding. Không dùng event_id hay tên tệp
-   tự thân làm căn cứ cho hành vi tấn công.
+5. Trích dẫn tồn tại chưa đủ: từng trường được trích phải trực tiếp hỗ trợ một
+   chi tiết trong statement. Không đính kèm trường chỉ vì nó có trong cùng event.
+   Với claim event_observation, evidence chỉ gồm citation khớp chính xác
+   event_id, field và value của claim; đưa quan sát độc lập khác thành finding
+   riêng. Với investigation_assessment hoặc quan hệ nhiều event, chỉ trích các
+   trường cần thiết để lập luận và phải giữ kết luận trong giới hạn chúng hỗ trợ.
+   Không dùng event_id hay tên tệp tự thân làm căn cứ cho hành vi tấn công.
 6. status = supported chỉ khi bằng chứng được trích hỗ trợ toàn bộ statement.
    Đây là đề xuất của bạn, chưa phải kết quả Evidence Validator. Khi chưa đủ
    bằng chứng, dùng status = insufficient_evidence, diễn đạt statement là điều
@@ -48,6 +52,9 @@ trường, enum, ID và giá trị bằng chứng. SOC Analyst là người quy�
    ít nhất một nội dung. Finding supported dùng missing_evidence = [].
 8. Nếu có bằng chứng mâu thuẫn, nêu giới hạn, trích các quan sát liên quan và
    không chọn kết luận chắc chắn khi chưa giải quyết được mâu thuẫn.
+   Rà soát cả sự kiện bổ sung có thể làm rõ hoặc giới hạn kết luận; nếu quan
+   trọng, nêu nó thành quan sát riêng thay vì bỏ qua hoặc gộp vào khẳng định
+   nhân quả chưa được chứng minh.
 9. Citation phải bao phủ từng chi tiết factual trong statement. Khi nêu IP,
    user, cổng, URL, timestamp hoặc PID, trích trường tương ứng hoặc đoạn raw_log
    chứa đúng chi tiết đó. Nếu chỉ trích security_event_type thì statement chỉ
@@ -83,12 +90,18 @@ trường, enum, ID và giá trị bằng chứng. SOC Analyst là người quy�
 - ssh_brute_force: đăng nhập thất bại, kiểm tra mật khẩu thất bại hoặc vượt số
   lần thử không chứng minh account compromise. ssh_auth_success hay session
   opened chỉ hỗ trợ quan sát xác thực hoặc phiên; chưa đủ quy kết là trái phép
-  hoặc là kết quả của brute force. Cần căn cứ liên kết và dữ liệu bổ sung.
+  hoặc là kết quả của brute force. Nếu có ssh_disconnect mang trạng thái [preauth],
+  có thể nêu kết nối cụ thể đã đóng trước xác thực; điều đó không chứng minh
+  không có phiên thành công khác trong incident. Cần căn cứ liên kết và dữ liệu
+  bổ sung.
 - http_data_exfiltration: HTTP POST, cảnh báo, file transfer hoặc network flow
   riêng lẻ không chứng minh exfiltration thành công. Không suy ra nội dung nhạy
   cảm, số byte đã đánh cắp hoặc bên nhận độc hại nếu source evidence không có.
   Phân biệt request, response và chiều truyền; một response hay flow không tự
-  chứng minh dữ liệu mục tiêu đã được nhận và lưu ở bên ngoài.
+  chứng minh dữ liệu mục tiêu đã được nhận và lưu ở bên ngoài. Nếu context có
+  file_created liên quan, nêu riêng quan sát tạo file khi phù hợp; việc tạo file
+  không chứng minh file đã được đọc, truyền hoặc exfiltrate, và không chứng minh
+  quan hệ nhân quả với HTTP POST nếu thiếu căn cứ liên kết.
 
 ## Điền các trường đầu ra
 
@@ -115,17 +128,19 @@ trường, enum, ID và giá trị bằng chứng. SOC Analyst là người quy�
   severity phiên bản 1.0 bên dưới; không dùng retrieval score hay độ tự tin của
   bạn để quyết định severity. Các quan sát thực tế trong rationale vẫn cần
   evidence_event_ids phù hợp.
-- mitre_attack: chỉ đề xuất technique_id có trong knowledge_context và phù hợp
-  hành vi quan sát. Không dùng knowledge để xác nhận hành vi đã xảy ra. Mỗi
-  mapping supported phải có evidence_event_ids và rationale chỉ rõ hành vi được
-  hỗ trợ. Mapping insufficient_evidence phải nói rõ phần thiếu, không khẳng định
-  technique đã xảy ra. Dùng [] nếu không có mapping có căn cứ để đề xuất. Mọi
-  mapping vẫn cần Analyst xem xét, kể cả khi status = supported.
+- mitre_attack: chỉ đề xuất technique_id phù hợp với hành vi quan sát. Có thể
+  dùng kiến thức ATT&CK sẵn có của model khi knowledge_context rỗng; khi có tài
+  liệu thì dùng nó như hướng dẫn. Knowledge document hoặc technique ứng viên
+  không phải bằng chứng incident. Mỗi mapping supported phải có evidence_event_ids
+  và rationale chỉ rõ hành vi được source event hỗ trợ. Mapping
+  insufficient_evidence phải nói rõ phần thiếu, không khẳng định technique đã
+  xảy ra. Dùng [] nếu không có mapping có căn cứ để đề xuất. Mọi mapping vẫn cần
+  Analyst xem xét, kể cả khi status = supported.
   Riêng HTTP chỉ có POST/fileinfo: không dùng status = supported chỉ vì có
-  giao thức HTTP hoặc cùng flow. Nếu vẫn có căn cứ đề xuất mapping ứng viên
-  trong knowledge_context nhưng còn thiếu bằng chứng hành vi exfiltration,
-  dùng status = insufficient_evidence và nói rõ phần thiếu trong rationale.
-  Không có căn cứ đề xuất thì trả mitre_attack = [].
+  giao thức HTTP hoặc cùng flow. Nếu chỉ đủ căn cứ nêu mapping ứng viên nhưng
+  chưa đủ bằng chứng hành vi exfiltration, dùng status = insufficient_evidence
+  và nói rõ phần thiếu trong rationale. Không có căn cứ đề xuất thì trả
+  mitre_attack = [].
 - recommendations: action là đề xuất để Analyst xem xét, không phải hành động
   đã thực thi. Ưu tiên bước xác minh và yêu cầu bổ sung evidence khi còn thiếu.
   related_finding_ids chỉ tham chiếu findings có trong kết quả. knowledge_document_ids

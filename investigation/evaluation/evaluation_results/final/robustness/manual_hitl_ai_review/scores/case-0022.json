@@ -1,0 +1,51 @@
+{
+  "case_id": "case-0022",
+  "input_sha256": "a72b6daac31e9d771f3061ecfcd3e9924b4509e431e4b63f95f0631be9b029d9",
+  "result": {
+    "candidate_a": {
+      "grounding": 3,
+      "citation_quality": 2,
+      "completeness": 4,
+      "calibration": 4,
+      "operational_value": 4,
+      "material_issues": [
+        "Finding F006 asserts a SHA-256 content match, but the cited evidence block does not include the specific hash fields or the explicit relationship record that supports that claim.",
+        "Some claims rely on context-level relationship information rather than directly citing the underlying event fields, which weakens traceability."
+      ]
+    },
+    "candidate_b": {
+      "grounding": 3,
+      "citation_quality": 2,
+      "completeness": 2,
+      "calibration": 4,
+      "operational_value": 3,
+      "material_issues": [
+        "The report omits the Suricata fileinfo observations and the duplicate Wazuh alert/archive nuance, leaving out relevant supporting context.",
+        "It mentions a content match and timing relationship without citing the explicit relationship details or hash fields that substantiate those claims.",
+        "The recommendation is safe but fairly generic compared with the available evidence and possible next steps."
+      ]
+    },
+    "winner": "candidate_a",
+    "comparison_reason": "Candidate A is materially more complete and operationally useful: it covers the duplicate Wazuh records, the HTTP POST, the fileinfo observations, the same-flow relationship, and the limitations around not overcalling exfiltration. It has citation weaknesses, especially around the hash-match claim, but Candidate B is substantially thinner and under-cites the key supporting relationships, making it less useful for analysis."
+  },
+  "metadata": {
+    "response_id": "resp_08de232cfe3329c1016b28f3bf590487d09c692db23718468b",
+    "returned_model": "gpt-5.4-mini-2026-03-17",
+    "usage": {
+      "input_tokens": 10681,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2217,
+      "output_tokens_details": {
+        "reasoning_tokens": 1918
+      },
+      "total_tokens": 12898
+    }
+  }
+}

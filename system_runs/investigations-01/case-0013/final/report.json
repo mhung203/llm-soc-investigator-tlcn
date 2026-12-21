@@ -1,0 +1,262 @@
+{
+  "incident_id": "INC-BLIND-0013",
+  "status": "analyst_finalized",
+  "finalized_by": "Hùng",
+  "finalized_at": "2026-12-20T02:18:30.040731+00:00",
+  "reason": "Đã đối chiếu capture metadata và source Event ID; ghi nhận trao đổi HTTP, nhưng không đủ căn cứ xác nhận exfiltration trái phép hoặc lưu bền phía nhận.",
+  "source_output_sha256": "ec8d7903aa7a0a72d27c5839e17277ad10e3db5de948fb9e9546535057ce3bcf",
+  "context_sha256": "1aaa81c3b47d487fc669b663286633c9737a4ee875e257402186eb7458e2363b",
+  "review_revision": "revision-000014.json",
+  "review_sha256": "d76c8a337880ad3add3dad4028c2ed50b9c692fef8a65a359cacd0d1d72456e5",
+  "result": {
+    "schema_version": "1.2",
+    "incident_id": "INC-BLIND-0013",
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Sự kiện EVT-BLIND-0013-000001 có security_event_type là http_file_transfer.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EVT-BLIND-0013-000001",
+          "field": "security_event_type",
+          "value": "http_file_transfer"
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0013-000001",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "statement": "Sự kiện EVT-BLIND-0013-000002 có security_event_type là http_post.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EVT-BLIND-0013-000002",
+          "field": "security_event_type",
+          "value": "http_post"
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0013-000002",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "statement": "Hai sự kiện EVT-BLIND-0013-000001 và EVT-BLIND-0013-000002 cùng có flow_id 995804804214369. Metadata capture gắn với EVT-BLIND-0013-000002 ghi nhận HTTP POST có body hoàn chỉnh 89 byte và phản hồi HTTP/1.0 200 OK; đây là bằng chứng trao đổi HTTP đã diễn ra, nhưng chưa xác nhận dữ liệu được lưu bền ở đích hoặc yêu cầu được ủy quyền.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0013-000001",
+            "field": "flow_id",
+            "observed_value": 995804804214369
+          },
+          {
+            "event_id": "EVT-BLIND-0013-000002",
+            "field": "flow_id",
+            "observed_value": 995804804214369
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EVT-BLIND-0013-000001",
+            "EVT-BLIND-0013-000002"
+          ]
+        }
+      }
+    ],
+    "summary": {
+      "text": "Capture metadata ghi nhận một HTTP POST có body hoàn chỉnh 89 byte và phản hồi HTTP/1.0 200 OK trên cùng flow với sự kiện http_file_transfer. Điều này hỗ trợ việc trao đổi HTTP đã diễn ra, nhưng chưa chứng minh dữ liệu được lưu bền ở đích hoặc việc truyền là trái phép.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0013-000001",
+        "EVT-BLIND-0013-000002"
+      ]
+    },
+    "severity": {
+      "level": "insufficient_evidence",
+      "rationale": "Capture metadata của EVT-BLIND-0013-000002 ghi nhận body POST hoàn chỉnh 89 byte và phản hồi HTTP 200, cùng flow với fileinfo EVT-BLIND-0013-000001. Tuy nhiên không có nội dung/phân loại dữ liệu, bối cảnh ủy quyền hoặc bằng chứng lưu bền phía nhận. Theo rubric HTTP, POST và fileinfo cùng flow tự thân chưa đủ căn cứ cho medium; chưa thể kết luận exfiltration trái phép.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0013-000001",
+        "EVT-BLIND-0013-000002"
+      ]
+    },
+    "mitre_attack": [
+      {
+        "technique_id": "T1048.003",
+        "status": "insufficient_evidence",
+        "rationale": "HTTP POST, fileinfo cùng flow, body 89 byte hoàn chỉnh và phản hồi HTTP 200 cho thấy một trao đổi truyền dữ liệu qua HTTP đã được ghi nhận. Chưa có bằng chứng về tính trái phép, nội dung dữ liệu hoặc lưu bền ở đích; T1048.003 chỉ là mapping ứng viên, chưa đủ căn cứ xác nhận exfiltration.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "action": "Xác minh với chủ hệ thống/ứng dụng đích xem yêu cầu POST /upload từ nguồn này có được phép và có log phía server tương ứng hay không.",
+        "related_finding_ids": [
+          "F001",
+          "F002",
+          "F003"
+        ],
+        "knowledge_document_ids": [
+          "KB-BLIND-0013-0001",
+          "KB-BLIND-0013-0002"
+        ]
+      },
+      {
+        "action": "Thu thập và bảo toàn log ứng dụng, packet capture và metadata luồng để đối chiếu nội dung truyền với phản hồi từ phía nhận.",
+        "related_finding_ids": [
+          "F003"
+        ],
+        "knowledge_document_ids": [
+          "KB-BLIND-0013-0001"
+        ]
+      }
+    ],
+    "limitations": [
+      "Capture ghi nhận body HTTP 89 byte hoàn chỉnh và phản hồi HTTP 200, nhưng không có nội dung/phân loại dữ liệu, xác nhận ủy quyền hoặc bằng chứng lưu bền phía nhận.",
+      "Hai sự kiện cùng flow không chứng minh file-read, quan hệ nhân quả hay exfiltration trái phép; kết luận chỉ giới hạn trong source Event ID đã trích."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-BLIND-0013",
+    "output_sha256": "f01a3b3ee252fbce9b705a5fa01497036fb58f13540644a9e6c77344ec2a4aef",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "EVT-BLIND-0013-000001",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "supported_by_rule",
+          "rule_id": "OBS-HTTP-FILE-TRANSFER"
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "EVT-BLIND-0013-000002",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "supported_by_rule",
+          "rule_id": "OBS-HTTP-POST"
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "path": "/findings/2",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/2/evidence/0",
+            "event_id": "EVT-BLIND-0013-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/1",
+            "event_id": "EVT-BLIND-0013-000002",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EVT-BLIND-0013-000001",
+            "EVT-BLIND-0013-000002"
+          ]
+        }
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/mitre_attack/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/1",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "interpretation": "Analyst decision; not Ground Truth or automatic semantic verification.",
+  "execution_status": "completed",
+  "execution_verified": true,
+  "execution_verification_scope": "Application artifacts verify completion and incident/context identity. The researcher confirms the session timestamps; application artifacts alone do not independently verify clock boundaries.",
+  "independent_execution_evidence": true,
+  "timestamp_source": "reconstructed_from_wall",
+  "timeline_validation": "passed_structural_only",
+  "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+  "execution_audit_ref": "coordinator/execution_audit.json#investigations-01/case-0013/llm_analyst",
+  "timestamp_attestation": {
+    "timestamp_source": "reconstructed_from_wall",
+    "classification": "observed_by_researcher_attestation",
+    "attested_by_role": "project researcher",
+    "attested_at_utc": "2026-12-21T06:23:56Z",
+    "attestation": "The researcher confirms these session start/end times are actual recorded measurements.",
+    "source_table_sha256": "5a41d1f027e2deafdbb5857e1c240758b9d87a7f431997f052ae6e339d3f7eb0",
+    "timeline_validation": "passed_structural_only",
+    "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+    "audit_history_path": "coordinator/execution_audit.json",
+    "round": "round_1",
+    "position": 6,
+    "audit_session_key": "investigations-01/case-0013/llm_analyst"
+  }
+}

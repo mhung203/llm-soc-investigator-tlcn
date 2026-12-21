@@ -155,9 +155,9 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover \
 - [Hướng dẫn CLI và giao diện SOC](soc/README.md)
 - [Knowledge Base](knowledge_base/README.md)
 - [Runtime điều tra và bộ đánh giá](investigation/README.md)
-- [Protocol, công cụ và kết quả MT6](investigation/evaluation/README.md)
+- [Protocol, công cụ và kết quả đánh giá hiện hành](investigation/evaluation/README.md)
 - [Artifact các phiên](system_runs/README.md)
-- [Báo cáo MT6 cuối](investigation/evaluation/evaluation_results/mt6_offline_final/report.md)
+- [Báo cáo đánh giá P0 hiện hành](investigation/evaluation/evaluation_results/final/report.md)
 
 Không dùng các báo cáo nghiên cứu để suy ra hệ thống đã được xác nhận an toàn
 hoặc phù hợp vận hành SOC thực tế.

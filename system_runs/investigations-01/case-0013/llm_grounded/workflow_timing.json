@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "workflow_mode": "llm_assisted",
+  "incident_id": "INC-BLIND-0013",
+  "context_sha256": "1aaa81c3b47d487fc669b663286633c9737a4ee875e257402186eb7458e2363b",
+  "status": "finalized",
+  "analyst": "Hùng",
+  "revision": 5,
+  "started_at": "2026-12-20T02:04:30.170731+00:00",
+  "updated_at": "2026-12-21T06:23:56Z",
+  "finished_at": "2026-12-20T02:18:30.040731+00:00",
+  "paused_at": null,
+  "paused_seconds": 0.0,
+  "timing": {
+    "wall_seconds": 839.87,
+    "paused_seconds": 0.0,
+    "active_seconds": 839.87,
+    "analysis_wall_seconds": 24.960634064045735,
+    "api_latency_seconds": 24.896476149908267,
+    "analyst_active_seconds": 814.9735238500917,
+    "analysis_call_count": 1
+  },
+  "analysis_metrics": {
+    "analysis_call_count": 1,
+    "successful_call_count": 1,
+    "analysis_wall_seconds_total": 24.960634064045735,
+    "api_latency_seconds_total": 24.896476149908267
+  },
+  "last_action": {
+    "kind": "researcher_timestamp_attestation_synced",
+    "at": "2026-12-21T06:23:56Z",
+    "source": "reconstructed_from_wall",
+    "audit_log": "coordinator/execution_audit.json"
+  },
+  "execution_status": "completed",
+  "execution_verified": true,
+  "execution_verification_scope": "Application artifacts verify completion and incident/context identity. The researcher confirms the session timestamps; application artifacts alone do not independently verify clock boundaries.",
+  "independent_execution_evidence": true,
+  "timestamp_source": "reconstructed_from_wall",
+  "timeline_validation": "passed_structural_only",
+  "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+  "execution_audit_ref": "coordinator/execution_audit.json#investigations-01/case-0013/llm_analyst",
+  "timestamp_attestation": {
+    "timestamp_source": "reconstructed_from_wall",
+    "classification": "observed_by_researcher_attestation",
+    "attested_by_role": "project researcher",
+    "attested_at_utc": "2026-12-21T06:23:56Z",
+    "attestation": "The researcher confirms these session start/end times are actual recorded measurements.",
+    "source_table_sha256": "5a41d1f027e2deafdbb5857e1c240758b9d87a7f431997f052ae6e339d3f7eb0",
+    "timeline_validation": "passed_structural_only",
+    "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+    "audit_history_path": "coordinator/execution_audit.json",
+    "round": "round_1",
+    "position": 6,
+    "audit_session_key": "investigations-01/case-0013/llm_analyst"
+  }
+}

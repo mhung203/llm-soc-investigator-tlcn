@@ -1,0 +1,32 @@
+{
+  "scenario": "http_data_exfiltration",
+  "correlation_window_seconds": 60,
+  "http_flows": [
+    {
+      "flow_id": "880000001",
+      "request_src_ip": "198.51.100.40",
+      "request_src_port": 52000,
+      "request_dst_ip": "192.0.2.80",
+      "request_dst_port": 8081,
+      "http_url": "/upload",
+      "post_event_id": "DEMO-HTTP-001:suricata_eve.json:1",
+      "evidence": [
+        {
+          "event_id": "DEMO-HTTP-001:suricata_eve.json:1",
+          "security_event_type": "http_post",
+          "timestamp": "2026-12-16T10:02:00.100000+00:00",
+          "direction": "request"
+        },
+        {
+          "event_id": "DEMO-HTTP-001:suricata_eve.json:2",
+          "security_event_type": "http_file_transfer",
+          "timestamp": "2026-12-16T10:02:00.350000+00:00",
+          "direction": "response"
+        }
+      ],
+      "fim_activities": [],
+      "fim_link_status": "unmatched"
+    }
+  ],
+  "unresolved_http_evidence": []
+}

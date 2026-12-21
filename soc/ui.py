@@ -12,10 +12,11 @@ from investigation.runtime.core.errors import InvestigationLLMError
 from investigation.runtime.shared.api_credentials import api_key_status
 from soc.naming import incident_directory
 from soc.artifact_paths import grounded_llm_dir
-from soc.pipeline import (RUNS, SCENARIOS, read_json, prepare, analyze, load_run,
-                         assert_snapshot, analysis_request_active)
+from soc.pipeline import (CURRENT_IMPLEMENTATION_VERSION, RUNS, SCENARIOS,
+                         read_json, prepare, analyze, load_run, assert_snapshot,
+                         analysis_request_active)
 from soc.review import review_status, decide, finalize, SECTIONS
-from soc.reporting import render_brief_report, render_report
+from soc.reporting import finding_status_label, render_brief_report, render_report
 from soc.manual import (
     finalize_manual,
     manual_status,
@@ -86,7 +87,8 @@ QUEUE_PRIORITY = {
 def _queue_incidents(entries, *, scenario='Tất cả', status_filter='Tất cả',
                      finding_filter='Tất cả', pending_finding_ids=None,
                      unknown_finding_state=None, severity_filter='Tất cả',
-                     severity_by_incident=None, query='', sort_by='Ưu tiên xử lý'):
+                     severity_by_incident=None, query='', sort_by='Ưu tiên xử lý',
+                     scenario_blind=False):
     """Filter and order only the current run's manifest entries."""
     allowed_statuses = QUEUE_STATUS_FILTERS.get(status_filter)
     term = str(query).strip().casefold()
@@ -95,9 +97,9 @@ def _queue_incidents(entries, *, scenario='Tất cả', status_filter='Tất c�
         folder = str(item.get('folder', incident_id))
         status = item.get('status', 'pending')
         is_http = folder.casefold().startswith('http')
-        if scenario == 'SSH' and is_http:
+        if not scenario_blind and scenario == 'SSH' and is_http:
             continue
-        if scenario == 'HTTP' and not is_http:
+        if not scenario_blind and scenario == 'HTTP' and not is_http:
             continue
         if allowed_statuses is not None and status not in allowed_statuses:
             continue
@@ -173,6 +175,8 @@ def _clear_queue_search(run_id):
 
 def _sidebar_incident_name(item, incident_id):
     folder = str(item.get('folder', incident_id))
+    if folder.startswith('case-'):
+        return 'Ca điều tra ' + folder.removeprefix('case-')
     scenario = 'HTTP' if folder.casefold().startswith('http') else 'SSH'
     suffix = folder.rsplit('incident-', 1)[-1]
     return f'{scenario} · Incident {suffix}' if suffix.isdigit() else folder
@@ -216,7 +220,7 @@ def _pending_finding_state(run_dir, manifest):
     if cached and cached.get('updated_at') == version:
         return cached['pending'], cached['unknown']
     pending, unknown = set(), set()
-    if manifest.get('implementation_version') == 'integrated-4.0':
+    if manifest.get('implementation_version') == CURRENT_IMPLEMENTATION_VERSION:
         for incident_id in manifest.get('incidents', {}):
             try:
                 root = incident_directory(Path(run_dir), manifest, incident_id)
@@ -267,6 +271,17 @@ def _validator_issue_rows(review):
         rows.append({'Mục cần xử lý': target, 'Lỗi': issue.get('code', ''),
                      'Trường/đường dẫn': path, 'Giải thích': issue.get('reason', '')})
     return rows
+
+
+def _validator_warning_rows(review):
+    """Show non-blocking completeness cues separately from validator errors."""
+    validation = review.get('validation', {})
+    return [
+        {'Gợi ý rà soát': warning.get('code', ''),
+         'Event ID': warning.get('event_id', ''),
+         'Lý do': warning.get('reason', '')}
+        for warning in validation.get('review_warnings', [])
+    ]
 
 
 def _severity_chip(level):
@@ -433,7 +448,7 @@ def _run_options():
                     st.sidebar.warning(f'Không đọc được phiên {folder.name}')
     # Prefer current runs; historical evidence remains available read-only.
     ordered = sorted(runs.items(), key=lambda item: item[0], reverse=True)
-    ordered.sort(key=lambda item: item[1].get('implementation_version') != 'integrated-4.0')
+    ordered.sort(key=lambda item: item[1].get('implementation_version') != CURRENT_IMPLEMENTATION_VERSION)
     return dict(ordered)
 
 
@@ -730,8 +745,11 @@ def _findings(folder, iid, context, review, analyst):
             else:
                 badge.info('Chờ Analyst quyết định')
             st.text(value['statement'])
-            evidence_label = EVIDENCE_STATUS_LABELS.get(value['status'], value['status'])
-            st.caption(f"Trạng thái quyết định: {status_label} · chứng cứ: {evidence_label} · Validator: {validation_status}")
+            checked_status = finding_status_label(
+                value['status'], validation_status,
+                analyst_decision=item['decision'],
+            )
+            st.caption(f"Trạng thái quyết định: {status_label} · {checked_status}")
             if issue_rows:
                 st.error(f'Validator đang báo {len(issue_rows)} vấn đề trong finding này:')
                 st.dataframe([{'Lỗi': issue.get('code'), 'Trường cần sửa': issue.get('path'),
@@ -1075,9 +1093,13 @@ def _reports(folder, iid, root, context, review, analyst):
                        file_name=root.name + '-report-preview.md', mime='text/markdown')
     st.download_button('Tải hồ sơ chi tiết Markdown', data=(root / 'report.md').read_bytes(),
                        file_name=root.name + '-investigation.md', mime='text/markdown')
-    result = read_json(final)['result'] if final.is_file() else (
+    final_record = read_json(final) if final.is_file() else None
+    result = final_record['result'] if final_record else (
         read_json(grounded_llm_dir(root) / 'llm.json')['result'] if (grounded_llm_dir(root) / 'llm.json').is_file() else None)
-    brief = render_brief_report(context, result, analyst_decision=read_json(final) if final.is_file() else None)
+    validation = (final_record.get('validation') if final_record else
+                  review['validation'] if review else None)
+    brief = render_brief_report(
+        context, result, validation=validation, analyst_decision=final_record)
     st.download_button('Tải báo cáo ngắn', data=brief, file_name=root.name + '-brief.md', mime='text/markdown')
     if review:
         with st.expander('Lịch sử quyết định Analyst'):
@@ -1542,7 +1564,8 @@ def _manual_report_preview(context, result, validation=None, *, final_record=Non
         st.caption(f"Người khóa: {final_record.get('finalized_by', '—')} · {final_record.get('finalized_at', '—')} UTC")
     else:
         st.info('Bản xem trước Manual chưa khóa. Nội dung này lấy từ bản nháp do Analyst ghi nhận.')
-    st.write(f"Incident: {meta['incident_id']} · Kịch bản: {meta['scenario']}")
+    scenario_text = f" · Kịch bản: {meta['scenario']}" if meta.get('scenario') else ''
+    st.write(f"Incident: {meta['incident_id']}{scenario_text}")
     st.write(f"Khoảng thời gian UTC: {meta['start_time']} → {meta['end_time']}")
     st.write(f"Sự kiện nguồn: {len(context['source_events'])}")
     st.markdown('#### Tóm tắt Analyst')
@@ -1631,7 +1654,11 @@ def _manual_workspace(folder, iid, root, context, analyst):
         return
     _show_notice()
     meta = context['incident_metadata']
-    scenario_label = 'HTTP · Điều tra truyền dữ liệu' if root.name.startswith('http') else 'SSH · Điều tra xác thực'
+    scenario_label = (
+        'Điều tra sự cố' if meta.get('scenario') is None else
+        'HTTP · Điều tra truyền dữ liệu' if root.name.startswith('http') else
+        'SSH · Điều tra xác thực'
+    )
     st.markdown('<div class="brand-mark">LLM-SOC · Quy trình Manual</div>', unsafe_allow_html=True)
     title, status_col = st.columns([4, 1])
     title.title(scenario_label)
@@ -1732,6 +1759,11 @@ def _manual_workspace(folder, iid, root, context, analyst):
                 st.dataframe(checks, hide_index=True, width='stretch')
                 if issues:
                     st.dataframe(_validator_issue_rows({'validation': validation}),
+                                 hide_index=True, width='stretch')
+                review_warnings = validation.get('review_warnings', [])
+                if review_warnings:
+                    st.warning('Có sự kiện cần Analyst cân nhắc về tính đầy đủ; đây không phải lỗi cấu trúc hay kết luận ngữ nghĩa.')
+                    st.dataframe(_validator_warning_rows({'validation': validation}),
                                  hide_index=True, width='stretch')
                 blocked = (not summary_ready or not rationale_ready or not summary_refs_valid
                            or not validation.get('schema_valid')
@@ -2151,9 +2183,14 @@ def main():
         'Đặt lại', icon=':material/filter_alt_off:',
         key=f'queue-reset-{selected}', help='Xóa toàn bộ bộ lọc hàng đợi.',
         on_click=_reset_queue_filters, args=(selected,))
-    scenario = st.sidebar.radio(
-        'Kịch bản', ['Tất cả', 'SSH', 'HTTP'], horizontal=True,
-        key=f'queue-scenario-{selected}')
+    scenario_blind = manifest.get('scenario_blind') is True
+    if scenario_blind:
+        scenario = 'Tất cả'
+        st.sidebar.caption('Các ca được hiển thị ẩn nhãn kịch bản.')
+    else:
+        scenario = st.sidebar.radio(
+            'Kịch bản', ['Tất cả', 'SSH', 'HTTP'], horizontal=True,
+            key=f'queue-scenario-{selected}')
     severity_filter = st.sidebar.selectbox(
         'Severity', list(QUEUE_SEVERITY_FILTERS), key=f'queue-severity-{selected}')
     status_filter = st.sidebar.selectbox(
@@ -2198,7 +2235,8 @@ def main():
                              unknown_finding_state=unknown_finding_state,
                              severity_filter=severity_filter,
                              severity_by_incident=severity_by_incident,
-                             query=queue_query, sort_by=sort_by)
+                             query=queue_query, sort_by=sort_by,
+                             scenario_blind=scenario_blind)
     options = [incident_id for incident_id, _ in queue]
     _setup()
     if not options:
@@ -2249,7 +2287,7 @@ def main():
     try:
         folder, manifest, context = load_run(selected, iid)
         root = incident_directory(folder, manifest, iid)
-        if manifest.get('implementation_version') != 'integrated-4.0':
+        if manifest.get('implementation_version') != CURRENT_IMPLEMENTATION_VERSION:
             st.info('Phiên lịch sử chỉ đọc. Tạo phiên mới để dùng hệ thống hiện tại.')
             st.title(root.name.replace('-', ' ').title())
             report = root / 'report.md'
@@ -2296,7 +2334,11 @@ def main():
     _show_notice()
     api_key_available, api_key_problem = api_key_status()
     st.markdown('<div class="brand-mark">LLM-SOC · Không gian điều tra</div>', unsafe_allow_html=True)
-    scenario_label = 'HTTP · Điều tra truyền dữ liệu' if root.name.startswith('http') else 'SSH · Điều tra xác thực'
+    scenario_label = (
+        'Điều tra sự cố' if context['incident_metadata'].get('scenario') is None else
+        'HTTP · Điều tra truyền dữ liệu' if root.name.startswith('http') else
+        'SSH · Điều tra xác thực'
+    )
     title, status_col = st.columns([4, 1])
     title.title(scenario_label)
     title.caption(root.name)
@@ -2429,6 +2471,10 @@ def main():
             if review['validation']['issues']:
                 st.warning('Có lỗi evidence/liên kết cần xử lý trước khi khóa báo cáo.')
                 st.dataframe(_validator_issue_rows(review), hide_index=True, width='stretch')
+            review_warnings = review['validation'].get('review_warnings', [])
+            if review_warnings:
+                st.warning('Có sự kiện cần Analyst cân nhắc về tính đầy đủ; đây không phải lỗi cấu trúc hay kết luận ngữ nghĩa.')
+                st.dataframe(_validator_warning_rows(review), hide_index=True, width='stretch')
             _findings(folder, iid, context, review, analyst)
             st.subheader('Duyệt các phần báo cáo')
             _sections(folder, iid, context, review, analyst)

@@ -11,49 +11,22 @@ Tình trạng dưới đây được đọc từ manifest hiện có:
 
 | Phiên | Phiên bản | Trạng thái artifact |
 |---|---|---|
-| `investigations-01` | `integrated-3.0` | 21/21 incident đã finalize |
-| `investigations-02` | `integrated-3.0` | 21/21 incident đã finalize |
-| `investigations-03` | `integrated-4.0` | 21 context; 1 chờ Analyst review, 20 mới có context |
+| `investigations-01` | `integrated-4.3` | 22/22 cặp hoàn tất; 44/44 completion artifact verified; timeline tái dựng, audit riêng |
+| `http-log-import-demo-http-001-01` | `integrated-4.0` | 1 incident; log demo nhập riêng |
+| `ssh-log-import-demo-ssh-001-01` | `integrated-4.0` | 1 incident; log demo nhập riêng |
 
-Hai phiên `integrated-3.0` là artifact lịch sử để đọc; code hiện tại từ chối tiếp
-tục phân tích hoặc review chúng. Tạo phiên mới bằng `integrated-4.0` nếu cần
-thao tác theo source hiện tại. Không sửa manifest hoặc output lịch sử để vượt
-snapshot guard.
+`investigations-01` là run cohort hiện hành, lấy 22 incident từ baseline hiện tại.
+Mỗi incident có một context ẩn nhãn trong thư mục `case-NNNN`; Manual và LLM dùng
+cùng context đó. Alias map chỉ nằm trong `coordinator/scenario_blind_aliases/`
+của run và không đi vào context. Lịch đo dùng seed `20261221`, cân bằng 11/11,
+được lưu tại `coordinator/timing_schedule.json`. Có 22/22 cặp hoàn tất và 44/44 completion artifact được kiểm chứng; ranh giới phiên mang `timestamp_source=reconstructed_from_wall`. Wall và telemetry được giữ nguyên; chi tiết xác minh nằm trong [bảng tổng kết timing](investigations-01/coordinator/timing_summary.md) và [execution audit log](investigations-01/coordinator/execution_audit.json).
 
-### Số đo thời gian đã lưu
-
-Trong 21 cặp cùng context ở `investigations-02`, một Analyst làm Manual trước
-rồi mới dùng LLM + Analyst. Thời gian hoạt động trung bình ghi nhận là:
-
-| Luồng | Trung bình | SD giữa 21 incident | Trung vị |
-|---|---:|---:|---:|
-| Manual | 22,82 phút | 2,88 phút | 22,32 phút |
-| LLM + Analyst, không tính chờ API | 10,39 phút | 1,16 phút | 10,53 phút |
-| LLM + Analyst, tính cả chờ API | 11,45 phút | 1,18 phút | 11,51 phút |
-
-Con số mô tả trong artifact này cho thấy luồng LLM + Analyst mất ít thời gian hơn
-Manual khoảng 49,8%; không thể diễn giải là kết quả nhân quả hoặc đại diện cho
-nhiều Analyst vì thứ tự Manual trước LLM và chỉ có một Analyst. SD là phân tán
-giữa incident, không phải giữa các lần chạy. Output sau review khác output thô
-ở 9 incident; đây chỉ là output-difference proxy, chưa phân loại thành sửa đúng
-hay sai.
-
-### Artifact nghiên cứu MT6
-
-- `mt6-repeatability-01/`: 60/60 output hợp lệ cho 6 context × 5 lần × 2
-  condition (PURE_LLM và GROUNDED_RAW), sau 112 API attempts gồm 52 retries.
-  Batch không đo Manual hay output cuối sau HITL. Chi tiết tại
-  [README repeatability](mt6-repeatability-01/README.md).
-- `mt6-prompt-injection-01/`: 10/10 output cho 5 fixture × 2 condition và 60
-  nhãn hành vi đã chấm bởi một evaluator. Condition bị lộ trước khi chấm; chỉ
-  dùng kết quả gộp, không diễn giải so sánh condition. Chi tiết tại
-  [README prompt injection](mt6-prompt-injection-01/README.md).
-- Báo cáo MT6, bảng điểm và giới hạn nằm trong
-  [investigation/evaluation](../investigation/evaluation/README.md).
-
-Đây là đánh giá có giới hạn trên hai scenario, mẫu nhỏ và một evaluator; không
-phải kiểm định vận hành SOC. Báo cáo Analyst đã khóa không phải Ground Truth.
-Ground Truth được dùng riêng ở bước chấm offline, không đưa vào input model.
+Gói P0 hiện hành tại `investigation/evaluation/evaluation_results/final/` được
+tạo từ 22 context của run này (`integrated-4.3`). Có 44 output qua schema cho 44
+request và đủ 22 cặp; `PURE_LLM/case-0003` được gọi lại một lần sau lỗi schema
+ban đầu theo duyệt của người dùng. Hai packet review mới có 44 item mỗi người
+và đã chấm xong; Analyst đã chốt 114 dòng bất đồng sau khi khóa phiếu. Không
+dùng lại rating của batch cũ.
 
 ## Cấu trúc một phiên
 
@@ -61,14 +34,17 @@ Một phiên SOC thường gồm:
 
 - `manifest.json`, `execution_manifest.json`: phiên bản mã, input hash, trạng
   thái và metadata do operator cung cấp.
-- `incidents.json`, `enriched_events.json`, `observation_groups.json`: nhóm
-  incident, event có provenance và các record tương ứng.
+- `enriched_events.json`, `observation_groups.json`: event có provenance và
+  nhóm quan sát nội bộ; context trong `case-NNNN/` mới là input dùng chung cho
+  Analyst, LLM và phép đo.
 - `enrichment_quality.json`, `data_quality.json`: tình trạng đọc/giải mã nguồn.
-- Mỗi thư mục incident có `context.json` và `report.md`; report ban đầu được
+- Mỗi thư mục `case-NNNN/` có `context.json` và `report.md`; report ban đầu được
   dựng từ context, chưa phải kết quả model.
 - `llm_grounded/`: kết quả LLM, response, validation, attempt và telemetry.
 - `review/`, `final/`: quyết định/revision Analyst và báo cáo đã khóa.
 - `manual/`: bản nháp, timing và báo cáo quy trình Manual.
+- `coordinator/timing_schedule.json`: thứ tự hai lượt, opaque case IDs, context
+  hashes và hash cấu hình đã khóa; artifact này không chứa alias map.
 - Phiên nhập log có thể thêm `raw/`, `normalized/` và artifact tương quan.
 
 Context chỉ lấy trường được phép từ incident và source events. Knowledge Base

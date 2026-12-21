@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-RV-F7EE6D822C5B",
+  "summary": {
+    "text": "Đã ghi nhận một sự kiện file_created, một HTTP POST và một HTTP file transfer trong bối cảnh này; tuy nhiên các chứng cứ đi kèm chỉ cho thấy giao dịch HTTP và fileinfo với stored=false, nên chưa thể kết luận truyền tệp hoặc exfiltration thành công.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0022-000001",
+      "EVT-BLIND-0022-000005",
+      "EVT-BLIND-0022-000006"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện EVT-BLIND-0022-000001 có security_event_type là file_created.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0022-000001",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện EVT-BLIND-0022-000005 có security_event_type là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0022-000005",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Sự kiện EVT-BLIND-0022-000006 có security_event_type là http_file_transfer.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0022-000006",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000006",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F004",
+      "statement": "Chưa thể xác định từ các sự kiện đã trích rằng HTTP POST /upload đã dẫn đến việc tệp được truyền thành công và lưu bền ở đích.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "http_url",
+          "observed_value": "/upload"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000006",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000006",
+          "field": "raw_log",
+          "observed_value": "\"stored\": false"
+        }
+      ],
+      "missing_evidence": [
+        "Bằng chứng phía đích xác nhận file đã được ghi/lưu",
+        "Log ứng dụng hoặc web server xác nhận nội dung POST được chấp nhận và lưu",
+        "Artifact độc lập cho thấy tệp đã rời nguồn và được nhận ở đích"
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Có file_created và các sự kiện HTTP liên quan (/upload, POST, http_file_transfer), nhưng nguồn evidence chỉ cho thấy giao dịch HTTP và metadata fileinfo với stored=false; không đủ để xác nhận truyền dữ liệu thành công hoặc suy ra hành vi trái phép theo rubric.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0022-000001",
+      "EVT-BLIND-0022-000005",
+      "EVT-BLIND-0022-000006"
+    ]
+  },
+  "mitre_attack": [],
+  "recommendations": [
+    {
+      "action": "Kiểm tra log ứng dụng/web server và dữ liệu phía đích để xác minh nội dung của POST /upload có được ghi/lưu hay không.",
+      "related_finding_ids": [
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Đối chiếu artifact trên host nguồn và host đích để xác minh nguồn gốc file_created và liệu nội dung có thực sự rời khỏi nguồn hay không.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Dữ liệu hiện có không xác nhận causation hoặc truyền thành công; content/temporal match không đủ để kết luận.",
+    "Không có bằng chứng phía đích để xác minh việc lưu trữ/đọc tệp sau POST.",
+    "Kết luận cần SOC Analyst review thủ công dựa trên evidence đã trích."
+  ]
+}

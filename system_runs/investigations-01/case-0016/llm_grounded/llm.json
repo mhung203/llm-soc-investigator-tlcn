@@ -1,0 +1,227 @@
+{
+  "result": {
+    "schema_version": "1.2",
+    "incident_id": "INC-BLIND-0016",
+    "summary": {
+      "text": "Các finding cho thấy một file_created trên host nguồn, một HTTP POST và một http_file_transfer cùng flow_id liên quan, nhưng bằng chứng hiện có vẫn chưa đủ để xác nhận exfiltration thành công.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0016-000001",
+        "EVT-BLIND-0016-000003",
+        "EVT-BLIND-0016-000005",
+        "EVT-BLIND-0016-000006"
+      ]
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Sự kiện EVT-BLIND-0016-000001 được phân loại là file_created.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EVT-BLIND-0016-000001",
+          "field": "security_event_type",
+          "value": "file_created"
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0016-000001",
+            "field": "security_event_type",
+            "observed_value": "file_created"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "statement": "Sự kiện EVT-BLIND-0016-000005 được phân loại là http_post.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "security_event_type",
+          "value": "http_post"
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0016-000005",
+            "field": "security_event_type",
+            "observed_value": "http_post"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "statement": "Sự kiện EVT-BLIND-0016-000003 được phân loại là http_file_transfer.",
+        "status": "supported",
+        "claim": {
+          "type": "event_observation",
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "security_event_type",
+          "value": "http_file_transfer"
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0016-000003",
+            "field": "security_event_type",
+            "observed_value": "http_file_transfer"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F004",
+        "statement": "EVT-BLIND-0016-000003 và EVT-BLIND-0016-000005 cùng chia sẻ flow_id 1868722627771304.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0016-000003",
+            "field": "flow_id",
+            "observed_value": 1868722627771304
+          },
+          {
+            "event_id": "EVT-BLIND-0016-000005",
+            "field": "flow_id",
+            "observed_value": 1868722627771304
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EVT-BLIND-0016-000003",
+            "EVT-BLIND-0016-000005"
+          ]
+        }
+      },
+      {
+        "finding_id": "F005",
+        "statement": "Chưa thể xác nhận exfiltration thành công từ các bằng chứng hiện có.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0016-000005",
+            "field": "raw_log",
+            "observed_value": "\"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9"
+          },
+          {
+            "event_id": "EVT-BLIND-0016-000006",
+            "field": "raw_log",
+            "observed_value": "\"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}"
+          }
+        ],
+        "missing_evidence": [
+          "Xác nhận phía nhận đích hoặc server-side receipt của nội dung đã gửi.",
+          "Ngữ cảnh nghiệp vụ/ủy quyền hợp lệ cho HTTP POST tới /upload.",
+          "Bằng chứng durable receipt hoặc kiểm tra toàn vẹn đầu-cuối để chứng minh chuyển dữ liệu thành công."
+        ],
+        "relationship_claim": null
+      }
+    ],
+    "severity": {
+      "level": "medium",
+      "rationale": "Có bằng chứng về hoạt động truyền dữ liệu đáng ngờ: một file_created trên host nguồn, một HTTP POST và một http_file_transfer cùng flow_id; tuy nhiên chưa đủ để xác nhận exfiltration thành công hoặc tác động nghiêm trọng.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0016-000001",
+        "EVT-BLIND-0016-000003",
+        "EVT-BLIND-0016-000005",
+        "EVT-BLIND-0016-000006"
+      ]
+    },
+    "mitre_attack": [
+      {
+        "technique_id": "T1048.003",
+        "status": "insufficient_evidence",
+        "rationale": "Các sự kiện HTTP POST và http_file_transfer cùng flow_id, kèm file_created trên host nguồn, khiến T1048.003 là ứng viên phù hợp để xem xét; tuy nhiên chưa có xác nhận phía nhận đích, ủy quyền hợp lệ hoặc bằng chứng chuyển dữ liệu thành công bền vững nên chưa thể khẳng định technique này đã xảy ra.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0016-000001",
+          "EVT-BLIND-0016-000003",
+          "EVT-BLIND-0016-000005",
+          "EVT-BLIND-0016-000006"
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "action": "Đối chiếu flow_id 1868722627771304 với log ứng dụng/server để xác minh có nhận file hoặc nội dung nào ở phía đích hay không.",
+        "related_finding_ids": [
+          "F004",
+          "F005"
+        ],
+        "knowledge_document_ids": [
+          "KB-BLIND-0016-0002"
+        ]
+      },
+      {
+        "action": "Xác minh tính hợp lệ nghiệp vụ của HTTP POST tới /upload và nguồn gốc của file được ghi nhận trên host nguồn trước khi kết luận exfiltration.",
+        "related_finding_ids": [
+          "F001",
+          "F002",
+          "F003",
+          "F005"
+        ],
+        "knowledge_document_ids": [
+          "KB-BLIND-0016-0002"
+        ]
+      },
+      {
+        "action": "Bảo toàn PCAP, HTTP metadata và file metadata của các sự kiện liên quan để SOC Analyst review quan hệ truyền nhận và tính toàn vẹn dữ liệu.",
+        "related_finding_ids": [
+          "F004",
+          "F005"
+        ],
+        "knowledge_document_ids": [
+          "KB-BLIND-0016-0002"
+        ]
+      }
+    ],
+    "limitations": [
+      "Bằng chứng hiện có chưa xác nhận receiver confirmation, lưu bền ở đích hoặc ủy quyền hợp lệ.",
+      "Content match và cùng flow không tự chứng minh quan hệ nhân quả hoặc exfiltration thành công.",
+      "Kết luận phải giới hạn trong các source event đã trích và cần SOC Analyst review."
+    ]
+  },
+  "run_metadata": {
+    "prompt_sha256": "54a9a248cd327a7d8a262dbf4ef98aec24b29a5bdf651912ab8045a9bec2b088",
+    "context_sha256": "203a02f6f32966f652450fc3fb30f501ea1513e8375b8e28ec072a6b206dbaff",
+    "output_schema_sha256": "4260d98ef7661509104ad481cf9ccc099fc2f6853cd3199dc6650502fb0ca721",
+    "provider": "openai",
+    "requested_model": "gpt-5.4-mini-2026-03-17",
+    "returned_model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fa00f522530fa68016b287962614487d0a26c8fdc49185f35",
+    "usage": {
+      "input_tokens": 10370,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 2688
+      },
+      "output_tokens": 9724,
+      "output_tokens_details": {
+        "reasoning_tokens": 8286
+      },
+      "total_tokens": 20094
+    },
+    "schema_valid": true,
+    "evidence_validation_status": "pending",
+    "human_review_required": true
+  }
+}

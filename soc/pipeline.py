@@ -13,7 +13,13 @@ from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
 
-from investigation.runtime.core.context_builder import load_incidents, load_source_events, build_investigation_context
+from investigation.runtime.core.context_builder import (
+    DEFAULT_EVENTS_ROOT,
+    DEFAULT_INCIDENTS_PATH,
+    load_incidents,
+    load_source_events,
+)
+from investigation.runtime.core.scenario_blind import build_scenario_blind_context
 from investigation.runtime.core.evidence_validator import validate_investigation_output
 from data_processing.validation import validator as schema_validator
 from data_processing.enrichment import enrich_events, observation_groups
@@ -28,6 +34,7 @@ from soc.artifact_paths import grounded_llm_dir
 PROJECT = Path(__file__).resolve().parents[1]
 RUNS = PROJECT / 'system_runs'
 SCENARIOS = ('ssh_brute_force', 'http_data_exfiltration')
+CURRENT_IMPLEMENTATION_VERSION = 'integrated-4.3'
 
 
 def now():
@@ -142,12 +149,47 @@ def snapshot_files():
                   PROJECT / 'investigation/runtime/llm_grounded/output_schema.json',
                   PROJECT / 'investigation/runtime/llm_grounded/severity_rubric.md',
                   PROJECT / 'data_processing/normalized_schema.json',
+                  PROJECT / 'data_processing/correlation_key_config.json',
                   PROJECT / 'correlation/incident_schema.json',
                   PROJECT / 'knowledge_base/source_paths.json',
                   PROJECT / 'knowledge_base/normalized/documents.json'])
     paths.extend((PROJECT / 'knowledge_base/playbooks').glob('*.json'))
     paths.extend((PROJECT / 'knowledge_base/mitre').glob('*.json'))
     return {str(p.relative_to(PROJECT)): sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
+
+
+def correlate_normalized_events(events):
+    """Build versioned incident groups from existing classified events only."""
+    from correlation.engine import correlate_events
+    from correlation.incident_builder import build_ssh_incidents, build_http_incidents
+
+    if not isinstance(events, dict):
+        raise ValueError('Normalized events must be indexed by Event ID')
+    builders = {
+        'ssh_brute_force': build_ssh_incidents,
+        'http_data_exfiltration': build_http_incidents,
+    }
+    results = {}
+    incidents = []
+    unresolved = []
+    for scenario, builder in builders.items():
+        result = correlate_events(list(events.values()), scenario)
+        built = builder(result)
+        results[scenario] = result
+        incidents.extend(built['incidents'])
+        unresolved.extend(
+            {'scenario': scenario, **item}
+            for item in built['unresolved_evidence']
+        )
+    if len({item['incident_id'] for item in incidents}) != len(incidents):
+        raise ValueError('Duplicate incident IDs across scenarios')
+    incidents.sort(key=lambda item: (item['start_time'], item['incident_id']))
+    return {
+        'schema_version': '1.0',
+        'source': 'existing_classified_events',
+        'ground_truth_used': False,
+        'scenarios': results,
+    }, incidents, unresolved
 
 
 def assert_snapshot(manifest):
@@ -226,18 +268,74 @@ def _raw_incidents(folder, input_dir, scenario, run_id, manifest):
     return built['incidents'], events
 
 
+def _write_scenario_blind_contexts(incidents, events, folder, manifest, *,
+                                   objective=None, top_k=2):
+    """Create the sole analyst-facing context set for this system run."""
+    coordinator_root = folder / 'coordinator' / 'scenario_blind_aliases'
+    coordinator_root.mkdir(parents=True, exist_ok=True)
+    entries = {}
+    for case_number, incident in enumerate(incidents, 1):
+        schema_check(incident, 'correlation/incident_schema.json')
+        context, alias_map = build_scenario_blind_context(
+            incident, events, objective=objective, top_k=top_k,
+            case_number=case_number,
+        )
+        incident_alias = context['incident_metadata']['incident_id']
+        if alias_map.get('incident_ids', {}).get(incident_alias) != incident['incident_id']:
+            raise ValueError(f'Coordinator incident alias mismatch: case-{case_number:04d}')
+        context_event_ids = set(context.get('evidence_event_ids', []))
+        if context_event_ids != set(alias_map.get('event_ids', {})):
+            raise ValueError(f'Coordinator evidence aliases mismatch: case-{case_number:04d}')
+        if set(alias_map.get('event_ids', {}).values()) != set(incident['evidence_event_ids']):
+            raise ValueError(f'Coordinator source evidence mismatch: case-{case_number:04d}')
+        case_folder = f'case-{case_number:04d}'
+        serialized = json.dumps(context, ensure_ascii=False, sort_keys=True)
+        if context['policy'].get('scenario_blind_evaluation') is not True:
+            raise ValueError(f'Context is not scenario blind: {case_folder}')
+        if 'scenario' in context['incident_metadata']:
+            raise ValueError(f'Scenario field leaked into {case_folder}')
+        if incident['scenario'] in serialized or incident['incident_id'] in serialized:
+            raise ValueError(f'Incident label leaked into {case_folder}')
+        for event_id in incident['evidence_event_ids']:
+            source_run = event_id.split(':', 1)[0] if ':' in event_id else None
+            if source_run and re.search(
+                    rf'(?<![A-Za-z0-9_-]){re.escape(source_run)}(?![A-Za-z0-9_-])',
+                    serialized):
+                raise ValueError(f'Source-run label leaked into {case_folder}')
+
+        destination = folder / case_folder
+        destination.mkdir()
+        write_json(destination / 'context.json', context)
+        (destination / 'report.md').write_text(
+            render_report(context), encoding='utf-8')
+        write_json(coordinator_root / f'{case_folder}.json', alias_map)
+        entries[incident_alias] = {
+            'folder': case_folder,
+            'status': 'context_ready',
+            'context_sha256': digest(context),
+        }
+
+    if len(entries) != len(incidents):
+        raise ValueError('Scenario-blind incident aliases are not unique')
+    manifest['incidents'] = entries
+    manifest['scenario_blind'] = True
+    manifest['incident_count'] = len(entries)
+    return entries
+
+
 def prepare(*, incident_id=None, input_dir=None, scenario=None, run_id=None,
-            objective=None, top_k=2, execution_id=None, retry_of=None, attempt_index=None):
+            objective=None, top_k=2, execution_id=None, retry_of=None,
+            attempt_index=None):
     if attempt_index is not None and (type(attempt_index) is not int or attempt_index < 1):
         raise ValueError('attempt-index must be a positive integer')
     if input_dir is None:
+        events = load_source_events()
         incidents = load_incidents()
-        names = incident_names(incidents)
+        source_names = incident_names(incidents)
         if incident_id:
-            incidents = [i for i in incidents if i['incident_id'] == incident_id or names[i['incident_id']] == incident_id]
+            incidents = [i for i in incidents if i['incident_id'] == incident_id or source_names[i['incident_id']] == incident_id]
             if not incidents:
                 raise ValueError('Không tìm thấy incident trong baseline')
-        events = load_source_events()
     category = 'investigations'
     if input_dir:
         if scenario not in SCENARIOS or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', run_id or ''):
@@ -248,15 +346,15 @@ def prepare(*, incident_id=None, input_dir=None, scenario=None, run_id=None,
                 'mode': 'raw_logs' if input_dir else 'frozen_baseline',
                 'created_at': now(), 'updated_at': now(), 'status': 'preparing',
                 'inputs': [], 'files_sha256': snapshot_files(), 'incidents': {},
-                'ground_truth_used': False, 'implementation_version': 'integrated-4.0'}
+                'ground_truth_used': False,
+                'implementation_version': CURRENT_IMPLEMENTATION_VERSION}
     write_json(folder / 'manifest.json', manifest)
     try:
         if input_dir:
             incidents, events = _raw_incidents(folder, input_dir, scenario, run_id, manifest)
-            names = incident_names(incidents)
         else:
-            paths = [PROJECT / 'data_processing/normalized/incident_correlation_baseline/incidents.json',
-                     *sorted((PROJECT / 'data_processing/normalized').glob('*/classified_events.jsonl'))]
+            paths = sorted(DEFAULT_EVENTS_ROOT.glob('*/classified_events.jsonl'))
+            paths.insert(0, DEFAULT_INCIDENTS_PATH)
             manifest['inputs'] = [{'path': str(p), 'sha256': sha256(p.read_bytes()).hexdigest()} for p in paths]
         def locate(event):
             if input_dir:
@@ -290,18 +388,8 @@ def prepare(*, incident_id=None, input_dir=None, scenario=None, run_id=None,
             'source_states': source_states,
             'execution_identity_note': 'Operator metadata only; one processing run need not equal one attack execution/POST.',
         })
-        write_json(folder / 'incidents.json', incidents)
-        for incident in incidents:
-            schema_check(incident, 'correlation/incident_schema.json')
-            iid = incident['incident_id']
-            if not re.fullmatch(r'[A-Za-z0-9_-]+', iid):
-                raise ValueError('Incident ID không an toàn cho đường dẫn')
-            context = build_investigation_context(incident, events, objective=objective, top_k=top_k)
-            destination = folder / names[iid]
-            destination.mkdir()
-            write_json(destination / 'context.json', context)
-            (destination / 'report.md').write_text(render_report(context), encoding='utf-8')
-            manifest['incidents'][iid] = {'folder': names[iid], 'status': 'context_ready', 'context_sha256': digest(context)}
+        _write_scenario_blind_contexts(
+            incidents, events, folder, manifest, objective=objective, top_k=top_k)
         manifest['status'] = 'ready' if incidents else 'no_incidents'
     except Exception as error:
         manifest['status'] = 'failed'
@@ -483,5 +571,6 @@ def analyze(run_dir, incident_id, *, live=False, result_file=None,
 
 def require_current(manifest):
     """Historical outputs are viewable data, never an alternate implementation."""
-    if manifest.get('implementation_version') != 'integrated-4.0':
+    if manifest.get('implementation_version') != CURRENT_IMPLEMENTATION_VERSION:
         raise ValueError('Phiên lịch sử chỉ đọc; hãy tạo phiên mới để phân tích hoặc review bằng mã hiện tại.')
+    assert_snapshot(manifest)

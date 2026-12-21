@@ -1,0 +1,48 @@
+{
+  "case_id": "case-0017",
+  "input_sha256": "621eeb15ab58d2801c889ff2ab8a3fea2125f7fd2a3d2bfda0eb0508fa2981d3",
+  "result": {
+    "candidate_a": {
+      "grounding": 4,
+      "citation_quality": 3,
+      "completeness": 2,
+      "calibration": 4,
+      "operational_value": 3,
+      "material_issues": [
+        "Does not explicitly cite the relationship evidence for the SHA-256/content match; it refers to the context generally rather than anchoring the claim to an event or relationship ID.",
+        "Leaves out some material observations present in the source set, especially the Suricata fileinfo event with stored=false and the informational BaseHTTP ServerBanner alert.",
+        "Recommendation is directionally correct but somewhat generic; it could be more specific about which logs or artifacts to review and why."
+      ]
+    },
+    "candidate_b": {
+      "grounding": 4,
+      "citation_quality": 4,
+      "completeness": 4,
+      "calibration": 4,
+      "operational_value": 4,
+      "material_issues": []
+    },
+    "winner": "candidate_b",
+    "comparison_reason": "Candidate B is more complete and better cited while remaining appropriately cautious. It covers all relevant source events, distinguishes duplicate Wazuh records from independent activity, notes the informational nature of the Suricata alert, and correctly keeps exfiltration and MITRE attribution at insufficient-evidence. Candidate A is also grounded and cautious, but it omits some material evidence and is less explicit in its citations."
+  },
+  "metadata": {
+    "response_id": "resp_0f39892a22e63895016b28f39b79cc87d0afec7a82fa32326c",
+    "returned_model": "gpt-5.4-mini-2026-03-17",
+    "usage": {
+      "input_tokens": 10035,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1280,
+      "output_tokens_details": {
+        "reasoning_tokens": 1015
+      },
+      "total_tokens": 11315
+    }
+  }
+}

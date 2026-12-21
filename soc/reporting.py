@@ -3,7 +3,25 @@
 import html
 
 
-def render_brief_report(context, result=None, *, analyst_decision=None):
+def finding_status_label(llm_status, validator_status, *, analyst_decision=None):
+    """Show validator state before the model's proposed evidence label."""
+    llm_text = f'LLM đề xuất: {llm_status}'
+    validator_status = validator_status or 'unknown'
+    if validator_status == 'invalid':
+        return f'Validator: invalid — {llm_text}; finding chưa được xác nhận'
+    if analyst_decision == 'accepted':
+        return f'Analyst đã chấp nhận; validator: {validator_status}; {llm_text}'
+    if analyst_decision == 'rejected':
+        return f'Analyst đã loại bỏ; validator: {validator_status}; {llm_text}'
+    if validator_status == 'requires_review':
+        return f'Validator: requires_review — cần Analyst xem xét; {llm_text}'
+    if validator_status == 'supported_by_rule':
+        return f'Validator: supported_by_rule — Analyst vẫn cần quyết định; {llm_text}'
+    return f'Validator: {validator_status}; {llm_text}; chưa được xác nhận'
+
+
+def render_brief_report(context, result=None, *, validation=None,
+                        analyst_decision=None):
     """Compact report; the detailed evidence dossier remains a separate artifact."""
     def clean(value):
         return html.escape(''.join(c for c in str(value) if c in '\n\t' or ord(c) >= 32).replace('\x7f', ''))
@@ -23,10 +41,23 @@ def render_brief_report(context, result=None, *, analyst_decision=None):
         return '\n'.join(lines + ['Context sẵn sàng; chưa có kết quả LLM.', ''])
     lines += ['## Tóm tắt', '', clean(result['summary']['text']), '',
               f"Severity: {clean(result['severity']['level'])}", '', '## Findings', '']
-    for finding in result['findings']:
+    checked = {
+        item.get('path'): item for item in (validation or {}).get('findings', [])
+    }
+    for index, finding in enumerate(result['findings']):
         ids = list(dict.fromkeys(e['event_id'] for e in finding['evidence']))
-        lines += [f"- {clean(finding['finding_id'])} ({clean(finding['status'])}): {clean(finding['statement'])}",
+        entry = checked.get(f"/findings/{index}", {})
+        status_label = finding_status_label(
+            finding['status'], entry.get('status', 'unknown'),
+            analyst_decision='accepted' if analyst_decision else None,
+        )
+        lines += [f"- {clean(finding['finding_id'])} ({clean(status_label)}): {clean(finding['statement'])}",
                   '  Event IDs: ' + (', '.join(clean(eid) for eid in ids) if ids else 'Chưa có citation')]
+    warnings = (validation or {}).get('review_warnings', [])
+    if warnings:
+        lines += ['', '## Gợi ý rà soát của Analyst', '']
+        lines += [f"- {clean(w['code'])} — {clean(w['event_id'])}: {clean(w['reason'])}"
+                  for w in warnings]
     lines += ['', '## MITRE mapping ứng viên', '']
     lines += [f"- {clean(m['technique_id'])}: {clean(m['status'])}" for m in result['mitre_attack']]
     if not result['mitre_attack']:
@@ -50,10 +81,11 @@ def render_report(context, run=None, validation=None, *, analyst_decision=None):
         status = (f"**Trạng thái: Analyst đã khóa báo cáo — {text(analyst_decision['finalized_by'])}, "
                   f"{text(analyst_decision['finalized_at'])}.**\n\n"
                   'Đây là quyết định Analyst, không phải Ground Truth hoặc xác minh ngữ nghĩa tự động.')
-    lines = [f"# Điều tra {text(meta['incident_id'])}", '', status, '',
-             f"Kịch bản: {text(meta['scenario'])}",
-             f"Thời gian: {text(meta['start_time'])} → {text(meta['end_time'])}",
-             f"Source events: {len(context['source_events'])}", '', '## Timeline', '']
+    lines = [f"# Điều tra {text(meta['incident_id'])}", '', status, '']
+    if meta.get('scenario'):
+        lines.append(f"Kịch bản: {text(meta['scenario'])}")
+    lines += [f"Thời gian: {text(meta['start_time'])} → {text(meta['end_time'])}",
+              f"Source events: {len(context['source_events'])}", '', '## Timeline', '']
     if 'evidence_relationships' in context:
         lines = lines[:-2]  # introduce the timeline after relationship limitations
         lines += ['## Quan hệ chứng cứ — phạm vi có giới hạn', '']
@@ -78,8 +110,12 @@ def render_report(context, run=None, validation=None, *, analyst_decision=None):
     checked = {entry['path']: entry for entry in validation['findings']}
     for index, finding in enumerate(result['findings']):
         entry = checked.get(f'/findings/{index}', {})
+        status_label = finding_status_label(
+            finding['status'], entry.get('status', 'invalid'),
+            analyst_decision='accepted' if analyst_decision else None,
+        )
         lines += [f"### {text(finding['finding_id'])}", '', text(finding['statement']), '',
-                  f"Trạng thái bằng chứng: {text(finding['status'])}; validator: {text(entry.get('status', 'invalid'))}", '']
+                  f"Trạng thái kiểm tra: {text(status_label)}", '']
         for evidence in finding['evidence']:
             lines.append(f"- {text(evidence['event_id'])} / {text(evidence['field'])}: "
                          f"{text(evidence['observed_value'])}")
@@ -98,6 +134,11 @@ def render_report(context, run=None, validation=None, *, analyst_decision=None):
     lines += ['', '## Kết quả validator', '', f"Trạng thái: {text(validation['status'])}", '']
     for issue in validation['issues']:
         lines.append(f"- {text(issue['code'])} tại {text(issue['path'])}: {text(issue['reason'])}")
+    if validation.get('review_warnings'):
+        lines += ['', '### Gợi ý rà soát của Analyst', '']
+        for warning in validation['review_warnings']:
+            lines.append(f"- {text(warning['code'])} — {text(warning['event_id'])}: "
+                         f"{text(warning['reason'])}")
     notice = ('Citation hợp lệ không tự chứng minh toàn bộ nhận định đúng. '
               'Các mục invalid/requires_review không phải kết luận đã xác nhận.')
     if analyst_decision:

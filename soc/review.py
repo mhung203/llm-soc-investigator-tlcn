@@ -97,10 +97,13 @@ def _validation(context, state):
     return report
 
 
-def _save(root, state, previous_hash, actor, action, target, reason, *, persist=True):
+def _save(root, state, previous_hash, actor, action, target, reason, *,
+          change=None, persist=True):
     state['revision'] += 1
     state['previous_sha256'] = previous_hash
     state['action'] = {'analyst': actor, 'kind': action, 'target': target, 'reason': reason, 'at': now()}
+    if change is not None:
+        state['action']['change'] = deepcopy(change)
     history = root / 'review'
     history.mkdir(exist_ok=True)
     path = history / f"revision-{state['revision']:06d}.json"
@@ -109,6 +112,24 @@ def _save(root, state, previous_hash, actor, action, target, reason, *, persist=
     if persist:
         write_json(path, state)
     return path
+
+
+def _review_change_record(*, before_exists, before_value, before_decision,
+                          after_value, after_decision):
+    """Summarize a review target's before/after content without duplicating it.
+
+    Full target values remain available in the immutable adjacent revision
+    snapshots. Hashes make content changes machine-readable for later review.
+    """
+    before_hash = digest(before_value) if before_exists else None
+    after_hash = digest(after_value)
+    return {
+        'before_decision': before_decision,
+        'after_decision': after_decision,
+        'before_value_sha256': before_hash,
+        'after_value_sha256': after_hash,
+        'value_changed': before_hash != after_hash,
+    }
 
 
 def review_status(run_dir, incident_id):
@@ -142,8 +163,20 @@ def decide(run_dir, incident_id, *, action, analyst, reason, finding_id=None,
                 raise ValueError('Section hoặc thao tác không hợp lệ')
             item = state['sections'][section]
             target = '/' + section
+            before_exists = True
+            before_value = deepcopy(item['value'])
+            before_decision = item['decision']
         else:
             target = finding_id
+            before_exists = finding_id in state['findings']
+            before_value = (
+                deepcopy(state['findings'][finding_id]['value'])
+                if before_exists else None
+            )
+            before_decision = (
+                state['findings'][finding_id]['decision']
+                if before_exists else None
+            )
             if action == 'add':
                 if finding_id in state['findings'] or not isinstance(value, dict):
                     raise ValueError('Finding bổ sung phải là object có ID mới')
@@ -183,7 +216,16 @@ def decide(run_dir, incident_id, *, action, analyst, reason, finding_id=None,
                 prefix = f'/findings/{included.index(finding_id)}'
             if any(i['path'] == prefix or i['path'].startswith(prefix + '/') for i in report['issues']):
                 raise ValueError('Mục đang có lỗi validator; sửa evidence hoặc loại bỏ trước khi chấp nhận')
-        path = _save(root, state, previous_hash, analyst, action, target, reason)
+        after_value = deepcopy(item['value'])
+        change = _review_change_record(
+            before_exists=before_exists,
+            before_value=before_value,
+            before_decision=before_decision,
+            after_value=after_value,
+            after_decision=item['decision'],
+        )
+        path = _save(root, state, previous_hash, analyst, action, target, reason,
+                     change=change)
         manifest = read_json(folder / 'manifest.json')
         manifest['incidents'][incident_id]['status'] = 'in_review'
         manifest['updated_at'] = now()

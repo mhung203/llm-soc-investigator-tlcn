@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "judgment_status": "draft_single_reviewer",
+  "notes": "Pilot retrieval benchmark over the current six-document collection. Relevance labels are provisional and require independent review; this does not evaluate held-out ATT&CK techniques.",
+  "top_k": 2,
+  "cases": [
+    {
+      "case_id": "ssh_authentication_attempts",
+      "scenario": "ssh_brute_force",
+      "objective": "Review repeated authentication attempts and determine what evidence is needed to verify account compromise.",
+      "event_types": ["ssh_auth_failure", "password_check_failure"],
+      "relevant_document_ids": ["MITRE-T1110.001", "PB-SSH-01"],
+      "modes": ["scenario_aware", "scenario_blind"]
+    },
+    {
+      "case_id": "ssh_account_session_review",
+      "scenario": "ssh_brute_force",
+      "objective": "Check whether authentication failures are followed by evidence of a successful session.",
+      "event_types": ["ssh_auth_failure", "ssh_disconnect"],
+      "relevant_document_ids": ["PB-SSH-02", "PB-SSH-01"],
+      "modes": ["scenario_aware", "scenario_blind"]
+    },
+    {
+      "case_id": "http_transfer_review",
+      "scenario": "http_data_exfiltration",
+      "objective": "Review file transfer and request evidence, authorization, and contradictory observations.",
+      "event_types": ["http_post", "http_file_transfer", "file_created"],
+      "relevant_document_ids": ["MITRE-T1048.003", "PB-HTTP-01"],
+      "modes": ["scenario_aware", "scenario_blind"]
+    },
+    {
+      "case_id": "general_source_review",
+      "scenario": null,
+      "objective": "Review source records, event order, missing evidence, and contradictory observations.",
+      "event_types": ["ssh_auth_failure", "http_post"],
+      "relevant_document_ids": ["PB-TRIAGE-01"],
+      "modes": ["scenario_blind"]
+    }
+  ]
+}

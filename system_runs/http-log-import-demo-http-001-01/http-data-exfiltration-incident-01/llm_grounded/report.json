@@ -1,0 +1,288 @@
+{
+  "incident_id": "INC-EX-f166bfd0df65ca38",
+  "context_sha256": "bda2ad2b76f60a305c5cbaf8a9d1763790f6823e9598972b5a7ee53d5a653ac6",
+  "status": "awaiting_analyst_review",
+  "origin": {
+    "kind": "live_api",
+    "prompt_sha256": "ba2d575dfecdfa446fc8eab0b82e9374139cd55ad3ad806d85d037645df20d32",
+    "context_sha256": "bda2ad2b76f60a305c5cbaf8a9d1763790f6823e9598972b5a7ee53d5a653ac6"
+  },
+  "llm": {
+    "result": {
+      "schema_version": "1.2",
+      "incident_id": "INC-EX-f166bfd0df65ca38",
+      "summary": {
+        "text": "Đã ghi nhận một HTTP POST và một bản ghi file transfer trên cùng flow, nhưng chưa đủ căn cứ để xác nhận việc truyền dữ liệu đã hoàn tất hoặc là exfiltration trái phép.",
+        "evidence_event_ids": [
+          "DEMO-HTTP-001:suricata_eve.json:1",
+          "DEMO-HTTP-001:suricata_eve.json:2"
+        ]
+      },
+      "findings": [
+        {
+          "finding_id": "F001",
+          "statement": "Sự kiện được phân loại là HTTP POST.",
+          "status": "supported",
+          "claim": {
+            "type": "event_observation",
+            "event_id": "DEMO-HTTP-001:suricata_eve.json:1",
+            "field": "security_event_type",
+            "value": "http_post"
+          },
+          "evidence": [
+            {
+              "event_id": "DEMO-HTTP-001:suricata_eve.json:1",
+              "field": "security_event_type",
+              "observed_value": "http_post"
+            }
+          ],
+          "missing_evidence": [],
+          "relationship_claim": null
+        },
+        {
+          "finding_id": "F002",
+          "statement": "Sự kiện được phân loại là HTTP file transfer.",
+          "status": "supported",
+          "claim": {
+            "type": "event_observation",
+            "event_id": "DEMO-HTTP-001:suricata_eve.json:2",
+            "field": "security_event_type",
+            "value": "http_file_transfer"
+          },
+          "evidence": [
+            {
+              "event_id": "DEMO-HTTP-001:suricata_eve.json:2",
+              "field": "security_event_type",
+              "observed_value": "http_file_transfer"
+            }
+          ],
+          "missing_evidence": [],
+          "relationship_claim": null
+        },
+        {
+          "finding_id": "F003",
+          "statement": "Hai quan sát HTTP này thuộc cùng flow_id, nhưng chưa thể xác định đây là exfiltration thành công hoặc trái phép.",
+          "status": "insufficient_evidence",
+          "claim": {
+            "type": "investigation_assessment",
+            "event_id": null,
+            "field": null,
+            "value": null
+          },
+          "evidence": [
+            {
+              "event_id": "DEMO-HTTP-001:suricata_eve.json:1",
+              "field": "flow_id",
+              "observed_value": 880000001
+            },
+            {
+              "event_id": "DEMO-HTTP-001:suricata_eve.json:2",
+              "field": "flow_id",
+              "observed_value": 880000001
+            }
+          ],
+          "missing_evidence": [
+            "Xác nhận từ phía nhận/ứng dụng rằng dữ liệu đã được tiếp nhận và lưu.",
+            "Bằng chứng về tính ủy quyền hoặc mục đích hợp lệ của việc truyền dữ liệu.",
+            "Bằng chứng về nội dung hoặc độ nhạy của dữ liệu được truyền."
+          ],
+          "relationship_claim": {
+            "kind": "same_flow",
+            "event_ids": [
+              "DEMO-HTTP-001:suricata_eve.json:1",
+              "DEMO-HTTP-001:suricata_eve.json:2"
+            ]
+          }
+        }
+      ],
+      "severity": {
+        "level": "insufficient_evidence",
+        "rationale": "Chỉ có quan sát HTTP POST và file transfer trên cùng flow_id 880000001; các dữ liệu này không đủ để xác nhận truyền dữ liệu đã hoàn tất, nội dung/độ nhạy của dữ liệu, hay tính trái phép của hành vi theo rubric HTTP.",
+        "evidence_event_ids": [
+          "DEMO-HTTP-001:suricata_eve.json:1",
+          "DEMO-HTTP-001:suricata_eve.json:2"
+        ]
+      },
+      "mitre_attack": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "Hai sự kiện HTTP POST và file transfer phù hợp với một candidate về exfiltration qua giao thức không mã hóa, nhưng chưa có bằng chứng xác nhận truyền dữ liệu thành công, đích nhận, hoặc tính trái phép; do đó chỉ nên xem là ứng viên cần review.",
+          "evidence_event_ids": [
+            "DEMO-HTTP-001:suricata_eve.json:1",
+            "DEMO-HTTP-001:suricata_eve.json:2"
+          ]
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "Xác minh với chủ hệ thống hoặc nghiệp vụ xem HTTP POST tới /upload trên flow_id 880000001 có phải lưu lượng hợp lệ hay không.",
+          "related_finding_ids": [
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        },
+        {
+          "action": "Thu thập thêm bằng chứng phía nhận như log ứng dụng, log lưu trữ, hoặc phản hồi dịch vụ để xác nhận dữ liệu đã được tiếp nhận và lưu.",
+          "related_finding_ids": [
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01"
+          ]
+        },
+        {
+          "action": "Nếu cần, bảo toàn PCAP và metadata HTTP/fileinfo để đối chiếu nội dung và kích thước truyền đi nhằm xác định có dữ liệu nhạy cảm hay không.",
+          "related_finding_ids": [
+            "F001",
+            "F002",
+            "F003"
+          ],
+          "knowledge_document_ids": [
+            "PB-HTTP-01",
+            "MITRE-T1048.003"
+          ]
+        }
+      ],
+      "limitations": [
+        "HTTP POST và các bản ghi Suricata liên quan không tự chứng minh exfiltration.",
+        "Không có hoạt động FIM nào thỏa quy tắc tương quan 60 giây.",
+        "Không có bằng chứng xác nhận nội dung, đích nhận, hoặc tính ủy quyền của dữ liệu truyền đi trong context hiện tại."
+      ]
+    },
+    "run_metadata": {
+      "prompt_sha256": "ba2d575dfecdfa446fc8eab0b82e9374139cd55ad3ad806d85d037645df20d32",
+      "context_sha256": "bda2ad2b76f60a305c5cbaf8a9d1763790f6823e9598972b5a7ee53d5a653ac6",
+      "output_schema_sha256": "3e8ca3f74e5d4e8fe66850ea0b943ddb52d8e9c380472642a0c58f4c7a25cc30",
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini-2026-03-17",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "response_id": "resp_0bb4db25bb055f72016b220a388e2487d0bd0003e63d15da8d",
+      "usage": {
+        "input_tokens": 7119,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 2688
+        },
+        "output_tokens": 3728,
+        "output_tokens_details": {
+          "reasoning_tokens": 2665
+        },
+        "total_tokens": 10847
+      },
+      "schema_valid": true,
+      "evidence_validation_status": "pending",
+      "human_review_required": true
+    }
+  },
+  "validation": {
+    "incident_id": "INC-EX-f166bfd0df65ca38",
+    "output_sha256": "619bb72b2f6c414618508339c9fa40f619f18e8c6b051e5e001469b113e6f719",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "DEMO-HTTP-001:suricata_eve.json:1",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "supported_by_rule",
+          "rule_id": "OBS-HTTP-POST"
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "DEMO-HTTP-001:suricata_eve.json:2",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "supported_by_rule",
+          "rule_id": "OBS-HTTP-FILE-TRANSFER"
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "path": "/findings/2",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/2/evidence/0",
+            "event_id": "DEMO-HTTP-001:suricata_eve.json:1",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/1",
+            "event_id": "DEMO-HTTP-001:suricata_eve.json:2",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "DEMO-HTTP-001:suricata_eve.json:1",
+            "DEMO-HTTP-001:suricata_eve.json:2"
+          ]
+        }
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/mitre_attack/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/1",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/2",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "analyst_decision": null,
+  "human_review_required": true
+}

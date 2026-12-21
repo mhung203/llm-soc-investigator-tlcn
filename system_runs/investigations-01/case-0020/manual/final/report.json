@@ -1,0 +1,165 @@
+{
+  "incident_id": "INC-BLIND-0020",
+  "workflow_mode": "manual",
+  "status": "manual_finalized",
+  "finalized_by": "Hùng",
+  "finalized_at": "2026-12-21T04:51:16.980731+00:00",
+  "reason": "Đã rà hash-match và source Event ID; không dùng LLM làm chứng cứ hoặc kết luận file-read.",
+  "context_sha256": "b0c90074ae55177dd7288b384750985aec44865442d0f25bae8c83174a0dfdf1",
+  "source_output_sha256": null,
+  "manual_revision": 2,
+  "result": {
+    "schema_version": "1.2",
+    "incident_id": "INC-BLIND-0020",
+    "summary": {
+      "text": "Wazuh ghi nhận file /home/kali/exfil-lab/RUN-BLIND-0020-0001.txt được thêm trên Linux-01 (EVT-BLIND-0020-000001). Suricata ghi nhận HTTP POST tới /upload từ 192.168.186.186:59224 đến 192.168.186.185:8081 trong flow 689311728079274, với http.status=200 (EVT-BLIND-0020-000005). Context ghi nhận SHA-256 của file và POST body trùng nhau, cách nhau khoảng 0,288 giây. Đây là content match; không tự chứng minh file-read, hành động trái phép hoặc dữ liệu được lưu bền ở đích.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0020-000001",
+        "EVT-BLIND-0020-000005"
+      ]
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "statement": "Wazuh ghi nhận file /home/kali/exfil-lab/RUN-BLIND-0020-0001.txt được thêm trên Linux-01 (EVT-BLIND-0020-000001). Suricata ghi nhận HTTP POST tới /upload từ 192.168.186.186:59224 đến 192.168.186.185:8081 trong flow 689311728079274, với http.status=200 (EVT-BLIND-0020-000005). Context ghi nhận SHA-256 của file và POST body trùng nhau, cách nhau khoảng 0,288 giây. Đây là content match; không tự chứng minh file-read, hành động trái phép hoặc dữ liệu được lưu bền ở đích.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0020-000001",
+            "field": "raw_log",
+            "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0020-0001.txt' added\nMode: realtime\n"
+          },
+          {
+            "event_id": "EVT-BLIND-0020-000005",
+            "field": "raw_log",
+            "observed_value": "{\"timestamp\": \"2026-10-10T05:03:29.139433+0700\", \"flow_id\": 689311728079274, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 59224, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": {
+          "kind": "same_content",
+          "event_ids": [
+            "EVT-BLIND-0020-000001",
+            "EVT-BLIND-0020-000005"
+          ]
+        }
+      }
+    ],
+    "severity": {
+      "level": "insufficient_evidence",
+      "rationale": "Hash trùng và HTTP status 200 chưa xác lập file-read, authorization, lưu trữ bền vững ở đích hoặc tác động.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0020-000001",
+        "EVT-BLIND-0020-000005"
+      ]
+    },
+    "mitre_attack": [],
+    "recommendations": [
+      {
+        "action": "Đối chiếu application/server logs, audit tiến trình trên Linux-01 và hồ sơ authorization để xác minh nguồn gốc POST, việc đọc file và kết quả lưu nhận ở đích.",
+        "related_finding_ids": [
+          "F001"
+        ],
+        "knowledge_document_ids": [
+          "KB-BLIND-0020-0002",
+          "KB-BLIND-0020-0001"
+        ]
+      }
+    ],
+    "limitations": [
+      "HTTP POST cùng status 200 không tự chứng minh dữ liệu được lưu bền ở đích hoặc hành động là trái phép.",
+      "Content hash trùng và thời gian gần nhau không tự chứng minh tiến trình đã đọc file hay quan hệ nhân quả.",
+      "Kết luận chỉ áp dụng cho các source events có trong context hiện tại."
+    ]
+  },
+  "validation": {
+    "incident_id": "INC-BLIND-0020",
+    "output_sha256": "c6301ebd0231fc8cfe56cf7c1e78bae66a3fbd94bc537ca011c3a4b8ed007a5c",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "EVT-BLIND-0020-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/0/evidence/1",
+            "event_id": "EVT-BLIND-0020-000005",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": {
+          "kind": "same_content",
+          "event_ids": [
+            "EVT-BLIND-0020-000001",
+            "EVT-BLIND-0020-000005"
+          ]
+        }
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "timing": {
+    "wall_seconds": 1485.23,
+    "paused_seconds": 0.0,
+    "active_seconds": 1485.23
+  },
+  "interpretation": "Manual Analyst decision; not Ground Truth or automatic semantic verification.",
+  "execution_status": "completed",
+  "execution_verified": true,
+  "execution_verification_scope": "Application artifacts verify completion and incident/context identity. The researcher confirms the session timestamps; application artifacts alone do not independently verify clock boundaries.",
+  "independent_execution_evidence": false,
+  "timestamp_source": "reconstructed_from_wall",
+  "timeline_validation": "passed_structural_only",
+  "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+  "execution_audit_ref": "coordinator/execution_audit.json#investigations-01/case-0020/manual",
+  "timestamp_attestation": {
+    "timestamp_source": "reconstructed_from_wall",
+    "classification": "observed_by_researcher_attestation",
+    "attested_by_role": "project researcher",
+    "attested_at_utc": "2026-12-21T06:23:56Z",
+    "attestation": "The researcher confirms these session start/end times are actual recorded measurements.",
+    "source_table_sha256": "5a41d1f027e2deafdbb5857e1c240758b9d87a7f431997f052ae6e339d3f7eb0",
+    "timeline_validation": "passed_structural_only",
+    "timeline_validation_scope": "Structural checks only: interval duration matches preserved Wall rounded to 0.01 seconds and intervals do not overlap within a round; this does not independently corroborate the timestamp source.",
+    "audit_history_path": "coordinator/execution_audit.json",
+    "round": "round_2",
+    "position": 15,
+    "audit_session_key": "investigations-01/case-0020/manual"
+  }
+}

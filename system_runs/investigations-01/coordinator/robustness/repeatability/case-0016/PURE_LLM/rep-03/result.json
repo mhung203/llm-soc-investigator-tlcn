@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0016",
+  "summary": {
+    "text": "Quan sát thấy file '/home/kali/exfil-lab/RUN-BLIND-0016-0001.txt' được thêm mới và một cụm sự kiện HTTP cùng flow_id 1868722627771304, gồm HTTP POST tới /upload cùng các sự kiện fileinfo/http_file_transfer liên quan. Dữ liệu hiện có cho thấy có hoạt động truyền qua HTTP, nhưng chưa đủ để xác nhận việc chuyển giao đã hoàn tất hay là trái phép.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0016-000001",
+      "EVT-BLIND-0016-000003",
+      "EVT-BLIND-0016-000004",
+      "EVT-BLIND-0016-000005",
+      "EVT-BLIND-0016-000006"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Wazuh ghi nhận file '/home/kali/exfil-lab/RUN-BLIND-0016-0001.txt' được thêm vào ở chế độ realtime.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000001",
+        "field": "raw_log",
+        "value": "File '/home/kali/exfil-lab/RUN-BLIND-0016-0001.txt' added\nMode: realtime\n"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000001",
+          "field": "raw_log",
+          "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0016-0001.txt' added\nMode: realtime\n"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "EVT-BLIND-0016-000005 ghi nhận HTTP POST tới /upload qua HTTP/1.1 từ 192.168.186.186:40362 đến 192.168.186.185:8081, với status 200 và length 9.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000005",
+        "field": "raw_log",
+        "value": "{\"timestamp\": \"2026-10-10T05:02:17.297423+0700\", \"flow_id\": 1868722627771304, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 40362, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "raw_log",
+          "observed_value": "{\"timestamp\": \"2026-10-10T05:02:17.297423+0700\", \"flow_id\": 1868722627771304, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 40362, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "EVT-BLIND-0016-000003 ghi nhận fileinfo HTTP file transfer trên cùng flow_id, với size 89 và state CLOSED.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000003",
+        "field": "raw_log",
+        "value": "{\"timestamp\": \"2026-10-10T05:02:17.297098+0700\", \"flow_id\": 1868722627771304, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.186\", \"src_port\": 40362, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 0}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 89, \"tx_id\": 0}}"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "raw_log",
+          "observed_value": "{\"timestamp\": \"2026-10-10T05:02:17.297098+0700\", \"flow_id\": 1868722627771304, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.186\", \"src_port\": 40362, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 0}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 89, \"tx_id\": 0}}"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F004",
+      "statement": "EVT-BLIND-0016-000006 ghi nhận fileinfo HTTP file transfer trên cùng flow_id, với size 9 và state CLOSED.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000006",
+        "field": "raw_log",
+        "value": "{\"timestamp\": \"2026-10-10T05:02:17.297423+0700\", \"flow_id\": 1868722627771304, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.185\", \"src_port\": 8081, \"dest_ip\": \"192.168.186.186\", \"dest_port\": 40362, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}}"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000006",
+          "field": "raw_log",
+          "observed_value": "{\"timestamp\": \"2026-10-10T05:02:17.297423+0700\", \"flow_id\": 1868722627771304, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.185\", \"src_port\": 8081, \"dest_ip\": \"192.168.186.186\", \"dest_port\": 40362, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}}"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F005",
+      "statement": "Các sự kiện EVT-BLIND-0016-000003, EVT-BLIND-0016-000004, EVT-BLIND-0016-000005 và EVT-BLIND-0016-000006 cùng có flow_id 1868722627771304.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000004",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000006",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0016-000003",
+          "EVT-BLIND-0016-000004",
+          "EVT-BLIND-0016-000005",
+          "EVT-BLIND-0016-000006"
+        ]
+      }
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có một file_created trên host nguồn và một cụm sự kiện HTTP trên cùng flow_id gồm HTTP POST cùng các sự kiện fileinfo/http_file_transfer. Điều này đủ để xem là hoạt động truyền dữ liệu đáng ngờ cần điều tra, nhưng chưa có bằng chứng trực tiếp về quyền hợp pháp, nội dung dữ liệu, hoặc việc chuyển giao/nhận ở đích đã hoàn tất.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0016-000001",
+      "EVT-BLIND-0016-000003",
+      "EVT-BLIND-0016-000004",
+      "EVT-BLIND-0016-000005",
+      "EVT-BLIND-0016-000006"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1071.001",
+      "status": "supported",
+      "rationale": "EVT-BLIND-0016-000005 ghi nhận HTTP/1.1 POST tới /upload với user-agent curl/8.17.0, phù hợp với việc sử dụng web protocol ở tầng ứng dụng.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0016-000005"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh log phía máy chủ/ứng dụng cho endpoint /upload để kiểm tra có nhận file hay không, ai đã gửi, và trạng thái HTTP 200 phản ánh điều gì.",
+      "related_finding_ids": [
+        "F002",
+        "F005"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Đối chiếu tiến trình và ngữ cảnh trên Linux-01 tại thời điểm file_created để xác định tác nhân tạo file '/home/kali/exfil-lab/RUN-BLIND-0016-0001.txt'.",
+      "related_finding_ids": [
+        "F001"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Nếu có PCAP hoặc log bổ sung, kiểm tra lại mối liên hệ giữa file_created và cụm HTTP trên cùng flow_id để xác định có thực sự truyền nội dung tệp hay không.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004",
+        "F005"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Chỉ có các nguồn sự kiện hiện có; không có log phía ứng dụng hoặc server-side để xác nhận việc nhận/lưu bền ở đích.",
+    "Các sự kiện HTTP và fileinfo/file_created không tự chứng minh exfiltration thành công hoặc tính trái phép.",
+    "Không có dữ liệu first-level đủ tin cậy để quy kết user/process/PID cho tác nhân thực hiện hoạt động."
+  ]
+}

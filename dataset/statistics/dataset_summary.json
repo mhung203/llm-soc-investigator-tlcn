@@ -1,26 +1,26 @@
 {
-  "generated_at_utc": "2026-10-22T17:47:59.636628+00:00",
+  "generated_at_utc": "2026-12-21T13:33:23Z",
   "incident_count": 20,
   "incident_groups": {
     "BF": {
       "incidents": 10,
       "records": 363,
       "references": 261,
-      "attack_evidence": 112,
-      "supporting_evidence": 149,
-      "noise": 102,
+      "attack_evidence": 114,
+      "supporting_evidence": 148,
+      "noise": 101,
       "uncertain": 0,
-      "noise_ratio_percent": 28.0992
+      "noise_ratio_percent": 27.8237
     },
     "EX": {
       "incidents": 10,
       "records": 540,
       "references": 55,
-      "attack_evidence": 24,
+      "attack_evidence": 35,
       "supporting_evidence": 31,
-      "noise": 485,
+      "noise": 474,
       "uncertain": 0,
-      "noise_ratio_percent": 89.8148
+      "noise_ratio_percent": 87.7778
     }
   },
   "source_records": {
@@ -31,16 +31,16 @@
   "total_records": 903,
   "label_distribution": {
     "attack_evidence": {
-      "count": 136,
-      "percentage": 15.0609
+      "count": 149,
+      "percentage": 16.5006
     },
     "supporting_evidence": {
-      "count": 180,
-      "percentage": 19.9336
+      "count": 179,
+      "percentage": 19.8228
     },
     "noise": {
-      "count": 587,
-      "percentage": 65.0055
+      "count": 575,
+      "percentage": 63.6766
     },
     "uncertain": {
       "count": 0,
@@ -55,5 +55,17 @@
       "status": "not_available"
     }
   ],
-  "methodology_note": "Noise percentages use log-record counts, not deduplicated real-world events. Wazuh alert and raw records may overlap. BF-001 Suricata source was not preserved and is marked unavailable."
+  "methodology_note": "Noise percentages use log-record counts, not deduplicated real-world events. Wazuh alert and raw records may overlap. BF-001 Suricata source was not preserved and is marked unavailable.",
+  "label_review": {
+    "status": "independent_human_review_with_human_analyst_adjudication",
+    "reviewed_event_count": 903,
+    "independent_human_agreement_count": 887,
+    "analyst_adjudicated_disagreement_count": 16,
+    "analyst": "Hùng",
+    "final_uncertain_count": 0,
+    "historical_188_uncertain_ids_available": false,
+    "historical_188_sensitivity_computed": false,
+    "benign_source_runs": 0,
+    "false_positive_rate_computed": false
+  }
 }

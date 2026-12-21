@@ -1,0 +1,50 @@
+{
+  "case_id": "case-0005",
+  "input_sha256": "0032c3a6b8c8a1e560aefbd63264f8260a6c724e35da939bfc86f01ad25ba3d7",
+  "result": {
+    "candidate_a": {
+      "grounding": 4,
+      "citation_quality": 3,
+      "completeness": 3,
+      "calibration": 4,
+      "operational_value": 4,
+      "material_issues": [
+        "Cites only a subset of the repeated ssh/password_check_failure events rather than the full sequence, so the evidentiary basis is narrower than the incident data.",
+        "Evidence is field/value-based and does not use raw-log quotations or source IP/port details in the main findings, reducing citation precision."
+      ]
+    },
+    "candidate_b": {
+      "grounding": 4,
+      "citation_quality": 4,
+      "completeness": 3,
+      "calibration": 4,
+      "operational_value": 3,
+      "material_issues": [
+        "Covers the main pattern well but omits several repeated failure events, so the report is less complete than the underlying timeline.",
+        "Operational guidance is thinner than candidate A: only one recommendation and no technique mapping, which reduces actionability."
+      ]
+    },
+    "winner": "tie",
+    "comparison_reason": "Both reports are well grounded and appropriately cautious: they correctly limit the conclusion to repeated authentication failures and avoid claiming compromise. Candidate A is a bit more operationally useful because it explicitly records missing evidence, gives multiple specific recommendations, and maps the behavior to T1110.001. Candidate B has stronger citation precision because it quotes raw logs and includes exact timestamps/ports, but it is less complete and less actionable. The differences are real but not large enough to declare a clear overall winner."
+  },
+  "metadata": {
+    "response_id": "resp_0165570496a0485f016b28f3326b7c87d082bec6202b8b1dca",
+    "returned_model": "gpt-5.4-mini-2026-03-17",
+    "usage": {
+      "input_tokens": 13026,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 3922,
+      "output_tokens_details": {
+        "reasoning_tokens": 3624
+      },
+      "total_tokens": 16948
+    }
+  }
+}

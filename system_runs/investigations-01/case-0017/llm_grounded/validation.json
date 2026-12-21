@@ -1,0 +1,204 @@
+{
+  "incident_id": "INC-BLIND-0017",
+  "output_sha256": "a95d6ea0ac17a7b87601a45a859cfe895fb443514adf503a47a0b8bff5edcc3b",
+  "schema_valid": true,
+  "context_valid": true,
+  "status": "invalid",
+  "issues": [
+    {
+      "code": "raw_log_excerpt_mismatch",
+      "path": "/findings/6/evidence/1/observed_value",
+      "reason": "Expected a nonempty verbatim raw_log excerpt."
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "path": "/findings/0",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/0/evidence/0",
+          "event_id": "EVT-BLIND-0017-000001",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/0/evidence/1",
+          "event_id": "EVT-BLIND-0017-000002",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": {
+        "kind": "same_content",
+        "event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000002"
+        ]
+      }
+    },
+    {
+      "finding_id": "F002",
+      "path": "/findings/1",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/1/evidence/0",
+          "event_id": "EVT-BLIND-0017-000003",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/1/evidence/1",
+          "event_id": "EVT-BLIND-0017-000004",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/1/evidence/2",
+          "event_id": "EVT-BLIND-0017-000005",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/1/evidence/3",
+          "event_id": "EVT-BLIND-0017-000006",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ]
+      }
+    },
+    {
+      "finding_id": "F003",
+      "path": "/findings/2",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/2/evidence/0",
+          "event_id": "EVT-BLIND-0017-000005",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "supported_by_rule",
+        "rule_id": "OBS-HTTP-POST"
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F004",
+      "path": "/findings/3",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/3/evidence/0",
+          "event_id": "EVT-BLIND-0017-000003",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "supported_by_rule",
+        "rule_id": "OBS-HTTP-FILE-TRANSFER"
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F005",
+      "path": "/findings/4",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/4/evidence/0",
+          "event_id": "EVT-BLIND-0017-000004",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F006",
+      "path": "/findings/5",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/5/evidence/0",
+          "event_id": "EVT-BLIND-0017-000006",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "supported_by_rule",
+        "rule_id": "OBS-HTTP-FILE-TRANSFER"
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F007",
+      "path": "/findings/6",
+      "status": "invalid",
+      "citations": [
+        {
+          "path": "/findings/6/evidence/0",
+          "event_id": "EVT-BLIND-0017-000005",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/6/evidence/1",
+          "event_id": "EVT-BLIND-0017-000006",
+          "status": "invalid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": null
+    }
+  ],
+  "sections": [
+    {
+      "path": "/summary",
+      "status": "requires_review"
+    },
+    {
+      "path": "/severity",
+      "status": "requires_review"
+    },
+    {
+      "path": "/mitre_attack/0",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/0",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/1",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/2",
+      "status": "requires_review"
+    }
+  ],
+  "semantic_validation_performed": false,
+  "structured_claim_validation_performed": true,
+  "human_review_required": true,
+  "relationship_validation_performed": true
+}

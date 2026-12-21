@@ -96,7 +96,9 @@ for n in range(1, 11):
         "run_id": run_id,
         "attack_type": "synthetic_http_data_exfiltration",
         "attack_present": "true",
-        "attack_success": "true",
+        # A POST or source-file FIM event alone does not verify completed
+        # receipt of the payload. Keep the outcome unknown until adjudication.
+        "attack_success": "unknown",
         "source_ip": "192.168.186.186",
         "destination_ip": "192.168.186.185",
         "destination_port": 8080 if n == 1 else 8081,

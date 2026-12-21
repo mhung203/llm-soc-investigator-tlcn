@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0010",
+  "summary": {
+    "text": "Đã quan sát thấy một chuỗi nhiều lần thất bại xác thực SSH và kiểm tra mật khẩu liên tiếp liên quan user kali từ 192.168.186.185 trên Linux-01 trong khoảng thời gian ngắn; dữ liệu hiện có chưa đủ để xác nhận đăng nhập thành công hay compromise.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0010-000003",
+      "EVT-BLIND-0010-000004",
+      "EVT-BLIND-0010-000006",
+      "EVT-BLIND-0010-000009",
+      "EVT-BLIND-0010-000010",
+      "EVT-BLIND-0010-000001",
+      "EVT-BLIND-0010-000002"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Có nhiều sự kiện ssh_auth_failure và password_check_failure liên tiếp liên quan user kali từ 192.168.186.185 trên Linux-01 trong khoảng 19:56:45.739+00:00 đến 19:56:57.741+00:00.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0010-000003",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:56:45.741000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000003",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000003",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000003",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000004",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000001",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000002",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000010",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T19:56:57.741000+00:00"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Bằng chứng hỗ trợ một chuỗi thất bại xác thực lặp lại trong thời gian ngắn, phù hợp với hoạt động thử mật khẩu đáng ngờ. Tuy nhiên, các sự kiện được trích dẫn chưa cung cấp căn cứ để xác nhận đăng nhập thành công, phiên SSH được mở, hoặc compromise.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0010-000003",
+      "EVT-BLIND-0010-000004",
+      "EVT-BLIND-0010-000006",
+      "EVT-BLIND-0010-000009",
+      "EVT-BLIND-0010-000010",
+      "EVT-BLIND-0010-000001",
+      "EVT-BLIND-0010-000002"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "status": "supported",
+      "rationale": "Nhiều sự kiện ssh_auth_failure và password_check_failure liên tiếp đối với user kali từ cùng nguồn 192.168.186.185 phù hợp với hành vi thử mật khẩu lặp lại (brute force/password guessing). Bằng chứng chưa cho thấy đăng nhập thành công.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0010-000003",
+        "EVT-BLIND-0010-000004",
+        "EVT-BLIND-0010-000006",
+        "EVT-BLIND-0010-000009",
+        "EVT-BLIND-0010-000010",
+        "EVT-BLIND-0010-000001",
+        "EVT-BLIND-0010-000002"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh thêm các log liên quan cùng user kali và nguồn 192.168.186.185 để tìm xem có ssh_auth_success hoặc ssh_session_opened sau chuỗi thất bại này hay không.",
+      "related_finding_ids": [
+        "F001"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Rà soát và nếu cần thì áp dụng biện pháp giảm thiểu cho nguồn 192.168.186.185 và tài khoản kali, ví dụ rate limiting hoặc chặn tạm thời, sau khi SOC Analyst xác nhận bối cảnh hợp lệ.",
+      "related_finding_ids": [
+        "F001"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Chỉ có thể kết luận trong phạm vi các source events được trích dẫn; chưa có bằng chứng về đăng nhập thành công hoặc compromise.",
+    "PID/parent-child linkage trong evidence_details được ghi nhận là chưa được xác minh.",
+    "Không có knowledge documents trong context; mọi mapping MITRE và mức severity đều cần SOC Analyst review."
+  ]
+}

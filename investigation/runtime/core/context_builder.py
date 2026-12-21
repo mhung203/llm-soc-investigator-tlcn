@@ -6,10 +6,11 @@ from knowledge_base.context_builder import build_knowledge_context
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
-DEFAULT_INCIDENTS_PATH = (
+DEFAULT_EVENTS_ROOT = (
     PROJECT_ROOT / "data_processing" / "normalized"
-    / "incident_correlation_baseline" / "incidents.json"
+    / "incident_correlation_baseline_v2"
 )
+DEFAULT_INCIDENTS_PATH = DEFAULT_EVENTS_ROOT / "incidents.json"
 
 
 def load_incidents(incidents_path=None):
@@ -57,7 +58,7 @@ def load_source_events(events_root=None):
     root = (
         Path(events_root)
         if events_root is not None
-        else PROJECT_ROOT / "data_processing" / "normalized"
+        else DEFAULT_EVENTS_ROOT
     )
 
     files = sorted(root.glob("*/classified_events.jsonl"))
@@ -109,7 +110,8 @@ def load_source_events(events_root=None):
     return event_index
 
 
-def build_investigation_context(incident, source_events, *, objective=None, top_k=2):
+def build_investigation_context(incident, source_events, *, objective=None, top_k=2,
+                                scenario_blind=False):
     """Build one evidence-separated context without drawing conclusions.
 
     Only allowlisted fields are copied. Missing or inconsistent references
@@ -122,6 +124,8 @@ def build_investigation_context(incident, source_events, *, objective=None, top_
 
     if not isinstance(incident, dict) or not isinstance(source_events, dict):
         raise ValueError("Incident and source_events must be dictionaries")
+    if type(scenario_blind) is not bool:
+        raise ValueError("scenario_blind must be a boolean")
 
     for field in ("incident_id", "start_time", "end_time", "correlation_explanation"):
         if not isinstance(incident.get(field), str) or not incident[field].strip():
@@ -190,21 +194,28 @@ def build_investigation_context(incident, source_events, *, objective=None, top_
             raise ValueError(f"Invalid source_line: {event_id}")
         selected_events.append({k: deepcopy(event[k]) for k in event_fields if k in event})
 
-    metadata_fields = (
-        "incident_id", "scenario", "start_time", "end_time",
-        "correlation_explanation", "limitations",
-    )
+    metadata_fields = ("incident_id", "start_time", "end_time", "limitations")
+    if not scenario_blind:
+        metadata_fields += ("scenario", "correlation_explanation")
     metadata = {k: deepcopy(incident[k]) for k in metadata_fields}
+    if scenario_blind:
+        metadata["correlation_explanation"] = (
+            "Events are grouped by explicit source identifiers and configured links."
+        )
     entity_fields = ("src_ip", "dst_ip", "user", "sshd_pids", "flow_id", "http_url")
     metadata["entities"] = {
         k: deepcopy(incident["entities"][k])
         for k in entity_fields if k in incident["entities"]
     }
-    knowledge_context = build_knowledge_context({
+    knowledge_incident = {
         "incident_id": metadata["incident_id"],
-        "scenario": metadata["scenario"],
         "timeline": deepcopy(copied_timeline),
-    }, objective=objective, top_k=top_k)
+    }
+    if not scenario_blind:
+        knowledge_incident["scenario"] = metadata["scenario"]
+    knowledge_context = build_knowledge_context(
+        knowledge_incident, objective=objective, top_k=top_k,
+        scenario_blind=scenario_blind)
     context = {
         "schema_version": "2.0",
         "incident_metadata": metadata,
@@ -222,6 +233,7 @@ def build_investigation_context(incident, source_events, *, objective=None, top_
             "output_schema_version": "1.2",
             "relationships_require_explicit_claim": True,
             "content_match_is_causality": False,
+            "scenario_blind_evaluation": scenario_blind,
         },
     }
     context["observation_groups"] = observation_groups(

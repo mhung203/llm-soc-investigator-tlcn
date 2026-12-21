@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-RV-4839167DACF8",
+  "summary": {
+    "text": "Các finding ghi nhận một file_created trên Linux-01 và các sự kiện http_post/http_file_transfer trên flow 689311728079274 tới /upload; tuy nhiên hiện chưa đủ căn cứ để kết luận chuyển dữ liệu thành công hoặc exfiltration trái phép.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0020-000001",
+      "EVT-BLIND-0020-000003",
+      "EVT-BLIND-0020-000005",
+      "EVT-BLIND-0020-000006"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Ghi nhận sự kiện file_created trên host Linux-01 cho tệp /home/kali/exfil-lab/RUN-BLIND-0020-0001.txt.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0020-000001",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0020-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000001",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000001",
+          "field": "raw_log",
+          "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0020-0001.txt' added\nMode: realtime\n"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Ghi nhận sự kiện http_post trên flow 689311728079274 tới URL /upload từ 192.168.186.186 đến 192.168.186.185.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0020-000005",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0020-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000005",
+          "field": "flow_id",
+          "observed_value": 689311728079274
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000005",
+          "field": "src_ip",
+          "observed_value": "192.168.186.186"
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000005",
+          "field": "dst_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000005",
+          "field": "http_url",
+          "observed_value": "/upload"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Ghi nhận sự kiện http_file_transfer trên flow 689311728079274 từ 192.168.186.185 đến 192.168.186.186.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0020-000006",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0020-000006",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000006",
+          "field": "flow_id",
+          "observed_value": 689311728079274
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000006",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000006",
+          "field": "dst_ip",
+          "observed_value": "192.168.186.186"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F004",
+      "statement": "Không đủ bằng chứng để kết luận rằng dữ liệu đã được chuyển thành công hoặc exfiltrate trái phép qua HTTP trong incident này.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0020-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EVT-BLIND-0020-000006",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [
+        "Xác nhận phía máy nhận hoặc dịch vụ đích đã lưu/nhận tệp tương ứng.",
+        "Bằng chứng ngữ cảnh nghiệp vụ hoặc phê duyệt cho POST /upload.",
+        "Nhật ký phía đích hoặc xác nhận nhận dữ liệu để chứng minh truyền đã hoàn tất."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Dữ liệu hiện có cho thấy file_created và các sự kiện HTTP trên cùng flow, nhưng chưa có chứng cứ phía nhận hoặc xác nhận lưu bền để kết luận chuyển dữ liệu thành công hay truy cập trái phép. Mức medium cũng chưa được hỗ trợ rõ vì chưa có dấu hiệu đáng ngờ bổ sung vượt quá các quan sát HTTP/file hiện có.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0020-000001",
+      "EVT-BLIND-0020-000003",
+      "EVT-BLIND-0020-000005",
+      "EVT-BLIND-0020-000006"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "HTTP POST /upload và các sự kiện http_file_transfer trên cùng flow phù hợp với một ứng viên truyền dữ liệu qua HTTP, nhưng nguồn evidence chưa xác nhận được việc truyền dữ liệu đã hoàn tất hoặc là exfiltration trái phép.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0020-000003",
+        "EVT-BLIND-0020-000005",
+        "EVT-BLIND-0020-000006"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh phía máy nhận/dịch vụ đích có bản ghi nhận hoặc lưu tệp tương ứng, và đối chiếu với flow 689311728079274.",
+      "related_finding_ids": [
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Rà soát ngữ cảnh nghiệp vụ của tệp /home/kali/exfil-lab/RUN-BLIND-0020-0001.txt và nguồn tạo file để xác định đây có phải hoạt động hợp lệ hay không.",
+      "related_finding_ids": [
+        "F001",
+        "F004"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Chỉ có các quan sát file_created và HTTP liên quan; chưa có xác nhận phía đích hoặc bằng chứng về việc lưu bền dữ liệu.",
+    "Temporal/content match không đủ để chứng minh quan hệ nhân quả.",
+    "Không thể khẳng định exfiltration trái phép từ source evidence hiện có; cần SOC Analyst review."
+  ]
+}

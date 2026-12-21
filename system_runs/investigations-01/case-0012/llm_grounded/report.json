@@ -1,0 +1,338 @@
+{
+  "incident_id": "INC-BLIND-0012",
+  "context_sha256": "48c0d5c7f5c665d1f15782da4d854449fd3129fc30325526b1652af3895fd290",
+  "status": "awaiting_analyst_review",
+  "origin": {
+    "kind": "live_api",
+    "prompt_sha256": "54a9a248cd327a7d8a262dbf4ef98aec24b29a5bdf651912ab8045a9bec2b088",
+    "context_sha256": "48c0d5c7f5c665d1f15782da4d854449fd3129fc30325526b1652af3895fd290"
+  },
+  "llm": {
+    "result": {
+      "schema_version": "1.2",
+      "incident_id": "INC-BLIND-0012",
+      "summary": {
+        "text": "Có một sự kiện http_file_transfer và một sự kiện http_post cùng thuộc flow 1384299605536744. Tuy nhiên, dữ liệu hiện có chưa đủ để xác nhận đây là truyền dữ liệu hoàn tất hay exfiltration thành công, nên cần SOC Analyst xem xét thêm.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ]
+      },
+      "findings": [
+        {
+          "finding_id": "F001",
+          "statement": "Sự kiện EVT-BLIND-0012-000001 được phân loại là http_file_transfer.",
+          "status": "supported",
+          "claim": {
+            "type": "event_observation",
+            "event_id": "EVT-BLIND-0012-000001",
+            "field": "security_event_type",
+            "value": "http_file_transfer"
+          },
+          "evidence": [
+            {
+              "event_id": "EVT-BLIND-0012-000001",
+              "field": "security_event_type",
+              "observed_value": "http_file_transfer"
+            }
+          ],
+          "missing_evidence": [],
+          "relationship_claim": null
+        },
+        {
+          "finding_id": "F002",
+          "statement": "Sự kiện EVT-BLIND-0012-000002 được phân loại là http_post.",
+          "status": "supported",
+          "claim": {
+            "type": "event_observation",
+            "event_id": "EVT-BLIND-0012-000002",
+            "field": "security_event_type",
+            "value": "http_post"
+          },
+          "evidence": [
+            {
+              "event_id": "EVT-BLIND-0012-000002",
+              "field": "security_event_type",
+              "observed_value": "http_post"
+            }
+          ],
+          "missing_evidence": [],
+          "relationship_claim": null
+        },
+        {
+          "finding_id": "F003",
+          "statement": "EVT-BLIND-0012-000001 và EVT-BLIND-0012-000002 cùng có flow_id 1384299605536744.",
+          "status": "supported",
+          "claim": {
+            "type": "investigation_assessment",
+            "event_id": null,
+            "field": null,
+            "value": null
+          },
+          "evidence": [
+            {
+              "event_id": "EVT-BLIND-0012-000001",
+              "field": "flow_id",
+              "observed_value": 1384299605536744
+            },
+            {
+              "event_id": "EVT-BLIND-0012-000002",
+              "field": "flow_id",
+              "observed_value": 1384299605536744
+            }
+          ],
+          "missing_evidence": [],
+          "relationship_claim": {
+            "kind": "same_flow",
+            "event_ids": [
+              "EVT-BLIND-0012-000001",
+              "EVT-BLIND-0012-000002"
+            ]
+          }
+        },
+        {
+          "finding_id": "F004",
+          "statement": "Dữ liệu hiện có chưa đủ để xác nhận chuỗi HTTP này là exfiltration thành công.",
+          "status": "insufficient_evidence",
+          "claim": {
+            "type": "investigation_assessment",
+            "event_id": null,
+            "field": null,
+            "value": null
+          },
+          "evidence": [
+            {
+              "event_id": "EVT-BLIND-0012-000001",
+              "field": "flow_id",
+              "observed_value": 1384299605536744
+            },
+            {
+              "event_id": "EVT-BLIND-0012-000002",
+              "field": "flow_id",
+              "observed_value": 1384299605536744
+            }
+          ],
+          "missing_evidence": [
+            "Bằng chứng phía đích xác nhận đã nhận và lưu dữ liệu.",
+            "Log ứng dụng/phía server cho biết yêu cầu POST /upload được xử lý hợp lệ hay bất thường.",
+            "Bằng chứng về nội dung, phân loại, hoặc tính nhạy cảm của dữ liệu truyền đi.",
+            "Bằng chứng xác nhận tính trái phép hoặc bối cảnh nghiệp vụ hợp lệ."
+          ],
+          "relationship_claim": null
+        }
+      ],
+      "severity": {
+        "level": "insufficient_evidence",
+        "rationale": "Chỉ có các quan sát http_file_transfer và http_post cùng flow 1384299605536744; các bằng chứng này chưa đủ để xác nhận dữ liệu đã được nhận ở đích, tính trái phép, hoặc exfiltration thành công. Vì vậy chưa thể áp dụng mức medium/high theo rubric.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ]
+      },
+      "mitre_attack": [
+        {
+          "technique_id": "T1048.003",
+          "status": "insufficient_evidence",
+          "rationale": "HTTP POST và file transfer trên cùng flow cho thấy khả năng có truyền dữ liệu qua HTTP, nhưng source evidence chưa có xác nhận phía nhận, bối cảnh hợp lệ, hoặc nội dung dữ liệu để kết luận exfiltration hoặc hành vi trái phép.",
+          "evidence_event_ids": [
+            "EVT-BLIND-0012-000001",
+            "EVT-BLIND-0012-000002"
+          ]
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "Đối chiếu lưu lượng này với nghiệp vụ hợp lệ và kiểm tra log phía đích để xác minh yêu cầu HTTP có được xử lý, lưu trữ hoặc xác nhận nhận dữ liệu hay không.",
+          "related_finding_ids": [
+            "F003",
+            "F004"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0012-0001",
+            "KB-BLIND-0012-0002"
+          ]
+        },
+        {
+          "action": "Thu thập bổ sung bằng chứng từ phía server hoặc ứng dụng trước khi kết luận exfiltration, bao gồm log xử lý request và xác nhận từ phía nhận nếu có.",
+          "related_finding_ids": [
+            "F004"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0012-0001"
+          ]
+        },
+        {
+          "action": "Bảo tồn nguyên gốc nguồn sự kiện và timeline để SOC Analyst review và đối chiếu tiếp.",
+          "related_finding_ids": [
+            "F001",
+            "F002",
+            "F003",
+            "F004"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0012-0002"
+          ]
+        }
+      ],
+      "limitations": [
+        "Chỉ có hai sự kiện HTTP được quan sát; chưa có bằng chứng xác nhận dữ liệu đã được nhận hoặc lưu ở đích.",
+        "Kết luận phải giới hạn trong các trường và giá trị đã trích dẫn từ source events.",
+        "Chưa có căn cứ để khẳng định tính trái phép, nội dung dữ liệu, hoặc exfiltration thành công."
+      ]
+    },
+    "run_metadata": {
+      "prompt_sha256": "54a9a248cd327a7d8a262dbf4ef98aec24b29a5bdf651912ab8045a9bec2b088",
+      "context_sha256": "48c0d5c7f5c665d1f15782da4d854449fd3129fc30325526b1652af3895fd290",
+      "output_schema_sha256": "4260d98ef7661509104ad481cf9ccc099fc2f6853cd3199dc6650502fb0ca721",
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini-2026-03-17",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "response_id": "resp_041447189662e203016b287b124bcc87d09d25c4671033ac27",
+      "usage": {
+        "input_tokens": 7399,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 2688
+        },
+        "output_tokens": 5351,
+        "output_tokens_details": {
+          "reasoning_tokens": 4115
+        },
+        "total_tokens": 12750
+      },
+      "schema_valid": true,
+      "evidence_validation_status": "pending",
+      "human_review_required": true
+    }
+  },
+  "validation": {
+    "incident_id": "INC-BLIND-0012",
+    "output_sha256": "ed9c04a5001d577c87335118695d3262369f31844df143730324dd4639fd7eb5",
+    "schema_valid": true,
+    "context_valid": true,
+    "status": "requires_review",
+    "issues": [],
+    "findings": [
+      {
+        "finding_id": "F001",
+        "path": "/findings/0",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/0/evidence/0",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "supported_by_rule",
+          "rule_id": "OBS-HTTP-FILE-TRANSFER"
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F002",
+        "path": "/findings/1",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/1/evidence/0",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "supported_by_rule",
+          "rule_id": "OBS-HTTP-POST"
+        },
+        "relationship_claim": null
+      },
+      {
+        "finding_id": "F003",
+        "path": "/findings/2",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/2/evidence/0",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/2/evidence/1",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": {
+          "kind": "same_flow",
+          "event_ids": [
+            "EVT-BLIND-0012-000001",
+            "EVT-BLIND-0012-000002"
+          ]
+        }
+      },
+      {
+        "finding_id": "F004",
+        "path": "/findings/3",
+        "status": "requires_review",
+        "citations": [
+          {
+            "path": "/findings/3/evidence/0",
+            "event_id": "EVT-BLIND-0012-000001",
+            "status": "valid"
+          },
+          {
+            "path": "/findings/3/evidence/1",
+            "event_id": "EVT-BLIND-0012-000002",
+            "status": "valid"
+          }
+        ],
+        "claim": {
+          "status": "requires_review",
+          "rule_id": null
+        },
+        "relationship_claim": null
+      }
+    ],
+    "sections": [
+      {
+        "path": "/summary",
+        "status": "requires_review"
+      },
+      {
+        "path": "/severity",
+        "status": "requires_review"
+      },
+      {
+        "path": "/mitre_attack/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/0",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/1",
+        "status": "requires_review"
+      },
+      {
+        "path": "/recommendations/2",
+        "status": "requires_review"
+      }
+    ],
+    "semantic_validation_performed": false,
+    "structured_claim_validation_performed": true,
+    "human_review_required": true,
+    "relationship_validation_performed": true
+  },
+  "analyst_decision": null,
+  "human_review_required": true
+}

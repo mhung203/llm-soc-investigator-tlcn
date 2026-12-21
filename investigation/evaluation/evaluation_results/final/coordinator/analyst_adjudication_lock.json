@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "workflow": "p0_analyst_adjudication_lock",
+  "status": "locked_before_condition_key_open",
+  "locked_at_utc": "2026-12-21T08:29:17Z",
+  "condition_key_opened": false,
+  "worksheet_path": "investigation/evaluation/evaluation_results/final/coordinator/review_disagreements_blinded.csv",
+  "analyst_file": "investigation/evaluation/evaluation_results/final/coordinator/analyst_adjudication.csv",
+  "row_count": 114,
+  "dimension_counts": {
+    "citation_support": 75,
+    "severity": 18,
+    "material_omission": 21
+  },
+  "label_counts": {
+    "citation_support": {
+      "full_support": 1,
+      "partial_support": 66,
+      "unrelated": 8
+    },
+    "material_omission": {
+      "material_omission": 2,
+      "none": 19
+    },
+    "severity": {
+      "medium": 18
+    }
+  },
+  "analyst_csv_sha256": "fefe79daf177f0b810e202c1e09ea48cab30a79a03bb6f4074ae098dafc1e313",
+  "analyst_csv_bytes": 67969,
+  "reviewer_packets_and_csvs_verified_unchanged": true,
+  "event_ids_verified_in_both_blinded_contexts": true,
+  "rubric_note": "severity_rating operationalization and citation/omission adjudication rules were recorded post hoc before this lock; not preregistered.",
+  "condition_key_opened_after_lock_at_utc": "2026-12-21T08:39:18Z",
+  "condition_key_sha256": "35fe09a59391a4f99dda6af572ea0a35f1423b3275928ba012d15f6c2c169071",
+  "current_status": "adjudication_locked_condition_key_opened_after_lock"
+}

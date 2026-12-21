@@ -8,6 +8,8 @@ from datetime import datetime
 
 from pathlib import Path
 
+from correlation.common import require_single_source_run
+
 HTTP_TYPES = {
     "http_post",
     "http_file_transfer",
@@ -17,7 +19,8 @@ HTTP_TYPES = {
 FIM_TYPES = {"file_created", "file_modified"}
 
 def correlate_http_flows(events):
-    """Build HTTP flow groups without using run_id or Ground Truth."""
+    """Build HTTP flow groups from one source run, without Ground Truth."""
+    require_single_source_run(events)
     buckets = defaultdict(list)
 
     for event in events:
@@ -107,6 +110,7 @@ def correlate_http_flows(events):
 
 def correlate_fim_http(events, window_seconds=60, *, flows=None):
     """Link FIM records to HTTP flows using host and time evidence."""
+    require_single_source_run(events)
     if flows is None:
         flows = correlate_http_flows(events)
 
@@ -195,6 +199,7 @@ def correlate_fim_http(events, window_seconds=60, *, flows=None):
 
 def correlate_http_with_audit(events):
     """Return resolved flows and evidence that could not be linked."""
+    require_single_source_run(events)
     resolved = correlate_http_flows(events)
 
     selected = [

@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-BLIND-0007",
+  "source_output_sha256": "569654e1d602bec093669af5cdfde753d3665d3ecec3ac082f3704924408cbaa",
+  "context_sha256": "5a39b0429a44727ff3aa8420b5d2b38f7912364225cab59d4dde7172ad99076a",
+  "analysis_generation": 1,
+  "output_schema_version": "1.2",
+  "revision": 17,
+  "previous_sha256": "fb24b3d5cfb50b3e1eeb6999cdcdd65e8b77bcee00b474a1e8b761d6aede4cf1",
+  "created_at": "2026-12-21T00:36:53.462743+00:00",
+  "status": "finalized",
+  "action": {
+    "analyst": "Hùng",
+    "kind": "finalize",
+    "target": "/",
+    "reason": "Đã rà soát source Event ID: chuỗi SSH failures và Wazuh failed-brute-force rule phù hợp password guessing; severity medium, chưa có bằng chứng đăng nhập thành công hoặc compromise.",
+    "at": "2026-12-21T00:40:47.868870+00:00"
+  },
+  "findings": {
+    "F001": {
+      "value": {
+        "finding_id": "F001",
+        "statement": "Source events show repeated ssh_auth_failure for user kali from 192.168.186.185 and multiple password_check_failure records for kali on Linux-01; password-check records do not provide a source IP. A Wazuh rule describes failed SSH authentication as brute-force activity. Some alert/archive raw_log pairs are identical and are not additional independent attempts. The pattern is consistent with password guessing.",
+        "status": "supported",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0007-000002",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:09 linux-01 sshd-session[258815]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000003",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:10 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000005",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:13 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000007",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:16 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000011",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:20 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000001",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:09 linux-01 unix_chkpwd[258817]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000004",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:10 linux-01 unix_chkpwd[258834]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000006",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:14 linux-01 unix_chkpwd[258867]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000008",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:18 linux-01 unix_chkpwd[258892]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000009",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:22 linux-01 unix_chkpwd[258925]: password check failed for user (kali)"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000011",
+            "field": "rule_description",
+            "observed_value": "sshd: brute force trying to get access to the system. Authentication failed."
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000017",
+            "field": "raw_log",
+            "observed_value": "Oct 09 19:55:13 linux-01 sshd-session[258815]: Failed password for kali from 192.168.186.185 port 36222 ssh2"
+          }
+        ],
+        "missing_evidence": [],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    },
+    "F002": {
+      "value": {
+        "finding_id": "F002",
+        "statement": "Context only records authentication failures and related failed-password checks; no ssh_auth_success or ssh_session_opened is present for user kali, so the current evidence is insufficient to conclude account compromise.",
+        "status": "insufficient_evidence",
+        "claim": {
+          "type": "investigation_assessment",
+          "event_id": null,
+          "field": null,
+          "value": null
+        },
+        "evidence": [
+          {
+            "event_id": "EVT-BLIND-0007-000002",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000011",
+            "field": "security_event_type",
+            "observed_value": "ssh_auth_failure"
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000011",
+            "field": "rule_description",
+            "observed_value": "sshd: brute force trying to get access to the system. Authentication failed."
+          },
+          {
+            "event_id": "EVT-BLIND-0007-000001",
+            "field": "security_event_type",
+            "observed_value": "password_check_failure"
+          }
+        ],
+        "missing_evidence": [
+          "Sự kiện ssh_auth_success cho user kali trong cùng ngữ cảnh.",
+          "Sự kiện ssh_session_opened hoặc bằng chứng hậu xác thực cho user kali.",
+          "Bằng chứng bổ sung liên kết một lần đăng nhập thành công với chuỗi thất bại, nếu có."
+        ],
+        "relationship_claim": null
+      },
+      "decision": "accepted",
+      "origin": "llm"
+    }
+  },
+  "sections": {
+    "summary": {
+      "value": {
+        "text": "Source events ghi nhận nhiều ssh_auth_failure cho user kali từ 192.168.186.185 và nhiều password_check_failure cho kali (các password-check records không có source IP). Wazuh rule mô tả chuỗi SSH thất bại kiểu brute-force, nhưng vẫn là failed authentication; một số alert/archive raw_log trùng nhau và không được tính thành lần thử mới. Context không có ssh_auth_success hoặc ssh_session_opened để kết luận đăng nhập thành công hay compromise.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0007-000001",
+          "EVT-BLIND-0007-000002",
+          "EVT-BLIND-0007-000003",
+          "EVT-BLIND-0007-000004",
+          "EVT-BLIND-0007-000005",
+          "EVT-BLIND-0007-000006",
+          "EVT-BLIND-0007-000007",
+          "EVT-BLIND-0007-000008",
+          "EVT-BLIND-0007-000009",
+          "EVT-BLIND-0007-000011",
+          "EVT-BLIND-0007-000017"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "severity": {
+      "value": {
+        "level": "medium",
+        "rationale": "Repeated SSH failures from 192.168.186.185, password-check failures for kali and a Wazuh rule describing failed brute-force activity support medium for suspicious authentication behavior. Password-check rows do not contain source IP; some archive records duplicate alerts. No successful auth/session evidence is present, so this does not assert account compromise.",
+        "evidence_event_ids": [
+          "EVT-BLIND-0007-000001",
+          "EVT-BLIND-0007-000002",
+          "EVT-BLIND-0007-000003",
+          "EVT-BLIND-0007-000004",
+          "EVT-BLIND-0007-000005",
+          "EVT-BLIND-0007-000006",
+          "EVT-BLIND-0007-000007",
+          "EVT-BLIND-0007-000008",
+          "EVT-BLIND-0007-000009",
+          "EVT-BLIND-0007-000011"
+        ]
+      },
+      "decision": "accepted"
+    },
+    "mitre_attack": {
+      "value": [
+        {
+          "technique_id": "T1110.001",
+          "status": "supported",
+          "rationale": "Repeated ssh_auth_failure events from 192.168.186.185, password_check_failure records for kali and the Wazuh rule describing failed brute-force behavior are consistent with password guessing. Password-check records do not identify a source IP; the mapping does not prove successful authentication or account compromise.",
+          "evidence_event_ids": [
+            "EVT-BLIND-0007-000002",
+            "EVT-BLIND-0007-000003",
+            "EVT-BLIND-0007-000005",
+            "EVT-BLIND-0007-000007",
+            "EVT-BLIND-0007-000009",
+            "EVT-BLIND-0007-000011"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "recommendations": {
+      "value": [
+        {
+          "action": "Tìm ssh_auth_success hoặc ssh_session_opened cho user kali trong cùng cửa sổ thời gian/ngữ cảnh kết nối trước khi kết luận compromise.",
+          "related_finding_ids": [
+            "F002"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0007-0001",
+            "KB-BLIND-0007-0002"
+          ]
+        },
+        {
+          "action": "Rà soát tài khoản kali và chính sách SSH; sau khi xác minh hoạt động thử mật khẩu, cân nhắc rate limiting, MFA hoặc hạn chế truy cập phù hợp.",
+          "related_finding_ids": [
+            "F001"
+          ],
+          "knowledge_document_ids": [
+            "KB-BLIND-0007-0001",
+            "KB-BLIND-0007-0002"
+          ]
+        }
+      ],
+      "decision": "accepted"
+    },
+    "limitations": {
+      "value": [
+        "Chỉ có bằng chứng thất bại xác thực và rule mô tả brute-force attempts; không có ssh_auth_success hoặc ssh_session_opened trong context.",
+        "Source IP 192.168.186.185 được ghi trên SSH failure events; password_check_failure records không có source IP và không tự gắn được với IP đó.",
+        "Một số Wazuh alert/archive raw_log giống nhau; archive copies không được tính là các lần thử độc lập.",
+        "PID reuse/parent-child linkage của sshd-session và unix_chkpwd chưa được xác minh; thời điểm gần nhau không tự chứng minh quan hệ nhân quả.",
+        "Kết luận chỉ giới hạn trong source Event ID hiện có; thất bại xác thực không chứng minh account compromise."
+      ],
+      "decision": "accepted"
+    }
+  }
+}

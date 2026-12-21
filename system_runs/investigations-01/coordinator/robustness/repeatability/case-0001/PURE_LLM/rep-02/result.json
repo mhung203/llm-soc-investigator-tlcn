@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0001",
+  "summary": {
+    "text": "Các finding cho thấy chuỗi nhiều lần ssh_auth_failure từ 192.168.186.185 đối với user kali trên sshd-session pid 213644, kèm một sự kiện ssh_max_retries_exceeded. Dữ liệu hiện có chưa cho thấy đăng nhập thành công hay compromise.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0001-000005",
+      "EVT-BLIND-0001-000010",
+      "EVT-BLIND-0001-000026"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Quan sát được chuỗi 5 sự kiện ssh_auth_failure từ 192.168.186.185 tới user kali trên sshd-session pid 213644.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0001-000005",
+          "field": "raw_log",
+          "observed_value": "Oct 09 18:22:15 linux-01 sshd-session[213644]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000006",
+          "field": "raw_log",
+          "observed_value": "Oct 09 18:22:17 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000008",
+          "field": "raw_log",
+          "observed_value": "Oct 09 18:22:23 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000010",
+          "field": "raw_log",
+          "observed_value": "Oct 09 18:22:29 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000012",
+          "field": "raw_log",
+          "observed_value": "Oct 09 18:22:33 linux-01 sshd-session[213644]: Failed password for kali from 192.168.186.185 port 52374 ssh2"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "raw_log ghi nhận: Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM service(sshd) ignoring max retries; 5 > 3",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0001-000026",
+        "field": "raw_log",
+        "value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM service(sshd) ignoring max retries; 5 > 3"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0001-000026",
+          "field": "raw_log",
+          "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM service(sshd) ignoring max retries; 5 > 3"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Bằng chứng hiện có hỗ trợ một chuỗi nhiều lần xác thực SSH thất bại từ 192.168.186.185 đối với user kali trên cùng sshd-session pid 213644, và có thêm sự kiện cho thấy PAM ghi nhận vượt ngưỡng thử lại tối đa (5 > 3). Điều này phù hợp mức rủi ro trung bình theo rubric vì là hoạt động thử xác thực đáng ngờ, nhưng chưa có bằng chứng về đăng nhập thành công hay compromise.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0001-000005",
+      "EVT-BLIND-0001-000006",
+      "EVT-BLIND-0001-000008",
+      "EVT-BLIND-0001-000010",
+      "EVT-BLIND-0001-000012",
+      "EVT-BLIND-0001-000026"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110",
+      "status": "supported",
+      "rationale": "Chuỗi nhiều lần ssh_auth_failure từ cùng nguồn 192.168.186.185 tới user kali, cùng với sự kiện ssh_max_retries_exceeded, phù hợp với hành vi thử xác thực lặp lại/brute force.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0001-000005",
+        "EVT-BLIND-0001-000006",
+        "EVT-BLIND-0001-000008",
+        "EVT-BLIND-0001-000010",
+        "EVT-BLIND-0001-000012",
+        "EVT-BLIND-0001-000026"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh liệu nguồn 192.168.186.185 và tài khoản kali có phải là hoạt động được ủy quyền hay không; nếu không, xử lý như một chuỗi thử đăng nhập đáng ngờ.",
+      "related_finding_ids": [
+        "F001",
+        "F002"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Kiểm tra thêm log SSH trước và sau khoảng thời gian này để xác nhận có ssh_auth_success hoặc ssh_session_opened nào liên quan hay không; hiện tại chưa có bằng chứng như vậy trong context.",
+      "related_finding_ids": [
+        "F001",
+        "F002"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Rà soát chính sách giới hạn số lần thử và cơ chế khóa/tạm khóa tài khoản cho SSH trên host Linux-01 để giảm rủi ro lặp lại.",
+      "related_finding_ids": [
+        "F002"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Chỉ có bằng chứng cho chuỗi thất bại xác thực và vượt ngưỡng retry; không có ssh_auth_success hoặc ssh_session_opened trong context để kết luận compromise.",
+    "PID reuse/parent-child linkage của sshd-session và unix_chkpwd chưa được xác minh đầy đủ trong source evidence.",
+    "Knowledge context không có tài liệu; mọi mapping MITRE vẫn cần SOC Analyst review."
+  ]
+}

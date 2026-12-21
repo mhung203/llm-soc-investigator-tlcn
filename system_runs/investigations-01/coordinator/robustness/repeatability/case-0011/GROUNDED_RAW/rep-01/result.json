@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0011",
+  "summary": {
+    "text": "Các bằng chứng cho thấy hai sự kiện HTTP trong cùng một flow đã được ghi nhận: một sự kiện được phân loại là http_file_transfer và một sự kiện được phân loại là http_post. Tuy nhiên, dữ liệu hiện có chưa đủ để kết luận truyền dữ liệu trái phép, exfiltration thành công, hay xác nhận nhận thành công ở phía đích.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0011-000001",
+      "EVT-BLIND-0011-000002"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "EVT-BLIND-0011-000001 có security_event_type là http_file_transfer.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0011-000001",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0011-000001",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "EVT-BLIND-0011-000002 có security_event_type là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0011-000002",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0011-000002",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "EVT-BLIND-0011-000001 và EVT-BLIND-0011-000002 cùng có flow_id là 469439295114597.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0011-000001",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        },
+        {
+          "event_id": "EVT-BLIND-0011-000002",
+          "field": "flow_id",
+          "observed_value": 469439295114597
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0011-000001",
+          "EVT-BLIND-0011-000002"
+        ]
+      }
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Bằng chứng hiện có chỉ xác nhận một sự kiện http_file_transfer và một sự kiện http_post trong cùng flow, nhưng chưa có dữ liệu về nội dung truyền, tính trái phép, bên nhận, hay xác nhận nhận thành công ở đích. Vì vậy chưa đủ căn cứ áp dụng rõ mức low/medium/high/critical theo rubric.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0011-000001",
+      "EVT-BLIND-0011-000002"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "Có quan sát HTTP POST và file transfer cùng flow, nên đây là một ứng viên cần xem xét cho truyền dữ liệu qua HTTP, nhưng context chưa có bằng chứng về nội dung nhạy cảm, quyền trái phép, hoặc việc truyền đã được nhận và lưu bền ở đích; do đó chưa thể xác nhận technique này đã xảy ra.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0011-000001",
+        "EVT-BLIND-0011-000002"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh với log ứng dụng và log máy chủ đích cho /upload để làm rõ liệu POST này có được chấp thuận, xử lý và ghi bền hay không.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0011-0001",
+        "KB-BLIND-0011-0002"
+      ]
+    },
+    {
+      "action": "Đối chiếu hành vi HTTP này với lưu lượng/bối cảnh vận hành bình thường để xác định liệu nó có phải là hoạt động mong đợi hay không.",
+      "related_finding_ids": [
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0011-0002"
+      ]
+    },
+    {
+      "action": "Thu thập thêm bằng chứng phía đích hoặc từ ứng dụng để xác nhận có hay không việc nhận thành công và nội dung của dữ liệu đã truyền.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0011-0001"
+      ]
+    }
+  ],
+  "limitations": [
+    "Chỉ có quan sát HTTP/fileinfo cùng flow; không có bằng chứng xác nhận nội dung, tính trái phép, hay nhận thành công ở đích.",
+    "Kết luận bị giới hạn bởi source evidence được trích dẫn; mọi suy diễn vượt quá các quan sát này cần SOC Analyst review.",
+    "Không có đủ căn cứ để khẳng định exfiltration thành công hoặc mức severity cao hơn từ các sự kiện hiện có."
+  ]
+}

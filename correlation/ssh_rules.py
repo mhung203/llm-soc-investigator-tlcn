@@ -8,7 +8,11 @@ from datetime import datetime
 
 from pathlib import Path
 
-from correlation.common import extract_context, deduplicate_wazuh
+from correlation.common import (
+    extract_context,
+    deduplicate_wazuh,
+    require_single_source_run,
+)
 
 ADDITIONAL_TYPES = {
     "ssh_auth_failure_summary",
@@ -16,6 +20,7 @@ ADDITIONAL_TYPES = {
 }
 
 def correlate_ssh_process_aware(events, window_seconds=30):
+    require_single_source_run(events)
     failures = [
         e for e in events
         if e.get("source") == "wazuh"
