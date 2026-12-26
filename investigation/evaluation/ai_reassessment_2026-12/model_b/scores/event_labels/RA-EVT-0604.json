@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0604",
+  "task": "event_labels",
+  "input_sha256": "af005e472e7bea3344b60eef2fb57292cc036934e630f3f43f585e047bb68681",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791583337.157536 is a routine sshd-session disconnect notice ('disconnected by user') from an internal host, with no authentication success, failure, or malicious indicator recorded. It is consistent with normal session teardown and provides no evidence of attack activity.",
+    "source_event_ids": [
+      "1791583337.157536"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2e1712bf-b5c4-4013-9c4b-93ee87e37978",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 97,
+      "total_tokens": 748,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000274068,
+    "http_status": 200
+  }
+}

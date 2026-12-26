@@ -1,0 +1,91 @@
+{
+  "item_id": "OUT-0002-1",
+  "task": "llm_output_quality",
+  "input_sha256": "57ba88b8090671948b6dc1c07679158c2cf10412eddd44e100bec3b2b75a5202",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "The output accurately reports repeated authentication failures and avoids concluding compromise. However, F001 implies the password-check events are related to the SSH failures, while their linkage is only based on host/user temporal proximity; the supported MITRE classification also goes beyond the context's unconfirmed mapping policy.",
+      "source_event_ids": [
+        "EVT-BLIND-0002-000001",
+        "EVT-BLIND-0002-000005",
+        "EVT-BLIND-0002-000026"
+      ],
+      "material_issues": [
+        "The relationship between password-check failures and the SSH session is not independently verified.",
+        "T1110.001 is marked supported although the supplied policy says MITRE mapping is unconfirmed."
+      ]
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "The factual findings, severity rationale, and technique assessment cite verifiable Event IDs. The cited alert events support the stated failures and terminal SSH observations.",
+      "source_event_ids": [
+        "EVT-BLIND-0002-000005",
+        "EVT-BLIND-0002-000004",
+        "EVT-BLIND-0002-000024",
+        "EVT-BLIND-0002-000026"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "The report covers the key failure, disconnect, retry-limit, and missing-success evidence, and gives follow-up actions. It would be more useful with the source IP and incident time window stated directly in the findings.",
+      "source_event_ids": [
+        "EVT-BLIND-0002-000005",
+        "EVT-BLIND-0002-000024",
+        "EVT-BLIND-0002-000026"
+      ],
+      "material_issues": [
+        "The findings do not clearly state the source IP or time window of the repeated SSH attempts."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "It correctly treats compromise as unproven and uses insufficient evidence for that question. The medium severity and supported technique label are more definite than the supplied evidence and policy warrant.",
+      "source_event_ids": [
+        "EVT-BLIND-0002-000004",
+        "EVT-BLIND-0002-000026"
+      ],
+      "material_issues": [
+        "The basis for assigning medium severity is not defined in the supplied context.",
+        "The technique classification should be presented as a candidate or assessment rather than confirmed."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "The recommendations to check for successful authentication and review authentication logs/source activity are actionable and proportionate. Clearer attribution and a more qualified technique label would better guide analyst triage.",
+      "source_event_ids": [
+        "EVT-BLIND-0002-000005",
+        "EVT-BLIND-0002-000026"
+      ],
+      "material_issues": [
+        "Recommended follow-up could be tied more explicitly to the observed source IP and the bounded incident window."
+      ]
+    },
+    "overall_rationale": "A generally sound, cited assessment that appropriately does not infer compromise from failed logins. Its main limitations are an insufficiently qualified relationship between supporting password-check events and SSH attempts, plus an overconfident MITRE status and severity label."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_057c3ead382e66f6016b2b6612583887d09f4ec03cb9c86da9",
+    "usage": {
+      "input_tokens": 14231,
+      "input_tokens_details": {
+        "cache_write_tokens": 14228,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 14228
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1702,
+      "output_tokens_details": {
+        "reasoning_tokens": 934
+      },
+      "total_tokens": 15933
+    },
+    "cost_usd": 0.0026298,
+    "http_status": 200
+  }
+}

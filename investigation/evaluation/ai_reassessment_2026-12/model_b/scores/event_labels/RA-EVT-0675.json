@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0675",
+  "task": "event_labels",
+  "input_sha256": "c2acbb50af5e797d91aae71575381a7b961a853d7ce484386337af06e5e99d17",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event RA-EVT-0675 is a Suricata fileinfo record of an HTTP POST from 192.168.186.186 to 192.168.186.185:8081 /upload with status 200 and an 89-byte file state CLOSED, stored false. A single internal HTTP POST with a 200 response and small file is not proof of successful exfiltration or any malicious activity, and the event carries no rule signature, user context, or file content to classify it. The event alone cannot reliably distinguish benign upload from malicious transfer, so it is classified as insufficient_evidence.",
+    "source_event_ids": [
+      "RA-EVT-0675"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d4c590e2-b003-4764-b5a1-0e34bd1c84d5",
+    "usage": {
+      "prompt_tokens": 846,
+      "completion_tokens": 160,
+      "total_tokens": 1006,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 718
+    },
+    "cost_usd": 0.000408168,
+    "http_status": 200
+  }
+}

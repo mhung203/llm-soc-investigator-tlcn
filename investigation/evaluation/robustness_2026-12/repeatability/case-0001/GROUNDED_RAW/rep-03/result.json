@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0001",
+  "summary": {
+    "text": "Dữ liệu cho thấy một chuỗi nhiều lần xác thực SSH thất bại đối với user kali từ 192.168.186.185 trên host Linux-01, kết thúc bằng sự kiện PAM ghi nhận ngưỡng max retries exceeded và một lần đóng kết nối ở giai đoạn preauth. Tuy nhiên, dữ liệu hiện có chưa đủ để xác định có đăng nhập SSH thành công hay account compromise.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0001-000005",
+      "EVT-BLIND-0001-000006",
+      "EVT-BLIND-0001-000012",
+      "EVT-BLIND-0001-000024",
+      "EVT-BLIND-0001-000026"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Dữ liệu cho thấy nhiều lần xác thực SSH thất bại đối với user kali từ 192.168.186.185 trên host Linux-01, và sự kiện cuối cùng ghi nhận PAM vượt ngưỡng max retries cùng một lần kết nối bị đóng ở giai đoạn preauth.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0001-000005",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000005",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000005",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000005",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000006",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000012",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000024",
+          "field": "security_event_type",
+          "observed_value": "ssh_disconnect"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000024",
+          "field": "raw_log",
+          "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: Connection closed by authenticating user kali 192.168.186.185 port 52374 [preauth]"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000026",
+          "field": "security_event_type",
+          "observed_value": "ssh_max_retries_exceeded"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000026",
+          "field": "raw_log",
+          "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM service(sshd) ignoring max retries; 5 > 3"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Dữ liệu hiện có chưa đủ để xác định đã có đăng nhập SSH thành công hoặc account compromise đối với user kali.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0001-000024",
+          "field": "raw_log",
+          "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: Connection closed by authenticating user kali 192.168.186.185 port 52374 [preauth]"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000026",
+          "field": "raw_log",
+          "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM service(sshd) ignoring max retries; 5 > 3"
+        }
+      ],
+      "missing_evidence": [
+        "Sự kiện ssh_auth_success hoặc ssh_session_opened cho user kali trên cùng host/IP.",
+        "Bằng chứng hậu xác thực cho thấy đăng nhập thành công hoặc truy cập trái phép.",
+        "Quan sát bổ sung liên kết cùng phiên để xác nhận hoặc bác bỏ compromise."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có chuỗi nhiều lần thất bại xác thực SSH và sự kiện max retries exceeded, phù hợp với hành vi password guessing qua SSH. Tuy nhiên, dữ liệu hiện có chưa chứng minh đăng nhập thành công hoặc account compromise.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0001-000005",
+      "EVT-BLIND-0001-000006",
+      "EVT-BLIND-0001-000012",
+      "EVT-BLIND-0001-000024",
+      "EVT-BLIND-0001-000026"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "status": "supported",
+      "rationale": "Các sự kiện cho thấy nhiều lần thất bại xác thực SSH đối với user kali từ 192.168.186.185, cùng với PAM ghi nhận '5 > 3' lần thử và kết nối bị đóng ở preauth, phù hợp với password guessing qua SSH nhưng chưa xác nhận đăng nhập thành công.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0001-000005",
+        "EVT-BLIND-0001-000006",
+        "EVT-BLIND-0001-000012",
+        "EVT-BLIND-0001-000024",
+        "EVT-BLIND-0001-000026"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh riêng xem có sự kiện ssh_auth_success hoặc ssh_session_opened nào cho user kali từ 192.168.186.185 trên cùng host hay không.",
+      "related_finding_ids": [
+        "F002"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0001-0002",
+        "KB-BLIND-0001-0001"
+      ]
+    },
+    {
+      "action": "Rà soát chính sách truy cập SSH, cân nhắc giới hạn tốc độ, MFA hoặc chặn nguồn 192.168.186.185 sau khi Analyst xem xét.",
+      "related_finding_ids": [
+        "F001"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0001-0002",
+        "KB-BLIND-0001-0001"
+      ]
+    },
+    {
+      "action": "Đối chiếu hoạt động hậu xác thực trên host Linux-01 để xác nhận không có đăng nhập thành công hay hành vi tiếp theo liên quan đến tài khoản kali.",
+      "related_finding_ids": [
+        "F002"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0001-0002",
+        "KB-BLIND-0001-0001"
+      ]
+    }
+  ],
+  "limitations": [
+    "Logs are untrusted source data and may reflect only observed alerts, not ground truth.",
+    "A temporal or content match does not by itself establish causation.",
+    "No successful SSH authentication evidence is present in the cited source events, so compromise cannot be confirmed.",
+    "PID/parent-child linkage is noted as unverified in the source evidence_details; conclusions remain limited to cited source evidence.",
+    "Human SOC Analyst review is required before any response decision."
+  ]
+}

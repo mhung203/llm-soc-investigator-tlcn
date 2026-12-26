@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0018",
+  "task": "event_labels",
+  "input_sha256": "c841c1986822a563c8f2f825a108250a7f16af6f18db06483564dd47b9e51539",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791569756.59997 is a routine df -P output showing an empty tmpfs mount (0% used), with no indicators of attack, compromise, or exfiltration; it is benign host health telemetry.",
+    "source_event_ids": [
+      "1791569756.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "087007b3-5ffe-44ee-90b4-50310d0a77bd",
+    "usage": {
+      "prompt_tokens": 616,
+      "completion_tokens": 86,
+      "total_tokens": 702,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 488
+    },
+    "cost_usd": 0.000250368,
+    "http_status": 200
+  }
+}

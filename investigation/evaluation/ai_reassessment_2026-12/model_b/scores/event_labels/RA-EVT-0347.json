@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0347",
+  "task": "event_labels",
+  "input_sha256": "2f3fe27c6deffc373e4f133b462d4cb1e8ee32c6ec7e8e5447a9642719fcd9fc",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575805.113506 is a routine Wazuh/sshd authentication failure (rule 5503) from 192.168.186.185; a single failed login does not indicate compromise or exfiltration.",
+    "source_event_ids": [
+      "1791575805.113506"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "b08b0ce4-2420-4f06-91ba-58dfe0458caa",
+    "usage": {
+      "prompt_tokens": 688,
+      "completion_tokens": 87,
+      "total_tokens": 775,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 560
+    },
+    "cost_usd": 0.00027316799999999996,
+    "http_status": 200
+  }
+}

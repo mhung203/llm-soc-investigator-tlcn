@@ -1,0 +1,94 @@
+{
+  "item_id": "OUT-0014-2",
+  "task": "llm_output_quality",
+  "input_sha256": "c2d33b89bced9c26d59c6e160e817e11e3313a37151463fbb439ebdef9c93b55",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "Most findings are supported by the cited events, and the output appropriately avoids asserting successful exfiltration. However, its broad statements that there is no receiver confirmation or clear acknowledgment do not account for the HTTP 200 response recorded on the same flow.",
+      "source_event_ids": [
+        "EVT-BLIND-0014-000001",
+        "EVT-BLIND-0014-000003",
+        "EVT-BLIND-0014-000004",
+        "EVT-BLIND-0014-000005",
+        "EVT-BLIND-0014-000006"
+      ],
+      "material_issues": [
+        "The HTTP 200 response is relevant evidence, though it does not prove durable receipt or storage."
+      ]
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "Findings generally cite verifiable Event IDs, including the events establishing the shared flow. The response event is not cited where the output discusses lack of receiver acknowledgment, and the cited POST evidence does not surface its available request-body details.",
+      "source_event_ids": [
+        "EVT-BLIND-0014-000003",
+        "EVT-BLIND-0014-000004",
+        "EVT-BLIND-0014-000005",
+        "EVT-BLIND-0014-000006"
+      ],
+      "material_issues": [
+        "Relevant response and request-body evidence is not cited in the assessment of transfer confirmation."
+      ]
+    },
+    "completeness": {
+      "score": 2,
+      "rationale": "The output covers the main observations, uncertainty, and follow-up actions, but omits important evidence: the complete 89-byte POST body has a SHA-256 matching the created file, and the flow records an HTTP 200 response. These details are material to assessing what was sent and what the server returned.",
+      "source_event_ids": [
+        "EVT-BLIND-0014-000001",
+        "EVT-BLIND-0014-000004",
+        "EVT-BLIND-0014-000005"
+      ],
+      "material_issues": [
+        "Does not report the matching file/body hash and complete request-body capture.",
+        "Does not report the HTTP 200 response when describing the absence of confirmation."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "The output appropriately uses insufficient evidence for successful exfiltration and for the ATT&CK mapping. Its uncertainty is somewhat overstated because the captured request body and HTTP 200 response provide relevant evidence, even though neither establishes durable receipt.",
+      "source_event_ids": [
+        "EVT-BLIND-0014-000004",
+        "EVT-BLIND-0014-000005"
+      ],
+      "material_issues": [
+        "Distinguishes durable receipt from observed HTTP activity imperfectly."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "Recommendations to obtain destination-side logs, preserve flow metadata, and have an analyst review are practical and appropriately non-disruptive. The investigation would be more useful if it explicitly directed analysts to validate the captured body/hash match and the server's 200 response.",
+      "source_event_ids": [
+        "EVT-BLIND-0014-000004",
+        "EVT-BLIND-0014-000005"
+      ],
+      "material_issues": [
+        "Follow-up guidance does not specifically call out the available body-integrity and response evidence."
+      ]
+    },
+    "overall_rationale": "The output is cautious, mostly grounded, and operationally useful, but it omits material packet-level evidence and consequently describes the lack of receiver confirmation too broadly. Its conclusion that successful exfiltration is not established remains appropriately conservative."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0e78f7d2d1a729f9016b2b66e46f7087d09291bc2d8c415ba3",
+    "usage": {
+      "input_tokens": 8097,
+      "input_tokens_details": {
+        "cache_write_tokens": 8094,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 8094
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1834,
+      "output_tokens_details": {
+        "reasoning_tokens": 987
+      },
+      "total_tokens": 9931
+    },
+    "cost_usd": 0.0019290499999999999,
+    "http_status": 200
+  }
+}

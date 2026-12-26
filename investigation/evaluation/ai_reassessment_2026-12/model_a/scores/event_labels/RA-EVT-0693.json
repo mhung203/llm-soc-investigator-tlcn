@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0693",
+  "task": "event_labels",
+  "input_sha256": "f4132c2cc4e95048297abc2fb41c6f1d742efae4827dda495dbdf2bda85993fa",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The event records systemd starting a user session, with no suspicious activity indicated; source event 1791583373.166982.",
+    "source_event_ids": [
+      "1791583373.166982"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0eb42ae76b07b291016b2b64ae34b487d0821a6545add13103",
+    "usage": {
+      "input_tokens": 569,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 145,
+      "output_tokens_details": {
+        "reasoning_tokens": 76
+      },
+      "total_tokens": 714
+    },
+    "cost_usd": 0.0001294,
+    "http_status": 200
+  }
+}

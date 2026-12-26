@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0714",
+  "task": "event_labels",
+  "input_sha256": "1db49be93237bcb7ebd0a28395bf2a1c230f4b06b6449de3ab8dfcdd3552e3c8",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583373.169662 is a routine sshd-session disconnect message from 192.168.186.160 ('disconnected by user') with no authentication failure, login success, or other malicious indicator, so it carries no security signal.",
+    "source_event_ids": [
+      "1791583373.169662"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "9c2e3cdd-857f-4cab-bc2b-d948fa3c28a2",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 91,
+      "total_tokens": 742,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.00026686799999999997,
+    "http_status": 200
+  }
+}

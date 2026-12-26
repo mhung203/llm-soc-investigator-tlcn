@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0788",
+  "task": "event_labels",
+  "input_sha256": "4690d36d48c0d114602c1915d3989d0d400d0511a7f3502e4a1606765ac10c05",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791583409.177247 is a routine systemd-logind session removal ('Removed session 127') with no authentication failure, session content, or network activity indicating compromise or exfiltration.",
+    "source_event_ids": [
+      "1791583409.177247"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "663bd00b-e636-49a6-91ac-9917cd360f13",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 82,
+      "total_tokens": 708,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000248568,
+    "http_status": 200
+  }
+}

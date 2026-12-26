@@ -1,0 +1,32 @@
+{
+  "id": "339e21b7-cca0-4ae9-9e55-b4d1ac802c12",
+  "object": "chat.completion",
+  "created": 1798007062,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"supporting_evidence\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791575775.108934 records a failed unix_chkpwd password check for user 'kali' on Linux-01. A local authentication failure is suspicious reconnaissance/credential-attack activity and supports further investigation, but does not by itself prove compromise or successful login.\", \"source_event_ids\": [\"1791575775.108934\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 99,
+    "total_tokens": 749,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 138
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

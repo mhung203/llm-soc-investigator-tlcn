@@ -1,0 +1,32 @@
+{
+  "id": "5c379f5a-b721-44d7-8bf9-637f87ebf4f3",
+  "object": "chat.completion",
+  "created": 1798006084,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583427.183831 is a routine systemd session-start record for user kali, with no authentication failure, suspicious process, network transfer, or other compromise indicator.\",\"source_event_ids\":[\"1791583427.183831\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 630,
+    "completion_tokens": 70,
+    "total_tokens": 700,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 502
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

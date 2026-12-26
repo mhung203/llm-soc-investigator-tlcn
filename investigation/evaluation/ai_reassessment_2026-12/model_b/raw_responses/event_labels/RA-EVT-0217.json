@@ -1,0 +1,32 @@
+{
+  "id": "27fc0941-e9f2-4a3f-a22e-d10b2a6477c2",
+  "object": "chat.completion",
+  "created": 1798005198,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":3,\"rationale\":\"The event (source_file suricata_eve.json, line 2; source_event_id empty) only records a normal SSH protocol banner exchange (client libssh_0.11.3, server OpenSSH_10.2p1) between internal hosts 192.168.186.185 and 192.168.186.186:22. No authentication attempt, failure, credential use, or attack signature is logged, so there is no evidence of malicious activity; it is benign session metadata. Confidence is moderate because no session outcome or corroborating context is supplied.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 775,
+    "completion_tokens": 143,
+    "total_tokens": 918,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 647
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

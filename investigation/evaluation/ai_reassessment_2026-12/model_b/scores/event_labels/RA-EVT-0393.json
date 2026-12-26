@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0393",
+  "task": "event_labels",
+  "input_sha256": "58905bcf833f97c0edddbe8b19b219355de2a627f39f4fe6516aa5ede7dd07ef",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791580918.140110 is a routine Wazuh manager ossec output of 'df -P', showing filesystem /etc/filebeat at 63% usage; no alert, rule, or suspicious behavior is present.",
+    "source_event_ids": [
+      "1791580918.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e0b1465e-8e3e-40d7-b703-5cf8a1973887",
+    "usage": {
+      "prompt_tokens": 625,
+      "completion_tokens": 87,
+      "total_tokens": 712,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 497
+    },
+    "cost_usd": 0.000254268,
+    "http_status": 200
+  }
+}

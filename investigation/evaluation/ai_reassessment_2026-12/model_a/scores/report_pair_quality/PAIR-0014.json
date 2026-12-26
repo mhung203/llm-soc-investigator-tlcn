@@ -1,0 +1,147 @@
+{
+  "item_id": "PAIR-0014",
+  "task": "report_pair_quality",
+  "input_sha256": "baa012e03151fab14c44cee22a954322da262a138c779dfd203f9525e1aba3f3",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Findings are consistent with the events: the POST and fileinfo records share a flow, and the content match is not treated as proof of causation, authorization, or durable receipt.",
+        "source_event_ids": [
+          "EVT-BLIND-0014-000001",
+          "EVT-BLIND-0014-000003",
+          "EVT-BLIND-0014-000005",
+          "EVT-BLIND-0014-000006"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Event IDs are consistently provided, but the hash-match finding cites raw_log fields that do not contain the hashes themselves; citing the structured hash fields or relationship evidence would be more precise.",
+        "source_event_ids": [
+          "EVT-BLIND-0014-000001",
+          "EVT-BLIND-0014-000005"
+        ],
+        "material_issues": [
+          "The cited raw_log values do not show the SHA-256 values supporting the claimed full-content match."
+        ]
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers duplicate Wazuh records, HTTP flow direction, content match, evidentiary limits, severity and technique uncertainty, and useful follow-up actions.",
+        "source_event_ids": [
+          "EVT-BLIND-0014-000001",
+          "EVT-BLIND-0014-000002",
+          "EVT-BLIND-0014-000003",
+          "EVT-BLIND-0014-000004",
+          "EVT-BLIND-0014-000005",
+          "EVT-BLIND-0014-000006"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Appropriately distinguishes observed HTTP success and content matching from unauthorized exfiltration or confirmed receipt, and leaves the ATT&CK mapping unconfirmed.",
+        "source_event_ids": [
+          "EVT-BLIND-0014-000001",
+          "EVT-BLIND-0014-000005",
+          "EVT-BLIND-0014-000006"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Recommendations target receiver-side logs, authorization, process provenance, data classification, and preservation of relevant evidence without premature containment.",
+        "source_event_ids": [
+          "EVT-BLIND-0014-000001",
+          "EVT-BLIND-0014-000003",
+          "EVT-BLIND-0014-000005",
+          "EVT-BLIND-0014-000006"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The summary and finding align with the observed file creation and POST, and appropriately qualify the hash match; the matching-hash assertion is less directly substantiated in the cited event fields.",
+        "source_event_ids": [
+          "EVT-BLIND-0014-000001",
+          "EVT-BLIND-0014-000005"
+        ],
+        "material_issues": [
+          "The event evidence cited does not itself display the SHA-256 values or the timing calculation."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "The key source events are identified, but the cited raw logs do not contain the hash values used for the content-match claim.",
+        "source_event_ids": [
+          "EVT-BLIND-0014-000001",
+          "EVT-BLIND-0014-000005"
+        ],
+        "material_issues": [
+          "Hash-match support would be clearer with citations to the structured hash fields or explicit relationship evidence."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Provides a useful summary and follow-up, but omits discussion of the duplicate Wazuh records, the same-flow fileinfo events, and the informational server-banner alert; it also leaves the technique assessment unspecified.",
+        "source_event_ids": [
+          "EVT-BLIND-0014-000001",
+          "EVT-BLIND-0014-000003",
+          "EVT-BLIND-0014-000004",
+          "EVT-BLIND-0014-000005",
+          "EVT-BLIND-0014-000006"
+        ],
+        "material_issues": [
+          "Limited treatment of supporting and contextual events reduces the completeness of the investigation report."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Does not equate a successful HTTP response or matching content with unauthorized activity, file-read causation, or durable storage at the destination.",
+        "source_event_ids": [
+          "EVT-BLIND-0014-000001",
+          "EVT-BLIND-0014-000005"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The proposed checks of server logs, process audit, authorization, and receipt are pertinent, but the report offers fewer evidence-preservation and flow-review steps than Candidate A.",
+        "source_event_ids": [
+          "EVT-BLIND-0014-000001",
+          "EVT-BLIND-0014-000005"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Candidate A is more complete and operationally useful while remaining appropriately cautious. Both reports have a citation weakness for the hash-match claim because their cited raw-log values do not show the hashes; Candidate B also omits several relevant contextual events and the technique assessment."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_02f42b291f8d13a3016b2b67f95e8487d086fc21cb235b2cfb",
+    "usage": {
+      "input_tokens": 10832,
+      "input_tokens_details": {
+        "cache_write_tokens": 10829,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 10829
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2405,
+      "output_tokens_details": {
+        "reasoning_tokens": 1081
+      },
+      "total_tokens": 13237
+    },
+    "cost_usd": 0.002556425,
+    "http_status": 200
+  }
+}

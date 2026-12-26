@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0696",
+  "task": "event_labels",
+  "input_sha256": "2c426020b0ce8742292950a27397c15ee71ecc8e157d144d49e0c57123f80757",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "A routine PAM session-closed message for user kali contains no attack indicator; this event alone does not establish compromise. Source event: 1791583373.166982.",
+    "source_event_ids": [
+      "1791583373.166982"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_017798839ad9ca24016b2b64b32e6087d0af552f499dcb1a74",
+    "usage": {
+      "input_tokens": 587,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 151,
+      "output_tokens_details": {
+        "reasoning_tokens": 74
+      },
+      "total_tokens": 738
+    },
+    "cost_usd": 0.0001342,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "b370891c-5708-4205-9544-50c6e9e422c4",
+  "object": "chat.completion",
+  "created": 1798005500,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791581413.140110 is an ossec Wazuh archive capture of routine disk-usage output (`df -P` showing tmpfs at 1% for /tmp) on Linux-01. It contains no authentication, network, or process-execution indicators and is consistent with benign host monitoring; nothing in the event supports malicious activity.\", \"source_event_ids\": [\"1791581413.140110\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 624,
+    "completion_tokens": 111,
+    "total_tokens": 735,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 496
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

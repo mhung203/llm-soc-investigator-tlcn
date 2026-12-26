@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0001",
+  "summary": {
+    "text": "Dữ liệu cho thấy nhiều sự kiện password_check_failure và ssh_auth_failure, kèm ssh_auth_failure_summary, ssh_disconnect và ssh_max_retries_exceeded; kết luận hiện chỉ dừng ở mức chuỗi thất bại xác thực SSH đã quan sát được.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0001-000001",
+      "EVT-BLIND-0001-000003",
+      "EVT-BLIND-0001-000004",
+      "EVT-BLIND-0001-000024",
+      "EVT-BLIND-0001-000026"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Trong khung thời gian đã cho, dữ liệu có nhiều sự kiện password_check_failure và ssh_auth_failure, cùng ssh_auth_failure_summary, ssh_disconnect và ssh_max_retries_exceeded.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0001-000001",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T18:22:16.242000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000001",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000003",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T18:22:40.213000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000003",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000004",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T18:22:40.216000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000004",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure_summary"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000024",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T18:22:40.214000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000024",
+          "field": "security_event_type",
+          "observed_value": "ssh_disconnect"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000026",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T18:22:40.218000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000026",
+          "field": "security_event_type",
+          "observed_value": "ssh_max_retries_exceeded"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có chuỗi nhiều thất bại xác thực SSH/kiểm tra mật khẩu, kèm ssh_auth_failure_summary, ssh_disconnect và ssh_max_retries_exceeded; mức này phù hợp rubric medium cho hoạt động xác thực đáng ngờ chưa được xác nhận là compromise.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0001-000001",
+      "EVT-BLIND-0001-000003",
+      "EVT-BLIND-0001-000004",
+      "EVT-BLIND-0001-000024",
+      "EVT-BLIND-0001-000026"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "status": "supported",
+      "rationale": "Nhiều lần thất bại xác thực SSH/kiểm tra mật khẩu và sự kiện max retries exceeded phù hợp với hành vi password guessing/brute force.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0001-000001",
+        "EVT-BLIND-0001-000003",
+        "EVT-BLIND-0001-000004",
+        "EVT-BLIND-0001-000024",
+        "EVT-BLIND-0001-000026"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Đối chiếu các nhật ký xác thực bổ sung để xác định đây có phải hoạt động hợp lệ hay không, và rà soát các lần đăng nhập thành công liên quan nếu có.",
+      "related_finding_ids": [
+        "F001"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Nếu nguồn hoạt động không được phép, áp dụng kiểm soát chặn hoặc rate limiting đối với các lần thử SSH tiếp theo và theo dõi tái diễn.",
+      "related_finding_ids": [
+        "F001"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Kết luận chỉ dựa trên source_events được trích dẫn; không dùng knowledge_context làm bằng chứng.",
+    "Dữ liệu hiện có chỉ hỗ trợ chuỗi thất bại xác thực và sự kiện kết thúc do vượt max retries; chưa có bằng chứng bổ sung để xác nhận thành công hay tác động.",
+    "PID/parent-child linkage trong evidence_details của các sự kiện nguồn được ghi nhận là chưa được xác minh."
+  ]
+}

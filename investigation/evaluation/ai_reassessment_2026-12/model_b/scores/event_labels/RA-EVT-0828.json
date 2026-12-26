@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0828",
+  "task": "event_labels",
+  "input_sha256": "5f73d133ab01dcceb2e70cc316eeb291d791f7b59cecbf1e4ce78e3f256fd286",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583427.181151 is a routine systemd log confirming a user session started on Linux-01. It contains no indicators of attack, compromise, or suspicious activity and only reflects normal session lifecycle logging.",
+    "source_event_ids": [
+      "1791583427.181151"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "cc0e4eb5-f3d4-435d-9be9-976ccbc11881",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 78,
+      "total_tokens": 708,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.00024496800000000003,
+    "http_status": 200
+  }
+}

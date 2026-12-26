@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0551",
+  "task": "event_labels",
+  "input_sha256": "a9b41c59e13c8e5436d17988cc43d2853d1801a4afa9d9372d8f525f874ba925",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583319.154972 records a successful publickey SSH authentication for user kali from 192.168.186.160 (rule 5715). A success is not a failed login, but the log alone does not show whether this source or account is authorized or malicious, and authentication success does not by itself establish compromise.",
+    "source_event_ids": [
+      "1791583319.154972"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "035660f7-f2d6-40e9-85f0-d57e23bc6d57",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 109,
+      "total_tokens": 809,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000303168,
+    "http_status": 200
+  }
+}

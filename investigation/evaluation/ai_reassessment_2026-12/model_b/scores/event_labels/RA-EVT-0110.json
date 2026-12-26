@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0110",
+  "task": "event_labels",
+  "input_sha256": "2ef2c54c631eaa7322e9096c2203dca06edb0d6f9c8f8a850a53400ec7a9d31f",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791573425.71739 is a repeated PAM SSH authentication failure for user kali from 192.168.186.185, indicating failed login attempts or password guessing. This supports investigation of brute-force activity but does not establish account compromise or successful access.",
+    "source_event_ids": [
+      "1791573425.71739"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "facfc65a-f2e1-422d-81c1-fd90596a6af6",
+    "usage": {
+      "prompt_tokens": 689,
+      "completion_tokens": 90,
+      "total_tokens": 779,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 561
+    },
+    "cost_usd": 0.000277068,
+    "http_status": 200
+  }
+}

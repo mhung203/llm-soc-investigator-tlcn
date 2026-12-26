@@ -1,0 +1,98 @@
+{
+  "item_id": "OUT-0005-1",
+  "task": "llm_output_quality",
+  "input_sha256": "10f8d8bd6b030aa4336cfbc29c6e3c6002ab7051402a6fda607f045513802901",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "All factual claims map directly to supplied Wazuh events, with exact fields and timestamps; the conclusion that compromise is not established is appropriately withheld.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000001",
+        "EVT-BLIND-0005-000002",
+        "EVT-BLIND-0005-000003",
+        "EVT-BLIND-0005-000004",
+        "EVT-BLIND-0005-000005",
+        "EVT-BLIND-0005-000006",
+        "EVT-BLIND-0005-000007",
+        "EVT-BLIND-0005-000010",
+        "EVT-BLIND-0005-000011"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Each finding provides verifiable event IDs with matching field-level observations; primary and supporting events are cited consistently across findings, severity, and MITRE assessment.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000001",
+        "EVT-BLIND-0005-000002",
+        "EVT-BLIND-0005-000003",
+        "EVT-BLIND-0005-000004",
+        "EVT-BLIND-0005-000005",
+        "EVT-BLIND-0005-000006",
+        "EVT-BLIND-0005-000007",
+        "EVT-BLIND-0005-000010",
+        "EVT-BLIND-0005-000011"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "Covers both observed event types, the affected account/host/source, missing success or post-authentication evidence, severity rationale, MITRE mapping, recommendations, and source limitations.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000001",
+        "EVT-BLIND-0005-000002",
+        "EVT-BLIND-0005-000003",
+        "EVT-BLIND-0005-000004",
+        "EVT-BLIND-0005-000005",
+        "EVT-BLIND-0005-000006",
+        "EVT-BLIND-0005-000007",
+        "EVT-BLIND-0005-000010",
+        "EVT-BLIND-0005-000011"
+      ],
+      "material_issues": []
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "Severity is qualified rather than asserted as certain, failed authentication is not treated as compromise, and the T1110.001 assessment is presented as behavior consistent with password guessing.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000001",
+        "EVT-BLIND-0005-000004",
+        "EVT-BLIND-0005-000010"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 4,
+      "rationale": "Provides actionable next steps—checking for successful SSH sessions, reviewing access policy, and SOC analyst validation—while preserving evidence references and uncertainty.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000001",
+        "EVT-BLIND-0005-000003",
+        "EVT-BLIND-0005-000004"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "The output is grounded in supplied event fields, clearly separates supported observations from insufficient-evidence conclusions, and offers practical, calibrated recommendations without overstating compromise."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "1cca0c21-a6da-40d3-a419-b13991b8ae39",
+    "usage": {
+      "prompt_tokens": 13835,
+      "completion_tokens": 803,
+      "total_tokens": 14638,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 13323
+    },
+    "cost_usd": 0.004963572,
+    "http_status": 200
+  }
+}

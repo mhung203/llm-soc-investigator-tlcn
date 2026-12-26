@@ -1,0 +1,32 @@
+{
+  "id": "48821848-6337-4768-a3da-b08574f68d51",
+  "object": "chat.completion",
+  "created": 1798005767,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583337.159313 (rule 5715) records a successful publickey SSH login for user kali from internal host 192.168.186.160 and describes the sshd-session process, but success by itself does not establish compromise or malicious activity. Publickey authentication is a legitimate mechanism and the internal source is not inherently suspicious. Without context on whether this login was expected or later followed by suspicious activity, the event cannot be classified reliably.\",\"source_event_ids\":[\"1791583337.159313\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 700,
+    "completion_tokens": 130,
+    "total_tokens": 830,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 572
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

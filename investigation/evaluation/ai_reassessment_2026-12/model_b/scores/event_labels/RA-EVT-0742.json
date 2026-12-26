@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0742",
+  "task": "event_labels",
+  "input_sha256": "7d2e4475c8dcdc0c0be62378d63a2251eb939e9a880be79e7eb75b05dd55dbdd",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583391.172142 is a routine systemd message confirming that session-124.scope deactivated successfully; it shows no malicious activity, authentication failure, or anomalous network behavior.",
+    "source_event_ids": [
+      "1791583391.172142"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "928c4895-9262-4fd8-a509-c328c8d09c74",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 73,
+      "total_tokens": 699,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000237768,
+    "http_status": 200
+  }
+}

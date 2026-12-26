@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0542",
+  "task": "event_labels",
+  "input_sha256": "a95dfb9c7f8cac58632be9d7b7f2b5c75df6450fd01d79e750069ef7de84ffe6",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Source line 3 (source_event_id empty) records only an internal HTTP POST to /upload with curl returning status 200 and a 9-byte response; a single HTTP POST with no payload size or content does not establish data exfiltration or malicious activity, nor is benign upload demonstrable from the event alone.",
+    "source_event_ids": [
+      ""
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a372d2ba-2dfe-491d-a352-01bc883b382d",
+    "usage": {
+      "prompt_tokens": 793,
+      "completion_tokens": 94,
+      "total_tokens": 887,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 665
+    },
+    "cost_usd": 0.000313068,
+    "http_status": 200
+  }
+}

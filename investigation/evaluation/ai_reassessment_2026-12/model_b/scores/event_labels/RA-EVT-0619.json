@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0619",
+  "task": "event_labels",
+  "input_sha256": "b7c7849efc63f7c9d471386f29597804dbf904ed4328cffc97ba240b2eef0e2f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583337.159313 is a routine systemd-logind session cleanup (\"Removed session 116\") with no indication of compromise or security relevance.",
+    "source_event_ids": [
+      "1791583337.159313"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "010df3dc-05f0-416d-acd8-f4c3dd44b57d",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 69,
+      "total_tokens": 695,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000232968,
+    "http_status": 200
+  }
+}

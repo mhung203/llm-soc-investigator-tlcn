@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0143",
+  "task": "event_labels",
+  "input_sha256": "b424ab97c6ed5c4415b3dc3b657f4b42401520b994a942940eb2f5f30aaaacbf",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575585.72826 is an sshd preauth disconnect for user kali from 192.168.186.185, with no authentication success, command activity, or follow-on indicators; failed/disconnected SSH sessions alone do not establish compromise and carry no attack signal here.",
+    "source_event_ids": [
+      "1791575585.72826"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "0b380a62-7d62-4755-bbd6-fc5caccf465d",
+    "usage": {
+      "prompt_tokens": 652,
+      "completion_tokens": 92,
+      "total_tokens": 744,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 524
+    },
+    "cost_usd": 0.000268368,
+    "http_status": 200
+  }
+}

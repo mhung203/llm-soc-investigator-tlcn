@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0016",
+  "summary": {
+    "text": "Các finding cho thấy một file_created, một http_post tới /upload và một http_file_transfer trên cùng flow_id 1868722627771304. Tuy nhiên, bằng chứng hiện có chưa đủ để kết luận đây là exfiltration thành công hoặc trái phép.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0016-000001",
+      "EVT-BLIND-0016-000003",
+      "EVT-BLIND-0016-000005"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện EVT-BLIND-0016-000001 có security_event_type là file_created.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000001",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện EVT-BLIND-0016-000005 có http_url là /upload.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000005",
+        "field": "http_url",
+        "value": "/upload"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "http_url",
+          "observed_value": "/upload"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Sự kiện EVT-BLIND-0016-000005 có security_event_type là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000005",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F004",
+      "statement": "Sự kiện EVT-BLIND-0016-000003 và EVT-BLIND-0016-000005 cùng có flow_id 1868722627771304.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0016-000003",
+          "EVT-BLIND-0016-000005"
+        ]
+      }
+    },
+    {
+      "finding_id": "F005",
+      "statement": "Bằng chứng hiện có chưa đủ để xác định chuỗi này là exfiltration thành công hoặc trái phép.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "http_url",
+          "observed_value": "/upload"
+        }
+      ],
+      "missing_evidence": [
+        "Xác nhận từ phía máy nhận hoặc log ứng dụng cho thấy dữ liệu đã được nhận, xử lý hoặc lưu bền.",
+        "Bối cảnh nghiệp vụ hoặc phê duyệt để phân biệt upload hợp lệ với hoạt động trái phép."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có file_created, HTTP POST tới /upload và http_file_transfer trên cùng flow_id 1868722627771304. Mẫu này cho thấy truyền dữ liệu đáng ngờ, nhưng không có bằng chứng xác nhận dữ liệu đã được nhận/lưu bền ở đích hoặc rằng đây là hoạt động trái phép.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0016-000001",
+      "EVT-BLIND-0016-000003",
+      "EVT-BLIND-0016-000005"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "Quan sát có HTTP POST tới /upload và http_file_transfer trên cùng flow, phù hợp với một candidate exfiltration over HTTP; tuy nhiên chưa có bằng chứng xác nhận dữ liệu đã được nhận/lưu bền ở đích hoặc rằng hành vi là trái phép.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0016-000003",
+        "EVT-BLIND-0016-000005"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh với chủ sở hữu hệ thống đích xem yêu cầu /upload có phải lưu lượng hợp lệ và có được lưu bền hay không.",
+      "related_finding_ids": [
+        "F002",
+        "F003",
+        "F004",
+        "F005"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0016-0002"
+      ]
+    },
+    {
+      "action": "Giữ nguyên PCAP và metadata của flow liên quan để đối chiếu với bối cảnh nghiệp vụ trước khi kết luận exfiltration.",
+      "related_finding_ids": [
+        "F004",
+        "F005"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0016-0002",
+        "KB-BLIND-0016-0001"
+      ]
+    }
+  ],
+  "limitations": [
+    "A temporal or content match does not by itself establish causation.",
+    "Chỉ sử dụng các trường và sự kiện trong nguồn dữ liệu hiện tại; chưa có bằng chứng xác nhận chuyển giao thành công hay tính trái phép.",
+    "Kết luận về exfiltration và mapping ATT&CK vẫn cần SOC Analyst review."
+  ]
+}

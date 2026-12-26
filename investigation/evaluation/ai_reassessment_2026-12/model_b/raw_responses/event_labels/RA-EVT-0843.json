@@ -1,0 +1,32 @@
+{
+  "id": "caef77dc-17ad-477f-bd1f-2121f43e5e5f",
+  "object": "chat.completion",
+  "created": 1798006078,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 5, \"rationale\": \"Event 1791583427.182928 is a routine systemd-logind session logout on Linux-01 with no authentication failure, privilege change, or network activity indicating attack or investigation-relevant support.\", \"source_event_ids\": [\"1791583427.182928\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 632,
+    "completion_tokens": 79,
+    "total_tokens": 711,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 504
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

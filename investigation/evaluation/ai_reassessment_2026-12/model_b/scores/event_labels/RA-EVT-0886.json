@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0886",
+  "task": "event_labels",
+  "input_sha256": "fa9f4f3bccdefafb499468488a5c22f153392dd5a74e85ff50d200f53c8879b6",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583445.187214 is a routine PAM/SSHD notification that a login session for user kali was closed (rule 5502). Session closure carries no indicator of intrusion, failed authentication, or malicious activity on its own.",
+    "source_event_ids": [
+      "1791583445.187214"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c51352ce-c5c2-4254-bf26-ffdc877ca55d",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 84,
+      "total_tokens": 735,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000258468,
+    "http_status": 200
+  }
+}

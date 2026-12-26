@@ -1,0 +1,32 @@
+{
+  "id": "f0245907-a7cc-4e94-b9dd-285b959d66dd",
+  "object": "chat.completion",
+  "created": 1798006134,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791583445.187214 is a routine systemd log recording the start of session 134 for user kali; no authentication failure, privilege escalation, network activity, or other suspicious behavior is present, so it carries no investigative value.\", \"source_event_ids\": [\"1791583445.187214\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 630,
+    "completion_tokens": 88,
+    "total_tokens": 718,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 502
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

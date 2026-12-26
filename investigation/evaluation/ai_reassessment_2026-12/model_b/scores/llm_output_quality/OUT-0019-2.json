@@ -1,0 +1,87 @@
+{
+  "item_id": "OUT-0019-2",
+  "task": "llm_output_quality",
+  "input_sha256": "53d274c31deba21fba39ccf0c84ca593af52417db5654245779248b4e1b95b47",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "All factual statements map directly to supplied events: F001/F002 quote exact security_event_type values, F003 correctly cites the shared flow_id and /upload URL on EVT-000003, EVT-000005 and EVT-000006, and the insufficiency assessment mirrors the evidence limitations (stored:false, no receiver confirmation).",
+      "source_event_ids": [
+        "EVT-BLIND-0019-000001",
+        "EVT-BLIND-0019-000003",
+        "EVT-BLIND-0019-000005",
+        "EVT-BLIND-0019-000006"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Each finding carries Event ID plus field/observed_value pairs that can be verified against the source events; the same_flow relationship claim is explicitly scoped to the three network events. Minor gap: the sha256 content match between the FIM file (EVT-000001/000002) and the POST body (EVT-000005) is not cited as supporting detail, and EVT-000002/000004 are omitted, but no cited claim is unverifiable.",
+      "source_event_ids": [
+        "EVT-BLIND-0019-000001",
+        "EVT-BLIND-0019-000003",
+        "EVT-BLIND-0019-000004",
+        "EVT-BLIND-0019-000005",
+        "EVT-BLIND-0019-000006"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "Covers the core observations, the insufficiency conditions (receiver confirmation, authorization, durable storage) and separates file creation from transmission. However, it omits the notable matching SHA-256 between the created file RUN-BLIND-0019-0001.txt and the POST body (EVT-000005 body_sha256), the 192.168.186.186→192.168.186.185:8081 direction, the curl user agent, and the informational nature of the suricata alert EVT-000004 (ET INFO Python BaseHTTP ServerBanner).",
+      "source_event_ids": [
+        "EVT-BLIND-0019-000001",
+        "EVT-BLIND-0019-000004",
+        "EVT-BLIND-0019-000005"
+      ],
+      "material_issues": [
+        "Same-hash linkage between FIM file and POST body not surfaced",
+        "EVT-000004 informational BaseHTTP banner alert not addressed"
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "Severity and T1048.003 status are held at insufficient_evidence with explicit rationale that HTTP POST, file_created and the informational alert do not prove successful exfiltration; no causal overclaim from the temporal/content match.",
+      "source_event_ids": [
+        "EVT-BLIND-0019-000001",
+        "EVT-BLIND-0019-000004",
+        "EVT-BLIND-0019-000005"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "Recommendations are actionable and appropriately gated on human review (policy verification for /upload to 192.168.186.185:8081, preserving endpoint-side receipt evidence). Value is slightly reduced because it does not direct the analyst to the concrete hash match between the created file and the POST body, which is the strongest available corroboration and the fastest triage pivot, nor suggest verifying the pcap capture hash.",
+      "source_event_ids": [
+        "EVT-BLIND-0019-000001",
+        "EVT-BLIND-0019-000005"
+      ],
+      "material_issues": [
+        "Strongest corollary (matching sha256 across FIM and POST body) not turned into an analyst verification step"
+      ]
+    },
+    "overall_rationale": "Output is grounded, accurately cited and conservatively calibrated: it distinguishes file creation from confirmed exfiltration and avoids overclaiming from HTTP POST or the informational Suricata alert. It is somewhat incomplete, missing the matching SHA-256 corroboration, actor/direction detail and the low-value nature of the BaseHTTP alert, which limits practical triage value but does not undermine correctness."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "91ef6043-d1d4-49d7-8cc7-941dd76dfd4e",
+    "usage": {
+      "prompt_tokens": 8822,
+      "completion_tokens": 880,
+      "total_tokens": 9702,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 8310
+    },
+    "cost_usd": 0.0035520720000000003,
+    "http_status": 200
+  }
+}

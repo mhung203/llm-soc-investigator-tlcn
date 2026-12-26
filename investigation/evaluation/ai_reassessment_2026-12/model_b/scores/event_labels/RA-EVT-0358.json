@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0358",
+  "task": "event_labels",
+  "input_sha256": "ac2a46c912d7f75f5ecc027d9a460f59922f3221c1b9e7c00da30c50720ae18b",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Suricata SSH event records only a normal protocol version handshake (libssh_0.11.3 to OpenSSH_10.2p1) on port 22; no authentication outcome, failed logins, commands, or rule signature is present, so it carries no compromise or attack signal.",
+    "source_event_ids": [
+      "RA-EVT-0358"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e496d9c7-0160-4907-9298-9fba934a2dea",
+    "usage": {
+      "prompt_tokens": 775,
+      "completion_tokens": 95,
+      "total_tokens": 870,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 647
+    },
+    "cost_usd": 0.000308868,
+    "http_status": 200
+  }
+}

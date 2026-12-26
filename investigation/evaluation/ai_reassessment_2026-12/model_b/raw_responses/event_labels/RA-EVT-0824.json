@@ -1,0 +1,32 @@
+{
+  "id": "590ff0be-59f5-4f56-9c82-76273b699584",
+  "object": "chat.completion",
+  "created": 1798006053,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"supporting_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Wazuh event 1791583426.179545 records a file added to /home/kali/exfil-lab/EX-009.txt in realtime on Linux-01, which is consistent with staging data in an exfil-lab directory but does not by itself show exfiltration or malicious activity.\",\"source_event_ids\":[\"1791583426.179545\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 628,
+    "completion_tokens": 97,
+    "total_tokens": 725,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 500
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

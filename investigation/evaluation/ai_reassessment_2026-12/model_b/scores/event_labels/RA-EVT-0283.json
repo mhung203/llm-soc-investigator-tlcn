@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0283",
+  "task": "event_labels",
+  "input_sha256": "88f328e5b699502b5fcbb828200c0b1856f8b9a4f0b5494ee501a0ddb114d830",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575751.105555 is a single failed SSH password authentication for user kali from 192.168.186.185 (rule 5760). A failed SSH login does not prove account compromise and, with no follow-on activity or context of brute-force volume, this is low-severity authentication noise rather than an attack indicator.",
+    "source_event_ids": [
+      "1791575751.105555"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ca8c1473-fa94-4772-bb86-0aac14d416c3",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 109,
+      "total_tokens": 772,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000292068,
+    "http_status": 200
+  }
+}

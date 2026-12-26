@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0155",
+  "task": "event_labels",
+  "input_sha256": "99c2c0f1c1b06127c463221f54415704f5190eb8d17724d598e502e3a1ea7802",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is routine Suricata statistics telemetry, with no event-specific evidence of an attack. Source reference: suricata_eve.json, line 4 (source_event_id was not supplied).",
+    "source_event_ids": [
+      "suricata_eve.json:line 4"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_090d3c3db32b03d0016b2b613c92e487d093d165bce6718c44",
+    "usage": {
+      "input_tokens": 3137,
+      "input_tokens_details": {
+        "cache_write_tokens": 3134,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 3134
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 193,
+      "output_tokens_details": {
+        "reasoning_tokens": 108
+      },
+      "total_tokens": 3330
+    },
+    "cost_usd": 0.00048855,
+    "http_status": 200
+  }
+}

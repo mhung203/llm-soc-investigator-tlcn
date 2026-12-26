@@ -1,0 +1,32 @@
+{
+  "id": "8ef1fd2e-091e-469d-a1f4-1788d694f208",
+  "object": "chat.completion",
+  "created": 1798007067,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event is a periodic Suricata runtime statistics record (uptime, packet/flow counters, engine stats) with no alert, signature, or suspicious activity; normal telemetry noise. The alert count of 3 reflects aggregate detection stats only and provides no actionable detail.\",\"source_event_ids\":[\"RA-EVT-0360\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3505,
+    "completion_tokens": 86,
+    "total_tokens": 3591,
+    "prompt_tokens_details": {
+      "cached_tokens": 3328
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 3328,
+    "prompt_cache_miss_tokens": 177
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

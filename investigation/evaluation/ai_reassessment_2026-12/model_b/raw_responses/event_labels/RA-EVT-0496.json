@@ -1,0 +1,32 @@
+{
+  "id": "16ec9356-d81c-40d1-affb-9b0cb131680b",
+  "object": "chat.completion",
+  "created": 1798005590,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Suricata flow record for a brief, closed internal HTTP/TCP session (192.168.186.186:50674 to 192.168.186.185:8080) with only 8 packets and ~770 bytes, alerted=false, and no signature, rule, URL, or user fields; there is no evidence of compromise or exfiltration. Source line 6 lacks a populated source_event_id, so it is cited by file/line and flow_id 1384299605536744.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 897,
+    "completion_tokens": 130,
+    "total_tokens": 1027,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 769
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

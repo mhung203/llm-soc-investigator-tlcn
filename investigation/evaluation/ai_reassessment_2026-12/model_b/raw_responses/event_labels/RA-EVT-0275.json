@@ -1,0 +1,32 @@
+{
+  "id": "3ab2507a-3334-4b5c-9bad-b3df616850dc",
+  "object": "chat.completion",
+  "created": 1798005288,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791575741.101892 is a single unix_chkpwd password check failure for user kali on Linux-01 (rule 5557). A failed local authentication attempt is not evidence of compromise or attack activity on its own and lacks corroborating follow-on signals, so it is best classified as noise.\",\"source_event_ids\":[\"1791575741.101892\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 98,
+    "total_tokens": 748,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

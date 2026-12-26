@@ -1,0 +1,146 @@
+{
+  "item_id": "HITL-PAIR-0002",
+  "task": "report_pair_quality",
+  "input_sha256": "768168c5337eb69e01d9ef17e3f7c6f218ec8a9b9817b0c0e3a744f3eac280c3",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The repeated SSH failures, password-check failures, pre-auth disconnect, and lack of success evidence are supported. The report does not clearly distinguish temporal association from a verified relationship between SSH and password-check records.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000005",
+          "EVT-BLIND-0002-000007",
+          "EVT-BLIND-0002-000024",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": [
+          "Password-check records have no source IP, and their process linkage to the SSH session is unverified."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Citations support the main findings, but the summary and severity cite only a subset of the repeated failures and do not make the duplicate alert/archive records clear.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000004",
+          "EVT-BLIND-0002-000005",
+          "EVT-BLIND-0002-000007",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": [
+          "Evidence references could more clearly represent the full timeline and duplicate records."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Includes findings, severity, ATT&CK mapping, recommendations, and limitations. It omits useful distinctions about the password-check records lacking source IP and alert/archive duplication.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000001",
+          "EVT-BLIND-0002-000014",
+          "EVT-BLIND-0002-000024"
+        ],
+        "material_issues": [
+          "Does not explicitly address duplicate alert/archive observations."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "Correctly avoids claiming compromise and notes the absence of success evidence. The password-guessing assessment is plausible, though the relationship between event types is stated more firmly than the linkage evidence warrants.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000024",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": [
+          "Temporal proximity does not verify a process or causal relationship."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The proposed success-log review and access-control checks are relevant and appropriately conditional, with analyst review called out.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000024",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Accurately describes the repeated SSH failures and password checks while explicitly noting that the password-check records lack a source IP and that duplicate archive records are not independent attempts.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000005",
+          "EVT-BLIND-0002-000007",
+          "EVT-BLIND-0002-000014",
+          "EVT-BLIND-0002-000024"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Detailed raw-log citations substantiate the principal claims and identify a matching alert/archive pair without counting it twice.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000005",
+          "EVT-BLIND-0002-000014",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers the timeline, missing success evidence, duplicate observations, source-IP limits, process-linkage limits, severity, mapping, and follow-up actions.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000004",
+          "EVT-BLIND-0002-000024",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Treats the behavior as suspicious and consistent with password guessing, but does not infer successful access or compromise from failures or disconnect evidence.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000024",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Provides actionable, conditional verification steps and cautions analysts against attributing IP or independence where the records do not establish it.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000005",
+          "EVT-BLIND-0002-000007",
+          "EVT-BLIND-0002-000024"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "Candidate B is meaningfully stronger because it explicitly handles duplicate alert/archive records, distinguishes SSH source-IP evidence from password-check records, and states process-linkage limitations. Both reports appropriately avoid claiming compromise without successful-authentication evidence."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0137d227344054b7016b2b78c3621887d09f7dc4c40c3e1afd",
+    "usage": {
+      "input_tokens": 15966,
+      "input_tokens_details": {
+        "cache_write_tokens": 15963,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 15963
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1980,
+      "output_tokens_details": {
+        "reasoning_tokens": 731
+      },
+      "total_tokens": 17946
+    },
+    "cost_usd": 0.002985675,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

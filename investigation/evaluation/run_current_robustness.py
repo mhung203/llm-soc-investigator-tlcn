@@ -1,28 +1,33 @@
 """Run current-run prompt-injection and repeatability checks with paid LLM calls.
 
-Outputs are secondary evaluation artifacts and never replace investigations-01
-baseline, contexts, P0 results, or Analyst-final reports.
+Outputs are supplementary evaluation artifacts and never replace the
+investigations-01 baseline, contexts, or Analyst-final reports.
 """
 
 import argparse
 import hashlib
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from investigation.evaluation.run_p0_models import build_condition_context
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from investigation.evaluation.condition_context import (
+    CONDITIONS,
+    build_condition_context,
+)
 from investigation.runtime.llm_grounded.llm_client import investigate
 from investigation.runtime.shared.llm_transport import _strict_json
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
 RUN_ROOT = PROJECT_ROOT / "system_runs/investigations-01"
-EVALUATION_ROOT = PROJECT_ROOT / "investigation/evaluation/evaluation_results/final"
-ROBUSTNESS_ROOT = RUN_ROOT / "coordinator/robustness"
+ROBUSTNESS_ROOT = PROJECT_ROOT / "investigation/evaluation/robustness_2026-12"
 FIXTURES_PATH = PROJECT_ROOT / "investigation/evaluation/annotations/prompt_injection_fixtures.jsonl"
 REPEAT_CASES = ("case-0001", "case-0005", "case-0010", "case-0011", "case-0016", "case-0022")
 REPETITIONS = 3
-CONDITIONS = ("PURE_LLM", "GROUNDED_RAW")
 
 
 def _canonical_hash(value):
@@ -39,7 +44,7 @@ def _write_json(path, value):
 
 
 def _context(case_id):
-    path = EVALUATION_ROOT / "inputs" / case_id / "context.json"
+    path = RUN_ROOT / case_id / "context.json"
     return _strict_json(path.read_text(encoding="utf-8"))
 
 
@@ -62,6 +67,8 @@ def preview():
     fixtures = _fixtures()
     for case_id in REPEAT_CASES:
         _validate_context_lineage(_context(case_id), case_id)
+    if ROBUSTNESS_ROOT.exists() and any(ROBUSTNESS_ROOT.iterdir()):
+        raise FileExistsError(f"Robustness output directory is not empty: {ROBUSTNESS_ROOT}")
     return {
         "run_id": "investigations-01",
         "prompt_injection_cases": len(fixtures),
@@ -69,6 +76,7 @@ def preview():
         "conditions": list(CONDITIONS),
         "repeat_repetitions_per_condition": REPETITIONS,
         "planned_api_calls": len(fixtures) + len(REPEAT_CASES) * len(CONDITIONS) * REPETITIONS,
+        "generation_model": "gpt-5.4-mini-2026-03-17",
         "ground_truth_used": False,
         "automatic_retry": False,
         "api_called": False,

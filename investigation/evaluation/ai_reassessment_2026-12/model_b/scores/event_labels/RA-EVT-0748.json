@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0748",
+  "task": "event_labels",
+  "input_sha256": "4b6a8e43fdb4b199d4395204734e6e160f1497ae03bdaed223088bbf152e36ae",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583391.173045 is a routine systemd notification that session 125 for user kali was started; it contains no indicators of attack, compromise, or exfiltration.",
+    "source_event_ids": [
+      "1791583391.173045"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "334ed971-7821-46a7-a221-d6334e0eb12a",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 72,
+      "total_tokens": 702,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000237768,
+    "http_status": 200
+  }
+}

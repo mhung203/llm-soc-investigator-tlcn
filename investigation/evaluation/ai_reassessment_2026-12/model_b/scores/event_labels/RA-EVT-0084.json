@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0084",
+  "task": "event_labels",
+  "input_sha256": "ce5d4a988d75822fc951bbe25da9069400cc3d6784da714e6a25b31de0487f62",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791573357.66152 is a routine Wazuh command output from 'df -P' showing filesystem usage at 63%, with no security-relevant indicators in any supplied field.",
+    "source_event_ids": [
+      "1791573357.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "50f45dce-be86-4f68-aa35-b75627f9baac",
+    "usage": {
+      "prompt_tokens": 618,
+      "completion_tokens": 80,
+      "total_tokens": 698,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 490
+    },
+    "cost_usd": 0.000243768,
+    "http_status": 200
+  }
+}

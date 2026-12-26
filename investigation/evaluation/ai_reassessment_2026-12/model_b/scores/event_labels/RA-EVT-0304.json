@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0304",
+  "task": "event_labels",
+  "input_sha256": "1a882815a1f9379482d871f6354a776a822cda3ecc07535108afa4a3703e7814",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a routine Suricata periodic stats record (source_line 6) reporting uptime, packet/decoder counters, flow table, and protocol session tallies (3 HTTP flows, 27 SSH, 3 alerts). It contains no rule matches, signatures, IPs, or session detail tying it to malicious activity, and the modest alert count is not explained by any field here. Classified as sensor health telemetry, not evidence of attack or exfiltration.",
+    "source_event_ids": [
+      ""
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c7d2794d-14ff-4036-84f1-471dc536e4bb",
+    "usage": {
+      "prompt_tokens": 3505,
+      "completion_tokens": 123,
+      "total_tokens": 3628,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3377
+    },
+    "cost_usd": 0.001161468,
+    "http_status": 200
+  }
+}

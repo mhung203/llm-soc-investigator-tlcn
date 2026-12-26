@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0447",
+  "task": "event_labels",
+  "input_sha256": "00f5607b40ac9d7a3b78bffdb116caf70ec3171a22df22a1969cf4ad9a85a9bb",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791581773.140916 is a routine Wazuh archive capture of disk-usage output (`df -P`) showing tmpfs at 1% utilization on /run; it contains no authentication, process, network, or file-activity indicators of attack or compromise.",
+    "source_event_ids": [
+      "1791581773.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a1eae36e-715a-4615-95e2-16458fe56da4",
+    "usage": {
+      "prompt_tokens": 622,
+      "completion_tokens": 96,
+      "total_tokens": 718,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 494
+    },
+    "cost_usd": 0.000264168,
+    "http_status": 200
+  }
+}

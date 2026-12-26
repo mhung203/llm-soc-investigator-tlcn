@@ -1,0 +1,32 @@
+{
+  "id": "df5a0419-e4b6-409b-a6bd-bc45a1692cc5",
+  "object": "chat.completion",
+  "created": 1798005406,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":4,\"rationale\":\"The event (source_event_id empty; suricata_eve.json line 1, flow_id 1108764170111231) is a closed TCP flow to port 22 with app_proto ssh, 30/29 packets and no alert. It shows an SSH connection but no authentication outcome, rule signature, or payload, so it cannot be classified as attack, supporting, or benign reliably.\",\"source_event_ids\":[\"\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 898,
+    "completion_tokens": 110,
+    "total_tokens": 1008,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 770
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

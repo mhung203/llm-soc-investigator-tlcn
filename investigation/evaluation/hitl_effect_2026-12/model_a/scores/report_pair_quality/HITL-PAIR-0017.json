@@ -1,0 +1,155 @@
+{
+  "item_id": "HITL-PAIR-0017",
+  "task": "report_pair_quality",
+  "input_sha256": "72bae0d326a52be465728bdff78c37294af78e61a2d4a45aa6aec1eda8f048dc",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Claims stay within the cited records: duplicate Wazuh content is not treated as two independent creations, and the HTTP observations are not presented as proof of unauthorized exfiltration.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Findings and overall assessments cite the relevant Event IDs, including the records supporting the POST, fileinfo, and alert descriptions.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Covers the duplicate file records, flow-level HTTP events, uncertainty, and follow-up. It omits the captured request body's complete 89-byte size and matching SHA-256, a significant detail for assessing whether matching file content was sent.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000005"
+        ],
+        "material_issues": [
+          "Does not discuss the complete captured POST body or its hash match to the created file.",
+          "Does not explicitly note that non-C2 use must be verified before confirming T1048.003."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Correctly distinguishes HTTP 200 and fileinfo stored=false from proof of unauthorized activity or durable receipt, and leaves the technique unconfirmed.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Provides actionable checks for receiver-side handling, authorization, and preservation of relevant network evidence without recommending unapproved containment.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Accurately reports the repeated file record and common HTTP flow, while withholding a conclusion of successful unauthorized transfer.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "The findings and summary provide Event ID references for the observations and conclusions they make.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Includes the central observations, uncertainty, and sensible follow-up, but omits the captured complete request body and its matching hash to the created file.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000005"
+        ],
+        "material_issues": [
+          "Does not discuss the captured request body's 89 bytes or matching SHA-256.",
+          "Does not explicitly state that non-C2 use needs verification before confirming T1048.003."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "Keeps the finding and ATT&CK mapping unconfirmed, but describes T1048.003 as a fitting candidate without explicitly addressing the required non-C2 verification.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": [
+          "Does not explicitly qualify the T1048.003 candidate assessment on verification of a non-C2 channel."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Recommends receiver-side verification and evidence preservation; the investigation guidance is useful but less explicit than candidate A about authorization and the limits of the alert.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Both reports are grounded, well-cited, and appropriately cautious. Candidate A is meaningfully stronger in its explanation of why the observed status and alert do not establish exfiltration, and in its explicit treatment of authorization and durable receipt. Both omit the captured body/hash match and the need to verify non-C2 use before confirming T1048.003."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_04418ae2d68b4d2e016b2b79634e0c87d0931271983e2cc8be",
+    "usage": {
+      "input_tokens": 11988,
+      "input_tokens_details": {
+        "cache_write_tokens": 11985,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 11985
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2419,
+      "output_tokens_details": {
+        "reasoning_tokens": 987
+      },
+      "total_tokens": 14407
+    },
+    "cost_usd": 0.002707925,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

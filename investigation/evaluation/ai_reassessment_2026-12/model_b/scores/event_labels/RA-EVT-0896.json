@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0896",
+  "task": "event_labels",
+  "input_sha256": "6b7bd2b2e153d45bcd575410cd31cd8f11a422cf82aa6ef5a9a7b8b16cb325d3",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583445.188991 is a routine PAM message recording that an sshd session for user kali was closed. It indicates session teardown only; no failed-login pattern, compromise indicator, or data transfer is present, so it carries no investigative value on its own.",
+    "source_event_ids": [
+      "1791583445.188991"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "039a4579-ae2f-40b5-827c-f1d04f2edf88",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 93,
+      "total_tokens": 744,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.00026926799999999997,
+    "http_status": 200
+  }
+}

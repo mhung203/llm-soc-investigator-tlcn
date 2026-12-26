@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0379",
+  "task": "event_labels",
+  "input_sha256": "b0577bdcf5c88f19803adc33c6a0980e5d49e2bb433e988ceca9a79318826672",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791580692.139405 is a routine Wazuh archive entry capturing 'df -P' filesystem usage (root filesystem at 23%), which is normal host monitoring output with no indication of compromise or malicious activity.",
+    "source_event_ids": [
+      "1791580692.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "7a46bcef-84e7-4c94-b1cf-a44d662f3535",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 87,
+      "total_tokens": 715,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.00025516799999999995,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0720",
+  "task": "event_labels",
+  "input_sha256": "502eb1e103790dabf06fc26ed1482655bc72b72f1264d6a1c1cef2d652f5f96f",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 2,
+    "rationale": "The event is a single Suricata fileinfo record for an HTTP POST from 192.168.186.186 to an internal host (192.168.186.185:8081) at /upload with a 200 response and no detected signature. It shows an outbound upload pattern with curl but does not establish compromise, malicious content, or successful exfiltration; classification is ambiguous without surrounding context. source_event_id is empty in the supplied evidence, so the source_file/flow_id is cited instead.",
+    "source_event_ids": [
+      "suricata_eve.json:line1:flow_id=851141798510889"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "54273233-d873-41bd-8e81-2646a45ca460",
+    "usage": {
+      "prompt_tokens": 844,
+      "completion_tokens": 151,
+      "total_tokens": 995,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 716
+    },
+    "cost_usd": 0.000396768,
+    "http_status": 200
+  }
+}

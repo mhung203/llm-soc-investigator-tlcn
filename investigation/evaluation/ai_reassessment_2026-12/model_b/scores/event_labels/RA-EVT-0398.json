@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0398",
+  "task": "event_labels",
+  "input_sha256": "7b8054f5d5f40aa98c6e30bc8492cd669d7b7efd1b3e7d49f7695c9be7d1ee21",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791581052.140110 is a routine ossec 'df -P' filesystem capacity output with no anomalous indicators, no user or network activity, and no security-relevant fields; it is benign monitoring noise.",
+    "source_event_ids": [
+      "1791581052.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "4f6882a4-8d9e-46ac-a801-accf891e108f",
+    "usage": {
+      "prompt_tokens": 621,
+      "completion_tokens": 80,
+      "total_tokens": 701,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 493
+    },
+    "cost_usd": 0.00024466799999999997,
+    "http_status": 200
+  }
+}

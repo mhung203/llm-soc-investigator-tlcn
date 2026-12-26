@@ -1,0 +1,149 @@
+{
+  "item_id": "HITL-PAIR-0015",
+  "task": "report_pair_quality",
+  "input_sha256": "7bdd1b497235ad7c2681d6120cfff29672223bf039e213bde15d06b3d25e6656",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The report correctly identifies the file-created and HTTP observations and avoids claiming confirmed exfiltration. However, it says there is no direct evidence linking the POST to the file, although the captured POST body is complete and its hash and filename match the created file.",
+        "source_event_ids": [
+          "EVT-BLIND-0015-000001",
+          "EVT-BLIND-0015-000005"
+        ],
+        "material_issues": [
+          "Does not account for the matching file and POST-body SHA-256, filename, and 89-byte complete body."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Event IDs are supplied for the main observations, but the report attributes the plaintext/durable-receipt limitation to the raw log; that limitation is in the evidence details.",
+        "source_event_ids": [
+          "EVT-BLIND-0015-000005",
+          "EVT-BLIND-0015-000006"
+        ],
+        "material_issues": [
+          "The cited evidence is relevant, but the cited field description is imprecise."
+        ]
+      },
+      "completeness": {
+        "score": 2,
+        "rationale": "It omits the strongest transfer evidence: the complete POST body matches the created file's hash and filename. It also does not discuss the flow-matched request fileinfo or the informational alert.",
+        "source_event_ids": [
+          "EVT-BLIND-0015-000001",
+          "EVT-BLIND-0015-000003",
+          "EVT-BLIND-0015-000004",
+          "EVT-BLIND-0015-000005"
+        ],
+        "material_issues": [
+          "Missing the exact content match and complete-body observation, which materially qualify the assessment of transmission."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "It appropriately withholds a successful-exfiltration conclusion, but its assertion that direct linkage evidence is missing is too strong given the observed content match.",
+        "source_event_ids": [
+          "EVT-BLIND-0015-000001",
+          "EVT-BLIND-0015-000005"
+        ],
+        "material_issues": [
+          "Understates evidence that the file's bytes were present in the POST; this still does not prove authorization or durable receipt."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The recommendations to verify receiver-side receipt and business legitimacy are relevant, but the report could better direct analysts to validate the observed matching content and investigate the initiating process.",
+        "source_event_ids": [
+          "EVT-BLIND-0015-000001",
+          "EVT-BLIND-0015-000005"
+        ],
+        "material_issues": [
+          "Follow-up actions do not explicitly use the matching body/hash evidence or address the missing process context."
+        ]
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "The report accurately describes the observed HTTP flow, the separate response-direction fileinfo event, and the limits of status 200 and stored=false. Its conclusions remain appropriately bounded.",
+        "source_event_ids": [
+          "EVT-BLIND-0015-000003",
+          "EVT-BLIND-0015-000005",
+          "EVT-BLIND-0015-000006"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Findings identify specific event IDs and relevant fields for the file, POST, flow, and response fileinfo observations.",
+        "source_event_ids": [
+          "EVT-BLIND-0015-000001",
+          "EVT-BLIND-0015-000003",
+          "EVT-BLIND-0015-000005",
+          "EVT-BLIND-0015-000006"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "It covers the main observations and important uncertainties, but omits the complete 89-byte POST body whose hash and filename match the created file. It also does not address the informational server-banner alert.",
+        "source_event_ids": [
+          "EVT-BLIND-0015-000001",
+          "EVT-BLIND-0015-000004",
+          "EVT-BLIND-0015-000005"
+        ],
+        "material_issues": [
+          "Missing a material content-match observation that supports transmission of the file bytes, though not unauthorized use or durable receipt."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "It distinguishes observed HTTP activity from unauthorized exfiltration and correctly avoids treating the response status or sensor storage field as proof of endpoint receipt.",
+        "source_event_ids": [
+          "EVT-BLIND-0015-000005",
+          "EVT-BLIND-0015-000006"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Recommendations target receiver-side storage, authorization, business context, process attribution, and file sensitivity—useful next steps for resolving the remaining uncertainties.",
+        "source_event_ids": [
+          "EVT-BLIND-0015-000001",
+          "EVT-BLIND-0015-000005",
+          "EVT-BLIND-0015-000006"
+        ],
+        "material_issues": [
+          "Could explicitly recommend validating the observed body-to-file content match."
+        ]
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "Candidate B is meaningfully stronger: it gives a more precise account of flow direction and the limits of the sensor fields, and its follow-up actions are more useful. Both reports omit the important matching, complete POST-body evidence; Candidate A additionally asserts that direct linkage evidence is absent."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0ee0473a74d276db016b2b794a75fc87d0b8071e87f18e73fd",
+    "usage": {
+      "input_tokens": 10491,
+      "input_tokens_details": {
+        "cache_write_tokens": 10488,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 10488
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2545,
+      "output_tokens_details": {
+        "reasoning_tokens": 1195
+      },
+      "total_tokens": 13036
+    },
+    "cost_usd": 0.0025838,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

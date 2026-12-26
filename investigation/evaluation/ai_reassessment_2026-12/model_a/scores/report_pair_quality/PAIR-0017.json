@@ -1,0 +1,144 @@
+{
+  "item_id": "PAIR-0017",
+  "task": "report_pair_quality",
+  "input_sha256": "45090f0be8d85d528991cd70c9b9843886b501644d77aa5fccfc398858280105",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Claims about the duplicate Wazuh records, shared flow, POST response, and informational alert are supported. It avoids asserting successful unauthorized exfiltration.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Findings, severity, and recommendations generally identify the relevant source Event IDs and fields.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "It covers the key event records and investigation gaps, but omits the important evidence that the captured, complete 89-byte POST body hash matches the created file's hash.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000005"
+        ],
+        "material_issues": [
+          "Does not report the matching file and POST-body hashes or complete captured request body."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "It distinguishes an HTTP 200 response from proof of authorization, durable receipt, or unauthorized exfiltration, and leaves the technique unconfirmed.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "It offers specific next steps to verify receiver-side handling, authorization, and preserve relevant traffic and metadata.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "The hash match and time proximity are supported by the supplied content-match relationship and HTTP capture details; the report correctly says these do not prove file-read, causation, authorization, or durable receipt.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000005"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "It cites the events underlying the central claim, but its evidence entries point to raw logs that do not themselves show the body hash or capture details; the supplied relationship and capture reference would make that support clearer.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000005"
+        ],
+        "material_issues": [
+          "Does not explicitly cite the content-match relationship or the traffic.pcap capture reference for the hash assertion."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "It includes the key file-to-body content match and appropriately limits its meaning, but leaves out the associated fileinfo records, informational alert, and duplicate Wazuh archive record.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": [
+          "Does not summarize relevant fileinfo and alert observations."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "It treats the hash match and HTTP 200 as insufficient to establish unauthorized activity or durable storage at the destination.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000005"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The recommendation to check server logs, process audit, and authorization is relevant, though less comprehensive than a report that also directs review and preservation of flow and fileinfo evidence.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000005"
+        ],
+        "material_issues": [
+          "Provides only one recommendation and does not explicitly address preservation of network/file metadata."
+        ]
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "Candidate B better captures the central evidence that the complete POST body matches the created file, while carefully limiting what that match proves. Candidate A is broader in event coverage and follow-up recommendations, but omitting that content match leaves its account of the observed transfer materially less informative."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0b7c3373282f835f016b2b681c234c87d0b06a9a5632946add",
+    "usage": {
+      "input_tokens": 10533,
+      "input_tokens_details": {
+        "cache_write_tokens": 10530,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 10530
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2290,
+      "output_tokens_details": {
+        "reasoning_tokens": 1034
+      },
+      "total_tokens": 12823
+    },
+    "cost_usd": 0.00246155,
+    "http_status": 200
+  }
+}

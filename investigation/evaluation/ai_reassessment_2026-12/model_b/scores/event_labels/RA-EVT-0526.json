@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0526",
+  "task": "event_labels",
+  "input_sha256": "02c97f110454652ac41b515db07e3c6ef54a96f3aa60278d802df88292d6d9f7",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583301.149430 is a PAM session-closed audit record for user kali on Linux-01, the normal teardown of a session with no failure, policy violation, or suspicious context; on its own it indicates no attack activity.",
+    "source_event_ids": [
+      "1791583301.149430"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "11b1789a-5e7d-402c-9e55-e18e2e0c0827",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 92,
+      "total_tokens": 743,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000268068,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0865",
+  "task": "event_labels",
+  "input_sha256": "4874fcfb4e906e6a1239362dd95603ec815bf2413592312be841c2db99371f03",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583445.187651 is a routine PAM notice that user kali's sshd session was closed; it indicates neither intrusion, compromise, nor malicious activity, and severity is low (3). This is normal session lifecycle noise rather than attack or supporting evidence.",
+    "source_event_ids": [
+      "1791583445.187651"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "b3696be0-3c93-4f30-ae7f-4d874de46f9c",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 89,
+      "total_tokens": 740,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000264468,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0071",
+  "task": "event_labels",
+  "input_sha256": "bc8b63c952ea6b01226519faddda13b8183e53d3bda3c60c75159e6ee0f7eec6",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570302.66152 is a routine PAM session-closed message for a CRON job run as root on Linux-01, with no authentication failure, suspicious command, or network activity indicating attack or supporting evidence.",
+    "source_event_ids": [
+      "1791570302.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "57001405-f3c9-4b45-89d0-2e344afd2995",
+    "usage": {
+      "prompt_tokens": 633,
+      "completion_tokens": 81,
+      "total_tokens": 714,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 505
+    },
+    "cost_usd": 0.000249468,
+    "http_status": 200
+  }
+}

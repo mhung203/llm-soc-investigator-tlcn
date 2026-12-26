@@ -1,0 +1,134 @@
+{
+  "item_id": "HITL-PAIR-0011",
+  "task": "report_pair_quality",
+  "input_sha256": "fdebe88408c2419af19389e7059f50a3277631d7c1d3dd073434f3e893c47955",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Accurately describes the observed HTTP/fileinfo events and limits conclusions about receipt, authorization, and exfiltration. The shared flow is presented as a relationship, not proof of causation or success.",
+        "source_event_ids": [
+          "EVT-BLIND-0011-000001",
+          "EVT-BLIND-0011-000002"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Factual findings and the summary cite the relevant source Event IDs, including both events for the same-flow claim. Some evidence entries are repetitive, but they remain traceable.",
+        "source_event_ids": [
+          "EVT-BLIND-0011-000001",
+          "EVT-BLIND-0011-000002"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers the observed transfer and POST, their flow relationship, key limitations, missing evidence, severity, ATT&CK mapping, and practical follow-up.",
+        "source_event_ids": [
+          "EVT-BLIND-0011-000001",
+          "EVT-BLIND-0011-000002"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Appropriately leaves severity and T1048.003 unconfirmed and distinguishes sensor storage status from receipt or storage at the destination.",
+        "source_event_ids": [
+          "EVT-BLIND-0011-000001",
+          "EVT-BLIND-0011-000002"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Recommends targeted checks of destination logs, source-side file/process context, authorization, and data sensitivity without advocating premature containment.",
+        "source_event_ids": [
+          "EVT-BLIND-0011-000001",
+          "EVT-BLIND-0011-000002"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The core observations and cautious conclusion are supported. Its ATT&CK rationale suggests a possible fit based on HTTP, but does not address the non-C2 condition for T1048.003.",
+        "source_event_ids": [
+          "EVT-BLIND-0011-000001",
+          "EVT-BLIND-0011-000002"
+        ],
+        "material_issues": [
+          "The T1048.003 discussion does not establish that the transfer was outside a C2 channel."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Findings cite the relevant Event IDs and flow identifiers, but most observations are stated narrowly and omit useful source details such as endpoints and transfer metadata.",
+        "source_event_ids": [
+          "EVT-BLIND-0011-000001",
+          "EVT-BLIND-0011-000002"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Includes the main uncertainty, missing destination confirmation, severity, mapping, and follow-up, but provides less detail about the observed events and source-side evidence than candidate A.",
+        "source_event_ids": [
+          "EVT-BLIND-0011-000001",
+          "EVT-BLIND-0011-000002"
+        ],
+        "material_issues": [
+          "Does not report useful observed details such as the source/destination addresses, endpoint, or fileinfo size."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "Correctly avoids concluding successful or unauthorized exfiltration, though it refers to a medium/high threshold as an HTTP rubric not established in the supplied context.",
+        "source_event_ids": [
+          "EVT-BLIND-0011-000001",
+          "EVT-BLIND-0011-000002"
+        ],
+        "material_issues": [
+          "The cited context does not provide a rubric for medium or high severity."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The recommendations to verify destination logs and business authorization are appropriate, but less comprehensive than candidate A's proposed checks.",
+        "source_event_ids": [
+          "EVT-BLIND-0011-000001",
+          "EVT-BLIND-0011-000002"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Candidate A is meaningfully stronger: it preserves the same cautious conclusion while providing more event-specific context, explicitly handles the sensor-versus-destination storage distinction, and gives more complete evidence gaps and follow-up. Candidate B is broadly sound but less complete and includes a severity rubric not present in the supplied context."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0298b43ac87f6199016b2b7920996887d0afb3e938386e5e8e",
+    "usage": {
+      "input_tokens": 7396,
+      "input_tokens_details": {
+        "cache_write_tokens": 7393,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 7393
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2219,
+      "output_tokens_details": {
+        "reasoning_tokens": 1085
+      },
+      "total_tokens": 9615
+    },
+    "cost_usd": 0.002033925,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

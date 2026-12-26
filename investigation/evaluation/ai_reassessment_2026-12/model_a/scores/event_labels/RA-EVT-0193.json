@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0193",
+  "task": "event_labels",
+  "input_sha256": "c428a2dee99516c7b26380993c46c460e50efe3261f51ae2331b6c1e1effdb93",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575649.84709 records one failed SSH authentication for user `kali`; by itself, it does not establish malicious activity or compromise.",
+    "source_event_ids": [
+      "1791575649.84709"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_00480e4949e7cc08016b2b617f7d9887d0ab82f683d363f332",
+    "usage": {
+      "input_tokens": 623,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 246,
+      "output_tokens_details": {
+        "reasoning_tokens": 169
+      },
+      "total_tokens": 869
+    },
+    "cost_usd": 0.0001853,
+    "http_status": 200
+  }
+}

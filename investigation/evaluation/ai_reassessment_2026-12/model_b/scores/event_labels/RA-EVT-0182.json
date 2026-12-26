@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0182",
+  "task": "event_labels",
+  "input_sha256": "f34408e639c5aba9baf439a332f4a4f135c58a1af9c242b8ce72ebd7e82e7a06",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791575625.80628 is a failed SSH password attempt for user kali from 192.168.186.185, matching Wazuh rule 5763 (brute force, authentication failed). It supports an intrusion or brute-force attempt but does not prove account compromise.",
+    "source_event_ids": [
+      "1791575625.80628"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "7444941f-8cd6-46a2-82da-6761b207aba1",
+    "usage": {
+      "prompt_tokens": 673,
+      "completion_tokens": 95,
+      "total_tokens": 768,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 545
+    },
+    "cost_usd": 0.000278268,
+    "http_status": 200
+  }
+}

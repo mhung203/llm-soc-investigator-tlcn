@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0415",
+  "task": "event_labels",
+  "input_sha256": "447d0f9713f4156a03e4bdb5b891241ff7fb088cf5aec11889b10c44e72b673d",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581278.140110 is a routine Wazuh archive snapshot of `df -P` output showing /dev/shm at 1% utilization, with no login, process, network, or alert context indicating malicious activity.",
+    "source_event_ids": [
+      "1791581278.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "bee4ae2f-cc79-4b44-82c8-803aaeba0ca3",
+    "usage": {
+      "prompt_tokens": 618,
+      "completion_tokens": 83,
+      "total_tokens": 701,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 234
+    },
+    "cost_usd": 0.00017210400000000002,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

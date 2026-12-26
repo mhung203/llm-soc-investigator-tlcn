@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0096",
+  "task": "event_labels",
+  "input_sha256": "3de20e5baacb1f9450b4bb34cdacbd9dd1bbaf15b8666a42da840c97e052ce10",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791573397.66152 is an sshd-session log recording that an unauthenticated user (kali) disconnected before authentication completed ([preauth]). No login success, command execution, or other malicious activity is shown; a preauth disconnect alone is routine background noise rather than evidence of compromise.",
+    "source_event_ids": [
+      "1791573397.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e2cf141e-3abf-45b2-b932-a11e69172672",
+    "usage": {
+      "prompt_tokens": 652,
+      "completion_tokens": 97,
+      "total_tokens": 749,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 524
+    },
+    "cost_usd": 0.000274368,
+    "http_status": 200
+  }
+}

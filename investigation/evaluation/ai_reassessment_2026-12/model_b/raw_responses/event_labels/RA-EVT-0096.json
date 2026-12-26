@@ -1,0 +1,32 @@
+{
+  "id": "e2cf141e-3abf-45b2-b932-a11e69172672",
+  "object": "chat.completion",
+  "created": 1798005031,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791573397.66152 is an sshd-session log recording that an unauthenticated user (kali) disconnected before authentication completed ([preauth]). No login success, command execution, or other malicious activity is shown; a preauth disconnect alone is routine background noise rather than evidence of compromise.\",\"source_event_ids\":[\"1791573397.66152\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 97,
+    "total_tokens": 749,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 524
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0544",
+  "task": "event_labels",
+  "input_sha256": "9159aa2feb58bf0a948768e9c17c4a1fc92cff0f6295301cc89d732fa4f977d2",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583319.151589 is a low-severity (5) Wazuh alert for a file added under /home/kali/exfil-lab/EX-003.txt. While the path suggests an exfiltration lab context, a file creation event alone shows no malicious activity, no evidence of exfiltration, and no supporting context; it cannot be reliably classified without additional evidence.",
+    "source_event_ids": [
+      "1791583319.151589"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "1979a2af-d643-4c74-ad1f-db918a4379e9",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 122,
+      "total_tokens": 750,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.000297168,
+    "http_status": 200
+  }
+}

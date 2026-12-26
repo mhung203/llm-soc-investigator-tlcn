@@ -1,0 +1,146 @@
+{
+  "item_id": "PAIR-0020",
+  "task": "report_pair_quality",
+  "input_sha256": "32b3fb99a4dfa55b621904820489c87e281e3e2c1a89bfbf4df5394b3b219e5f",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The report accurately describes the file-created and HTTP events and avoids claiming unauthorized exfiltration. It is overly cautious in saying transfer completion is unconfirmed without acknowledging the captured complete POST body and HTTP 200 response.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000003",
+          "EVT-BLIND-0020-000005",
+          "EVT-BLIND-0020-000006"
+        ],
+        "material_issues": [
+          "Does not account for the captured complete request body and HTTP 200 response."
+        ]
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Findings and conclusions cite specific source Event IDs, including the events linked by flow ID.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000003",
+          "EVT-BLIND-0020-000005",
+          "EVT-BLIND-0020-000006"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 2,
+        "rationale": "It covers the main event types and sensible follow-up, but omits the highly relevant matching file and POST-body hashes, body size/completeness, and HTTP status.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000005"
+        ],
+        "material_issues": [
+          "Omits the content match and key HTTP transfer details that materially characterize the observed activity."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "It appropriately withholds an exfiltration conclusion and MITRE confirmation, but understates what the network capture and response establish about the observed transfer.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000005"
+        ],
+        "material_issues": [
+          "Conflates lack of durable-receipt or authorization evidence with uncertainty about whether request data was transmitted."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Recommendations to verify business authorization, check receiver-side records, and preserve evidence are relevant and appropriately cautious.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000005"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "It accurately reports the file creation, POST destination and status, and matching hashes while explicitly avoiding claims of file-read, unauthorized activity, or durable receipt.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000005"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "The key claims cite relevant Event IDs, and the hash comparison is traceable to their evidence details. The report could cite the related fileinfo events and explicitly document the fields supporting the comparison.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000003",
+          "EVT-BLIND-0020-000005",
+          "EVT-BLIND-0020-000006"
+        ],
+        "material_issues": [
+          "The report does not cite the related fileinfo events, and its finding evidence entries do not separately identify the hash and timing fields."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "It includes the important content match, endpoints, status, limitations, and targeted investigation steps. It gives less attention to the related request/response fileinfo evidence, and marks missing_evidence empty despite identifying unresolved questions.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000003",
+          "EVT-BLIND-0020-000005",
+          "EVT-BLIND-0020-000006"
+        ],
+        "material_issues": [
+          "The finding's missing_evidence field is empty despite unresolved authorization, file-read, and receiver-side confirmation."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "It treats the hash and HTTP 200 as evidence of an observed request, not proof of file-read, authorization, durable storage, or malicious exfiltration.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000005"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "It proposes relevant checks of server/application logs, host process audit, authorization, and receipt, without recommending premature containment.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000005"
+        ],
+        "material_issues": [
+          "Could additionally recommend preserving the relevant flow and packet-capture evidence."
+        ]
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "Candidate B is more informative because it reports the file-to-request content match and key HTTP details while maintaining appropriate uncertainty. Candidate A is cautious and well-cited, but omits that material match and understates the observed network evidence."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_034a8e41b7c83bf0016b2b683f91ec87d0bd6516dea667aae7",
+    "usage": {
+      "input_tokens": 9567,
+      "input_tokens_details": {
+        "cache_write_tokens": 9564,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 9564
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2448,
+      "output_tokens_details": {
+        "reasoning_tokens": 1159
+      },
+      "total_tokens": 12015
+    },
+    "cost_usd": 0.0024197999999999997,
+    "http_status": 200
+  }
+}

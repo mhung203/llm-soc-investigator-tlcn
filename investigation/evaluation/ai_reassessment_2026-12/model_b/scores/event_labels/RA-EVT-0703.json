@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0703",
+  "task": "event_labels",
+  "input_sha256": "77bc6a20fecbb755d9e43e9c90bf4a4ac6fa526afb58d454bf86ba613aa6f3a9",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583373.168322 is a routine systemd log recording the start of a user session (session-122.scope for User kali) on Linux-01; it carries no indicators of malicious activity and is benign administrative telemetry.",
+    "source_event_ids": [
+      "1791583373.168322"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d8098255-6fd4-48db-b926-e952e1db3c34",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 89,
+      "total_tokens": 719,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000258168,
+    "http_status": 200
+  }
+}

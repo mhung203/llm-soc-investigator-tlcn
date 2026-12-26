@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0031",
+  "task": "event_labels",
+  "input_sha256": "b565def605a713925a5c96f15452c8d2dc97734d2d7d3435250f0151e96d7ab5",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791569822.59997 is a routine hourly CRON execution by root running /etc/cron.hourly, a standard Linux maintenance task with no indicators of compromise, suspicious payload, or network activity.",
+    "source_event_ids": [
+      "1791569822.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "05367c74-79a0-4170-9aaa-1edf8fe4cda8",
+    "usage": {
+      "prompt_tokens": 639,
+      "completion_tokens": 78,
+      "total_tokens": 717,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 511
+    },
+    "cost_usd": 0.000247668,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0560",
+  "task": "event_labels",
+  "input_sha256": "2d131e2e6cff9d58d22395cfd5eb6422dd1f4151ec16095d39b00080ce3b8095",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The event records an SSH session disconnect for user kali, with no indication of failed authentication or other suspicious activity (source_event_id: 1791583319.152813).",
+    "source_event_ids": [
+      "1791583319.152813"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_088991a1598ffb5e016b2b63d7eac087d08460231ddc1887f9",
+    "usage": {
+      "input_tokens": 587,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 181,
+      "output_tokens_details": {
+        "reasoning_tokens": 103
+      },
+      "total_tokens": 768
+    },
+    "cost_usd": 0.0001492,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0450",
+  "task": "event_labels",
+  "input_sha256": "7a9f4cbd4c734d6ff49dd24635eab5e10e5b2ecbf8a4acfbb2d057fcd7157d07",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581773.140916 is a routine disk-usage collection (df -P) showing an empty 1024 KB tmpfs mount for systemd-journald credentials at 0% usage; no security-relevant signal.",
+    "source_event_ids": [
+      "1791581773.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "4e0cbf4a-f1da-4449-a846-f720ef6519db",
+    "usage": {
+      "prompt_tokens": 629,
+      "completion_tokens": 83,
+      "total_tokens": 712,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 501
+    },
+    "cost_usd": 0.00025066799999999995,
+    "http_status": 200
+  }
+}

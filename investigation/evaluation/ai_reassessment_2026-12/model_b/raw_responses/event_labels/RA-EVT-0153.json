@@ -1,0 +1,32 @@
+{
+  "id": "7c155cd0-7fff-4012-ae3f-23e72ea0d5b0",
+  "object": "chat.completion",
+  "created": 1798005112,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":4,\"rationale\":\"The cited Suricata SSH event for flow_id 119197256436674 contains no source_event_id and only records an SSH version exchange between 192.168.186.185 and 192.168.186.186:22. It shows no authentication attempt, success, or malicious indicator, so the event alone cannot be classified as attack, support, or noise.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 775,
+    "completion_tokens": 103,
+    "total_tokens": 878,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 647
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

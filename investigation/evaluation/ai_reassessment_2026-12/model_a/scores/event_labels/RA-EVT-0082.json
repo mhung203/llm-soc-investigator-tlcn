@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0082",
+  "task": "event_labels",
+  "input_sha256": "ccff19a766868dbdcc07ba32f625c0635c643c3d3c5fc85975a0546e3a69b122",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791573423.71254 records a failed SSH password attempt for user kali. It may support an access-attempt investigation, but does not establish malicious intent or account compromise.",
+    "source_event_ids": [
+      "1791573423.71254"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_057624a974054861016b2b68f700c887d0b7e271f4d7a6dde3",
+    "usage": {
+      "input_tokens": 600,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 588,
+      "output_tokens_details": {
+        "reasoning_tokens": 505
+      },
+      "total_tokens": 1188
+    },
+    "cost_usd": 0.000354,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

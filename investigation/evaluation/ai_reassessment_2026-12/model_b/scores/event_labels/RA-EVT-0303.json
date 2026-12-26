@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0303",
+  "task": "event_labels",
+  "input_sha256": "c263454be2b0ee69b0c01e7384dbb2e477e655ddaa48eee2b1ae8f64f5159099",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event RA-EVT-0303 (suricata_eve.json line 5, flow_id 1918743456380169) is a single short, closed SSH flow (15s, 16/20 packets) from an internal LAN host to an internal host on port 22, with alerted=false and no signature or rule match. The empty source_event_id prevents exact citation, but the flow fields alone indicate routine, benign SSH traffic with no evidence of attack or compromise.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ad42a027-295d-4749-921f-96549440c3c4",
+    "usage": {
+      "prompt_tokens": 898,
+      "completion_tokens": 124,
+      "total_tokens": 1022,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 770
+    },
+    "cost_usd": 0.00038056799999999997,
+    "http_status": 200
+  }
+}

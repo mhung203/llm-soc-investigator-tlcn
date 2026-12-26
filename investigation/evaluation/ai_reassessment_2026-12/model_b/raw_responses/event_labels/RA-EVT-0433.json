@@ -1,0 +1,32 @@
+{
+  "id": "c8f0e310-4bbf-4dbc-a8d5-ecb51b79b723",
+  "object": "chat.completion",
+  "created": 1798005508,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"The only supplied content is a routine Wazuh manager 'df -P' disk-usage check showing 63% usage on '/'; it contains no security-relevant indicators of attack or compromise.\",\"source_event_ids\":[\"1791581638.140110\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 618,
+    "completion_tokens": 73,
+    "total_tokens": 691,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 490
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

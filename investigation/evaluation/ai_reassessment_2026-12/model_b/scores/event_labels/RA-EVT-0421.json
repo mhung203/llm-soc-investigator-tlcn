@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0421",
+  "task": "event_labels",
+  "input_sha256": "d2efe97728b356c9376a717764baf43304462765edd4337f1c5950b2c5ff6f25",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581413.140110 is a routine Wazuh archive entry containing header output from a 'df -P' disk-usage check on Linux-01. It shows no authentication failure, privilege change, process execution of concern, or network activity, and is benign host-monitoring output.",
+    "source_event_ids": [
+      "1791581413.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "756f5332-ad81-4af1-af69-354d2cc4bcf2",
+    "usage": {
+      "prompt_tokens": 621,
+      "completion_tokens": 95,
+      "total_tokens": 716,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 493
+    },
+    "cost_usd": 0.00026266799999999997,
+    "http_status": 200
+  }
+}

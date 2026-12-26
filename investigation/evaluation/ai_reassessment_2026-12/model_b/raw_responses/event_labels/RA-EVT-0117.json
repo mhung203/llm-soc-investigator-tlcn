@@ -1,0 +1,32 @@
+{
+  "id": "4e7a0f05-e150-461e-8048-1b972d78264a",
+  "object": "chat.completion",
+  "created": 1798005060,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"This is a routine Suricata periodic statistics/health report (suricata_eve.json line 6, stats event_type) recording uptime, packet/decoder counters, flow and app-layer metrics with zero kernel drops, zero decoder errors, and no identified source/destination, rule_id, or signature. It contains no intrusion indicator or actionable security finding, so it is non-security telemetry noise. Note: the supplied source_event_id field is empty, so the source reference is given by file and line.\",\"source_event_ids\":[\"suricata_eve.json:6\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3501,
+    "completion_tokens": 139,
+    "total_tokens": 3640,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3373
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

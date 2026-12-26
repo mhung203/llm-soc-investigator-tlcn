@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0682",
+  "task": "event_labels",
+  "input_sha256": "9ae9f24864aac9fbde81741655161625abb5c10f3b4b7836dabbdaaadc945e66",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791583373.167419 is a low-severity (3) PAM log recording an SSH session closed for user kali. Session closure alone shows no failed authentication, privilege change, or malicious activity, and no contextual evidence of compromise; this is routine session-teardown noise.",
+    "source_event_ids": [
+      "1791583373.167419"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2b136445-6360-4cae-a96f-02c99576fdf8",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 95,
+      "total_tokens": 746,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000271668,
+    "http_status": 200
+  }
+}

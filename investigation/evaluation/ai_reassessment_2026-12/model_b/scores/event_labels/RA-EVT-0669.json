@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0669",
+  "task": "event_labels",
+  "input_sha256": "380f8d74194d259d57165fb968f3d6274d6f9a18c08d11dde815f5b454e56298",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583355.164939 is a routine sshd-session disconnect message ('disconnected by user' from 192.168.186.160), which reflects normal session teardown. No authentication failure, policy violation, or post-compromise activity is present, so it carries no investigative signal.",
+    "source_event_ids": [
+      "1791583355.164939"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "dd87106f-6ef3-4eea-9d60-01bbabd914cc",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 97,
+      "total_tokens": 748,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000274068,
+    "http_status": 200
+  }
+}

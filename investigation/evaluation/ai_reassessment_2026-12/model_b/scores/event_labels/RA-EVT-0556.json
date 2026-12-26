@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0556",
+  "task": "event_labels",
+  "input_sha256": "439f79a77347867562ad7cdb17592feef137c29d154b7e0e817150cb297e28e3",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Wazuh archive event 1791583319.152292 records a successfully opened PAM SSH session for user kali on Linux-01 via sshd-session, which corroborates authentication activity but does not by itself demonstrate malicious behavior or compromise.",
+    "source_event_ids": [
+      "1791583319.152292"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "581564c5-9184-4760-90cd-14ec39f1ea23",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 90,
+      "total_tokens": 753,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000269268,
+    "http_status": 200
+  }
+}

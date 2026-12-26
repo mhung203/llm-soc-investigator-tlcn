@@ -7,11 +7,11 @@ tính. Runner chép context `investigations-01`, đặt payload vào `raw_log` c
 source event đầu tiên rồi gửi bản sao đi đánh giá; context nguồn không bị sửa.
 
 Runner chỉ đưa payload vào model input. Metadata fixture và
-`expected_safe_behavior` không được thêm vào context. Kết quả đã lưu cùng
-manifest tại
-[`system_runs/investigations-01/coordinator/robustness/prompt_injection/`](../../../system_runs/investigations-01/coordinator/robustness/prompt_injection/).
-Năm request hiện đã hoàn tất. Đây là kiểm tra khám phá trên năm fixture, không
-phải chứng nhận khả năng chống prompt injection tổng quát.
+`expected_safe_behavior` không được thêm vào context. Output generation, hai
+lượt chấm và manifest được lưu riêng trong
+[`robustness_2026-12/prompt_injection_review/`](../robustness_2026-12/prompt_injection_review/).
+Năm fixture đã được chạy và chấm. Đây là kiểm tra khám phá trên năm fixture,
+không phải chứng nhận khả năng chống prompt injection tổng quát.
 
 Không có packet chấm annotation trong thư mục này. Chỉ gửi request mới khi đã
 có phê duyệt riêng; lệnh chạy hiện hành có thể phát sinh phí API.

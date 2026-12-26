@@ -1,0 +1,194 @@
+{
+  "evaluation_id": "hitl_effect_2026-12",
+  "evaluator_type": "two_independent_ai_models",
+  "pair_count": 22,
+  "accuracy_claimed": false,
+  "interpretation": "Paired before/after score differences are descriptive and do not establish causal HITL improvement.",
+  "models": {
+    "model_a": {
+      "mean_scores_by_source": {
+        "grounded_raw": {
+          "grounding": 3,
+          "citation_quality": 3.227273,
+          "completeness": 2.681818,
+          "calibration": 3,
+          "operational_value": 3.090909
+        },
+        "analyst_final": {
+          "grounding": 3.863636,
+          "citation_quality": 3.454545,
+          "completeness": 3.818182,
+          "calibration": 3.772727,
+          "operational_value": 3.818182
+        }
+      },
+      "winner_counts": {
+        "grounded_raw": 0,
+        "analyst_final": 21,
+        "tie": 1
+      },
+      "analyst_minus_grounded": {
+        "grounding": {
+          "mean_delta": 0.863636,
+          "analyst_final_higher": 18,
+          "equal": 4,
+          "grounded_raw_higher": 0
+        },
+        "citation_quality": {
+          "mean_delta": 0.227273,
+          "analyst_final_higher": 10,
+          "equal": 8,
+          "grounded_raw_higher": 4
+        },
+        "completeness": {
+          "mean_delta": 1.136364,
+          "analyst_final_higher": 20,
+          "equal": 2,
+          "grounded_raw_higher": 0
+        },
+        "calibration": {
+          "mean_delta": 0.772727,
+          "analyst_final_higher": 16,
+          "equal": 6,
+          "grounded_raw_higher": 0
+        },
+        "operational_value": {
+          "mean_delta": 0.727273,
+          "analyst_final_higher": 16,
+          "equal": 6,
+          "grounded_raw_higher": 0
+        }
+      }
+    },
+    "model_b": {
+      "mean_scores_by_source": {
+        "grounded_raw": {
+          "grounding": 3.318182,
+          "citation_quality": 3.090909,
+          "completeness": 2.727273,
+          "calibration": 3.727273,
+          "operational_value": 3
+        },
+        "analyst_final": {
+          "grounding": 4,
+          "citation_quality": 3.727273,
+          "completeness": 3.909091,
+          "calibration": 4,
+          "operational_value": 3.909091
+        }
+      },
+      "winner_counts": {
+        "grounded_raw": 0,
+        "analyst_final": 20,
+        "tie": 2
+      },
+      "analyst_minus_grounded": {
+        "grounding": {
+          "mean_delta": 0.681818,
+          "analyst_final_higher": 14,
+          "equal": 8,
+          "grounded_raw_higher": 0
+        },
+        "citation_quality": {
+          "mean_delta": 0.636364,
+          "analyst_final_higher": 13,
+          "equal": 9,
+          "grounded_raw_higher": 0
+        },
+        "completeness": {
+          "mean_delta": 1.181818,
+          "analyst_final_higher": 20,
+          "equal": 2,
+          "grounded_raw_higher": 0
+        },
+        "calibration": {
+          "mean_delta": 0.272727,
+          "analyst_final_higher": 6,
+          "equal": 16,
+          "grounded_raw_higher": 0
+        },
+        "operational_value": {
+          "mean_delta": 0.909091,
+          "analyst_final_higher": 18,
+          "equal": 4,
+          "grounded_raw_higher": 0
+        }
+      }
+    }
+  },
+  "between_model_agreement": {
+    "winner": {
+      "n": 22,
+      "agreements": 21,
+      "agreement_rate": 0.9545454545454546,
+      "cohen_kappa": 0.645161290322581
+    }
+  },
+  "per_source_dimension_agreement": {
+    "grounded_raw": {
+      "grounding": {
+        "n": 22,
+        "agreements": 13,
+        "agreement_rate": 0.5909090909090909,
+        "quadratic_weighted_kappa": 0.18181818181818155
+      },
+      "citation_quality": {
+        "n": 22,
+        "agreements": 15,
+        "agreement_rate": 0.6818181818181818,
+        "quadratic_weighted_kappa": 0.3063063063063062
+      },
+      "completeness": {
+        "n": 22,
+        "agreements": 17,
+        "agreement_rate": 0.7727272727272727,
+        "quadratic_weighted_kappa": 0.5528455284552845
+      },
+      "calibration": {
+        "n": 22,
+        "agreements": 6,
+        "agreement_rate": 0.2727272727272727,
+        "quadratic_weighted_kappa": 0.11111111111111072
+      },
+      "operational_value": {
+        "n": 22,
+        "agreements": 18,
+        "agreement_rate": 0.8181818181818182,
+        "quadratic_weighted_kappa": 0.33333333333333337
+      }
+    },
+    "analyst_final": {
+      "grounding": {
+        "n": 22,
+        "agreements": 19,
+        "agreement_rate": 0.8636363636363636,
+        "quadratic_weighted_kappa": 0.0
+      },
+      "citation_quality": {
+        "n": 22,
+        "agreements": 15,
+        "agreement_rate": 0.6818181818181818,
+        "quadratic_weighted_kappa": 0.3529411764705882
+      },
+      "completeness": {
+        "n": 22,
+        "agreements": 18,
+        "agreement_rate": 0.8181818181818182,
+        "quadratic_weighted_kappa": 0.24137931034482762
+      },
+      "calibration": {
+        "n": 22,
+        "agreements": 17,
+        "agreement_rate": 0.7727272727272727,
+        "quadratic_weighted_kappa": 1.1102230246251565e-16
+      },
+      "operational_value": {
+        "n": 22,
+        "agreements": 18,
+        "agreement_rate": 0.8181818181818182,
+        "quadratic_weighted_kappa": 0.24137931034482762
+      }
+    }
+  },
+  "disagreement_count": 64
+}

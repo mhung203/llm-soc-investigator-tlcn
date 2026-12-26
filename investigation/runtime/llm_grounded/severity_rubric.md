@@ -1,7 +1,6 @@
 # Rubric severity incident — phiên bản 1.0
 
-Rubric nghiên cứu đã được người dùng phê duyệt, áp dụng cho kết quả điều tra
-Giai đoạn 4. Không thay severity nguồn, Ground Truth, correlation rules hay
+Rubric không thay severity nguồn, Ground Truth, correlation rules hay
 baseline Nội dung 1–3. SOC Analyst quyết định cuối cùng.
 
 Severity phản ánh hoạt động và tác động được bằng chứng hỗ trợ, không phải độ

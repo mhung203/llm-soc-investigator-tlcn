@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0041",
+  "task": "event_labels",
+  "input_sha256": "4fbab635cb09614a3394fea148742decba8d00784ddbd79655a60e939d07acd3",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "The event (source_event_id 1791570034.59997) is a routine 'df -P' disk-usage archive output showing a 0%-used 1024K tmpfs mount for systemd-journald credentials. It contains no authentication activity, network flow, or process anomaly, so it is benign system telemetry rather than security-relevant evidence.",
+    "source_event_ids": [
+      "1791570034.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "073cbd56-0158-4db9-b47e-3b9cd00da415",
+    "usage": {
+      "prompt_tokens": 629,
+      "completion_tokens": 114,
+      "total_tokens": 743,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 501
+    },
+    "cost_usd": 0.00028786799999999993,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0345",
+  "task": "event_labels",
+  "input_sha256": "5e18e26ca091eafef25eb67c8aa701c822415d6ff25b535d2bfb4f43872c3384",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575805.112542 is an sshd-session disconnect from an authenticating user before authentication completed (preauth). A preauth disconnect carries no authentication success, compromise indicator, or other evidence of malicious activity; it is routine SSH session noise.",
+    "source_event_ids": [
+      "1791575805.112542"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "6b1eb59d-91ee-4bdc-b3b4-4303c459af42",
+    "usage": {
+      "prompt_tokens": 652,
+      "completion_tokens": 87,
+      "total_tokens": 739,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 524
+    },
+    "cost_usd": 0.000262368,
+    "http_status": 200
+  }
+}

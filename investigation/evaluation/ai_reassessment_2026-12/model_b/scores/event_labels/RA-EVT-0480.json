@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0480",
+  "task": "event_labels",
+  "input_sha256": "aade9f980b5324c12cd9ccf7dd9d1f0f6b67cb9fa4cc78017626f2ad5a065a27",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791582133.140916 is a routine 'df -P' filesystem utilization output showing /dev/vda1 at 23% usage with no alerting rule, signature, user, or network indicator; it contains no evidence of attack or compromise.",
+    "source_event_ids": [
+      "1791582133.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "4f13de63-32d8-43a3-9894-ec9e3aca8a1f",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 88,
+      "total_tokens": 716,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.000256368,
+    "http_status": 200
+  }
+}

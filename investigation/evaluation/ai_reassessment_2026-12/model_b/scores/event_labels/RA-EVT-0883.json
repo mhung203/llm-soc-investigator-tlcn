@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0883",
+  "task": "event_labels",
+  "input_sha256": "eb8a252ecb9e5f78c99f25c03ab83b9fc53e2a545f5adcfef61395bda10100ca",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583445.187214 is a routine systemd log recording the start of session 134 for user kali; no authentication failure, privilege escalation, network activity, or other suspicious behavior is present, so it carries no investigative value.",
+    "source_event_ids": [
+      "1791583445.187214"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f0245907-a7cc-4e94-b9dd-285b959d66dd",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 88,
+      "total_tokens": 718,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000256968,
+    "http_status": 200
+  }
+}

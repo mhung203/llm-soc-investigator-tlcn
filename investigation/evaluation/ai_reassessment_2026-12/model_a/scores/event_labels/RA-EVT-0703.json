@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0703",
+  "task": "event_labels",
+  "input_sha256": "77bc6a20fecbb755d9e43e9c90bf4a4ac6fa526afb58d454bf86ba613aa6f3a9",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "A systemd session start for user kali is routine on its own and does not establish malicious activity; source event 1791583373.168322.",
+    "source_event_ids": [
+      "1791583373.168322"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0d35d0f7bc09c5b8016b2b64bcaad887d085eea9022fc59d8b",
+    "usage": {
+      "input_tokens": 569,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 183,
+      "output_tokens_details": {
+        "reasoning_tokens": 110
+      },
+      "total_tokens": 752
+    },
+    "cost_usd": 0.0001484,
+    "http_status": 200
+  }
+}

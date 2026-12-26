@@ -1,0 +1,32 @@
+{
+  "id": "72871aa5-a9bd-4da5-bc1d-7d66f3b13e9e",
+  "object": "chat.completion",
+  "created": 1798005220,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"insufficient_evidence\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791575681.89334 is an sshd-session disconnect logged during preauth by 192.168.186.185. There is no authentication success, payload, or other context to determine compromise or benign activity, so the event alone cannot be classified reliably.\", \"source_event_ids\": [\"1791575681.89334\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 655,
+    "completion_tokens": 97,
+    "total_tokens": 752,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 527
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

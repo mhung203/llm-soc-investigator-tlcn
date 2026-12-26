@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0642",
+  "task": "event_labels",
+  "input_sha256": "f24bce23e1cefc94090306a68746310c2f098890786348508dffb94475bac6b9",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Alert 1791583355.164939 records a PAM session opened for user kali via sshd-session on Linux-01, which supports that an interactive SSH login succeeded rather than merely failed attempts. The source IP is blank and no follow-on activity is shown, so it is account-access context only, not proof of compromise or an attack.",
+    "source_event_ids": [
+      "1791583355.164939"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2758b938-2c20-4a15-a0f2-70f3dd933476",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 111,
+      "total_tokens": 774,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000294468,
+    "http_status": 200
+  }
+}

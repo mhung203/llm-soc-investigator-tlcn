@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0407",
+  "task": "event_labels",
+  "input_sha256": "ad80562e976cafabcd0e0a1da6a1e27f40be64b62879b3abbd162b87c6f58f85",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581052.140110 is a routine Wazuh archive capture of 'last -n 20' output showing historical login sessions (art, kali, lightdm, postgres) with no rule match, auth failure, or anomalous indicator; benign host-inventory logging with no attack relevance.",
+    "source_event_ids": [
+      "1791581052.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "dc6b9a67-3abf-46ba-b8cf-46271d8ec608",
+    "usage": {
+      "prompt_tokens": 942,
+      "completion_tokens": 101,
+      "total_tokens": 1043,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 814
+    },
+    "cost_usd": 0.00036616799999999994,
+    "http_status": 200
+  }
+}

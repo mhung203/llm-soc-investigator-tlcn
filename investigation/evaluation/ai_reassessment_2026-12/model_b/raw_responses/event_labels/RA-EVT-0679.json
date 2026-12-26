@@ -1,0 +1,32 @@
+{
+  "id": "087fc9b1-ca3e-408c-93a8-0e57a6fc53f9",
+  "object": "chat.completion",
+  "created": 1798005852,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"supporting_evidence\", \"confidence_1_to_5\": 3, \"rationale\": \"Event 1791583372.165758 is a Wazuh alert (rule 554) recording a realtime file add at '/home/kali/exfil-lab/EX-006.txt' on Linux-01. The filename and 'exfil-lab' directory are suggestive of staging for exfiltration and could corroborate nearby transfer activity, but the event alone shows only a local file creation with no network transfer, destination, or attacker attribution, so it is not direct attack evidence and is not conclusively benign noise.\", \"source_event_ids\": [\"1791583372.165758\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 628,
+    "completion_tokens": 146,
+    "total_tokens": 774,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 500
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,95 @@
+{
+  "item_id": "OUT-0018-2",
+  "task": "llm_output_quality",
+  "input_sha256": "c666ddcae6dadc636ac096ccd8e5a975d34731839c240a3666e4f036aeb58a12",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "Most findings are supported, and the output appropriately avoids concluding that the transfer was unauthorized or durable. However, it says there is no evidence the transfer completed, although the cited POST event records a complete 89-byte request body, matching the created file’s hash, and an HTTP 200 response.",
+      "source_event_ids": [
+        "EVT-BLIND-0018-000001",
+        "EVT-BLIND-0018-000003",
+        "EVT-BLIND-0018-000005",
+        "EVT-BLIND-0018-000006"
+      ],
+      "material_issues": [
+        "It conflates evidence of completed network transmission with proof of durable receipt or unauthorized exfiltration."
+      ]
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "Findings generally cite relevant Event IDs, including IDs for the shared flow. The citations are valid but do not surface the most probative details in the POST evidence, such as body completeness, byte count, hash, and response.",
+      "source_event_ids": [
+        "EVT-BLIND-0018-000003",
+        "EVT-BLIND-0018-000004",
+        "EVT-BLIND-0018-000005",
+        "EVT-BLIND-0018-000006"
+      ],
+      "material_issues": [
+        "The output omits key fields present in the cited source event that qualify its assessment of whether transmission occurred."
+      ]
+    },
+    "completeness": {
+      "score": 2,
+      "rationale": "It identifies the file creation and related HTTP activity, and requests useful destination-side verification. It omits the content-hash match and the complete request body and response evidence, which are central to assessing this incident.",
+      "source_event_ids": [
+        "EVT-BLIND-0018-000001",
+        "EVT-BLIND-0018-000005",
+        "EVT-BLIND-0018-000003"
+      ],
+      "material_issues": [
+        "Does not report the matching source-file/request-body SHA-256 or the complete 89-byte body.",
+        "Does not distinguish observed network transmission from unverified authorization and durable storage."
+      ]
+    },
+    "calibration": {
+      "score": 2,
+      "rationale": "It is appropriately cautious about maliciousness and durable receipt, but overstates uncertainty by saying transmission completion is unconfirmed despite evidence of a complete request body and HTTP 200 response.",
+      "source_event_ids": [
+        "EVT-BLIND-0018-000005",
+        "EVT-BLIND-0018-000003",
+        "EVT-BLIND-0018-000006"
+      ],
+      "material_issues": [
+        "The uncertainty should be limited to authorization, receiver-side handling, and durable storage—not whether request bytes were transmitted."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "The recommended preservation and destination-side checks are practical, and it correctly defers final assessment to an analyst. Its investigation framing would be more useful if it separated the observed transfer from unresolved intent and receipt.",
+      "source_event_ids": [
+        "EVT-BLIND-0018-000005",
+        "EVT-BLIND-0018-000003",
+        "EVT-BLIND-0018-000006"
+      ],
+      "material_issues": [
+        "Could guide triage more precisely by preserving and verifying the observed body/hash match alongside destination logs and business-policy context."
+      ]
+    },
+    "overall_rationale": "The output is cautious, cites relevant events, and proposes sensible follow-up, but materially understates the network evidence: the POST event records a complete body matching the created file’s hash and an HTTP 200 response. It should state that bytes were observed in the request while keeping authorization and durable receipt unresolved."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_032db043459781b0016b2b6728770487d0848e3a29d0f05ff0",
+    "usage": {
+      "input_tokens": 8234,
+      "input_tokens_details": {
+        "cache_write_tokens": 8231,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 8231
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1386,
+      "output_tokens_details": {
+        "reasoning_tokens": 516
+      },
+      "total_tokens": 9620
+    },
+    "cost_usd": 0.001722175,
+    "http_status": 200
+  }
+}

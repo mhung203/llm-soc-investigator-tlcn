@@ -1,0 +1,39 @@
+{
+  "item_id": "HTTP-009",
+  "task": "http_data_exfiltration",
+  "input_sha256": "9622a0123e9e24a675bb43c9910f090ba2bb31ac0fd24227680de26246734868",
+  "result": {
+    "decision": "true",
+    "confidence_1_to_5": 5,
+    "rationale": "The capture shows the POST body containing the 89-byte EX-009.txt payload, and the server returned HTTP 200 with a “Received” response. Suricata records the upload as CLOSED with size 89 and no gaps, supporting successful transfer.",
+    "supporting_sources": [
+      "traffic.pcap: POST /upload includes X-Filename: EX-009.txt, Content-Length: 89, and the payload; server response is HTTP/1.0 200 OK with “Received”.",
+      "suricata_eve.json, flow_id 1534597800376920: fileinfo reports state CLOSED, gaps=false, size=89; HTTP event records POST /upload with status 200."
+    ],
+    "against_sources": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_03f26db167d9a6b1016b2b6607554087d0803f1e232e6b6395",
+    "usage": {
+      "input_tokens": 12680,
+      "input_tokens_details": {
+        "cache_write_tokens": 12677,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 12677
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 264,
+      "output_tokens_details": {
+        "reasoning_tokens": 71
+      },
+      "total_tokens": 12944
+    },
+    "cost_usd": 0.001716925,
+    "http_status": 200
+  }
+}

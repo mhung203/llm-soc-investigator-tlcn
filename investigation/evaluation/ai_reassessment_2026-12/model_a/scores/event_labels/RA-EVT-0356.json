@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0356",
+  "task": "event_labels",
+  "input_sha256": "9e29019ce2560c09ce17aecc939d33ecf9ac9544e06a9ed7cb605feb7a83ee84",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The bidirectional SSH flow closed without an alert, but contains no authentication outcome or other evidence to classify it as malicious or benign (RA-EVT-0356; suricata_eve.json, line 1).",
+    "source_event_ids": [
+      "RA-EVT-0356"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_04e17e7e5991c368016b2b62b0839c87d0a5fe6cfa4fd5e924",
+    "usage": {
+      "input_tokens": 824,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 204,
+      "output_tokens_details": {
+        "reasoning_tokens": 115
+      },
+      "total_tokens": 1028
+    },
+    "cost_usd": 0.0001844,
+    "http_status": 200
+  }
+}

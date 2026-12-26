@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0843",
+  "task": "event_labels",
+  "input_sha256": "9c7388c8843b575c886a5f91fe4923c9abbf3455f7a82bc49f0293b82b245062",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583427.182928 is a routine systemd-logind session logout on Linux-01 with no authentication failure, privilege change, or network activity indicating attack or investigation-relevant support.",
+    "source_event_ids": [
+      "1791583427.182928"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "caef77dc-17ad-477f-bd1f-2121f43e5e5f",
+    "usage": {
+      "prompt_tokens": 632,
+      "completion_tokens": 79,
+      "total_tokens": 711,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 504
+    },
+    "cost_usd": 0.00024676799999999997,
+    "http_status": 200
+  }
+}

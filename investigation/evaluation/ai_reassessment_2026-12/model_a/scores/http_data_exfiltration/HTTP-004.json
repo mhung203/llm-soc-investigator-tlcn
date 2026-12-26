@@ -1,0 +1,39 @@
+{
+  "item_id": "HTTP-004",
+  "task": "http_data_exfiltration",
+  "input_sha256": "58b7c32922b80f491e3f25db046f02abdb9adee1b5b3e74b68da3fbc0682afe9",
+  "result": {
+    "decision": "true",
+    "confidence_1_to_5": 5,
+    "rationale": "The captured POST contains an 89-byte body, and the same HTTP flow shows a 200 response with no capture gaps, supporting successful transfer.",
+    "supporting_sources": [
+      "traffic.pcap: captured POST /upload with Content-Length: 89 and the request body, followed by HTTP/1.0 200 OK.",
+      "suricata_eve.json: flow_id 1868722627771304 reports POST /upload status 200; request-side fileinfo size 89, state CLOSED, gaps false."
+    ],
+    "against_sources": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_00a22da48cb1282a016b2b65fb498887d0a6b7ff762ff99c4f",
+    "usage": {
+      "input_tokens": 12648,
+      "input_tokens_details": {
+        "cache_write_tokens": 12645,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 12645
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 280,
+      "output_tokens_details": {
+        "reasoning_tokens": 145
+      },
+      "total_tokens": 12928
+    },
+    "cost_usd": 0.0017209249999999999,
+    "http_status": 200
+  }
+}

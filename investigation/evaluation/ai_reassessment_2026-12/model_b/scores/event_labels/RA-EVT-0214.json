@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0214",
+  "task": "event_labels",
+  "input_sha256": "86d5ed988796459f08bccac3580c769204287ef31ddd7750d8acce99cf19ae20",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575661.88434 is a single failed password check for user kali from unix_chkpwd (Wazuh rule 5557, severity 5). Failed authentication attempts do not prove compromise, and no other suspicious activity or context is present in this event; it is routine authentication noise unless correlated with additional evidence.",
+    "source_event_ids": [
+      "1791575661.88434"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ba7e117c-7855-4fdd-b4a4-9c5ae8b6744a",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 102,
+      "total_tokens": 752,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000279768,
+    "http_status": 200
+  }
+}

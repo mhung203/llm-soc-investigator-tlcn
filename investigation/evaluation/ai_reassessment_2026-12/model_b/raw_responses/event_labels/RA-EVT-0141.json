@@ -1,0 +1,32 @@
+{
+  "id": "4d4e6c98-6da5-4550-809a-35f92abd38c7",
+  "object": "chat.completion",
+  "created": 1798005095,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791575585.72826 records only a single failed PAM/SSH authentication for user kali from 192.168.186.185 (rule 5503). Failed SSH logins do not prove account compromise and, with severity 5 and no follow-on activity or success indicator, this is routine authentication noise.\", \"source_event_ids\": [\"1791575585.72826\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 688,
+    "completion_tokens": 106,
+    "total_tokens": 794,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 560
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

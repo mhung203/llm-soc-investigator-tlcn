@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0693",
+  "task": "event_labels",
+  "input_sha256": "f4132c2cc4e95048297abc2fb41c6f1d742efae4827dda495dbdf2bda85993fa",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583373.166982 is only a routine systemd session-start message for User kali on Linux-01, with no authentication failure, privilege change, network activity, or other indicators of compromise.",
+    "source_event_ids": [
+      "1791583373.166982"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "4a10d54e-3906-4aa1-86b4-a953bd04a1b2",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 76,
+      "total_tokens": 706,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.00024256800000000003,
+    "http_status": 200
+  }
+}

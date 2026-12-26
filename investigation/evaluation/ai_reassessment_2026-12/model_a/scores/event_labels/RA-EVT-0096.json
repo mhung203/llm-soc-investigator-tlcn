@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0096",
+  "task": "event_labels",
+  "input_sha256": "3de20e5baacb1f9450b4bb34cdacbd9dd1bbaf15b8666a42da840c97e052ce10",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The log records an SSH session disconnecting during pre-authentication, but does not establish a successful login or malicious activity (Event ID 1791573397.66152).",
+    "source_event_ids": [
+      "1791573397.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0539e76c2a52cd9f016b2b690ebafc87d089e0a29fceb099a4",
+    "usage": {
+      "input_tokens": 590,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 188,
+      "output_tokens_details": {
+        "reasoning_tokens": 107
+      },
+      "total_tokens": 778
+    },
+    "cost_usd": 0.00015299999999999998,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

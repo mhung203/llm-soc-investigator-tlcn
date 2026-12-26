@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0273",
+  "task": "event_labels",
+  "input_sha256": "3f3d2d67e14062b371fe9efb48d3555132a10dfdc10293eef6bf909f7c183255",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Suricata internal statistics snapshot (uptime, packet/flow counters, detect engines) with no src/dst IPs, rule match, signature, or alert content beyond aggregate counts; routine telemetry, not threat-related.",
+    "source_event_ids": [
+      "suricata_eve.json:6"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "8d189e48-3abc-4dfd-8463-f0397d06fa9c",
+    "usage": {
+      "prompt_tokens": 3504,
+      "completion_tokens": 80,
+      "total_tokens": 3584,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3376
+    },
+    "cost_usd": 0.001109568,
+    "http_status": 200
+  }
+}

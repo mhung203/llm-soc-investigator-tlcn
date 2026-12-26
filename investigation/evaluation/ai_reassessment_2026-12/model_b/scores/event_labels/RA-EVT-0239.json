@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0239",
+  "task": "event_labels",
+  "input_sha256": "00effe18b763e9aa46cd6c4ac15916e70969638e64cfe6b4cea4a33d23ed2413",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575687.92221 is a single sshd authentication failure (rule 5760, failed password for user kali from 192.168.186.185), which indicates an unsuccessful login attempt rather than account compromise or attack evidence; no follow-on activity is present in the supplied fields.",
+    "source_event_ids": [
+      "1791575687.92221"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f1966603-7b06-4eb5-b6cc-212add97f06c",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 95,
+      "total_tokens": 758,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000275268,
+    "http_status": 200
+  }
+}

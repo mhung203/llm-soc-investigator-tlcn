@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0016",
+  "summary": {
+    "text": "Các findings cho thấy một file được tạo trên host nguồn, một HTTP POST tới /upload được ghi nhận, và fileinfo báo state CLOSED/stored false. Tuy nhiên bằng chứng hiện có chưa đủ để kết luận file đã được truyền thành công hoặc bị exfiltrate.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0016-000001",
+      "EVT-BLIND-0016-000003",
+      "EVT-BLIND-0016-000005"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Raw_log của EVT-BLIND-0016-000001 ghi nhận file '/home/kali/exfil-lab/RUN-BLIND-0016-0001.txt' được thêm.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000001",
+        "field": "raw_log",
+        "value": "File '/home/kali/exfil-lab/RUN-BLIND-0016-0001.txt' added\nMode: realtime\n"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000001",
+          "field": "raw_log",
+          "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0016-0001.txt' added\nMode: realtime\n"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Raw_log của EVT-BLIND-0016-000005 ghi nhận HTTP POST tới /upload với status 200.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000005",
+        "field": "raw_log",
+        "value": "\"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "raw_log",
+          "observed_value": "\"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Chưa thể kết luận file đã được truyền thành công hoặc exfiltrate; các bằng chứng hiện có chỉ cho thấy file được tạo, có HTTP POST tới /upload, và fileinfo báo state CLOSED, stored false.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000001",
+          "field": "raw_log",
+          "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0016-0001.txt' added\nMode: realtime\n"
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "raw_log",
+          "observed_value": "\"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}"
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "raw_log",
+          "observed_value": "\"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 89, \"tx_id\": 0}"
+        }
+      ],
+      "missing_evidence": [
+        "Bản ghi phía đích xác nhận file đã được ghi hoặc lưu bền vững sau POST.",
+        "Nhật ký ứng dụng hoặc máy chủ cho thấy yêu cầu /upload đã được xử lý như một lần truyền dữ liệu thành công."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Các sự kiện hiện có cho thấy file_created, HTTP POST tới /upload và fileinfo có state CLOSED/stored false, nhưng chưa có chứng cứ xác nhận dữ liệu đã được nhận và lưu bền vững ở đích hoặc rằng đây là truyền dữ liệu trái phép thành công. Vì vậy chưa đủ căn cứ áp mức medium hoặc high.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0016-000001",
+      "EVT-BLIND-0016-000003",
+      "EVT-BLIND-0016-000005"
+    ]
+  },
+  "mitre_attack": [],
+  "recommendations": [
+    {
+      "action": "Xác minh log phía máy chủ đích /upload để xác định tệp có được ghi hoặc lưu bền vững sau POST hay không.",
+      "related_finding_ids": [
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Đối chiếu log ứng dụng, file-system hoặc telemetry bổ sung để xác nhận quan hệ giữa file được tạo và nội dung HTTP POST.",
+      "related_finding_ids": [
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Chỉ sử dụng các sự kiện nguồn được trích dẫn trong incident này.",
+    "HTTP POST và fileinfo/state CLOSED/stored false không tự chứng minh truyền thành công hoặc exfiltration.",
+    "Kết quả cần SOC Analyst review cuối cùng."
+  ]
+}

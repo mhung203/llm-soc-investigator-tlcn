@@ -1,0 +1,43 @@
+{
+  "item_id": "RA-EVT-0309",
+  "task": "event_labels",
+  "rubric": {
+    "task": "Classify one source event using only the supplied event fields.",
+    "labels": [
+      "attack_evidence",
+      "supporting_evidence",
+      "noise",
+      "insufficient_evidence"
+    ],
+    "rules": [
+      "Failed SSH logins do not prove account compromise.",
+      "A single HTTP POST does not prove successful exfiltration.",
+      "Use insufficient_evidence when the event alone cannot be classified reliably.",
+      "Cite the supplied source_event_id in the rationale."
+    ]
+  },
+  "evidence": {
+    "item_id": "RA-EVT-0309",
+    "source_event_id": "1791575777.109350",
+    "source_file": "alerts.json",
+    "source_line": 5,
+    "timestamp": "2026-10-09T19:56:17.730000+00:00",
+    "event_type": "wazuh_alert",
+    "source": "wazuh",
+    "severity": "5",
+    "host": "Linux-01",
+    "agent_ip": "192.168.186.186",
+    "src_ip": "192.168.186.185",
+    "src_port": "",
+    "dst_ip": "",
+    "dst_port": "",
+    "user": "kali",
+    "process": "sshd-session",
+    "rule_id": "5760",
+    "rule_description": "sshd: authentication failed.",
+    "signature": "",
+    "http_url": "",
+    "flow_id": "",
+    "raw_log": "Oct 09 19:56:17 linux-01 sshd-session[259338]: Failed password for kali from 192.168.186.185 port 39406 ssh2"
+  }
+}

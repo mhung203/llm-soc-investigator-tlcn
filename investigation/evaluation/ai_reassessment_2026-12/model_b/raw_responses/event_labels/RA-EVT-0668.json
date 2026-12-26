@@ -1,0 +1,32 @@
+{
+  "id": "473a1a37-2af6-458e-a736-0f0abe41f98f",
+  "object": "chat.completion",
+  "created": 1798005834,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583355.164939 is a routine systemd log recording the start of session-120.scope for user kali. It contains no malicious indicators, failure, or anomalous network activity; on its own it reflects normal session accounting.\",\"source_event_ids\":[\"1791583355.164939\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 630,
+    "completion_tokens": 83,
+    "total_tokens": 713,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 502
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

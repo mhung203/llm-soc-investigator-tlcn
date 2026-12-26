@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0001",
+  "summary": {
+    "text": "Có ít nhất 5 sự kiện ssh_auth_failure liên tiếp đối với user kali từ src_ip 192.168.186.185 trên host Linux-01, và sau đó xuất hiện ssh_max_retries_exceeded. Dữ liệu hiện tại phù hợp với chuỗi thử xác thực SSH thất bại/brute force, nhưng chưa xác nhận đăng nhập thành công hay compromise.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0001-000005",
+      "EVT-BLIND-0001-000006",
+      "EVT-BLIND-0001-000008",
+      "EVT-BLIND-0001-000010",
+      "EVT-BLIND-0001-000012",
+      "EVT-BLIND-0001-000026"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Có ít nhất 5 sự kiện ssh_auth_failure liên tiếp đối với user kali từ src_ip 192.168.186.185 trên host Linux-01, và sau đó xuất hiện ssh_max_retries_exceeded.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0001-000005",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T18:22:16.242000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000005",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000005",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000005",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000005",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000006",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T18:22:18.202000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000006",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000008",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T18:22:24.203000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000008",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000010",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T18:22:30.204000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000010",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000012",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T18:22:34.248000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000012",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000026",
+          "field": "timestamp",
+          "observed_value": "2026-10-09T18:22:40.218000+00:00"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000026",
+          "field": "security_event_type",
+          "observed_value": "ssh_max_retries_exceeded"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có bằng chứng cho chuỗi nhiều lần thất bại xác thực SSH liên tiếp và sự kiện ssh_max_retries_exceeded, phù hợp với hoạt động brute force/guessing mật khẩu ở mức đáng ngờ. Chưa có bằng chứng trong context này về ssh_auth_success, session opened hoặc truy cập trái phép thành công nên chưa đủ điều kiện high.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0001-000005",
+      "EVT-BLIND-0001-000006",
+      "EVT-BLIND-0001-000008",
+      "EVT-BLIND-0001-000010",
+      "EVT-BLIND-0001-000012",
+      "EVT-BLIND-0001-000026"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "status": "supported",
+      "rationale": "Nhiều sự kiện ssh_auth_failure đối với user kali từ cùng src_ip 192.168.186.185, cùng với ssh_max_retries_exceeded, phù hợp với password guessing/brute force SSH.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0001-000005",
+        "EVT-BLIND-0001-000006",
+        "EVT-BLIND-0001-000008",
+        "EVT-BLIND-0001-000010",
+        "EVT-BLIND-0001-000012",
+        "EVT-BLIND-0001-000026"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Đối chiếu thêm log xác thực để xác minh có bất kỳ ssh_auth_success hoặc phiên đăng nhập hợp lệ nào cho user kali trong cùng khoảng thời gian hay không.",
+      "related_finding_ids": [
+        "F001"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Xem xét áp dụng biện pháp kiểm soát đối với nguồn 192.168.186.185 và rà soát chính sách khóa tài khoản/mật khẩu cho user kali theo quy trình nội bộ.",
+      "related_finding_ids": [
+        "F001"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Tập dữ liệu hiện tại chỉ hỗ trợ kết luận về chuỗi thất bại xác thực; không có bằng chứng trong context này về đăng nhập thành công hay compromise.",
+    "PID/parent-child linkage của sshd-session chưa được xác minh độc lập ngoài các sự kiện đã trích dẫn.",
+    "Temporal proximity và cùng src_ip/user không tự thân chứng minh quan hệ nhân quả."
+  ]
+}

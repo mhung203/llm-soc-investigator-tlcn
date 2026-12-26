@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0705",
+  "task": "event_labels",
+  "input_sha256": "3c82df322598e99f1b4a232eee6719d571930a118350c68bd5fcc9c69b50aac9",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This records an SSH session disconnect, with no evidence of failed authentication, compromise, or other malicious activity; classify as noise based on the supplied event alone (Event ID 1791583373.168322).",
+    "source_event_ids": [
+      "1791583373.168322"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0bd5eaf297b2d82a016b2b64c1c40887d08ad77a81f8b99f1a",
+    "usage": {
+      "input_tokens": 587,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 164,
+      "output_tokens_details": {
+        "reasoning_tokens": 79
+      },
+      "total_tokens": 751
+    },
+    "cost_usd": 0.0001407,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0673",
+  "task": "event_labels",
+  "input_sha256": "a7edd6de03945a7e20e710eb9be8e4355e81729ebddac8ffe8f52ed3538d6be7",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "A routine systemd-logind session logout is recorded, with no indication of suspicious activity; source event 1791583355.165376.",
+    "source_event_ids": [
+      "1791583355.165376"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0415bbc1ce32e2a9016b2b6489ada887d0b4255c67540724c1",
+    "usage": {
+      "input_tokens": 572,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 95,
+      "output_tokens_details": {
+        "reasoning_tokens": 24
+      },
+      "total_tokens": 667
+    },
+    "cost_usd": 0.0001047,
+    "http_status": 200
+  }
+}

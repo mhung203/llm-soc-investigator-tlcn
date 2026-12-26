@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0678",
+  "task": "event_labels",
+  "input_sha256": "41dbdf0844d62dcb0faaa2f81d45492ba5aa7522579cbb95ec22575eeb70fb83",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Suricata fileinfo event (RA-EVT-0678, line 4) records an HTTP POST to /upload with status 200 and a 9-byte file that was not stored, over internal-to-internal traffic (192.168.186.185 -> 192.168.186.186) using curl on port 8081. No signature, rule ID, or anomaly indication; a trivial 9-byte POST upload is benign-looking activity, not evidence of attack or exfiltration.",
+    "source_event_ids": [
+      "RA-EVT-0678"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "7d83b2a3-a473-4819-bbeb-3ffc51b89edb",
+    "usage": {
+      "prompt_tokens": 846,
+      "completion_tokens": 137,
+      "total_tokens": 983,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 718
+    },
+    "cost_usd": 0.000380568,
+    "http_status": 200
+  }
+}

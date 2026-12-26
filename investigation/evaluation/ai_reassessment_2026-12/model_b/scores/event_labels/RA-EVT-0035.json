@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0035",
+  "task": "event_labels",
+  "input_sha256": "a5853477711dbe9abf72f1d8899f8f4e48e6a2c6ae38b7de208c8d575417b170",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791570034.59997 is a routine Wazuh 'df -P' disk-usage output showing tmpfs /run at 1% utilization, with no security-relevant indication.",
+    "source_event_ids": [
+      "1791570034.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "90b5dc45-15d7-4b8b-886c-516ec8521990",
+    "usage": {
+      "prompt_tokens": 622,
+      "completion_tokens": 80,
+      "total_tokens": 702,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 494
+    },
+    "cost_usd": 0.00024496800000000003,
+    "http_status": 200
+  }
+}

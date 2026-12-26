@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0872",
+  "task": "event_labels",
+  "input_sha256": "c3fb0943b1ceebe486e7a3e6e6e2071ef589a873d140026494df3e52430a7679",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This records a routine systemd-logind session creation and contains no evidence of malicious activity; source event 1791583445.185874.",
+    "source_event_ids": [
+      "1791583445.185874"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_06505849bfdb5c69016b2b65c67c9487d0aa777169380e6f03",
+    "usage": {
+      "input_tokens": 582,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 142,
+      "output_tokens_details": {
+        "reasoning_tokens": 71
+      },
+      "total_tokens": 724
+    },
+    "cost_usd": 0.0001292,
+    "http_status": 200
+  }
+}

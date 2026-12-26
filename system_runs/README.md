@@ -21,12 +21,11 @@ cùng context đó. Alias map chỉ nằm trong `coordinator/scenario_blind_alia
 của run và không đi vào context. Lịch đo dùng seed `20261221`, cân bằng 11/11,
 được lưu tại `coordinator/timing_schedule.json`. Có 22/22 cặp hoàn tất và 44/44 completion artifact được kiểm chứng; ranh giới phiên mang `timestamp_source=reconstructed_from_wall`. Wall và telemetry được giữ nguyên; chi tiết xác minh nằm trong [bảng tổng kết timing](investigations-01/coordinator/timing_summary.md) và [execution audit log](investigations-01/coordinator/execution_audit.json).
 
-Gói P0 hiện hành tại `investigation/evaluation/evaluation_results/final/` được
-tạo từ 22 context của run này (`integrated-4.3`). Có 44 output qua schema cho 44
-request và đủ 22 cặp; `PURE_LLM/case-0003` được gọi lại một lần sau lỗi schema
-ban đầu theo duyệt của người dùng. Hai packet review mới có 44 item mỗi người
-và đã chấm xong; Analyst đã chốt 114 dòng bất đồng sau khi khóa phiếu. Không
-dùng lại rating của batch cũ.
+Các kết quả đánh giá dùng dữ liệu từ run này được lưu riêng trong
+[`investigation/evaluation/`](../investigation/evaluation/README.md): gói chấm
+chính bằng hai model, phân tích Grounded raw/Analyst-final và robustness. Gói
+P0 cùng packet review cũ đã bị xóa; không dùng số liệu P0 như kết quả hiện
+hành.
 
 ## Cấu trúc một phiên
 

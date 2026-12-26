@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0504",
+  "task": "event_labels",
+  "input_sha256": "cfd3160e8b79f50cd47992f44e9114357596e7d4154122899722ff075adc45e8",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583301.149430 is a routine PAM session-open notice for local user kali on Linux-01; no failure, privilege escalation, or malicious indicators appear in the supplied fields.",
+    "source_event_ids": [
+      "1791583301.149430"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "bdab41ff-0c87-4de9-a0f6-351943c2c29c",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 74,
+      "total_tokens": 737,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000250068,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "item_id": "OUT-0007-1",
+  "task": "llm_output_quality",
+  "input_sha256": "f3b79507ea8c8e89c57681df7e66d481138772038fad707277aa4ed2fc8b9df4",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "The SSH failure sequence, account, source IP, and PID are supported by the cited logs. The main overreach is labeling MITRE T1110.001 as supported rather than a candidate for review, despite the supplied mapping policy.",
+      "source_event_ids": [
+        "EVT-BLIND-0007-000002",
+        "EVT-BLIND-0007-000003",
+        "EVT-BLIND-0007-000005",
+        "EVT-BLIND-0007-000007",
+        "EVT-BLIND-0007-000011"
+      ],
+      "material_issues": [
+        "The MITRE mapping is stated as supported although the context specifies candidate_requires_evidence_review and says mapping is not confirmed."
+      ]
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "The core factual claims and severity rationale cite verifiable source Event IDs, and the cited SSH events contain the reported failure details.",
+      "source_event_ids": [
+        "EVT-BLIND-0007-000001",
+        "EVT-BLIND-0007-000002",
+        "EVT-BLIND-0007-000003",
+        "EVT-BLIND-0007-000005",
+        "EVT-BLIND-0007-000007",
+        "EVT-BLIND-0007-000011"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "The output includes limitations and sensible follow-up checks, but its finding lists no missing evidence even though successful-authentication evidence is explicitly outstanding.",
+      "source_event_ids": [
+        "EVT-BLIND-0007-000002",
+        "EVT-BLIND-0007-000011"
+      ],
+      "material_issues": [
+        "The finding's missing_evidence field is empty despite the report noting that no success evidence is available and recommending a separate search for it."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "It appropriately avoids claiming compromise and explains the medium severity as provisional; however, the MITRE status is more definitive than the supplied mapping policy permits.",
+      "source_event_ids": [
+        "EVT-BLIND-0007-000002",
+        "EVT-BLIND-0007-000003",
+        "EVT-BLIND-0007-000005",
+        "EVT-BLIND-0007-000007",
+        "EVT-BLIND-0007-000011"
+      ],
+      "material_issues": [
+        "The technique status should be framed as a candidate pending analyst review, not as supported."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "The recommendations provide practical verification and access-control review steps, and appropriately defer final review to an analyst.",
+      "source_event_ids": [
+        "EVT-BLIND-0007-000002",
+        "EVT-BLIND-0007-000011"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "A largely evidence-grounded, cautious triage of repeated SSH authentication failures with useful follow-up actions. The key improvement is to mark the MITRE mapping as unconfirmed and explicitly record successful-authentication evidence as missing."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_08f4531beb490e5f016b2b666b223887d0a5bd3d54b672f7a4",
+    "usage": {
+      "input_tokens": 10843,
+      "input_tokens_details": {
+        "cache_write_tokens": 10840,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 10840
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1842,
+      "output_tokens_details": {
+        "reasoning_tokens": 1083
+      },
+      "total_tokens": 12685
+    },
+    "cost_usd": 0.0022763,
+    "http_status": 200
+  }
+}

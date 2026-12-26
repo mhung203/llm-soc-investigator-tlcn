@@ -1,0 +1,32 @@
+{
+  "id": "481676c1-378c-491f-8fd0-0dc3c1a7a59e",
+  "object": "chat.completion",
+  "created": 1798005487,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 5, \"rationale\": \"Event 1791581278.140110 is a routine 'df -P' output line showing a tmpfs mount at /proc/acpi with 0% usage; it indicates normal system monitoring with no suspicious activity.\", \"source_event_ids\": [\"1791581278.140110\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 620,
+    "completion_tokens": 83,
+    "total_tokens": 703,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 492
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

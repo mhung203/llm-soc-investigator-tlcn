@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0019",
+  "task": "event_labels",
+  "input_sha256": "99a1aed5d3ea2e72a1ad7f572cad6d54b9a95ffe115956382146a7de7bd7d61c",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "The raw log for event 1791569756.59997 is a routine 'df -P' output line showing /dev/shm at 1% utilization; it contains no security-relevant indicator.",
+    "source_event_ids": [
+      "1791569756.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "14e7f65c-1cef-4836-b3b8-210ad6551fb3",
+    "usage": {
+      "prompt_tokens": 618,
+      "completion_tokens": 80,
+      "total_tokens": 698,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 490
+    },
+    "cost_usd": 0.000243768,
+    "http_status": 200
+  }
+}

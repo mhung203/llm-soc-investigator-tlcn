@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0370",
+  "task": "event_labels",
+  "input_sha256": "29830d327fcc08a52b3c7ad2f1bb9daef79fe42b757d1be6298ee6c17ec93956",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791580666.139405 is a host kernel drm/virtio_gpu error line (virtio_gpu_dequeue_ctrl_func response 0x1202) captured by a generic Wazuh rule ('Unknown problem somewhere in the system') at low severity. There is no user, source IP, authentication, or network activity indicating an intrusion; it is a graphics driver anomaly with no security relevance.",
+    "source_event_ids": [
+      "1791580666.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "1763f174-3e9a-47ee-9134-f09eb6e4e297",
+    "usage": {
+      "prompt_tokens": 659,
+      "completion_tokens": 125,
+      "total_tokens": 784,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 531
+    },
+    "cost_usd": 0.00031006799999999993,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0760",
+  "task": "event_labels",
+  "input_sha256": "c2b4e8977d07668d683df7fb19c699b7484b62bf6ae0cb6b818a4b38c3cdca5e",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583391.174385 is only an SSH session disconnect notice for user kali from 192.168.186.160. It contains no authentication failure, success, or command activity and does not indicate compromise or suspicious behavior on its own.",
+    "source_event_ids": [
+      "1791583391.174385"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c2ac5ecf-599e-4554-8e02-8c162fd8ff28",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 90,
+      "total_tokens": 740,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000265368,
+    "http_status": 200
+  }
+}

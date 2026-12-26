@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0869",
+  "task": "event_labels",
+  "input_sha256": "33c5c80faee35164ba93f0ba972683e0905370120d3f9ce5db2ba6eef8d9e57f",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791583444.184268 is a Wazuh file-integrity alert (rule 554) for a newly added file '/home/kali/exfil-lab/EX-010.txt' on Linux-01. A single file-creation event alone does not establish malicious activity or compromise—file additions are common and benign—yet the path ('exfil-lab') and account name ('kali') give some suspicious context. With no corroborating process, user session, network, or parent rule evidence, and with severity 5 (low), the event cannot be reliably classified as attack, noise, or supporting evidence.",
+    "source_event_ids": [
+      "1791583444.184268"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e47e2b2a-7b20-4b3d-a5f0-d8463472dba5",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 170,
+      "total_tokens": 798,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.000354768,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0343",
+  "task": "event_labels",
+  "input_sha256": "8af0470162520ae74733ae87592492e8d17a9c583b44324518f22add2999d071",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Source event 1791575817.117239 records a single failed unix_chkpwd password check for user 'kali' on Linux-01. A failed password check does not establish credential compromise, and the event lacks source IP, port, or authentication context to distinguish a misconfigured legitimate login from an attack attempt. Classification is not reliable from this event alone.",
+    "source_event_ids": [
+      "1791575817.117239"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "3b60b0d7-de38-4e94-b3b6-d06dc88e37fb",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 116,
+      "total_tokens": 766,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000296568,
+    "http_status": 200
+  }
+}

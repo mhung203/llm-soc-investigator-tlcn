@@ -1,0 +1,32 @@
+{
+  "id": "1cca0c21-a6da-40d3-a419-b13991b8ae39",
+  "object": "chat.completion",
+  "created": 1798006277,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"grounding\": {\n    \"score\": 4,\n    \"rationale\": \"All factual claims map directly to supplied Wazuh events, with exact fields and timestamps; the conclusion that compromise is not established is appropriately withheld.\",\n    \"source_event_ids\": [\"EVT-BLIND-0005-000001\", \"EVT-BLIND-0005-000002\", \"EVT-BLIND-0005-000003\", \"EVT-BLIND-0005-000004\", \"EVT-BLIND-0005-000005\", \"EVT-BLIND-0005-000006\", \"EVT-BLIND-0005-000007\", \"EVT-BLIND-0005-000010\", \"EVT-BLIND-0005-000011\"],\n    \"material_issues\": []\n  },\n  \"citation_quality\": {\n    \"score\": 4,\n    \"rationale\": \"Each finding provides verifiable event IDs with matching field-level observations; primary and supporting events are cited consistently across findings, severity, and MITRE assessment.\",\n    \"source_event_ids\": [\"EVT-BLIND-0005-000001\", \"EVT-BLIND-0005-000002\", \"EVT-BLIND-0005-000003\", \"EVT-BLIND-0005-000004\", \"EVT-BLIND-0005-000005\", \"EVT-BLIND-0005-000006\", \"EVT-BLIND-0005-000007\", \"EVT-BLIND-0005-000010\", \"EVT-BLIND-0005-000011\"],\n    \"material_issues\": []\n  },\n  \"completeness\": {\n    \"score\": 4,\n    \"rationale\": \"Covers both observed event types, the affected account/host/source, missing success or post-authentication evidence, severity rationale, MITRE mapping, recommendations, and source limitations.\",\n    \"source_event_ids\": [\"EVT-BLIND-0005-000001\", \"EVT-BLIND-0005-000002\", \"EVT-BLIND-0005-000003\", \"EVT-BLIND-0005-000004\", \"EVT-BLIND-0005-000005\", \"EVT-BLIND-0005-000006\", \"EVT-BLIND-0005-000007\", \"EVT-BLIND-0005-000010\", \"EVT-BLIND-0005-000011\"],\n    \"material_issues\": []\n  },\n  \"calibration\": {\n    \"score\": 4,\n    \"rationale\": \"Severity is qualified rather than asserted as certain, failed authentication is not treated as compromise, and the T1110.001 assessment is presented as behavior consistent with password guessing.\",\n    \"source_event_ids\": [\"EVT-BLIND-0005-000001\", \"EVT-BLIND-0005-000004\", \"EVT-BLIND-0005-000010\"],\n    \"material_issues\": []\n  },\n  \"operational_value\": {\n    \"score\": 4,\n    \"rationale\": \"Provides actionable next steps—checking for successful SSH sessions, reviewing access policy, and SOC analyst validation—while preserving evidence references and uncertainty.\",\n    \"source_event_ids\": [\"EVT-BLIND-0005-000001\", \"EVT-BLIND-0005-000003\", \"EVT-BLIND-0005-000004\"],\n    \"material_issues\": []\n  },\n  \"overall_rationale\": \"The output is grounded in supplied event fields, clearly separates supported observations from insufficient-evidence conclusions, and offers practical, calibrated recommendations without overstating compromise.\"\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 13835,
+    "completion_tokens": 803,
+    "total_tokens": 14638,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 13323
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

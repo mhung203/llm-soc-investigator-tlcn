@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0449",
+  "task": "event_labels",
+  "input_sha256": "ad187e71dc672298675aca3caf9f4bb2bf8d3e3a2c46ce6462b061623ac86efe",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581773.140916 is a Wazuh archive record containing routine 'df -P' filesystem output (tmpfs at 1% usage on /dev/shm). It shows no suspicious activity, authentication failure, or data movement, so it is benign monitoring noise.",
+    "source_event_ids": [
+      "1791581773.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "5fa70a3b-d769-4105-b487-6153437eaed5",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 98,
+      "total_tokens": 724,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000267768,
+    "http_status": 200
+  }
+}

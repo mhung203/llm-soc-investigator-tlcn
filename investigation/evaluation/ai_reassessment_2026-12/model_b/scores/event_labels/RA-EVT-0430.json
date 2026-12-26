@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0430",
+  "task": "event_labels",
+  "input_sha256": "86c412f9d9803d4120be60fdad98b1cd04ab8fde7b2b12da7da0e7fab6f63df3",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581413.140110 is a routine `last -n 20` wtmp dump showing ordinary local console and pts login history (art, kali, lightdm, postgres) with no authentication failures, privilege changes, or suspicious process activity. Nothing in the record indicates compromise or malicious behavior; it is a benign host-inventory snapshot.",
+    "source_event_ids": [
+      "1791581413.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "efb92de1-3b66-4f33-8383-465d5bfdfc48",
+    "usage": {
+      "prompt_tokens": 942,
+      "completion_tokens": 106,
+      "total_tokens": 1048,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 814
+    },
+    "cost_usd": 0.000372168,
+    "http_status": 200
+  }
+}

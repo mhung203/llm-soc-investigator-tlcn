@@ -1,0 +1,32 @@
+{
+  "id": "f0634b76-cec2-43e7-9939-035b827e85e9",
+  "object": "chat.completion",
+  "created": 1798005466,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791581052.140110 is a routine ossec 'df -P' output showing tmpfs at 1% usage with no authentication, process, network, or alert fields indicating compromise or suspicious activity. It is benign telemetry and provides no evidence relevant to an investigation.\",\"source_event_ids\":[\"1791581052.140110\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 622,
+    "completion_tokens": 92,
+    "total_tokens": 714,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 494
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

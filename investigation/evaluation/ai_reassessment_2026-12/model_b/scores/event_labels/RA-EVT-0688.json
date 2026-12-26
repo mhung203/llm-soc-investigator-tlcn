@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0688",
+  "task": "event_labels",
+  "input_sha256": "65b82d4da126c9844d06ee7e38a917e83ba13a0fa1f7f5d001a1eb042ab6bc20",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Wazuh alert 1791583373.170099 is a routine PAM notification that a login session for user kali was closed (severity 3, rule 5502). Session closure alone indicates no malicious behavior or compromise and is benign operational activity.",
+    "source_event_ids": [
+      "1791583373.170099"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e4318f66-1551-44a3-9e5a-9a92549fdefd",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 86,
+      "total_tokens": 737,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000260868,
+    "http_status": 200
+  }
+}

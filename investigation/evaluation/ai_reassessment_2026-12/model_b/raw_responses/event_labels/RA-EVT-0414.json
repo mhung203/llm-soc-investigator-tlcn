@@ -1,0 +1,32 @@
+{
+  "id": "1bae21f1-37b6-4802-a704-823ab0b8bd6d",
+  "object": "chat.completion",
+  "created": 1798005483,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"The event 1791581278.140110 is a routine Wazuh archive capture of `df -P` output showing a tmpfs filesystem at 0% usage. This is benign host inventory data with no attack or incident relevance.\",\"source_event_ids\":[\"1791581278.140110\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 616,
+    "completion_tokens": 83,
+    "total_tokens": 699,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 488
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

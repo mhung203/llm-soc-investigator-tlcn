@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0790",
+  "task": "event_labels",
+  "input_sha256": "a1a3c7c87fa76285a0571ca76d043ac1c8c9337e78df4087613f69c7c2d8a749",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "A disconnect from user kali does not establish whether the SSH session was authorized or malicious; event 1791583409.177247 provides no further context.",
+    "source_event_ids": [
+      "1791583409.177247"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_098b8f81c63bf84c016b2b6544035487d0aa9fdbfb762b8f5f",
+    "usage": {
+      "input_tokens": 587,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 113,
+      "output_tokens_details": {
+        "reasoning_tokens": 37
+      },
+      "total_tokens": 700
+    },
+    "cost_usd": 0.00011520000000000001,
+    "http_status": 200
+  }
+}

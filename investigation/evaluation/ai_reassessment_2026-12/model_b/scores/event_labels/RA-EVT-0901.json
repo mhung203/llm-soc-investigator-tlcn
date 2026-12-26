@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0901",
+  "task": "event_labels",
+  "input_sha256": "7f9b0c9f53e37af158b4024b54beaea603abdf65e03a4d1f264f0bda156b129f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Suricata alert for the informational signature 'ET INFO Python BaseHTTP ServerBanner' (category Misc activity, signature severity Informational) on an internal LAN flow. The associated HTTP POST /upload from a curl user agent returned status 200 with only 9 bytes transferred and the stored file is 9 bytes in size, consistent with routine file-upload service activity rather than a compromise or exfiltration. The alert is informational and no malicious behaviour is demonstrated by the event fields.",
+    "source_event_ids": [
+      ""
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a563abe9-28d1-4ee8-8864-0561823bfdf9",
+    "usage": {
+      "prompt_tokens": 1111,
+      "completion_tokens": 124,
+      "total_tokens": 1235,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 983
+    },
+    "cost_usd": 0.00044446799999999995,
+    "http_status": 200
+  }
+}

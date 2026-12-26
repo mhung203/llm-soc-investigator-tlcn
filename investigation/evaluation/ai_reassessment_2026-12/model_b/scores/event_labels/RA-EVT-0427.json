@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0427",
+  "task": "event_labels",
+  "input_sha256": "29028d06f7773f8ab2828dc2db2fc1d793bca88a3b01e3cd7c610b37d8e43838",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581413.140110 is an ossec Wazuh archive capture of routine disk-usage output (`df -P` showing tmpfs at 1% for /tmp) on Linux-01. It contains no authentication, network, or process-execution indicators and is consistent with benign host monitoring; nothing in the event supports malicious activity.",
+    "source_event_ids": [
+      "1791581413.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "b370891c-5708-4205-9544-50c6e9e422c4",
+    "usage": {
+      "prompt_tokens": 624,
+      "completion_tokens": 111,
+      "total_tokens": 735,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 496
+    },
+    "cost_usd": 0.000282768,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0537",
+  "task": "event_labels",
+  "input_sha256": "abd399e6a55213486c3978e8f010fa1aac4258bf44c032988378b8671dae2c5a",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583301.151207 is a routine systemd session-scope deactivation message with no authentication, process-execution, or network indicators; it is normal system housekeeping and provides no security relevance.",
+    "source_event_ids": [
+      "1791583301.151207"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "696a1899-4317-4b57-beed-85815a1df696",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 77,
+      "total_tokens": 703,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000242568,
+    "http_status": 200
+  }
+}

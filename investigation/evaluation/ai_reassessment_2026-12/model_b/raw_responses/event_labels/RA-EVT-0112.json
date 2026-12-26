@@ -1,0 +1,32 @@
+{
+  "id": "e5a0f5a4-d8da-47bc-b1df-ea6e2a5bbfe9",
+  "object": "chat.completion",
+  "created": 1798005052,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"The event is a Suricata periodic telemetry record (event_type stats) with only aggregate counters (packets, flows, decoder totals, uptime); it contains no source/destination, rule or alert detail, and thus no indicator of malicious or anomalous activity. It is routine monitoring noise rather than attack or supporting evidence.\", \"source_event_ids\": []}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3501,
+    "completion_tokens": 96,
+    "total_tokens": 3597,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3373
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

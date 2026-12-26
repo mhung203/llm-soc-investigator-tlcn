@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0299",
+  "task": "event_labels",
+  "input_sha256": "2fc70910c61d4ac93a827af3c2e4593de5b99064b0107c6ec9fd6afaf04a8309",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "SSH protocol negotiation metadata alone does not indicate malicious activity or compromise. The source_event_id is blank; reference: suricata_eve.json line 1, flow_id 1012528989387147.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_081efd19cc567aab016b2b62451d1087d09973a97e0d3b7159",
+    "usage": {
+      "input_tokens": 714,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 249,
+      "output_tokens_details": {
+        "reasoning_tokens": 170
+      },
+      "total_tokens": 963
+    },
+    "cost_usd": 0.0001959,
+    "http_status": 200
+  }
+}

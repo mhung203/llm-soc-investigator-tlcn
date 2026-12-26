@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0124",
+  "task": "event_labels",
+  "input_sha256": "aa1cf5b953ec6430a04dd494f51fd987a91d4a8a4fa1566c1c9f674c98536d63",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Routine Suricata statistics counters (capture, decoder, and flow metrics) contain no event-specific indication of malicious activity. The supplied source_event_id is blank; source reference: suricata_eve.json, line 13.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0b7dbacaa6adb58c016b2b610600e087d0a36a5f7b6cadbfc3",
+    "usage": {
+      "input_tokens": 3136,
+      "input_tokens_details": {
+        "cache_write_tokens": 3133,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 3133
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 191,
+      "output_tokens_details": {
+        "reasoning_tokens": 111
+      },
+      "total_tokens": 3327
+    },
+    "cost_usd": 0.000487425,
+    "http_status": 200
+  }
+}

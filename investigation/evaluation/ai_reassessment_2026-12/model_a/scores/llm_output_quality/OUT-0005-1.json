@@ -1,0 +1,112 @@
+{
+  "item_id": "OUT-0005-1",
+  "task": "llm_output_quality",
+  "input_sha256": "10f8d8bd6b030aa4336cfbc29c6e3c6002ab7051402a6fda607f045513802901",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "The repeated SSH failures and password-check failures are supported by cited events, and the output correctly avoids claiming compromise. The password-guessing interpretation is plausible, though the separate password-check events are not proven to be causally linked to each SSH failure.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000004",
+        "EVT-BLIND-0005-000005",
+        "EVT-BLIND-0005-000007",
+        "EVT-BLIND-0005-000011",
+        "EVT-BLIND-0005-000003",
+        "EVT-BLIND-0005-000001",
+        "EVT-BLIND-0005-000006",
+        "EVT-BLIND-0005-000010",
+        "EVT-BLIND-0005-000002"
+      ],
+      "material_issues": [
+        "The output could make clearer that temporal proximity does not establish a direct relationship between password-check failures and SSH attempts."
+      ]
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "Findings and severity cite verifiable source Event IDs. However, the cited lists omit some observed failures, and not every listed event is cited for every shared attribute asserted in F001.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000004",
+        "EVT-BLIND-0005-000005",
+        "EVT-BLIND-0005-000007",
+        "EVT-BLIND-0005-000011",
+        "EVT-BLIND-0005-000003",
+        "EVT-BLIND-0005-000001",
+        "EVT-BLIND-0005-000006",
+        "EVT-BLIND-0005-000010",
+        "EVT-BLIND-0005-000002"
+      ],
+      "material_issues": [
+        "F001 and F002 do not cite all corresponding observed failure events."
+      ]
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "The output covers the main observations, compromise uncertainty, limitations, and follow-up checks. It could present a fuller accounting of the observed attempts, but the omissions do not change the main assessment.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000004",
+        "EVT-BLIND-0005-000005",
+        "EVT-BLIND-0005-000007",
+        "EVT-BLIND-0005-000011",
+        "EVT-BLIND-0005-000003",
+        "EVT-BLIND-0005-000001",
+        "EVT-BLIND-0005-000006",
+        "EVT-BLIND-0005-000010",
+        "EVT-BLIND-0005-000002"
+      ],
+      "material_issues": [
+        "The report does not include all observed failure events in its findings or summary citations."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "It appropriately treats compromise as unconfirmed and frames password guessing as a fit rather than a proven intrusion. The medium severity and supported ATT&CK status are plausible, but the output gives limited basis for those classifications beyond the failure pattern.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000004",
+        "EVT-BLIND-0005-000005",
+        "EVT-BLIND-0005-000007",
+        "EVT-BLIND-0005-000011",
+        "EVT-BLIND-0005-000003"
+      ],
+      "material_issues": [
+        "The rationale does not explain a severity framework or clearly distinguish a candidate ATT&CK mapping from a confirmed technique."
+      ]
+    },
+    "operational_value": {
+      "score": 4,
+      "rationale": "The recommended checks for successful authentication and the suggestions to review SSH controls are relevant, actionable, and appropriately subject to analyst verification.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000004",
+        "EVT-BLIND-0005-000005",
+        "EVT-BLIND-0005-000007",
+        "EVT-BLIND-0005-000011",
+        "EVT-BLIND-0005-000003"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "This is a useful, cautious triage report grounded in the supplied failed-authentication evidence. Its main shortcomings are incomplete event citation/accounting and modestly under-explained severity and ATT&CK classifications."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0b0b8d6e8a15d288016b2b6649b45487d0a4ae3d348019d021",
+    "usage": {
+      "input_tokens": 12993,
+      "input_tokens_details": {
+        "cache_write_tokens": 12990,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 12990
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1987,
+      "output_tokens_details": {
+        "reasoning_tokens": 934
+      },
+      "total_tokens": 14980
+    },
+    "cost_usd": 0.0026175499999999997,
+    "http_status": 200
+  }
+}

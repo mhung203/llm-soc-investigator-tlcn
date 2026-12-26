@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0360",
+  "task": "event_labels",
+  "input_sha256": "20c67e6ffff30ba98b837fd3fa9de2e1a850afdc5e277e250f47ae217c19cce5",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event is a periodic Suricata runtime statistics record (uptime, packet/flow counters, engine stats) with no alert, signature, or suspicious activity; normal telemetry noise. The alert count of 3 reflects aggregate detection stats only and provides no actionable detail.",
+    "source_event_ids": [
+      "RA-EVT-0360"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "8ef1fd2e-091e-469d-a1f4-1788d694f208",
+    "usage": {
+      "prompt_tokens": 3505,
+      "completion_tokens": 86,
+      "total_tokens": 3591,
+      "prompt_tokens_details": {
+        "cached_tokens": 3328
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 3328,
+      "prompt_cache_miss_tokens": 177
+    },
+    "cost_usd": 0.000176268,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

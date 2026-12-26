@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0540",
+  "task": "event_labels",
+  "input_sha256": "e3d25d55364b2ee31cf53f5158fc798ff21ce8afd367d71ec9a5eeca25fa1d14",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event RA-EVT-0540 is a single Suricata fileinfo record of an HTTP POST to /upload on a private LAN address, returning status 200 with an 89-byte payload that was not stored and has no signature hits. A lone successful POST to an upload endpoint does not establish compromise or successful exfiltration, and there is no corroborating alert, authentication, or exfil evidence to classify it as attack or supporting evidence.",
+    "source_event_ids": [
+      "RA-EVT-0540"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e215e612-d9d2-454d-a6f6-2d97c0642673",
+    "usage": {
+      "prompt_tokens": 844,
+      "completion_tokens": 125,
+      "total_tokens": 969,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 716
+    },
+    "cost_usd": 0.000365568,
+    "http_status": 200
+  }
+}

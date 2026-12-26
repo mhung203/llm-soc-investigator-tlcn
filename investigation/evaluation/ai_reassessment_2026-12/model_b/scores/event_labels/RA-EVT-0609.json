@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0609",
+  "task": "event_labels",
+  "input_sha256": "7e6fe30bb055c42647ce7523cd77107d2aa6e04caaa4bdc82a4bf7240c826003",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583337.157973 is a routine systemd-logind notice that session 115 was removed on Linux-01, with no indicators of unauthorized access, execution, or data transfer. This is normal session lifecycle telemetry rather than security-relevant evidence.",
+    "source_event_ids": [
+      "1791583337.157973"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "52b17b4d-7171-496a-a63a-cf2c8eb6f114",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 88,
+      "total_tokens": 714,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.00025576799999999997,
+    "http_status": 200
+  }
+}

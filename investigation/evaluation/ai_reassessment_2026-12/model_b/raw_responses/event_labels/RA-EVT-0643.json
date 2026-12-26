@@ -1,0 +1,32 @@
+{
+  "id": "45728433-3b40-4174-aadb-1275b4e48b51",
+  "object": "chat.completion",
+  "created": 1798005799,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791583355.165376 is a routine PAM notice that a sshd session was closed for user 'kali'; it records session teardown, not authentication failure, privilege escalation, or exfiltration activity, and severity is 3.\", \"source_event_ids\": [\"1791583355.165376\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 651,
+    "completion_tokens": 92,
+    "total_tokens": 743,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 523
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

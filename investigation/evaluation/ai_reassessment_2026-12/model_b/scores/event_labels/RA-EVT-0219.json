@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0219",
+  "task": "event_labels",
+  "input_sha256": "be09643cc0238b1f02e4564a04418477dea97e3c588f4250828d280c2abe48cc",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Suricata stats event (source_line 4, timestamp 2026-10-09T19:54:14Z) reports only aggregate counters: 16,166 packets, 0 drops, 3 alerts, decoder errors/invalid packets, and session counts. No src/dst IPs, users, or rule triggers are present, and a periodic stats dump cannot itself indicate malicious activity. Without a linked alert or flow record, this event is routine telemetry rather than attack or supporting evidence.",
+    "source_event_ids": [
+      "RA-EVT-0219"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "0658ea6f-9b38-4c23-b304-73e85be0a950",
+    "usage": {
+      "prompt_tokens": 3504,
+      "completion_tokens": 135,
+      "total_tokens": 3639,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3376
+    },
+    "cost_usd": 0.001175568,
+    "http_status": 200
+  }
+}

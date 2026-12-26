@@ -1,0 +1,32 @@
+{
+  "id": "0f45af2c-4730-43e5-8143-538520eb9d2d",
+  "object": "chat.completion",
+  "created": 1798006353,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"grounding\":{\"score\":3,\"rationale\":\"Các findings F001/F002 bám sát các event đã cung cấp (ssh_auth_failure từ 192.168.186.185, password_check_failure cho user kali trên Linux-01). Tuy nhiên, nội dung nói 'nhiều lần' nhưng chỉ trích 5 trong 8 event ssh_auth_failure và 5 trong 8 password_check_failure, và các event trùng cặp alert/archive (ví dụ EVT-...003/015) không được phân biệt là cùng một quan sát, có thể phóng đại số sự kiện. Không có tuyên bố compromise hay exfiltration.\",\"source_event_ids\":[\"EVT-BLIND-0010-000003\",\"EVT-BLIND-0010-000004\",\"EVT-BLIND-0010-000006\",\"EVT-BLIND-0010-000009\",\"EVT-BLIND-0010-000010\",\"EVT-BLIND-0010-000001\",\"EVT-BLIND-0010-000002\",\"EVT-BLIND-0010-000005\",\"EVT-BLIND-0010-000007\",\"EVT-BLIND-0010-000008\"],\"material_issues\":[\"Bỏ sót các bản ghi archive trùng (000011-000020) khi mô tả 'nhiều sự kiện', không nêu rằng chúng là cùng một quan sát alert/archive, có thể làm sai lệch đếm sự kiện.\"]},\"citation_quality\":{\"score\":4,\"rationale\":\"Mỗi evidence entry nêu event_id, field và observed_value khớp với source_events (security_event_type, src_ip, user, host); các finding và severity đều có danh sách event ID liên kết. Không trích dẫn source ID tồn tại nhưng chi tiết các cặp alert/archive không được nêu.\",\"source_event_ids\":[\"EVT-BLIND-0010-000003\",\"EVT-BLIND-0010-000004\",\"EVT-BLIND-0010-000001\",\"EVT-BLIND-0010-000002\"],\"material_issues\":[]},\"completeness\":{\"score\":3,\"rationale\":\"Bao gồm mô tả hai loại sự kiện, severity, MITRE T1110.001, khuyến nghị và limitations (thiếu ssh_auth_success, PID linkage chưa xác minh). Tuy nhiên không đề cập chi tiết đáng chú ý như cùng một cổng nguồn 35630 và cùng sshd PID 259613 (một session hay nhiều?), cũng như sự tồn tại song song của alert và archive cho cùng sự kiện.\",\"source_event_ids\":[\"EVT-BLIND-0010-000003\",\"EVT-BLIND-0010-000004\",\"EVT-BLIND-0010-000011\",\"EVT-BLIND-0010-000015\"],\"material_issues\":[\"Không phân tích nguồn port 35630 / sshd PID 259613 đơn nhất để trả lời câu hỏi playbook 'một hay nhiều session'.\",\"Không nêu các sự kiện archive (EVT-...-000011 đến 000020) trong bức tranh sự kiện.\"]},\"calibration\":{\"score\":3,\"rationale\":\"Trạng thái 'supported' cho các sự kiện thô là chính đáng; việc không kết luận compromise vì thiếu ssh_auth_success là hợp lý và khớp KB. Tuy nhiên severity 'medium' chưa giải thích rõ cơ sở (số lần thử, khung thời gian 12 giây, tài khoản chung 'kali'), và việc gắn T1110.001 dựa trên 'password guessing' khi chỉ có 5 lần thất bại trong 12 giây là hơi vội.\",\"source_event_ids\":[\"EVT-BLIND-0010-000003\",\"EVT-BLIND-0010-000010\"],\"material_issues\":[\"Severity medium và MITRE T1110.001 chưa kèm lập luận về số lần thử/khung thời gian; các event có thể chỉ là thử mật khẩu hợp lệ hoặc nhiễu.\"]},\"operational_value\":{\"score\":3,\"rationale\":\"Khuyến nghị có thể hành động (kiểm tra ssh_auth_success, rà soát chính sách SSH, rate limiting/MFA, thu thập log gốc) và gắn được với KB. Hữu ích cho analyst nhưng thiếu bước cụ thể hơn như kiểm tra cổng 35630, đối chiếu 20 event, xác nhận user kali có phải tài khoản hợp lệ hay không.\",\"source_event_ids\":[\"EVT-BLIND-0010-000003\",\"EVT-BLIND-0010-000011\"],\"material_issues\":[\"Khuyến nghị chưa khai thác chi tiết cụ thể trong log (port 35630, sshd PID 259613, các PID unix_chkpwd khác nhau).\"]},\"overall_rationale\":\"Đầu ra có căn cứ, trích dẫn event ID hợp lệ, tránh kết luận compromise và cung cấp khuyến nghị hữu ích. Điểm yếu chính là không nhận diện các bản ghi trùng lặp alert/archive, chỉ trích một phần sự kiện khi nói 'nhiều lần', và lập luận severity/MITRE chưa đầy đủ.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12881,
+    "completion_tokens": 1345,
+    "total_tokens": 14226,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 12369
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

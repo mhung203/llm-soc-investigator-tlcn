@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0236",
+  "task": "event_labels",
+  "input_sha256": "1577772120be1fa6be70735888c1c642aa45405412ce016d9ef1ca301450a67f",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791575685.90836 records a failed password check for user kali, but alone it does not establish malicious activity or account compromise.",
+    "source_event_ids": [
+      "1791575685.90836"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0d6f34deb7551fe1016b2b61ce2bb087d087bb6913a3cf5d4b",
+    "usage": {
+      "input_tokens": 587,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 173,
+      "output_tokens_details": {
+        "reasoning_tokens": 98
+      },
+      "total_tokens": 760
+    },
+    "cost_usd": 0.0001452,
+    "http_status": 200
+  }
+}

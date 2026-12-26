@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0331",
+  "task": "event_labels",
+  "input_sha256": "96bd8154f7e46e7ca4d7a1c9990ff6dae392007f26cdf8f98258842988fbac31",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "A single UDP packet to the local broadcast address on port 138, with no alert or other suspicious indicators, is consistent with routine network traffic (suricata_eve.json, line 5; flow_id 1797829393135729). The supplied source_event_id is blank.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0f37d68381ba5f9c016b2b627fa3f087d090ed317571e1651b",
+    "usage": {
+      "input_tokens": 762,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 292,
+      "output_tokens_details": {
+        "reasoning_tokens": 200
+      },
+      "total_tokens": 1054
+    },
+    "cost_usd": 0.0002222,
+    "http_status": 200
+  }
+}

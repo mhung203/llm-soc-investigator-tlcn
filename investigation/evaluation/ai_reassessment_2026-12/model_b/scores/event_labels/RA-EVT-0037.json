@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0037",
+  "task": "event_labels",
+  "input_sha256": "811cf19d635ab0fa0a0120835f1794682f82459430f50afc0e42705d29204699",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570034.59997 is a routine Wazuh ossec archive containing 'df -P' disk-usage output showing tmpfs at 1% for /dev/shm; it carries no authentication, process, network, or alert fields indicating malicious activity.",
+    "source_event_ids": [
+      "1791570034.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "0562443c-abfc-4c75-b07d-6e23c655c1e8",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 90,
+      "total_tokens": 716,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000258168,
+    "http_status": 200
+  }
+}

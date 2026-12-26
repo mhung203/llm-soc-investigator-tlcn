@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0689",
+  "task": "event_labels",
+  "input_sha256": "4bbfee1b850432b31d949438d355720f0db534eb2727b49313f954941759a2e7",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583372.165758 is a low-severity (5) Wazuh realtime file-integrity notification for a file added under /home/kali/exfil-lab/. The event contains no execution, transfer, or compromise indicators; a file write alone is routine system activity and cannot be tied to an attack from this record.",
+    "source_event_ids": [
+      "1791583372.165758"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "9997f7ae-d512-4901-ab68-f0c233f1f873",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 106,
+      "total_tokens": 734,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.00027796799999999997,
+    "http_status": 200
+  }
+}

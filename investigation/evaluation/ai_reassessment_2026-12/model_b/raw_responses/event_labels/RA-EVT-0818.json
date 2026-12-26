@@ -1,0 +1,32 @@
+{
+  "id": "3b24faf3-4e1c-404f-a464-bfb053ccded3",
+  "object": "chat.completion",
+  "created": 1798006044,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"supporting_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Source Event 1791583427.181970 is an sshd authentication-success alert (rule 5715) for user kali from 192.168.186.160 via publickey/ED25519. This records a successful login and is context relevant, but a single accepted key-based SSH session on its own does not establish malicious activity or compromise.\",\"source_event_ids\":[\"1791583427.181970\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 700,
+    "completion_tokens": 107,
+    "total_tokens": 807,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 572
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

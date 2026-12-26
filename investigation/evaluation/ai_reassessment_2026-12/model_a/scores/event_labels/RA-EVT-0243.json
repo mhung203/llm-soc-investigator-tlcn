@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0243",
+  "task": "event_labels",
+  "input_sha256": "9015eb20c8faf4ad2df55e893465d9db94e38a93dbb751d94d6266da8ae2f099",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event shows an SSH connection and version exchange, but no evidence of malicious activity or compromise. The source_event_id is blank; reference: suricata_eve.json, line 1, flow_id 1108764170111231.",
+    "source_event_ids": [
+      "suricata_eve.json:line 1; flow_id 1108764170111231"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_01fcf72c53e552b2016b2b61dc120087d0b0437213b9ec67c3",
+    "usage": {
+      "input_tokens": 714,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "reasoning_tokens": 93
+      },
+      "total_tokens": 914
+    },
+    "cost_usd": 0.0001714,
+    "http_status": 200
+  }
+}

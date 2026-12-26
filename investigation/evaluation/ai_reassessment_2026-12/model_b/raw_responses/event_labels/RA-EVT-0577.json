@@ -1,0 +1,32 @@
+{
+  "id": "c5ae8efb-d060-42d7-9a95-a703c297175e",
+  "object": "chat.completion",
+  "created": 1798005707,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583319.155493 is a routine systemd-logind notice recording a new local tty session for user 'kali' on Linux-01; it contains no authentication failure, privilege change, network activity, or other indicators of malicious behavior.\",\"source_event_ids\":[\"1791583319.155493\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 643,
+    "completion_tokens": 87,
+    "total_tokens": 730,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 515
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "742463e6-178e-4727-ac9e-8040c1811a74",
+  "object": "chat.completion",
+  "created": 1798004754,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"The raw log for 1791570034.59997 is routine Wazuh command output from 'df -P' showing a tmpfs filesystem at 1% usage; no auth, process, network, or alert fields indicate suspicious activity.\",\"source_event_ids\":[\"1791570034.59997\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 626,
+    "completion_tokens": 84,
+    "total_tokens": 710,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 498
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

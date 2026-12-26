@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0063",
+  "task": "event_labels",
+  "input_sha256": "382f1a84375e288740bec44f408dd6c119d8212b111c01366b5c332ffc05c5d4",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570154.64767 is a single failed SSH password for user kali from an internal host, rule 5760; per rubric, a failed login alone does not indicate compromise and shows no success, so it is background noise unless correlated with other activity.",
+    "source_event_ids": [
+      "1791570154.64767"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "017213fb-e8d9-465a-b277-9f11288a76fe",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 93,
+      "total_tokens": 756,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000272868,
+    "http_status": 200
+  }
+}

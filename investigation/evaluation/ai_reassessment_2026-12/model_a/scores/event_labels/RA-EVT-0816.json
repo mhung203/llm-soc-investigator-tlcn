@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0816",
+  "task": "event_labels",
+  "input_sha256": "6caf4ab31800278bf077cea4498ed652f171ac60fa612616ccea88c254f73843",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event records a PAM session opening for user kali, but provides no context establishing whether the login was malicious or benign (source_event_id: 1791583427.181151).",
+    "source_event_ids": [
+      "1791583427.181151"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_02973f39ecb5b6a5016b2b656e910087d09e2f497060781964",
+    "usage": {
+      "input_tokens": 598,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 180,
+      "output_tokens_details": {
+        "reasoning_tokens": 97
+      },
+      "total_tokens": 778
+    },
+    "cost_usd": 0.0001498,
+    "http_status": 200
+  }
+}

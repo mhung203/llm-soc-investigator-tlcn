@@ -1,0 +1,41 @@
+{
+  "item_id": "HTTP-001",
+  "task": "http_data_exfiltration",
+  "input_sha256": "f005afea7b01276a24089addcecd8f252c527119c7555a2e93619f25b214a3c4",
+  "result": {
+    "decision": "true",
+    "confidence_1_to_5": 5,
+    "rationale": "The evidence confirms at least one successful HTTP upload: ex001.pcap contains the POST body followed by an HTTP/1.0 200 OK response and “Received.” suricata_eve.json records flow_id 995804804214369 as a POST to /upload with status 200 and fileinfo size 89. The other two POST flows lack a recorded response status, so their outcomes are unconfirmed; they do not negate the confirmed successful transfer.",
+    "supporting_sources": [
+      "ex001.pcap: captured POST /upload body (Content-Length: 89), followed by HTTP/1.0 200 OK and “Received.”",
+      "suricata_eve.json: flow_id 995804804214369, HTTP POST /upload with status 200; fileinfo size 89."
+    ],
+    "against_sources": [
+      "suricata_eve.json: flow_ids 469439295114597 and 1384299605536744 record POST requests and 89-byte fileinfo but no HTTP response status, leaving those attempts unconfirmed."
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0c03f22d7bd9fd65016b2b581e7dc887d08c5c3499328f7bf7",
+    "usage": {
+      "input_tokens": 22613,
+      "input_tokens_details": {
+        "cache_write_tokens": 22610,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 22610
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 348,
+      "output_tokens_details": {
+        "reasoning_tokens": 109
+      },
+      "total_tokens": 22961
+    },
+    "cost_usd": 0.0030005500000000003,
+    "http_status": 200
+  }
+}

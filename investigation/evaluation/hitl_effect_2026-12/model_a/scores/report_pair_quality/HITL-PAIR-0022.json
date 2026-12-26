@@ -1,0 +1,151 @@
+{
+  "item_id": "HITL-PAIR-0022",
+  "task": "report_pair_quality",
+  "input_sha256": "1308768bcbe41b710d300fc7ac9c6fc208e2ca6c73e8132128ce3874f7d82ba6",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Accurately distinguishes file creation, HTTP activity, and same-flow observations, and avoids treating the hash match or HTTP 200 as proof of unauthorized exfiltration or durable receipt.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000003",
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Findings generally cite relevant original Event IDs and fields. The hash-match finding does not cite the actual hash values from the supplied evidence details, making that key comparison less directly verifiable from its cited excerpts.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000005"
+        ],
+        "material_issues": [
+          "F006 cites raw_log excerpts that do not show the file or POST-body SHA-256 values."
+        ]
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers duplicate file records, request and response directions, shared flow, content match, limitations, severity, ATT&CK mapping, and concrete follow-up. It could also describe the informational server-banner alert.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000002",
+          "EVT-BLIND-0022-000003",
+          "EVT-BLIND-0022-000004",
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Uses insufficient evidence for exfiltration and T1048.003, and clearly separates content equality from causation, authorization, and receipt.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Recommends checking receiver-side logs, authorization, process provenance, data sensitivity, and preserving relevant artifacts without prescribing premature containment.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 2,
+        "rationale": "Most event observations are supported, but the severity rationale overstates what the response-direction fileinfo with stored=false establishes: that field describes sensor storage, not successful data transfer or receiver-side receipt.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000003",
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ],
+        "material_issues": [
+          "Severity rationale treats CLOSED/stored=false as evidence of HTTP data transfer without distinguishing sensor storage from receiver behavior or the response direction of event 000006."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Uses original Event IDs and relevant fields for its limited findings, but the severity rationale relies on a fileinfo interpretation that the cited event does not support.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000003",
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 2,
+        "rationale": "Omits the supplied full-content hash match, the duplicate nature of the two file-created records, and the informational server-banner alert; it also gives little detail about the observed endpoints and transfer direction.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000002",
+          "EVT-BLIND-0022-000003",
+          "EVT-BLIND-0022-000004",
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ],
+        "material_issues": [
+          "Leaves out material supplied context, especially the request-body/file hash match and the request-direction fileinfo."
+        ]
+      },
+      "calibration": {
+        "score": 2,
+        "rationale": "The insufficient-evidence finding is cautious, but a medium severity is not justified by the cited observations and sits uneasily with the report's stated uncertainty about successful transfer.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ],
+        "material_issues": [
+          "Medium severity is unsupported by evidence of unauthorized exfiltration or receiver-side receipt."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Suggests checking destination logs and normal operational controls, but provides fewer investigation leads than candidate A and does not recommend validating process origin or data sensitivity.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Candidate A is meaningfully stronger: it accounts for the hash match and duplicate file observations, distinguishes request from response evidence, and consistently limits its conclusions. Candidate B is more concise, but omits relevant evidence and assigns an unsupported medium severity."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0732b2d8b70c075b016b2b799ac36887d0806129fcddcf546b",
+    "usage": {
+      "input_tokens": 11727,
+      "input_tokens_details": {
+        "cache_write_tokens": 11724,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 11724
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2195,
+      "output_tokens_details": {
+        "reasoning_tokens": 796
+      },
+      "total_tokens": 13922
+    },
+    "cost_usd": 0.0025633,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

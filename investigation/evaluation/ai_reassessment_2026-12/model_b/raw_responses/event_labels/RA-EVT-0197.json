@@ -1,0 +1,32 @@
+{
+  "id": "7f325c86-a5cf-4366-b7cc-ccb9711af8a5",
+  "object": "chat.completion",
+  "created": 1798005171,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791575655.86634 is a single unix_chkpwd password check failure for user kali (rule 5557, severity 5) with no accompanying authentication success, process execution, or follow-on activity. A failed password check alone does not indicate compromise, and the low severity and absent context make this an unremarkable event. Note that evidence is minimal, so confidence is moderate rather than high.\",\"source_event_ids\":[\"1791575655.86634\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 119,
+    "total_tokens": 769,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

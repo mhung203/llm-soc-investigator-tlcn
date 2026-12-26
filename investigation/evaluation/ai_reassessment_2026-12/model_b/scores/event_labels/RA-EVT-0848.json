@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0848",
+  "task": "event_labels",
+  "input_sha256": "bd4d675d8e7081ccaf8cfdf6996af5cb8943abc13a1e3cf7b53b00a5cb139b41",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583427.183831 is a routine systemd session-start record for user kali, with no authentication failure, suspicious process, network transfer, or other compromise indicator.",
+    "source_event_ids": [
+      "1791583427.183831"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "5c379f5a-b721-44d7-8bf9-637f87ebf4f3",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 70,
+      "total_tokens": 700,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.00023536800000000001,
+    "http_status": 200
+  }
+}

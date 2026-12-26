@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0438",
+  "task": "event_labels",
+  "input_sha256": "31649af4668e6a42d4952d14a14d2075d6026967c90f0810e1cd2a2f94f3b01a",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791581638.140110 is a routine Wazuh manager `df -P` archive output showing an empty tmpfs mount (/proc/scsi) at 0% usage, with no security-relevant anomaly.",
+    "source_event_ids": [
+      "1791581638.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "30f1e7a9-78ed-4c80-a621-89dc6e369bce",
+    "usage": {
+      "prompt_tokens": 620,
+      "completion_tokens": 86,
+      "total_tokens": 706,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 492
+    },
+    "cost_usd": 0.000251568,
+    "http_status": 200
+  }
+}

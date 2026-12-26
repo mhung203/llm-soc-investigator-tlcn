@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0190",
+  "task": "event_labels",
+  "input_sha256": "364913b20e1d41bc1404243249a76c745d69e73e020750f765a4af9b2e4892fc",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is Suricata aggregate sensor-health and traffic statistics, with no event-specific evidence of malicious activity (suricata_eve.json, line 4). The supplied source_event_id is blank.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0e0313a26c507d51016b2b617ac52487d097a231fa739371a4",
+    "usage": {
+      "input_tokens": 3137,
+      "input_tokens_details": {
+        "cache_write_tokens": 3134,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 3134
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 173,
+      "output_tokens_details": {
+        "reasoning_tokens": 99
+      },
+      "total_tokens": 3310
+    },
+    "cost_usd": 0.00047855,
+    "http_status": 200
+  }
+}

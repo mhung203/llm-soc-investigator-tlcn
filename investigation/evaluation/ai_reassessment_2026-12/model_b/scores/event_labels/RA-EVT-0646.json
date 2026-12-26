@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0646",
+  "task": "event_labels",
+  "input_sha256": "18653f5b28754926e6df0e5e148b1a8fab2e077bbccc95c4540d54643acca2c0",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583355.161738 is a PAM session-opened log for user kali on Linux-01 with severity 3 and no external source IP or hostile indicators. It records a local session opening by kali for kali and does not by itself indicate compromise or malicious activity.",
+    "source_event_ids": [
+      "1791583355.161738"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "da7f6702-1b61-4015-86e2-af2f08c3dba7",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 91,
+      "total_tokens": 754,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000270468,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0180",
+  "task": "event_labels",
+  "input_sha256": "c47fdaa7677949b5d4050bc2c717d5264c2a2173b6917a684a22d16fbbc44b09",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575623.79728 is a PAM/setuid failure in xfce4-screensaver-dialog on Linux-01, a routine local screensaver authentication problem with rule 1002 ('Unknown problem somewhere in the system'). No network activity, user compromise, or malicious indicators are present.",
+    "source_event_ids": [
+      "1791575623.79728"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "5ed12982-8001-4df9-9375-bae3e70dec0b",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 98,
+      "total_tokens": 761,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000278868,
+    "http_status": 200
+  }
+}

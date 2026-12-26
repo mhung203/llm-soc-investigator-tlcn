@@ -1,0 +1,86 @@
+{
+  "item_id": "OUT-0009-1",
+  "task": "llm_output_quality",
+  "input_sha256": "21a34aaa4afe8756667bc4d556dd68d430c37940b918a7926024b4cd17a8e0f9",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "All factual claims map directly to supplied event fields (security_event_type, user, src_ip, process, timestamps); no invented compromise, success, or causal linkage, and PID-reuse caveat is carried over from the evidence.",
+      "source_event_ids": [
+        "EVT-BLIND-0009-000003",
+        "EVT-BLIND-000005",
+        "EVT-BLIND-000009-000006",
+        "EVT-BLIND-0009-000010"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Each finding cites verifiable Event IDs with the observed field values; the assessment-level finding F003 aggregates three distinct events rather than relying on a single one; knowledge documents are cited only in recommendations, not as incident evidence.",
+      "source_event_ids": [
+        "EVT-BLIND-0009-000003",
+        "EVT-BLIND-0009-000005",
+        "EVT-BLIND-0009-000006",
+        "EVT-BLIND-0009-000010"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "Covers observations, insufficiency analysis, severity rationale, limitation, and next steps. It omits the volume/rate of failures across the full window (five ssh_auth_failure pairs and paired password_check_failure events from unix_chkpwd, same source port 39406) and does not explicitly note the absence of disconnect/max-retries events, though these gaps do not change the conclusion.",
+      "source_event_ids": [
+        "EVT-BLIND-0009-000004",
+        "EVT-BLIND-0009-000008",
+        "EVT-BLIND-0009-000012",
+        "EVT-BLIND-0009-000001"
+      ],
+      "material_issues": [
+        "Failure count per session window and reuse of source port 39406 not quantified",
+        "No explicit check for disconnect or max-retries events flagged as absent"
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "Posture is properly hedged: T1110.001 is labeled supported alongside an explicit insufficient_evidence finding for compromise, and severity is justified rather than asserted. The medium rating sits at the upper bound of what pure failure evidence supports but is defensible given the repeated pattern.",
+      "source_event_ids": [
+        "EVT-BLIND-0009-000003",
+        "EVT-BLIND-0009-000006",
+        "EVT-BLIND-0009-000010"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 4,
+      "rationale": "An analyst can act directly: verify absence of ssh_auth_success/session-open events tied to the user, source IP, and pid 259338, then apply lockout/rate-limit review. The explicit missing-evidence list and PID-linkage caveat prevent overreach.",
+      "source_event_ids": [
+        "EVT-BLIND-0009-000003",
+        "EVT-BLIND-0009-000006",
+        "EVT-BLIND-0009-000010"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "Grounded, well-cited, and appropriately hedged triage of repeated SSH authentication failures; the only notable gap is that the summary of failure volume and the check for max-retries/disconnect events are underdeveloped."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "7cb64048-26da-46f6-bd11-d47306520326",
+    "usage": {
+      "prompt_tokens": 12472,
+      "completion_tokens": 705,
+      "total_tokens": 13177,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 11960
+    },
+    "cost_usd": 0.004437072,
+    "http_status": 200
+  }
+}

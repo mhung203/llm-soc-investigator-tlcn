@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0855",
+  "task": "event_labels",
+  "input_sha256": "96ba24d34a05de38b57fb4d6b7d02e09aa48faedeac65ce31edf836b72975146",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "The Suricata fileinfo event RA-EVT-0855 records an HTTP POST from 192.168.186.186 to 192.168.186.185:8081 /upload with status 200 and an 89-byte file (stored=false), but no signature/rule fields or context establish maliciousness or successful exfiltration; a single POST alone is not proof of exfiltration.",
+    "source_event_ids": [
+      "RA-EVT-0855"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a534aa4a-e4a3-447a-95a2-f825dee36996",
+    "usage": {
+      "prompt_tokens": 846,
+      "completion_tokens": 119,
+      "total_tokens": 965,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 718
+    },
+    "cost_usd": 0.000358968,
+    "http_status": 200
+  }
+}

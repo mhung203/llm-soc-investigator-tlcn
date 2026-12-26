@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0522",
+  "task": "event_labels",
+  "input_sha256": "d630f74f4f35bc502ef73dc49754bd312ca810bcda186f1feba285ebf0811fb7",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583301.149430 is a routine systemd-logind notice recording a new local TTY session for user 'kali'; it contains no authentication failure, privilege escalation, network activity, or other malicious indicator, so it is ordinary host activity rather than attack or supporting evidence.",
+    "source_event_ids": [
+      "1791583301.149430"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "3cb79890-7c7e-4d4c-b6ae-1744e185f8f0",
+    "usage": {
+      "prompt_tokens": 643,
+      "completion_tokens": 93,
+      "total_tokens": 736,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 515
+    },
+    "cost_usd": 0.00026686799999999997,
+    "http_status": 200
+  }
+}

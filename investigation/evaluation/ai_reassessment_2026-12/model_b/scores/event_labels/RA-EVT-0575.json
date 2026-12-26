@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0575",
+  "task": "event_labels",
+  "input_sha256": "fc4b65a3556e42e9ca9f87880fca597ce850fe0c3d47e44847b24368fb2aaedd",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583319.154972 is a Wazuh sshd authentication-success record (rule 5715) for user kali from 192.168.186.160 via publickey on internal host Linux-01. Successful SSH access is relevant to compromise analysis but, with no other corroborating activity, is only supporting evidence rather than attack evidence.",
+    "source_event_ids": [
+      "1791583319.154972"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f388728d-0bf9-4336-833f-f4445ad799cd",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 108,
+      "total_tokens": 808,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000301968,
+    "http_status": 200
+  }
+}

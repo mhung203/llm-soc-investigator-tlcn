@@ -1,0 +1,32 @@
+{
+  "id": "92f6a013-6d2b-41d7-b614-40c6cfeb6df2",
+  "object": "chat.completion",
+  "created": 1798005046,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791573423.70839 is a single failed SSH password for user kali (Wazuh rule 5760); a failed login does not prove compromise, and no other hostile indicators are present. This is low-severity authentication noise.\", \"source_event_ids\": [\"1791573423.70839\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 90,
+    "total_tokens": 753,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0728",
+  "task": "event_labels",
+  "input_sha256": "5b02edae9fd01ff31447b024ba8612b7e9dd4bf170873bff655612682473c755",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event records a successful SSH public-key login for user kali, but supplies no evidence that the login was unauthorized or malicious. Source event 1791583391.172524.",
+    "source_event_ids": [
+      "1791583391.172524"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_04fe6a45dad54036016b2b64e8289487d0abf6ff65b276dbc6",
+    "usage": {
+      "input_tokens": 637,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 184,
+      "output_tokens_details": {
+        "reasoning_tokens": 103
+      },
+      "total_tokens": 821
+    },
+    "cost_usd": 0.0001557,
+    "http_status": 200
+  }
+}

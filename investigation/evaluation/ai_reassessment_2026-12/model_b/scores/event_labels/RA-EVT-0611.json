@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0611",
+  "task": "event_labels",
+  "input_sha256": "a4054c3b3ee10eae38536c033459cdafe8e0eae3706573947221fc6f1254f495",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583337.158355 is a routine PAM session-open record for user kali via sshd-session (rule 5501), indicating a normal local login/session with no failure, anomaly, or malicious indicator in the supplied fields.",
+    "source_event_ids": [
+      "1791583337.158355"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "eb40bb31-6911-4665-8d84-e29d9724246a",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 86,
+      "total_tokens": 749,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000264468,
+    "http_status": 200
+  }
+}

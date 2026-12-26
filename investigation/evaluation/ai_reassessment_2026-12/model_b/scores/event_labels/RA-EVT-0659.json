@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0659",
+  "task": "event_labels",
+  "input_sha256": "e2dc54ae55510e8b8cd9349c59ae83c04d60716c3716affe016031d6df95fe0c",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583355.163599 is a routine sshd-session disconnect from 192.168.186.160 explicitly described as 'disconnected by user'; no authentication failure or compromise indicator is present, so it is benign operational noise.",
+    "source_event_ids": [
+      "1791583355.163599"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ae7473e2-5e2b-4492-ae1b-85908db57a1b",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 84,
+      "total_tokens": 735,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000258468,
+    "http_status": 200
+  }
+}

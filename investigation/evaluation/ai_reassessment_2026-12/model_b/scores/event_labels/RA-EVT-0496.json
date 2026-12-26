@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0496",
+  "task": "event_labels",
+  "input_sha256": "a3240ab143f02c27c286b226fa28e00bf82a87776f50ca6aabbacfa8394594d5",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Suricata flow record for a brief, closed internal HTTP/TCP session (192.168.186.186:50674 to 192.168.186.185:8080) with only 8 packets and ~770 bytes, alerted=false, and no signature, rule, URL, or user fields; there is no evidence of compromise or exfiltration. Source line 6 lacks a populated source_event_id, so it is cited by file/line and flow_id 1384299605536744.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "16ec9356-d81c-40d1-affb-9b0cb131680b",
+    "usage": {
+      "prompt_tokens": 897,
+      "completion_tokens": 130,
+      "total_tokens": 1027,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 769
+    },
+    "cost_usd": 0.00038746799999999997,
+    "http_status": 200
+  }
+}

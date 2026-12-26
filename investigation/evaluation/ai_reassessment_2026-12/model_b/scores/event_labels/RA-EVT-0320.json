@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0320",
+  "task": "event_labels",
+  "input_sha256": "4be9198222b5f2b8d69db5aaec0ae4f01cf3b43e9fb10323905530dcc1ac2350",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575775.108934 records a failed unix_chkpwd password check for user 'kali' on Linux-01. A local authentication failure is suspicious reconnaissance/credential-attack activity and supports further investigation, but does not by itself prove compromise or successful login.",
+    "source_event_ids": [
+      "1791575775.108934"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "339e21b7-cca0-4ae9-9e55-b4d1ac802c12",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 99,
+      "total_tokens": 749,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 138
+    },
+    "cost_usd": 0.000163272,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

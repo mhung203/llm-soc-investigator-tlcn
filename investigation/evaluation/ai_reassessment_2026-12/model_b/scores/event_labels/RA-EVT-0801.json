@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0801",
+  "task": "event_labels",
+  "input_sha256": "24c46d61e72d70b8ac69b6db83394d5f8d297e63abe4e4317117c0ac0004cdca",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583409.178587 records a PAM session opened for user kali on Linux-01 by kali, which indicates a successful interactive or SSH session and could support an authentication or lateral-movement narrative, but the event alone does not establish malicious activity or compromise.",
+    "source_event_ids": [
+      "1791583409.178587"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "7739b613-d15c-43d9-9a2f-8c7319f5e3cf",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 91,
+      "total_tokens": 754,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000270468,
+    "http_status": 200
+  }
+}

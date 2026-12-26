@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0105",
+  "task": "event_labels",
+  "input_sha256": "60ba9dffd5321133dfdeeeb51460a24d4c20c93f61a17e22842bcf00c08951fd",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This records a routine CRON session opened for root by root, with no suspicious activity indicated (source event 1791573423.70839).",
+    "source_event_ids": [
+      "1791573423.70839"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0ebe386931a9d0d5016b2b691ef88c87d084820fbc525cd425",
+    "usage": {
+      "input_tokens": 582,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 121,
+      "output_tokens_details": {
+        "reasoning_tokens": 48
+      },
+      "total_tokens": 703
+    },
+    "cost_usd": 0.00011870000000000001,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

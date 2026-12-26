@@ -1,0 +1,160 @@
+{
+  "item_id": "PAIR-0008",
+  "task": "report_pair_quality",
+  "input_sha256": "40f0986f69c17056b446061532e876b935e1ea8977a364ff4f5fc90a0d06a601",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The repeated SSH failures and the cautious password-guessing interpretation are supported. The medium severity and supported MITRE mapping are more definitive than the source evidence alone warrants.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000011"
+        ],
+        "material_issues": [
+          "Medium severity lacks a supplied severity scale.",
+          "The ATT&CK technique is plausible but not independently confirmed by these events."
+        ]
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Findings, summary, severity, and technique cite relevant source Event IDs and preserve the distinction between SSH failures and password-check records.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000001",
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000008",
+          "EVT-BLIND-0008-000011"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers the observed pattern, duplication caveat, missing success evidence, limitations, and follow-up checks. It also notes that password-check events do not identify a source IP.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000001",
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000011",
+          "EVT-BLIND-0008-000016",
+          "EVT-BLIND-0008-000017"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "It explicitly avoids inferring compromise and distinguishes temporal proximity from proven process linkage, but its medium severity and supported technique label are somewhat overconfident.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000011"
+        ],
+        "material_issues": [
+          "Severity and technique status could be framed as tentative pending analyst review."
+        ]
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Offers relevant account/access review, a search for successful authentication, and conditional SSH control recommendations.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000011"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "The account, host, source address, port, PID, and failure observations are supported by the cited logs; it does not infer successful access or compromise.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000009",
+          "EVT-BLIND-0008-000011",
+          "EVT-BLIND-0008-000015",
+          "EVT-BLIND-0008-000002"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "The report attaches Event IDs to its factual summary and finding, including the final failed-password record and password-check record.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000009",
+          "EVT-BLIND-0008-000015",
+          "EVT-BLIND-0008-000002"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "It gives a useful concise timeline and next step, but omits the lack of source IP on password-check events and the unverified relationship between those records and the SSH process.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000002",
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005"
+        ],
+        "material_issues": [
+          "Process-linkage and password-check source-IP limitations are not stated."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "It limits its conclusion to repeated authentication failures, uses insufficient evidence for severity, and avoids asserting an attack technique or compromise.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000002"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The recommendation to verify successful sessions, confirm activity with the account owner, and assess the source address is actionable, though the response is narrower than A's.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005"
+        ],
+        "material_issues": [
+          "Provides only one follow-up action and no conditional access-control guidance."
+        ]
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Candidate A is more complete and provides a broader, useful investigation plan while explicitly documenting duplication and correlation limitations. Candidate B is more conservative about severity and technique, but omits some material evidence limitations and offers a narrower response."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_07f68cf5e515ca26016b2b67b13c6887d08a8eb8b020d5fb54",
+    "usage": {
+      "input_tokens": 13982,
+      "input_tokens_details": {
+        "cache_write_tokens": 13979,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 13979
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2316,
+      "output_tokens_details": {
+        "reasoning_tokens": 963
+      },
+      "total_tokens": 16298
+    },
+    "cost_usd": 0.002905675,
+    "http_status": 200
+  }
+}

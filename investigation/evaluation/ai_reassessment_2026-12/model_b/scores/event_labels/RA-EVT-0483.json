@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0483",
+  "task": "event_labels",
+  "input_sha256": "092b0140f33c04a5884f694f5eac2a6122b373d4d9f460525a3cdef343284af5",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791582133.140916 is a routine disk-usage check ('df -P') output showing a systemd credential mount; no anomalous behavior or attack indication.",
+    "source_event_ids": [
+      "1791582133.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "af9db3d6-7080-4237-a639-1822f1779d15",
+    "usage": {
+      "prompt_tokens": 629,
+      "completion_tokens": 69,
+      "total_tokens": 698,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 501
+    },
+    "cost_usd": 0.00023386799999999998,
+    "http_status": 200
+  }
+}

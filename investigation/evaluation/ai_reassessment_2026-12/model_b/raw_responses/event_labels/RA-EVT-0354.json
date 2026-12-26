@@ -1,0 +1,32 @@
+{
+  "id": "33154aca-f37f-4dd8-b421-ede599dca54d",
+  "object": "chat.completion",
+  "created": 1798005403,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 3, \"rationale\": \"Event 1791575817.116753 is a single failed SSH password authentication for user kali from an RFC1918 internal address (192.168.186.185) to host Linux-01. A lone failed login does not demonstrate compromise, and there is no corroborating evidence of success, brute-force pattern, or other suspicious activity in this event. Severity 5 is low; treated as background/noise pending further context.\", \"source_event_ids\": [\"1791575817.116753\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 126,
+    "total_tokens": 789,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

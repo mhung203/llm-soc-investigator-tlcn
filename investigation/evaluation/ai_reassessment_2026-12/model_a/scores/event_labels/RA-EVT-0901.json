@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0901",
+  "task": "event_labels",
+  "input_sha256": "7f9b0c9f53e37af158b4024b54beaea603abdf65e03a4d1f264f0bda156b129f",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The informational Python BaseHTTP banner alert and a successful POST to /upload do not establish malicious activity or exfiltration; the payload and intent are not shown (suricata_eve.json, line 2, flow_id 1272344950948545).",
+    "source_event_ids": [
+      "suricata_eve.json:line 2; flow_id 1272344950948545"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_08b6563398b8695d016b2b65ee9a4487d08f0382bd0e1d0431",
+    "usage": {
+      "input_tokens": 1028,
+      "input_tokens_details": {
+        "cache_write_tokens": 1025,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1025
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 258,
+      "output_tokens_details": {
+        "reasoning_tokens": 146
+      },
+      "total_tokens": 1286
+    },
+    "cost_usd": 0.00025742500000000004,
+    "http_status": 200
+  }
+}

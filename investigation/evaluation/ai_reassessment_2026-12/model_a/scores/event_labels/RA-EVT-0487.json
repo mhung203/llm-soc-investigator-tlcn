@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0487",
+  "task": "event_labels",
+  "input_sha256": "e0c34b3c19c4bd39c04e8407c402860d3347d814a2027016e1379906f997e23f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The event only reports SSH listening on port 22; it shows no suspicious activity or compromise (source_event_id: 1791582133.140916).",
+    "source_event_ids": [
+      "1791582133.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0fb24a6d555ec22d016b2b6365461c87d0bf649e60823b9351",
+    "usage": {
+      "input_tokens": 581,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 148,
+      "output_tokens_details": {
+        "reasoning_tokens": 73
+      },
+      "total_tokens": 729
+    },
+    "cost_usd": 0.0001321,
+    "http_status": 200
+  }
+}

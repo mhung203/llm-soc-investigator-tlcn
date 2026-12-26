@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0378",
+  "task": "event_labels",
+  "input_sha256": "ff4066313872a2d51de7afec3473879f849ec45ace0e085104b08f4b7ad4de1f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is routine filesystem capacity output showing /dev at 0% usage, with no indication of malicious activity (source event 1791580692.139405).",
+    "source_event_ids": [
+      "1791580692.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0cfe33428d8ef877016b2b62d3adec87d090ad62b71e72e5f2",
+    "usage": {
+      "input_tokens": 567,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 104,
+      "output_tokens_details": {
+        "reasoning_tokens": 28
+      },
+      "total_tokens": 671
+    },
+    "cost_usd": 0.0001087,
+    "http_status": 200
+  }
+}

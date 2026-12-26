@@ -1,0 +1,38 @@
+{
+  "item_id": "RA-EVT-0119",
+  "task": "event_labels",
+  "input_sha256": "ac32997ea774059f5cccff286ed994f7ce3c6b01fc2c6e6317855451da8a902f",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "The event records SSH protocol metadata and an OpenSSH server version, but provides no evidence of malicious activity or compromise. The supplied source_event_id is blank; source reference: suricata_eve.json line 8, flow_id 117408250387882.",
+    "source_event_ids": [
+      "suricata_eve.json:8",
+      "flow_id:117408250387882"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0fd9d5a8d07d52e8016b2b60fc16a487d097bb4b21f74fdfdc",
+    "usage": {
+      "input_tokens": 684,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 230,
+      "output_tokens_details": {
+        "reasoning_tokens": 122
+      },
+      "total_tokens": 914
+    },
+    "cost_usd": 0.0001834,
+    "http_status": 200
+  }
+}

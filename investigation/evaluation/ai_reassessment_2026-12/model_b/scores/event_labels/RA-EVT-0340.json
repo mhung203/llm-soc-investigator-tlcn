@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0340",
+  "task": "event_labels",
+  "input_sha256": "084aed4bdf3a18d7be44063bdcc71ab8ff00067eb332cb91b3168ceb7b9fa999",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791575813.115851 is a local unix_chkpwd password check failure for user kali, with no remote src_ip, no authentication success, and no other compromise indicator. A single failed password check is routine noise and does not support account compromise.",
+    "source_event_ids": [
+      "1791575813.115851"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "550778b0-bc2c-440d-8a5c-c0d54e81eb7a",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 88,
+      "total_tokens": 738,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000262968,
+    "http_status": 200
+  }
+}

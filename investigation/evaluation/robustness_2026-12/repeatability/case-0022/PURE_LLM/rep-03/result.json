@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0022",
+  "summary": {
+    "text": "Đã ghi nhận một file_created và các sự kiện HTTP POST/file transfer trên cùng flow; tuy nhiên bằng chứng nguồn hiện có chưa đủ để xác minh việc truyền dữ liệu thành công hoặc được đích lưu bền.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0022-000001",
+      "EVT-BLIND-0022-000005",
+      "EVT-BLIND-0022-000006"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện EVT-BLIND-0022-000001 được phân loại là file_created.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0022-000001",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện EVT-BLIND-0022-000005 được phân loại là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0022-000005",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Sự kiện EVT-BLIND-0022-000006 được phân loại là http_file_transfer.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0022-000006",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000006",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F004",
+      "statement": "Các sự kiện EVT-BLIND-0022-000005 và EVT-BLIND-0022-000006 cùng thuộc flow_id 1272344950948545, nhưng bằng chứng nguồn hiện có chưa đủ để xác định rằng việc truyền dữ liệu đã hoàn tất hoặc được đích lưu bền.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "flow_id",
+          "observed_value": 1272344950948545
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000006",
+          "field": "flow_id",
+          "observed_value": 1272344950948545
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "raw_log",
+          "observed_value": "\\\"http_method\\\": \\\"POST\\\", \\\"protocol\\\": \\\"HTTP/1.1\\\", \\\"status\\\": 200, \\\"length\\\": 9}}"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000006",
+          "field": "raw_log",
+          "observed_value": "\\\"fileinfo\\\": {\\\"filename\\\": \\\"/upload\\\", \\\"sid\\\": [], \\\"gaps\\\": false, \\\"state\\\": \\\"CLOSED\\\", \\\"stored\\\": false, \\\"size\\\": 9, \\\"tx_id\\\": 0}}"
+        }
+      ],
+      "missing_evidence": [
+        "Cần log phía ứng dụng/server cho endpoint /upload hoặc telemetry ở đích cho biết nội dung POST có được ghi xuống đĩa hoặc xử lý thành công hay không.",
+        "Cần thêm bằng chứng để phân biệt truyền thử với truyền hoàn tất và không chỉ dựa vào cùng flow hoặc phản hồi HTTP."
+      ],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ]
+      }
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có bằng chứng về file_created trên Linux-01 và chuỗi HTTP POST/file transfer trên cùng flow_id 1272344950948545; đây là hoạt động truyền dữ liệu đáng ngờ, nhưng các sự kiện nguồn hiện có chưa chứng minh được việc truyền đã thành công hoặc được đích lưu bền nên chưa đạt mức high.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0022-000001",
+      "EVT-BLIND-0022-000005",
+      "EVT-BLIND-0022-000006"
+    ]
+  },
+  "mitre_attack": [],
+  "recommendations": [
+    {
+      "action": "Xác minh log phía ứng dụng/server cho endpoint /upload để kết luận file có được chấp nhận, ghi xuống đĩa hoặc xử lý thành công hay không.",
+      "related_finding_ids": [
+        "F004"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Đối chiếu telemetry tiến trình trên host nguồn để xác định tiến trình nào tạo file và tiến trình nào khởi tạo HTTP POST.",
+      "related_finding_ids": [
+        "F001",
+        "F002"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Giữ lại PCAP và log HTTP để SOC Analyst review trước khi kết luận đây là truyền dữ liệu hợp lệ hay exfiltration.",
+      "related_finding_ids": [
+        "F004"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Bằng chứng hiện có chỉ hỗ trợ các quan sát file_created, http_post và http_file_transfer; chưa đủ để xác minh truyền thành công hoặc lưu bền ở đích.",
+    "Không có log phía ứng dụng/server trong context này để xác nhận ý nghĩa nghiệp vụ của POST tới /upload.",
+    "Kết quả này chỉ là đề xuất điều tra dựa trên source evidence và cần SOC Analyst review cuối cùng."
+  ]
+}

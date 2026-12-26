@@ -1,0 +1,32 @@
+{
+  "id": "4a6ab7c6-e5c0-4849-a4a7-178e97162b62",
+  "object": "chat.completion",
+  "created": 1798006049,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791583427.183310 records a successful SSH publickey authentication for user kali from 192.168.186.160 during a session with process sshd-session. This confirms a login occurred, but the event alone does not establish whether it was authorized or malicious; severity 3 and rule 5715 (authentication success) are consistent with both benign administration and intrusion. No preceding failed-login burst, unusual destination, post-login activity, or exfiltration is present, so the event cannot be classified reliably as attack or noise.\",\"source_event_ids\":[\"1791583427.183310\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 700,
+    "completion_tokens": 149,
+    "total_tokens": 849,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 572
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

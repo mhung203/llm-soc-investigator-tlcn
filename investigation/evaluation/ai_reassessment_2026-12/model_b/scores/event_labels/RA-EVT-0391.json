@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0391",
+  "task": "event_labels",
+  "input_sha256": "4ec6a35dac27ef339738f6af8baf379df0768e56f345e57005e3d7f7e2b95a1b",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The event 1791580918.140110 is a routine Wazuh archive record containing 'df -P' disk output for tmpfs /dev at 0% usage; it shows no attack, compromise, or suspicious activity.",
+    "source_event_ids": [
+      "1791580918.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "39a70f9a-1b56-425d-80b9-802122c29e91",
+    "usage": {
+      "prompt_tokens": 616,
+      "completion_tokens": 86,
+      "total_tokens": 702,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 488
+    },
+    "cost_usd": 0.000250368,
+    "http_status": 200
+  }
+}

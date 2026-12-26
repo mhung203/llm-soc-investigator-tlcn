@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0364",
+  "task": "event_labels",
+  "input_sha256": "9bc59a335fd7f3c0998854e13494eaf0f963ecdbc8538f8aa60ce6c4ea9c8f74",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Wazuh alert 1791580696.140110 shows only that /home/kali/exfil-lab/EX-001-test.txt had its mtime changed in realtime mode; the event contains no process, user, or prior context to establish whether this modification was malicious or benign, and a file modification alone does not prove exfiltration or an attack.",
+    "source_event_ids": [
+      "1791580696.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "72d4a08c-e8b9-4d1d-9b13-ab20833df57f",
+    "usage": {
+      "prompt_tokens": 656,
+      "completion_tokens": 109,
+      "total_tokens": 765,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 528
+    },
+    "cost_usd": 0.000289968,
+    "http_status": 200
+  }
+}

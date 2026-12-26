@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0465",
+  "task": "event_labels",
+  "input_sha256": "439bb9603f2311e3a9a744983d9e383a2919de0e79159819e0dd9a224e992ee3",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is routine disk-usage output showing /dev/shm at 1% usage, with no apparent security activity (source event 1791581999.140916).",
+    "source_event_ids": [
+      "1791581999.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0415bb9b11ceddcc016b2b6348e1fc87d0b0e36336440331b5",
+    "usage": {
+      "input_tokens": 559,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 105,
+      "output_tokens_details": {
+        "reasoning_tokens": 27
+      },
+      "total_tokens": 664
+    },
+    "cost_usd": 0.0001084,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "5f2b3bf9-19c1-4ab7-ac10-95b9076e0389",
+  "object": "chat.completion",
+  "created": 1798005684,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"The only event field (RA-EVT-0560 / 1791583319.152813) records an sshd-session 'Disconnected from user kali 192.168.186.160' message. A session teardown line is normal session lifecycle noise and contains no authentication failure, privilege change, or other adversarial indicator; it cannot support compromise or attack conclusions on its own.\",\"source_event_ids\":[\"1791583319.152813\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 113,
+    "total_tokens": 763,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

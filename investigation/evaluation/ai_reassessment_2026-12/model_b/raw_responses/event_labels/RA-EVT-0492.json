@@ -1,0 +1,32 @@
+{
+  "id": "d63d4e95-65cb-4552-984d-d405164456a1",
+  "object": "chat.completion",
+  "created": 1798005584,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"The only source event is a Suricata HTTP record (flow 469439295114597) showing a single POST to /upload from 192.168.186.186 to 192.168.186.185:8080, with length 0 and no rule signature or severity. A single HTTP POST, especially with no body length, does not prove successful exfiltration or malicious intent, and internal-to-internal traffic to /upload is also consistent with benign activity. The event alone cannot be classified reliably.\",\"source_event_ids\":[\"RA-EVT-0492\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 787,
+    "completion_tokens": 140,
+    "total_tokens": 927,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 659
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

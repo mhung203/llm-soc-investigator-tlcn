@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0816",
+  "task": "event_labels",
+  "input_sha256": "6caf4ab31800278bf077cea4498ed652f171ac60fa612616ccea88c254f73843",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583427.181151 records a successfully opened PAM SSH session for user kali, which is relevant authentication context. However, a single PAM session-open message does not establish malicious activity or account compromise on its own.",
+    "source_event_ids": [
+      "1791583427.181151"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "906b0238-79e9-4712-bf75-454485b91e47",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 83,
+      "total_tokens": 746,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000260868,
+    "http_status": 200
+  }
+}

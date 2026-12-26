@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0543",
+  "task": "event_labels",
+  "input_sha256": "c7848a9e698219f8c64ac0b68e13b8d5fd77be43711f9929343e5d3afee6e369",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "The source_event_id field is empty and cannot be cited, and the record only shows a small (9-byte) HTTP POST to /upload with 200 status from curl; a POST alone does not prove exfiltration or compromise, and there is no rule signature or host context to classify it as attack or noise.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "da1798a5-9ff6-4f05-978f-db15c743a673",
+    "usage": {
+      "prompt_tokens": 844,
+      "completion_tokens": 92,
+      "total_tokens": 936,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 716
+    },
+    "cost_usd": 0.000325968,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "b2ecd1b6-1c82-4646-9898-be2ddd3cf1a4",
+  "object": "chat.completion",
+  "created": 1798005039,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791573415.69454 records a single unix_chkpwd password check failure for user kali (Wazuh rule 5557, severity 5) on Linux-01. A failed authentication check does not indicate account compromise or an attack, and no corroborating activity is present.\", \"source_event_ids\": [\"1791573415.69454\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 100,
+    "total_tokens": 750,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

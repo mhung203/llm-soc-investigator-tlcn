@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "evaluation_id": "ai_reassessment_2026-12",
+  "run_id": "investigations-01",
+  "evaluator_type": "two_independent_ai_models",
+  "models": {
+    "model_a": {
+      "provider": "openai",
+      "model": "gpt-6-luna"
+    },
+    "model_b": {
+      "provider": "deepseek",
+      "model": "deepseek-flash"
+    }
+  },
+  "api_called": true,
+  "old_review_scores_in_inputs": false,
+  "ground_truth_in_model_inputs": false,
+  "automatic_retry": false,
+  "seed": 20261223,
+  "items_per_evaluation": {
+    "event_labels": 903,
+    "http_data_exfiltration": 10,
+    "llm_output_quality": 44,
+    "report_pair_quality": 22
+  },
+  "items_per_model": 979,
+  "total_model_evaluations": 1958,
+  "limitations": [
+    "Agreement between AI evaluators is not evidence of correctness.",
+    "No benign run is included; false-positive rate is not estimable.",
+    "PCAP ASCII fragments are a lossy convenience view; preserve source hashes."
+  ],
+  "input_sha256": "0114fcaa846228532c1675c5f9d55111bdf925bed515a400651960161ee13832",
+  "model_b_provider_replaced_before_any_api_request": {
+    "previous_provider": "anthropic",
+    "previous_model": "claude-haiku-5-5",
+    "replacement_provider": "deepseek",
+    "replacement_model": "deepseek-flash"
+  }
+}

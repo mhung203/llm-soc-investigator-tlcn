@@ -1,0 +1,32 @@
+{
+  "id": "8ec74d1d-36fe-4cdf-a166-be77108e9aa4",
+  "object": "chat.completion",
+  "created": 1798005110,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Suricata SSH event (flow_id 957697279133641) records only protocol/software banner exchange (client OpenSSH_8.9p1 to server OpenSSH_10.2p1 on port 22), with no auth outcome, login failure, rule alert, or payload. This is routine SSH session metadata and provides no indication of attack activity or compromise; source_event_id is blank, so flow_id is cited.\", \"source_event_ids\": [\"957697279133641\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 776,
+    "completion_tokens": 127,
+    "total_tokens": 903,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 648
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

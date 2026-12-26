@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0632",
+  "task": "event_labels",
+  "input_sha256": "7c0864927348afbe3bb15b0bf98f5a29d78a3f3bfc2fc30321e9608d4e736381",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "A single internal HTTP POST to /upload returned status 200 with only 9 bytes in the response, and a curl user agent; this shows a successful HTTP request but not data exfiltration, since no request body size, file content, or destination significance is recorded, and the source_event_id field is empty (source_file suricata_eve.json line 3, flow_id 1868722627771304). Classification as attack_evidence or benign noise cannot be determined from this event alone.",
+    "source_event_ids": [
+      "1868722627771304"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "91eeab0d-126e-43fa-9d0e-564408698bf0",
+    "usage": {
+      "prompt_tokens": 795,
+      "completion_tokens": 141,
+      "total_tokens": 936,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 667
+    },
+    "cost_usd": 0.000370068,
+    "http_status": 200
+  }
+}

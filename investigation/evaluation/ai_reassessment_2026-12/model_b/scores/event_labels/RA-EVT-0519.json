@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0519",
+  "task": "event_labels",
+  "input_sha256": "5e673c85887616fb9ddae5580d891eab9b36db157c9fdda3ed421d44a0373b48",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Wazuh archive event 1791583301.148527 records a routine systemd-logind session removal (session 109) on Linux-01, with no authentication failure, privilege change, or network activity indicating compromise.",
+    "source_event_ids": [
+      "1791583301.148527"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "64b91f5f-4c7e-4230-8f9b-bee28cc35cac",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 79,
+      "total_tokens": 705,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.00024496800000000003,
+    "http_status": 200
+  }
+}

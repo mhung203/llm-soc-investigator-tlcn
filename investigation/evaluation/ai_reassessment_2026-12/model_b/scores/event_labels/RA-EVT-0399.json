@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0399",
+  "task": "event_labels",
+  "input_sha256": "e3943482907cda867b4bb8805304d6ba63e92f13876e51db1c8af3d959bebd0d",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791581052.140110 is a routine Wazuh archive capture of a 'df -P' disk-usage output showing udev filesystem at 0% usage on Linux-01; no authentication, network, or process indicators of malicious activity are present.",
+    "source_event_ids": [
+      "1791581052.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "def1b24a-0e87-46ad-be11-fc19b0c493c9",
+    "usage": {
+      "prompt_tokens": 625,
+      "completion_tokens": 96,
+      "total_tokens": 721,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 497
+    },
+    "cost_usd": 0.000265068,
+    "http_status": 200
+  }
+}

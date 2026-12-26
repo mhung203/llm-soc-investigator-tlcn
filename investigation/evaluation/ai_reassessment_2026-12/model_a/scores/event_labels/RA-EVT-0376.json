@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0376",
+  "task": "event_labels",
+  "input_sha256": "0568a2ef9a7d77db3080f6fa00622f4ed984aa9d716572fe9305f54c2b094403",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The event records a local xfce4 screensaver PAM setuid failure, with no supplied indication of malicious activity; this appears to be an operational error (source_event_id: 1791580686.139405).",
+    "source_event_ids": [
+      "1791580686.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0c1035354340097c016b2b62d0800087d0a16c3fd01581a4dd",
+    "usage": {
+      "input_tokens": 599,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 182,
+      "output_tokens_details": {
+        "reasoning_tokens": 95
+      },
+      "total_tokens": 781
+    },
+    "cost_usd": 0.0001509,
+    "http_status": 200
+  }
+}

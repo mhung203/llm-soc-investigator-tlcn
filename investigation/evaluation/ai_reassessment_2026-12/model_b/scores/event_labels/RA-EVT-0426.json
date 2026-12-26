@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0426",
+  "task": "event_labels",
+  "input_sha256": "ae7c4a23c0f58a8a5648f14f1cb10f4528a5c637f26ad953b84a132ccb4c6239",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791581413.140110 is a routine Wazuh archive output of a 'df -P' disk filesystem listing, showing only an empty tmpfs-style mount with 0 blocks used. It contains no authentication, network, or process indicators and is benign system state, not an attack or supporting signal.",
+    "source_event_ids": [
+      "1791581413.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "34ca5ec5-8aa6-4d12-9181-81f259a05a2c",
+    "usage": {
+      "prompt_tokens": 629,
+      "completion_tokens": 100,
+      "total_tokens": 729,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 501
+    },
+    "cost_usd": 0.00027106799999999996,
+    "http_status": 200
+  }
+}

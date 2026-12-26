@@ -1,0 +1,32 @@
+{
+  "id": "2c27384f-f705-444b-962e-f9ba348d7c40",
+  "object": "chat.completion",
+  "created": 1798005056,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 5, \"rationale\": \"This is a Suricata periodic stats/telemetry record (uptime, packet/decoder counters, flow and detection statistics) from suricata_eve.json line 4. It contains no per-flow IP addresses, signatures, alerts, or user/process context, and the aggregate counters show no anomalous activity (no aggressive traffic, drops, or rules loaded failures). Such engine health telemetry is benign operational noise and provides no evidence of an attack. The container's source_event_id is empty, so the source event is cited by its file/line reference (suricata_eve.json line 4).\", \"source_event_ids\": [\"suricata_eve.json:4\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3501,
+    "completion_tokens": 165,
+    "total_tokens": 3666,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3373
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

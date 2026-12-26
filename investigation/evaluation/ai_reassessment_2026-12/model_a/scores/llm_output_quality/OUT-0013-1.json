@@ -1,0 +1,79 @@
+{
+  "item_id": "OUT-0013-1",
+  "task": "llm_output_quality",
+  "input_sha256": "8edff7b7d4b1968840fa47bbc9222606f149a9236d402bbb98353b7e64b7b951",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "Các kết luận chính bám sát hai sự kiện: cùng flow_id, loại sự kiện tương ứng, và chưa đủ bằng chứng để xác nhận exfiltration hoặc việc lưu bền vững ở đích.",
+      "source_event_ids": [
+        "EVT-BLIND-0013-000001",
+        "EVT-BLIND-0013-000002"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Các phát hiện và đánh giá đều dẫn Event ID cụ thể; nhận định cùng flow được hỗ trợ bằng flow_id ở cả hai sự kiện.",
+      "source_event_ids": [
+        "EVT-BLIND-0013-000001",
+        "EVT-BLIND-0013-000002"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "Báo cáo nêu các giới hạn và bằng chứng còn thiếu, nhưng chưa tóm tắt rõ một số chi tiết hữu ích như POST /upload, chiều truyền, phản hồi 200 và kích thước body 89 byte.",
+      "source_event_ids": [
+        "EVT-BLIND-0013-000001",
+        "EVT-BLIND-0013-000002"
+      ],
+      "material_issues": [
+        "Thiếu tóm tắt một số thuộc tính HTTP và fileinfo có thể giúp analyst đánh giá mức độ đáng chú ý của hoạt động."
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "Không suy diễn rằng HTTP POST hoặc phản hồi 200 chứng minh exfiltration thành công; dùng trạng thái insufficient_evidence và nêu rõ các điểm chưa xác minh.",
+      "source_event_ids": [
+        "EVT-BLIND-0013-000001",
+        "EVT-BLIND-0013-000002"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 4,
+      "rationale": "Các đề xuất kiểm tra log phía đích, xác thực và quyền truy cập là những bước tiếp theo phù hợp với các bất định đã nêu.",
+      "source_event_ids": [
+        "EVT-BLIND-0013-000001",
+        "EVT-BLIND-0013-000002"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "Đây là đánh giá thận trọng, có căn cứ và hữu ích cho triage. Điểm hạn chế chính là chưa trình bày đầy đủ các chi tiết HTTP/fileinfo quan sát được."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0a681a023d8a88ab016b2b66cddcc087d0a733d3085b6a7b8b",
+    "usage": {
+      "input_tokens": 4982,
+      "input_tokens_details": {
+        "cache_write_tokens": 4979,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 4979
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1125,
+      "output_tokens_details": {
+        "reasoning_tokens": 516
+      },
+      "total_tokens": 6107
+    },
+    "cost_usd": 0.001185175,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0114",
+  "task": "event_labels",
+  "input_sha256": "69ebe00c9748fee1ba7aa43302746726609407bce5809aca9a212816a19dbf37",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The event is a routine Suricata periodic statistics report (event_type suricata_stats: uptime, packet/decoder counters, flow memory, 3 alerts) with no IPs, ports, rules, or signature to indicate malicious activity. It reflects normal sensor health telemetry rather than attack or supporting evidence; the 3 alerts are unelaborated and cannot be tied to this event. Note source_event_id is empty, so the file reference suricata_eve.json line 3 is cited instead.",
+    "source_event_ids": [
+      "suricata_eve.json:3"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f62673e8-e327-44da-8490-3bd5b77a23e0",
+    "usage": {
+      "prompt_tokens": 3501,
+      "completion_tokens": 140,
+      "total_tokens": 3641,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3373
+    },
+    "cost_usd": 0.001180668,
+    "http_status": 200
+  }
+}

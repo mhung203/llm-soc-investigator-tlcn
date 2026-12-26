@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0010",
+  "summary": {
+    "text": "Các finding cho thấy 5 sự kiện ssh_auth_failure cho user kali từ src_ip 192.168.186.185 trên sshd-session pid 259613, cùng 5 sự kiện password_check_failure cho cùng user trên Linux-01 trong cùng khoảng thời gian ngắn. Dữ liệu hiện có phù hợp với một chuỗi thử xác thực thất bại đáng ngờ, nhưng chưa đủ để xác nhận đăng nhập thành công hoặc compromise.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0010-000003",
+      "EVT-BLIND-0010-000004",
+      "EVT-BLIND-0010-000006",
+      "EVT-BLIND-0010-000009",
+      "EVT-BLIND-0010-000010",
+      "EVT-BLIND-0010-000001",
+      "EVT-BLIND-0010-000002",
+      "EVT-BLIND-0010-000005",
+      "EVT-BLIND-0010-000007",
+      "EVT-BLIND-0010-000008"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Có 5 sự kiện ssh_auth_failure cho user kali từ src_ip 192.168.186.185 trên sshd-session pid 259613 trong khoảng 19:56:45-19:56:57 UTC.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0010-000003",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:56:44 linux-01 sshd-session[259613]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000004",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:56:46 linux-01 sshd-session[259613]: Failed password for kali from 192.168.186.185 port 35630 ssh2"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000006",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:56:49 linux-01 sshd-session[259613]: Failed password for kali from 192.168.186.185 port 35630 ssh2"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000009",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:56:52 linux-01 sshd-session[259613]: Failed password for kali from 192.168.186.185 port 35630 ssh2"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000010",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:56:55 linux-01 sshd-session[259613]: Failed password for kali from 192.168.186.185 port 35630 ssh2"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Có 5 sự kiện password_check_failure cho user kali trên host Linux-01 trong khoảng 19:56:45-19:56:57 UTC.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0010-000001",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:56:44 linux-01 unix_chkpwd[259615]: password check failed for user (kali)"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000002",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:56:57 linux-01 unix_chkpwd[259723]: password check failed for user (kali)"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000005",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:56:47 linux-01 unix_chkpwd[259648]: password check failed for user (kali)"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000007",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:56:51 linux-01 unix_chkpwd[259681]: password check failed for user (kali)"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000008",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:56:53 linux-01 unix_chkpwd[259690]: password check failed for user (kali)"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Bằng chứng hiện có hỗ trợ một chuỗi nhiều lần thất bại xác thực trong thời gian ngắn: các sự kiện ssh_auth_failure lặp lại từ cùng src_ip/user/pid, cùng với nhiều password_check_failure cho cùng user. Điều này phù hợp với hoạt động thử xác thực đáng ngờ, nhưng chưa có bằng chứng về đăng nhập thành công, chiếm quyền hoặc tác động nghiêm trọng hơn.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0010-000003",
+      "EVT-BLIND-0010-000004",
+      "EVT-BLIND-0010-000006",
+      "EVT-BLIND-0010-000009",
+      "EVT-BLIND-0010-000010",
+      "EVT-BLIND-0010-000001",
+      "EVT-BLIND-0010-000002",
+      "EVT-BLIND-0010-000005",
+      "EVT-BLIND-0010-000007",
+      "EVT-BLIND-0010-000008"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110",
+      "status": "supported",
+      "rationale": "Các raw_log cho thấy nhiều lần thất bại xác thực bằng mật khẩu cho cùng user trong thời gian ngắn, bao gồm sshd authentication failure và password check failed, phù hợp với kỹ thuật brute force / password guessing.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0010-000003",
+        "EVT-BLIND-0010-000004",
+        "EVT-BLIND-0010-000006",
+        "EVT-BLIND-0010-000009",
+        "EVT-BLIND-0010-000010",
+        "EVT-BLIND-0010-000001",
+        "EVT-BLIND-0010-000002",
+        "EVT-BLIND-0010-000005",
+        "EVT-BLIND-0010-000007",
+        "EVT-BLIND-0010-000008"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Rà soát thêm các log SSH/PAM quanh khoảng thời gian này để xác minh có sự kiện đăng nhập thành công, khóa tài khoản hoặc giới hạn thử mật khẩu hay không.",
+      "related_finding_ids": [
+        "F001",
+        "F002"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Kiểm tra nguồn 192.168.186.185 và chính sách xác thực cho user kali để đánh giá khả năng đây là hoạt động thử mật khẩu liên tiếp hoặc hành vi bất thường.",
+      "related_finding_ids": [
+        "F001",
+        "F002"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Nguồn hiện tại chỉ hỗ trợ các sự kiện thất bại xác thực; không có bằng chứng trong context này để xác nhận đăng nhập thành công hoặc compromise.",
+    "Liên kết PID và quan hệ nhân-quả giữa các sự kiện vẫn bị giới hạn bởi dữ liệu nguồn và chú thích limitation trong evidence_details.",
+    "Kết luận cần SOC Analyst xem xét thêm log xác thực liên quan quanh cùng thời điểm."
+  ]
+}

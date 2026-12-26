@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0712",
+  "task": "event_labels",
+  "input_sha256": "cee0ab6e918c51e1f3c7606be4e0e5744837debca34843a0c655c1406514f66b",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583373.169662 is a routine systemd-logind notice of a new local tty session for user 'kali'; no authentication failure, privilege change, or network activity is indicated.",
+    "source_event_ids": [
+      "1791583373.169662"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "33411a40-b20b-430b-8f44-2272c2e06dac",
+    "usage": {
+      "prompt_tokens": 643,
+      "completion_tokens": 76,
+      "total_tokens": 719,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 515
+    },
+    "cost_usd": 0.000246468,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0629",
+  "task": "event_labels",
+  "input_sha256": "55b5f74c979e47f56b497fc7eca14712531483ed96749f1a1b865f1eac7509a8",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This is a routine systemd-logind session-removal message with no evident security activity; source event 1791583337.160653.",
+    "source_event_ids": [
+      "1791583337.160653"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0b46721c48edb865016b2b6441c8d487d0a3d641a5535540fa",
+    "usage": {
+      "input_tokens": 565,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 117,
+      "output_tokens_details": {
+        "reasoning_tokens": 46
+      },
+      "total_tokens": 682
+    },
+    "cost_usd": 0.000115,
+    "http_status": 200
+  }
+}

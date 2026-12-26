@@ -1,0 +1,198 @@
+{
+  "item_id": "PAIR-0010",
+  "task": "report_pair_quality",
+  "input_sha256": "1b6990e1aa8ef845644fec3c8216b910bb112d762ac9fa346bd6810d782ad6e0",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "Core SSH/PAM failure claims, timestamps, source IP, PID, and port match the cited logs. However, the unix_chkpwd event at 19:56:57 is attributed to the event timestamp rather than the raw-log time, and the PID 259613 characterization is slightly overbroad without noting duplicate archive records.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": [
+          "Does not clearly distinguish normalized event time from raw syslog time for the 19:56:57 password_check_failure.",
+          "Omits explicit reproduction of the archive duplicates, although its limitation acknowledges them."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "The main failure events are cited with exact raw-log snippets and source IDs. Coverage is incomplete because only one password_check_failure event is cited, and duplicate archive evidence is mentioned but not demonstrated.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": [
+          "Only one of five unix_chkpwd failure observations is cited.",
+          "Archive duplicate records are not explicitly cited."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Covers the primary SSH/PAM failures, the related unix_chkpwd event, key entities, duplicate-record limitation, and absence of success evidence. It does not separately account for all five password-check attempts or provide a full deduplicated event inventory.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": [
+          "Password-check failure observations are not enumerated individually.",
+          "No explicit distinction between alerts and duplicate archive records is provided."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "The report correctly treats the evidence as repeated authentication failures and explicitly avoids asserting successful login or account compromise. Its insufficient-evidence severity is conservative and consistent with the observable failures only.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Provides useful entities, timeline details, and a clear next step to check subsequent successful authentication. It is less actionable than it could be because it does not enumerate the full password-check sequence or cite duplicate-preservation and deduplication specifics.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": [
+          "Recommendations are narrow and do not explicitly cover preservation or deduplication of alert/archive sources."
+        ]
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Findings accurately enumerate five ssh_auth_failure observations and five password_check_failure observations, including the source IP, user, host, and process constraints. It correctly notes that unix_chkpwd records lack client source IP and that parent-child linkage is unverified.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Each factual finding is backed by matching source event IDs and raw-log excerpts for all five failures in both event types. The report also cites the relevant evidence when discussing limitations and MITRE mapping.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Completes the principal evidence inventory, separates SSH and password-check event types, records the shared session PID, notes missing success/session-open evidence, and addresses duplicate alert/archive preservation.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Assigns medium severity based on a short burst of repeated failures, while explicitly stating that no SSH success or session-open evidence exists and therefore compromise is not established. The MITRE mapping is limited to the observed failed-password behavior.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Offers concrete analyst actions: search for successful authentication or session-open evidence, review SSH access controls and rate limiting, and preserve and reconcile original alert/archive records tied to the shared sshd-session PID.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008",
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "Candidate B is stronger overall: it fully enumerates and cites both failure classes, explicitly distinguishes source-IP-bearing SSH failures from local password-check failures, and provides more complete and actionable next steps. Both reports avoid claiming compromise, but Candidate B gives cleaner evidence coverage and better analyst utility."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f5055a55-2351-478c-af62-db67e01c5806",
+    "usage": {
+      "prompt_tokens": 14351,
+      "completion_tokens": 1876,
+      "total_tokens": 16227,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 13327
+    },
+    "cost_usd": 0.006255443999999999,
+    "http_status": 200
+  }
+}

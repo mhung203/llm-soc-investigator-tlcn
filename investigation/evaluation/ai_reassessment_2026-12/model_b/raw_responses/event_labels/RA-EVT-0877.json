@@ -1,0 +1,32 @@
+{
+  "id": "0b680092-86be-4507-babe-d5c83a2701b2",
+  "object": "chat.completion",
+  "created": 1798006126,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791583445.186311 is a routine systemd log recording successful deactivation of session-133.scope, with no authentication failure, suspicious process, network activity, or other indicator of compromise.\", \"source_event_ids\": [\"1791583445.186311\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 626,
+    "completion_tokens": 81,
+    "total_tokens": 707,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 498
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

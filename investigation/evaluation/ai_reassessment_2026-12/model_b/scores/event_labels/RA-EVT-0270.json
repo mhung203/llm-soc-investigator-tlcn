@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0270",
+  "task": "event_labels",
+  "input_sha256": "04af07bfbfff0fec6c99c06dcbf344f6000a1f6f99586d964d3fef605df6d20b",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The Suricata event (source_file suricata_eve.json, line 3, flow_id 1222370351969921) records only SSH version/banner metadata (client libssh_0.11.3, server OpenSSH_10.2p1) on TCP/22 between two private hosts. It contains no authentication outcome, command, or transfer data, so it cannot show whether the session was benign, an attack, or merely background traffic. Version-banner observation alone warrants insufficient_evidence, not attack_evidence or noise.",
+    "source_event_ids": [
+      "1222370351969921"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "47771d6f-d88a-4d8c-ba35-bac9d36e3a73",
+    "usage": {
+      "prompt_tokens": 777,
+      "completion_tokens": 148,
+      "total_tokens": 925,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 649
+    },
+    "cost_usd": 0.000373068,
+    "http_status": 200
+  }
+}

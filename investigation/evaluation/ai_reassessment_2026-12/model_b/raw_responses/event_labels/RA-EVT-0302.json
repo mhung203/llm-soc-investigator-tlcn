@@ -1,0 +1,32 @@
+{
+  "id": "602cac16-e4a5-4228-a6d4-3921c061353c",
+  "object": "chat.completion",
+  "created": 1798005329,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 5, \"rationale\": \"This is a Suricata periodic statistics event (uptime, packet/flow counters, decoder and app-layer totals); it contains no alert, signature match, source/destination, or anomalous indicator, so it is routine telemetry with no bearing on the investigation. The source_event_id field is empty, so the supplied source_file suricata_eve.json line 4 is cited as the reference.\", \"source_event_ids\": [\"suricata_eve.json:4\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3504,
+    "completion_tokens": 120,
+    "total_tokens": 3624,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3376
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

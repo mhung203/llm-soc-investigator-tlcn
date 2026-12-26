@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0756",
+  "task": "event_labels",
+  "input_sha256": "be6a3a8606beaa763ae526bef20be50ea49ba3d3a6bc2f2ebf6780d9cfb2b37c",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583391.173864 is a routine Wazuh PAM session-opened notice (rule 5501) for local user kali on Linux-01 with no failure, escalation, or network indicator; it carries no attack relevance on its own.",
+    "source_event_ids": [
+      "1791583391.173864"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "3b28486f-abd7-4467-8109-89660033dc5e",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 87,
+      "total_tokens": 750,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000265668,
+    "http_status": 200
+  }
+}

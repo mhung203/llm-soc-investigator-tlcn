@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0792",
+  "task": "event_labels",
+  "input_sha256": "e83bd41dafd0ab4bc880705d2d08acef0d8fdd83116319e5ac50522f10eb14b8",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "A routine systemd-logind message reports a new TTY session for user kali; this alone provides no evidence of malicious activity (source_event_id: 1791583409.177768).",
+    "source_event_ids": [
+      "1791583409.177768"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_07143ede2d6344fb016b2b6547767087d0961de969f3ba7126",
+    "usage": {
+      "input_tokens": 582,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 129,
+      "output_tokens_details": {
+        "reasoning_tokens": 47
+      },
+      "total_tokens": 711
+    },
+    "cost_usd": 0.0001227,
+    "http_status": 200
+  }
+}

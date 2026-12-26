@@ -1,0 +1,160 @@
+{
+  "item_id": "HITL-PAIR-0005",
+  "task": "report_pair_quality",
+  "input_sha256": "006774113e1158a990e7a82b7795c6c29862adbd5ffa098d882c3a37e74940d9",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The reports’ main findings are supported by repeated failed-authentication events for user kali. The password-guessing technique and medium severity are reasonable interpretations but are not directly established by the logs.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000001",
+          "EVT-BLIND-0005-000006"
+        ],
+        "material_issues": [
+          "T1110.001 is marked supported although the events establish failures, not the actor’s intent.",
+          "Medium severity is explained but not tied to a stated severity rubric."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "The cited Event IDs and field values support the stated observations, but the report uses a small subset of the available timeline and does not cite the source IP in its findings.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000001",
+          "EVT-BLIND-0005-000006"
+        ],
+        "material_issues": [
+          "Citations show repeated failures but not the full incident sequence."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "It distinguishes failed authentication from compromise, identifies missing success/session evidence, and gives relevant next steps. It omits the process-identity verification caveat present in the source evidence.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005"
+        ],
+        "material_issues": [
+          "Does not mention that PID reuse or parent-child linkage is unverified."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "The report appropriately does not claim compromise, but its supported technique label and medium severity are somewhat firmer than the evidence alone warrants.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000001",
+          "EVT-BLIND-0005-000006"
+        ],
+        "material_issues": [
+          "The events do not independently confirm password-guessing intent or a specific severity."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Recommendations to check account controls and search for successful authentication are practical and appropriately leave policy changes to analyst review.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The primary findings are supported by the cited failures. The technique mapping and medium severity remain interpretations rather than direct observations.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000001",
+          "EVT-BLIND-0005-000006"
+        ],
+        "material_issues": [
+          "T1110.001 is marked supported although the events do not establish intent.",
+          "Medium severity is not tied to a stated severity rubric."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Event IDs and fields are given for the reported observations. As in candidate A, citations cover only a subset of the timeline and do not cite the source IP in the findings.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000001",
+          "EVT-BLIND-0005-000006"
+        ],
+        "material_issues": [
+          "Citations do not represent the full incident sequence."
+        ]
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "It covers the same core findings and next steps as A, and additionally notes the unverified PID linkage and that temporal proximity does not establish causality.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000001",
+          "EVT-BLIND-0005-000006"
+        ],
+        "material_issues": [
+          "Does not discuss the full timeline or cite the source IP in the findings."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "It appropriately withholds a compromise conclusion and explicitly limits causal inference, though the technique label and medium severity could be more qualified.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000001",
+          "EVT-BLIND-0005-000006"
+        ],
+        "material_issues": [
+          "The evidence does not independently confirm password-guessing intent or a specific severity."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The suggested account review and search for successful authentication are actionable and appropriately conditional.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "The reports are otherwise substantively equivalent. Candidate B is modestly more complete because it explicitly records the unverified PID linkage and cautions against inferring causality from timing."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0b6cdcd11f462afd016b2b78e48fe087d08d8e5c913f443818",
+    "usage": {
+      "input_tokens": 13634,
+      "input_tokens_details": {
+        "cache_write_tokens": 13631,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 13631
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1888,
+      "output_tokens_details": {
+        "reasoning_tokens": 497
+      },
+      "total_tokens": 15522
+    },
+    "cost_usd": 0.002648175,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

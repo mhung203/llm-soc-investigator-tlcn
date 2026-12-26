@@ -1,0 +1,146 @@
+{
+  "item_id": "PAIR-0018",
+  "task": "report_pair_quality",
+  "input_sha256": "cb67e33b3a64d1526c60889f0944cb9295d1e4f7a534871803189c28c347315f",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The file creation, POST, status 200, and cautious content-match interpretation are supported. The hash match is available in the supplied context, but the report does not cite the specific body-capture or relationship details directly.",
+        "source_event_ids": [
+          "EVT-BLIND-0018-000001",
+          "EVT-BLIND-0018-000005"
+        ],
+        "material_issues": [
+          "The evidence entries cite raw_log fields that do not themselves show the matching hashes."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "It cites the relevant file and POST events, but its cited observed values do not substantiate the central hash-match claim; that detail is in the structured body metadata and relationship context.",
+        "source_event_ids": [
+          "EVT-BLIND-0018-000001",
+          "EVT-BLIND-0018-000005"
+        ],
+        "material_issues": [
+          "The hash match and 0.277-second interval are not tied to the specific source fields that establish them."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "It covers the main observations, uncertainty, and a relevant verification step, but omits the other Suricata flow records and does not explicitly identify the missing authorization and receiver-side evidence.",
+        "source_event_ids": [
+          "EVT-BLIND-0018-000003",
+          "EVT-BLIND-0018-000004",
+          "EVT-BLIND-0018-000006"
+        ],
+        "material_issues": [
+          "The response-side fileinfo and informational alert are not discussed."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "It correctly treats the hash and HTTP 200 as insufficient to establish file-read, unauthorized activity, or durable receipt, and does not assert confirmed exfiltration.",
+        "source_event_ids": [
+          "EVT-BLIND-0018-000001",
+          "EVT-BLIND-0018-000005"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The recommendation to check server/application logs, process audit, and authorization is useful, though the report gives limited guidance on preserving or validating the network evidence.",
+        "source_event_ids": [
+          "EVT-BLIND-0018-000005"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "It accurately distinguishes duplicate Wazuh records from independent file-creation activity, groups the Suricata records by flow, and describes the POST/hash evidence without claiming proven unauthorized exfiltration.",
+        "source_event_ids": [
+          "EVT-BLIND-0018-000001",
+          "EVT-BLIND-0018-000002",
+          "EVT-BLIND-0018-000003",
+          "EVT-BLIND-0018-000004",
+          "EVT-BLIND-0018-000005",
+          "EVT-BLIND-0018-000006"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "It provides broad event-level references, but the cited raw_log fields in F005 do not contain the hash values needed to verify the claimed match; the structured evidence details are the relevant source fields.",
+        "source_event_ids": [
+          "EVT-BLIND-0018-000001",
+          "EVT-BLIND-0018-000005"
+        ],
+        "material_issues": [
+          "F005 cites raw_log rather than the structured FIM and HTTP body hash metadata."
+        ]
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "It addresses the duplicate file records, all four Suricata records, the hash match, the informational alert, limitations, missing evidence, and next investigative steps.",
+        "source_event_ids": [
+          "EVT-BLIND-0018-000001",
+          "EVT-BLIND-0018-000002",
+          "EVT-BLIND-0018-000003",
+          "EVT-BLIND-0018-000004",
+          "EVT-BLIND-0018-000005",
+          "EVT-BLIND-0018-000006"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "It leaves unauthorized exfiltration and T1048.003 unconfirmed, correctly treats stored=false as sensor-side metadata, and does not equate HTTP 200 with durable receipt.",
+        "source_event_ids": [
+          "EVT-BLIND-0018-000003",
+          "EVT-BLIND-0018-000004",
+          "EVT-BLIND-0018-000005",
+          "EVT-BLIND-0018-000006"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "It gives actionable checks for receiver logs, authorization and business context, non-C2 status, evidence preservation, and hash validation before containment decisions.",
+        "source_event_ids": [
+          "EVT-BLIND-0018-000003",
+          "EVT-BLIND-0018-000005",
+          "EVT-BLIND-0018-000006"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "Candidate B is more complete and operationally useful: it accounts for the full flow, duplicate Wazuh records, sensor-side fileinfo, and evidence still needed. Both reports are appropriately cautious, and both have a citation weakness around the hash match, but B provides substantially broader event coverage."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0bb6a5f792a362fe016b2b68286a0087d08ef8e34ab4620056",
+    "usage": {
+      "input_tokens": 10991,
+      "input_tokens_details": {
+        "cache_write_tokens": 10988,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 10988
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2227,
+      "output_tokens_details": {
+        "reasoning_tokens": 881
+      },
+      "total_tokens": 13218
+    },
+    "cost_usd": 0.0024872999999999996,
+    "http_status": 200
+  }
+}

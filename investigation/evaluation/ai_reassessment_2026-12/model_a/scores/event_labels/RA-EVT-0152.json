@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0152",
+  "task": "event_labels",
+  "input_sha256": "340216d79d104f01356fab3b666c0e5a6a4676b7d4ba756c509b4b01887711e3",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event shows an SSH protocol handshake and software versions only; it provides no evidence of malicious activity or compromise. Source: suricata_eve.json, line 1, flow_id 957697279133641.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0172a73fa70a3b64016b2b6136b3bc87d09ea3c06b6e34eddf",
+    "usage": {
+      "input_tokens": 712,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 227,
+      "output_tokens_details": {
+        "reasoning_tokens": 146
+      },
+      "total_tokens": 939
+    },
+    "cost_usd": 0.0001847,
+    "http_status": 200
+  }
+}

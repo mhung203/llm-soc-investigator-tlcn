@@ -1,0 +1,32 @@
+{
+  "id": "71ed5fb4-95f4-49d6-8537-a773180ae385",
+  "object": "chat.completion",
+  "created": 1798005543,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"Routine systemd message on Linux-01 (192.168.186.186) reporting completion of phpsessionclean.service, a scheduled PHP session-file cleanup. No authentication, network, or process anomalies are present, so this event is benign administrative noise.\",\"source_event_ids\":[\"1791581951.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 628,
+    "completion_tokens": 86,
+    "total_tokens": 714,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 500
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0647",
+  "task": "event_labels",
+  "input_sha256": "e4911ebb0c45cb68258d1cd1d70c43f585c54be03189dcae2777df2c58362257",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This records a routine tty session opening for user 'kali'; the event alone contains no indication of malicious activity (source event 1791583355.162259).",
+    "source_event_ids": [
+      "1791583355.162259"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0690ed0f8f31628c016b2b64610a4487d0a1b4040a3781c3aa",
+    "usage": {
+      "input_tokens": 582,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 236,
+      "output_tokens_details": {
+        "reasoning_tokens": 159
+      },
+      "total_tokens": 818
+    },
+    "cost_usd": 0.0001762,
+    "http_status": 200
+  }
+}

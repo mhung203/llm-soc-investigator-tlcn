@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0088",
+  "task": "event_labels",
+  "input_sha256": "fac5292b61cb2324dae655811bea1ea621855fa7efd6b44ccc1dd1e22de0788f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791573357.66152 is a routine Wazuh ossec output of 'df -P' showing normal shared-memory usage (1% on /dev/shm). No security-relevant field, alert rule, or anomaly is present, so it is benign monitoring noise.",
+    "source_event_ids": [
+      "1791573357.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e07bbb4f-857d-4d9c-977a-08b8fb745842",
+    "usage": {
+      "prompt_tokens": 618,
+      "completion_tokens": 98,
+      "total_tokens": 716,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 490
+    },
+    "cost_usd": 0.000265368,
+    "http_status": 200
+  }
+}

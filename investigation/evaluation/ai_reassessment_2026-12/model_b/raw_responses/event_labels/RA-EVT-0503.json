@@ -1,0 +1,32 @@
+{
+  "id": "b54448e0-7270-4d15-bc41-5397dee0b2f3",
+  "object": "chat.completion",
+  "created": 1798005600,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"insufficient_evidence\", \"confidence_1_to_5\": 3, \"rationale\": \"Event 1791583301.148909 is a single SSH publickey authentication success for user 'kali' from an internal host to Linux-01. A successful login with publickey does not by itself establish compromise or malicious activity, and no surrounding context (prior failed attempts, post-login actions, or known role of source host/user) is supplied, so it cannot be reliably classified as attack, supporting, or benign noise.\", \"source_event_ids\": [\"1791583301.148909\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 700,
+    "completion_tokens": 128,
+    "total_tokens": 828,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 572
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

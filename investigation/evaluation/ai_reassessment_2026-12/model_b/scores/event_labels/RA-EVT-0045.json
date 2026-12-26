@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0045",
+  "task": "event_labels",
+  "input_sha256": "b2dfa191d15c44228c7f69aaeb26117e661f1457bee9a3b5140318e4e8426139",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570116.59997 is only a routine Wazuh archive of a local 'df -P' disk-usage output showing the overlay filesystem at 61% utilization. It contains no auth, network, or process indicators suggesting malicious activity, but a single disk-usage snapshot also does not affirmatively establish benign context or exclusion from an investigation, so it cannot be reliably classified.",
+    "source_event_ids": [
+      "1791570116.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "dedb07a3-863c-4be6-a519-e87ad91d9384",
+    "usage": {
+      "prompt_tokens": 618,
+      "completion_tokens": 122,
+      "total_tokens": 740,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 490
+    },
+    "cost_usd": 0.00029416800000000003,
+    "http_status": 200
+  }
+}

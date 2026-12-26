@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0900",
+  "task": "event_labels",
+  "input_sha256": "8f3a6231e974131666916424fee7da2c2db36a4abae0f4060a932bfd9feb076f",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event is a single Suricata fileinfo record (RA-EVT-0900) showing a POST to /upload from 192.168.186.186 to 192.168.186.185:8081 with HTTP 200, but status 200 only confirms the HTTP response; the raw log reports length 0 and fileinfo stored=false, so no content was captured or confirmed as exfiltrated. Without context on the host, user, or endpoint purpose, this cannot be reliably classified as attack evidence, supporting evidence, or noise.",
+    "source_event_ids": [
+      "RA-EVT-0900"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "1f297853-6e12-48c2-825d-9120e6ebee81",
+    "usage": {
+      "prompt_tokens": 846,
+      "completion_tokens": 148,
+      "total_tokens": 994,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 718
+    },
+    "cost_usd": 0.000393768,
+    "http_status": 200
+  }
+}

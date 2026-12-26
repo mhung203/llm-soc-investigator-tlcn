@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0442",
+  "task": "event_labels",
+  "input_sha256": "09add2ab451dd644936e31d56ed257de63d289e96e60d64b2ea518c8c1ceed84",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581701.140916 is a routine PAM session-open line from CRON for user root at 21:35:01, consistent with scheduled hourly cron execution on Linux-01; no auth failure, unusual process, or network activity indicating malicious behavior.",
+    "source_event_ids": [
+      "1791581701.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "aab4db89-40ec-4873-97dc-db560c37392e",
+    "usage": {
+      "prompt_tokens": 644,
+      "completion_tokens": 94,
+      "total_tokens": 738,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 516
+    },
+    "cost_usd": 0.00026836799999999995,
+    "http_status": 200
+  }
+}

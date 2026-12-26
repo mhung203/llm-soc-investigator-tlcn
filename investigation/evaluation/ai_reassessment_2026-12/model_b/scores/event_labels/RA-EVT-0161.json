@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0161",
+  "task": "event_labels",
+  "input_sha256": "97ca2d1963a7e2de3d6dc9bd802fda938dc3782595c300de6fadc582c44dc79a",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791575619.79313 is a Wazuh alert for a failed password check (unix_chkpwd) on Linux-01 for user kali, which is consistent with a failed authentication but does not establish compromise or attack activity; single-source context is insufficient to classify reliably.",
+    "source_event_ids": [
+      "1791575619.79313"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a0b0376e-4a80-4cae-b65e-5b98f1226d49",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 95,
+      "total_tokens": 745,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000271368,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0328",
+  "task": "event_labels",
+  "input_sha256": "7a522709e7ba9ead419561d2f36821b5ec244a3aa616cb7eb83409287e89c754",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The Suricata ssh event (flow 662718937535233) only records SSH version/software banner exchange between internal hosts on port 22, with no authentication result, rule alert, or session outcome. A single version handshake cannot establish attack activity or benign use.",
+    "source_event_ids": [
+      "662718937535233"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "aca79675-2fe6-4689-9f85-fb2cb94650dd",
+    "usage": {
+      "prompt_tokens": 775,
+      "completion_tokens": 94,
+      "total_tokens": 869,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 647
+    },
+    "cost_usd": 0.000307668,
+    "http_status": 200
+  }
+}

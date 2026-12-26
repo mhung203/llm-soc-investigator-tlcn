@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0168",
+  "task": "event_labels",
+  "input_sha256": "783b5b671ae68f1c7966cf07697d8a5a01a032107338c7caef4d3bcc9e278d22",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575615.77326 is a routine sshd-session preauth disconnect message from an internal host (192.168.186.185) with no authentication success, failure, or other malicious indicator.",
+    "source_event_ids": [
+      "1791575615.77326"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "8fc9f951-27c7-4f97-99fa-4665c738cc78",
+    "usage": {
+      "prompt_tokens": 655,
+      "completion_tokens": 78,
+      "total_tokens": 733,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 527
+    },
+    "cost_usd": 0.000252468,
+    "http_status": 200
+  }
+}

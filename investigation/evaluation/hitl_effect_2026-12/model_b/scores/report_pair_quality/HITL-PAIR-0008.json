@@ -1,0 +1,203 @@
+{
+  "item_id": "HITL-PAIR-0008",
+  "task": "report_pair_quality",
+  "input_sha256": "e3aef928825693a7e138fb522f7dbd0c4e607fcdb9c449d4210b5ef0f7939d12",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The core observations and severity rationale are tied to concrete source events, and the report correctly avoids claiming compromise. However, it omits the duplicate alert/archive raw_log issue and does not note that password_check_failure events lack source IP.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000001",
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000008",
+          "EVT-BLIND-0008-000011",
+          "EVT-BLIND-0008-000016",
+          "EVT-BLIND-0008-000017"
+        ],
+        "material_issues": [
+          "Does not disclose that alert and archive records with identical raw_log are not independent authentication attempts.",
+          "Does not state that password_check_failure records lack a source IP, limiting attribution."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Citations use valid event IDs and field-level observations, but coverage is partial and does not demonstrate the alert/archive duplication or source-IP distinction.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000001",
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000008",
+          "EVT-BLIND-0008-000011",
+          "EVT-BLIND-0008-000016",
+          "EVT-BLIND-0008-000017"
+        ],
+        "material_issues": [
+          "Selected citations do not establish the duplicate-event condition or the source-IP limitation."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Covers the main failure sequence, absence of success evidence, limitations, recommendations, and MITRE mapping. It misses important record-quality qualifications present in the evidence.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000001",
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000008",
+          "EVT-BLIND-0008-000011",
+          "EVT-BLIND-0008-000016",
+          "EVT-BLIND-0008-000017"
+        ],
+        "material_issues": [
+          "Does not explain that identical alert/archive raw_log records should not be counted as separate attempts.",
+          "Does not explicitly distinguish password_check_failure attribution uncertainty from ssh_auth_failure source IP evidence."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Appropriately treats repeated failures as consistent with password guessing while explicitly denying a compromise conclusion without success evidence; severity is explained and bounded.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000008",
+          "EVT-BLIND-0008-000011"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Provides actionable review and follow-up steps, but an analyst would still need to deduplicate the alert/archive records and account for the missing source IP on password-check failures.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000001",
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000008",
+          "EVT-BLIND-0008-000011",
+          "EVT-BLIND-0008-000016",
+          "EVT-BLIND-0008-000017"
+        ],
+        "material_issues": [
+          "Recommendations do not explicitly direct analysts to deduplicate alert/archive records or investigate the unattributed password-check events."
+        ]
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Grounds the failure pattern in specific events and accurately reports key evidence limitations, including duplicate alert/archive raw_logs and missing source IPs on password_check_failure records.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000001",
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000008",
+          "EVT-BLIND-0008-000011",
+          "EVT-BLIND-0008-000016",
+          "EVT-BLIND-0008-000017"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Uses event IDs with field-level values, including paired alert/archive events that substantiate the duplicate-record caveat and events that substantiate the source-IP distinction.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000001",
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000008",
+          "EVT-BLIND-0008-000011",
+          "EVT-BLIND-0008-000016",
+          "EVT-BLIND-0008-000017"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers the observed failure sequence, event deduplication, source attribution limits, absence of success or session evidence, severity, MITRE mapping, recommendations, and uncertainty.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000001",
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000008",
+          "EVT-BLIND-0008-000011",
+          "EVT-BLIND-0008-000016",
+          "EVT-BLIND-0008-000017"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Maintains a supported medium severity, avoids overclaiming compromise or independent attempts, and explicitly separates failure evidence, duplicate records, and unverified process linkage.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000001",
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000008",
+          "EVT-BLIND-0008-000011",
+          "EVT-BLIND-0008-000016",
+          "EVT-BLIND-0008-000017"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Gives analysts a practical, evidence-bounded picture: investigate repeated SSH failures, separately search for success evidence, avoid overcounting duplicated records, and account for unattributed password checks.",
+        "source_event_ids": [
+          "EVT-BLIND-0008-000001",
+          "EVT-BLIND-0008-000004",
+          "EVT-BLIND-0008-000005",
+          "EVT-BLIND-0008-000006",
+          "EVT-BLIND-0008-000007",
+          "EVT-BLIND-0008-000008",
+          "EVT-BLIND-0008-000011",
+          "EVT-BLIND-0008-000016",
+          "EVT-BLIND-0008-000017"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "Both reports reach the same conservative conclusion, but Candidate B is materially stronger because it identifies alert/archive duplication, prevents overcounting independent failures, and flags that password_check_failure events lack source IPs. Those qualifications improve grounding, completeness, and operational usefulness without overclaiming compromise."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "9b3fdf44-f3f1-420a-8c70-210b7cff982b",
+    "usage": {
+      "prompt_tokens": 15362,
+      "completion_tokens": 2165,
+      "total_tokens": 17527,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 14210
+    },
+    "cost_usd": 0.006867912,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

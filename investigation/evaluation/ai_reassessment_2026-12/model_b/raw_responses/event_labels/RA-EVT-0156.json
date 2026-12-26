@@ -1,0 +1,32 @@
+{
+  "id": "0540360b-c85f-4283-a387-d2f806f338b7",
+  "object": "chat.completion",
+  "created": 1798005116,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"RA-EVT-0156 is a single-packet UDP flow (75 bytes, no response) to multicast 224.0.0.252:5355, the LLMNR/mDNS multicast group, with app_proto 'failed'. No alert is raised and the flow timed out in 'new' state; this is consistent with benign multicast name resolution chatter, not attack activity.\",\"source_event_ids\":[\"RA-EVT-0156\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 832,
+    "completion_tokens": 111,
+    "total_tokens": 943,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 704
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

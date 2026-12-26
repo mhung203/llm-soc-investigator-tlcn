@@ -1,0 +1,32 @@
+{
+  "id": "dd87106f-6ef3-4eea-9d60-01bbabd914cc",
+  "object": "chat.completion",
+  "created": 1798005836,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583355.164939 is a routine sshd-session disconnect message ('disconnected by user' from 192.168.186.160), which reflects normal session teardown. No authentication failure, policy violation, or post-compromise activity is present, so it carries no investigative signal.\",\"source_event_ids\":[\"1791583355.164939\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 651,
+    "completion_tokens": 97,
+    "total_tokens": 748,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 523
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0153",
+  "task": "event_labels",
+  "input_sha256": "f24045ff2afe2a0c79d72778ca0e9da43e149da0cdd4d9f0a8d58e69c48d4cbe",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The cited Suricata SSH event for flow_id 119197256436674 contains no source_event_id and only records an SSH version exchange between 192.168.186.185 and 192.168.186.186:22. It shows no authentication attempt, success, or malicious indicator, so the event alone cannot be classified as attack, support, or noise.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "7c155cd0-7fff-4012-ae3f-23e72ea0d5b0",
+    "usage": {
+      "prompt_tokens": 775,
+      "completion_tokens": 103,
+      "total_tokens": 878,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 647
+    },
+    "cost_usd": 0.00031846800000000003,
+    "http_status": 200
+  }
+}

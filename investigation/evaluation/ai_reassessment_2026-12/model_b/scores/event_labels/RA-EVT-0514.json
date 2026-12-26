@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0514",
+  "task": "event_labels",
+  "input_sha256": "e147acce9a0d0b87b0e9cc1860c649e06578130729018fd62a015cdbc0a38faf",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583301.148090 records only a normal-looking sshd session disconnect from 192.168.186.160, with no authentication failure, command, or other compromise indicator; it neither demonstrates malicious activity nor provides meaningful evidence for an incident.",
+    "source_event_ids": [
+      "1791583301.148090"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "4004b706-826d-4afe-a9ff-db06ae596c7e",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 88,
+      "total_tokens": 739,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000263268,
+    "http_status": 200
+  }
+}

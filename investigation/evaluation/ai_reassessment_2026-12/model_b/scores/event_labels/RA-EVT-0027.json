@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0027",
+  "task": "event_labels",
+  "input_sha256": "d2a2a2359f6a67d173f9f8ad6aa8e080687bede39447db106b076e10a10b193e",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Source event 1791569778.59997 is a routine xfce4-screensaver-dialog message reporting that the local user unlocked the login keyring via gkr-pam; this is normal desktop session behavior with no indicator of compromise.",
+    "source_event_ids": [
+      "1791569778.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "224b9930-1e62-4fe4-9cd2-181c410c0d25",
+    "usage": {
+      "prompt_tokens": 640,
+      "completion_tokens": 89,
+      "total_tokens": 729,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 512
+    },
+    "cost_usd": 0.000261168,
+    "http_status": 200
+  }
+}

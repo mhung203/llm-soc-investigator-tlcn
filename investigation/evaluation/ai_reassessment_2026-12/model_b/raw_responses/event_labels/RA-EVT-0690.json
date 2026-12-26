@@ -1,0 +1,32 @@
+{
+  "id": "98a54be4-f90b-42d7-8d92-8468c377f493",
+  "object": "chat.completion",
+  "created": 1798005869,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791583373.165758 records a successful public-key SSH authentication for user kali from 192.168.186.160, but a successful login alone does not establish malicious activity or compromise; no prior failures, privilege escalation, or post-login actions are supplied to classify it reliably.\",\"source_event_ids\":[\"1791583373.165758\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 700,
+    "completion_tokens": 96,
+    "total_tokens": 796,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 572
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

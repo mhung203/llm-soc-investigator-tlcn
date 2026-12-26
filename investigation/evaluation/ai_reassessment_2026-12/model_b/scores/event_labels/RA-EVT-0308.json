@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0308",
+  "task": "event_labels",
+  "input_sha256": "0596690e344cfda69e06ca3782d577ba73f81c7b2335590520b20e2e1a8e5e37",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575775.108934 is a single low-severity (5) unix_chkpwd password-check failure for user kali on Linux-01, with no src_ip, no repeated attempts, and no follow-on authentication success; a lone failed password check does not indicate compromise or attack activity.",
+    "source_event_ids": [
+      "1791575775.108934"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "5da8525b-946d-47ef-b478-1307c3515a9b",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 97,
+      "total_tokens": 747,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.00027376799999999997,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0863",
+  "task": "event_labels",
+  "input_sha256": "9a6f33a725a7f525e7cc83d66969a04ff69c240fc190dfeaf1696c418baa760a",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Source event 1791583445.186693 is an sshd authentication success for user kali from 192.168.186.160 via publickey. Success alone does not establish compromise, while the fields provide no prior failures, privilege changes, or post-login activity to classify it as attack or noise.",
+    "source_event_ids": [
+      "1791583445.186693"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e106d3bb-fe92-4527-9a66-17b36e3462f3",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 98,
+      "total_tokens": 798,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000289968,
+    "http_status": 200
+  }
+}

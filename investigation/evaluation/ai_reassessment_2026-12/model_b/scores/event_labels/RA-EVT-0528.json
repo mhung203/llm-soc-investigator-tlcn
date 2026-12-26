@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0528",
+  "task": "event_labels",
+  "input_sha256": "65bc6d1e31231a92a2224253f36508769875dacff1eee35b27bdce7bf284b33d",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Routine systemd-logind session logout message on Linux-01 with no anomalous fields, so it is benign noise.",
+    "source_event_ids": [
+      "1791583301.149867"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ae52658a-f039-4f5a-966a-2d4423fb618a",
+    "usage": {
+      "prompt_tokens": 632,
+      "completion_tokens": 62,
+      "total_tokens": 694,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 504
+    },
+    "cost_usd": 0.00022636799999999998,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0711",
+  "task": "event_labels",
+  "input_sha256": "88f780708e37e3d73f2bda62e3bf8b3caa5a3264793330ec4e92c3c7f6326a78",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event records an SSH login session opening, but provides no evidence that the login was unauthorized or part of an attack. Source event: 1791583373.169141.",
+    "source_event_ids": [
+      "1791583373.169141"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_077c14a78e7d2142016b2b64cb25e887d08bdfd445a14bb8a5",
+    "usage": {
+      "input_tokens": 598,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 231,
+      "output_tokens_details": {
+        "reasoning_tokens": 150
+      },
+      "total_tokens": 829
+    },
+    "cost_usd": 0.0001753,
+    "http_status": 200
+  }
+}

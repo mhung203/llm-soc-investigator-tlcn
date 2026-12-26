@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0567",
+  "task": "event_labels",
+  "input_sha256": "01c32e516fb3633282d6611e44434fac5b7fb0ac457bdff48b87244477f52a23",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This is a routine systemd-logind session-start message with no supplied indicators of malicious activity (source event 1791583319.154153).",
+    "source_event_ids": [
+      "1791583319.154153"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_02368744ac5f1318016b2b63e2816887d0a958d60e40baf4a5",
+    "usage": {
+      "input_tokens": 582,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 152,
+      "output_tokens_details": {
+        "reasoning_tokens": 79
+      },
+      "total_tokens": 734
+    },
+    "cost_usd": 0.0001342,
+    "http_status": 200
+  }
+}

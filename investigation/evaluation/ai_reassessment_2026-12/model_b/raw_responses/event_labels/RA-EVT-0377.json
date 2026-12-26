@@ -1,0 +1,32 @@
+{
+  "id": "da76907d-ce40-47ff-b01c-ebd81c6e6e27",
+  "object": "chat.completion",
+  "created": 1798005437,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791580692.139405 is a routine Wazuh archive capture of 'df -P' disk-usage output with no indicators of attack or privilege abuse.\",\"source_event_ids\":[\"1791580692.139405\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 621,
+    "completion_tokens": 69,
+    "total_tokens": 690,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 493
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

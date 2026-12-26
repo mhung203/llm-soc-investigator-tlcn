@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0440",
+  "task": "event_labels",
+  "input_sha256": "59f45164da8e8b652051c848267cd8dcc84b88881cbf82b45497a586cdd4a01e",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581638.140110 is a routine disk-usage check (`df -P`) showing /dev/sda3 at 63% capacity on /etc/filebeat. No security-relevant activity is present.",
+    "source_event_ids": [
+      "1791581638.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ec23c0ed-04ae-4784-b317-d006b04e8632",
+    "usage": {
+      "prompt_tokens": 625,
+      "completion_tokens": 79,
+      "total_tokens": 704,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 497
+    },
+    "cost_usd": 0.00024466799999999997,
+    "http_status": 200
+  }
+}

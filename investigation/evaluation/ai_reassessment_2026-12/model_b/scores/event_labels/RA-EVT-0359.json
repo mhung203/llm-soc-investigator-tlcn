@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0359",
+  "task": "event_labels",
+  "input_sha256": "3be32d107fc43f698dfd7394fe640e85bce5bc9cab8a3ac354550bb7ecc50a6e",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "This Suricata SSH event only records protocol version and client/server software negotiation on port 22 from 192.168.186.185 to 192.168.186.186; it contains no authentication result, login attempt outcome, or follow-on session activity, so it cannot be classified as attack, supporting, or noise.",
+    "source_event_ids": [
+      "suricata_eve.json:4"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "da0bd369-0e60-4ed0-9509-1747f31d56a3",
+    "usage": {
+      "prompt_tokens": 777,
+      "completion_tokens": 103,
+      "total_tokens": 880,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 649
+    },
+    "cost_usd": 0.000319068,
+    "http_status": 200
+  }
+}

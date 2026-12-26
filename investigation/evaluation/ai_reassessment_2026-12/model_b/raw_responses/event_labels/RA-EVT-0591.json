@@ -1,0 +1,32 @@
+{
+  "id": "06fe3e61-b6ea-4036-984c-1c6186625069",
+  "object": "chat.completion",
+  "created": 1798005728,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"supporting_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791583337.157536 records a successful PAM session opened for user kali via sshd-session, indicating interactive access that could support an investigation. It is not itself attack evidence, since the log shows no compromise, failed auth, or malicious activity.\",\"source_event_ids\":[\"1791583337.157536\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 90,
+    "total_tokens": 753,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

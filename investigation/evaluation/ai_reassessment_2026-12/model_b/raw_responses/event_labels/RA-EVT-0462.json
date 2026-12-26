@@ -1,0 +1,32 @@
+{
+  "id": "2c6f002f-b4c6-4add-bcd8-cff2acdafd49",
+  "object": "chat.completion",
+  "created": 1798005544,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Source event 1791581999.140916 is a Wazuh archive entry containing only the header line of a routine `df -P` filesystem capacity check; no alert, rule match, authentication activity, or network indicator is present, so it carries no attack or supporting evidence.\",\"source_event_ids\":[\"1791581999.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 615,
+    "completion_tokens": 92,
+    "total_tokens": 707,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 487
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

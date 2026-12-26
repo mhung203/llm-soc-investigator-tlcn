@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0128",
+  "task": "event_labels",
+  "input_sha256": "0efa82341684599b580e91a52b799c2609fc220c0deb9c27c86724432ea35ac5",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a Suricata periodic engine statistics record (suricata_eve.json line 17, timestamp 2026-10-09T19:17:18Z) reporting uptime, packet/decoder counters, flow and TCP session counts, and 3 alerts. It contains no src/dst endpoints, rule IDs, or signature, and is routine telemetry rather than security-relevant activity.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e1fea660-0a89-47f9-b99f-1d729a058961",
+    "usage": {
+      "prompt_tokens": 3503,
+      "completion_tokens": 109,
+      "total_tokens": 3612,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3375
+    },
+    "cost_usd": 0.001144068,
+    "http_status": 200
+  }
+}

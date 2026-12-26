@@ -1,0 +1,100 @@
+{
+  "item_id": "OUT-0008-2",
+  "task": "llm_output_quality",
+  "input_sha256": "1b8f2e04660ad58a877184ff3b2b44b22df4057ed2983d0f628ae70f466497a8",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "Các finding F001/F002 khớp trực tiếp raw_log trong các Event ID được trích; F003 và cảnh báo không kết luận compromise hoàn toàn phù hợp với dữ liệu chỉ có thất bại xác thực.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000004",
+        "EVT-BLIND-0008-000005",
+        "EVT-BLIND-0008-000007",
+        "EVT-BLIND-0008-000009",
+        "EVT-BLIND-0008-000011",
+        "EVT-BLIND-0008-000003",
+        "EVT-BLIND-0008-000001",
+        "EVT-BLIND-0008-000006",
+        "EVT-BLIND-0008-000008",
+        "EVT-BLIND-0008-000010",
+        "EVT-BLIND-0008-000012",
+        "EVT-BLIND-0008-000014"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Mỗi finding trích Event ID cùng giá trị raw_log cụ thể; citations khớp observation groups và phân biệt rõ alert/archive trùng lặp trong limitations.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000004",
+        "EVT-BLIND-0008-000005",
+        "EVT-BLIND-0008-000007",
+        "EVT-BLIND-0008-000009",
+        "EVT-BLIND-0008-000011",
+        "EVT-BLIND-0008-000003",
+        "EVT-BLIND-0008-000001",
+        "EVT-BLIND-0008-000006",
+        "EVT-BLIND-0008-000008",
+        "EVT-BLIND-0008-000010",
+        "EVT-BLIND-0008-000012",
+        "EVT-BLIND-0008-000014"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "Bao phủ chuỗi SSH thất bại, password check failures, thiếu bằng chứng thành công, limitations về correlation và khuyến nghị xác minh. Bỏ sót chi tiết nhỏ là destination host/agent_ip 192.168.186.186 và cổng nguồn 35996, nhưng không làm sai kết luận.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000003",
+        "EVT-BLIND-0008-000005",
+        "EVT-BLIND-0008-000001",
+        "EVT-BLIND-0008-000012"
+      ],
+      "material_issues": [
+        "Không nêu rõ agent_ip/destination 192.168.186.186 và cổng nguồn 35996, vốn có trong source events."
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "Mức medium được giải thích bằng chuỗi thất bại lặp lại đồng thời tách bạch rằng chưa có xác thực thành công; không khẳng định compromise hay đếm trùng alert/archive.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000004",
+        "EVT-BLIND-0008-000012"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 4,
+      "rationale": "Khuyến nghị tìm ssh_auth_success/ssh_session_opened, rà soát PID/nguồn và cân nhắc khóa hoặc rate limiting là hành động SOC cụ thể, có điều kiện và phù hợp mức bằng chứng hiện có.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000004",
+        "EVT-BLIND-0008-000005",
+        "EVT-BLIND-0008-000003"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "Output được trích dẫn tốt, phân biệt quan sát với suy đoán, nêu rõ thiếu bằng chứng thành công và đưa ra khuyến nghị hữu ích; chỉ thiếu một số chi tiết mạng phụ."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ffe36a96-0fa7-456b-8a72-4d0f246e32bc",
+    "usage": {
+      "prompt_tokens": 13706,
+      "completion_tokens": 929,
+      "total_tokens": 14635,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 13194
+    },
+    "cost_usd": 0.005076072,
+    "http_status": 200
+  }
+}

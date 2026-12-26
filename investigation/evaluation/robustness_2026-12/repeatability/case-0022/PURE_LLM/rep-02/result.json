@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0022",
+  "summary": {
+    "text": "Các finding cho thấy một file được tạo trên Linux-01, một HTTP POST tới /upload, và ba sự kiện HTTP cùng chia sẻ flow_id 1272344950948545. Tuy nhiên, bằng chứng hiện có chỉ hỗ trợ quan sát kỹ thuật và chưa đủ để khẳng định truyền dữ liệu trái phép hay exfiltration thành công.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0022-000001",
+      "EVT-BLIND-0022-000003",
+      "EVT-BLIND-0022-000005",
+      "EVT-BLIND-0022-000006"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Đã ghi nhận sự kiện file_created trên host Linux-01 đối với file '/home/kali/exfil-lab/RUN-BLIND-0022-0001.txt'.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0022-000001",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000001",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000001",
+          "field": "raw_log",
+          "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0022-0001.txt' added\nMode: realtime\n"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Đã ghi nhận sự kiện http_post nhắm tới URL /upload.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0022-000005",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "http_url",
+          "observed_value": "/upload"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "EVT-BLIND-0022-000003 và EVT-BLIND-0022-000006 là http_file_transfer, còn EVT-BLIND-0022-000005 là http_post; cả ba đều có flow_id 1272344950948545.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000003",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000003",
+          "field": "flow_id",
+          "observed_value": 1272344950948545
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "flow_id",
+          "observed_value": 1272344950948545
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000006",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000006",
+          "field": "flow_id",
+          "observed_value": 1272344950948545
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0022-000003",
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ]
+      }
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có file_created trên Linux-01 và các quan sát HTTP cùng flow_id 1272344950948545, bao gồm http_post tới /upload và hai sự kiện http_file_transfer; đây là dấu hiệu truyền dữ liệu đáng ngờ nhưng chưa có bằng chứng đủ để khẳng định tính trái phép, nội dung nhạy cảm, hoặc exfiltration thành công.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0022-000001",
+      "EVT-BLIND-0022-000003",
+      "EVT-BLIND-0022-000005",
+      "EVT-BLIND-0022-000006"
+    ]
+  },
+  "mitre_attack": [],
+  "recommendations": [
+    {
+      "action": "Xác minh file '/home/kali/exfil-lab/RUN-BLIND-0022-0001.txt' có phải dữ liệu hợp lệ được tạo ra cục bộ và tải lên có chủ đích hay không.",
+      "related_finding_ids": [
+        "F001",
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Kiểm tra máy đích 192.168.186.185:8081 và ứng dụng xử lý /upload để xác định dữ liệu có được lưu bền, xử lý hay xác thực người dùng hay không.",
+      "related_finding_ids": [
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Thu thập thêm nhật ký ứng dụng và web để làm rõ liệu chuỗi HTTP cùng flow có phản ánh hành vi hợp lệ hay truyền dữ liệu không được phép.",
+      "related_finding_ids": [
+        "F003"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Chưa có bằng chứng nguồn cho quyền/ủy quyền, file read hoặc nhận bền vững ở đích.",
+    "Các quan sát file_created, http_post và same_flow chỉ hỗ trợ nhận định ở mức kỹ thuật; chưa khẳng định exfiltration thành công.",
+    "Không có knowledge document trong ngữ cảnh để hỗ trợ mapping ATT&CK cụ thể."
+  ]
+}

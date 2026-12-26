@@ -1,0 +1,32 @@
+{
+  "id": "bee4ae2f-cc79-4b44-82c8-803aaeba0ca3",
+  "object": "chat.completion",
+  "created": 1798007072,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791581278.140110 is a routine Wazuh archive snapshot of `df -P` output showing /dev/shm at 1% utilization, with no login, process, network, or alert context indicating malicious activity.\",\"source_event_ids\":[\"1791581278.140110\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 618,
+    "completion_tokens": 83,
+    "total_tokens": 701,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 234
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

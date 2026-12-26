@@ -1,0 +1,32 @@
+{
+  "id": "092bd7cf-40cf-43ed-b536-f3de8be9e13b",
+  "object": "chat.completion",
+  "created": 1798005811,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583355.162259 is a routine Wazuh PAM notice (rule 5502) recording that a session for user kali was closed by sshd-session; no authentication failure, privilege escalation, or other malicious indicator is present in the supplied fields.\",\"source_event_ids\":[\"1791583355.162259\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 651,
+    "completion_tokens": 90,
+    "total_tokens": 741,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 523
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

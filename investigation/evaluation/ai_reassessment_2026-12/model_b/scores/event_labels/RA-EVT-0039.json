@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0039",
+  "task": "event_labels",
+  "input_sha256": "48d862030b79ee8fcbcb13eb0a7e6d3b583958598b447b8cff1432efd7f52bac",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570034.59997 is a routine disk-space check output from 'df -P' showing a 0%-used 1024K credential mount for getty@tty1.service; it contains no authentication, network, or process activity indicating an attack or useful corroboration.",
+    "source_event_ids": [
+      "1791570034.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c558b3ce-7842-4890-b022-daa14aa2fd44",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 99,
+      "total_tokens": 729,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000270168,
+    "http_status": 200
+  }
+}

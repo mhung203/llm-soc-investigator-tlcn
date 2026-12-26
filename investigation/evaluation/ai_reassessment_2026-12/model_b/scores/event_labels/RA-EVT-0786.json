@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0786",
+  "task": "event_labels",
+  "input_sha256": "825fb0f778285a795c82d5f0dcfff39bb4ca21b8248d994c7030883c3ce3c7d4",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583409.177247 is a routine systemd log reporting that session-127.scope was deactivated successfully. It shows no authentication, network, or process anomaly and carries no security-relevant indicators.",
+    "source_event_ids": [
+      "1791583409.177247"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "04c8d05d-68a1-4508-87d7-01439f56d985",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 83,
+      "total_tokens": 709,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000249768,
+    "http_status": 200
+  }
+}

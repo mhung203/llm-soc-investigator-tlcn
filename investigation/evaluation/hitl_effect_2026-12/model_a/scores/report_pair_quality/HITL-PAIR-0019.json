@@ -1,0 +1,152 @@
+{
+  "item_id": "HITL-PAIR-0019",
+  "task": "report_pair_quality",
+  "input_sha256": "ebb6b9d0cb3cdc7bd2c5b4bf2c454d621eea071d10d87071b7364881ce0d61a0",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "Các kết luận chính được hỗ trợ: file_created và các sự kiện HTTP cùng flow, nhưng báo cáo không đề cập bằng chứng body hoàn chỉnh khớp hash của file.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000003",
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ],
+        "material_issues": [
+          "Bỏ sót bằng chứng nội dung body POST 89 byte, hoàn chỉnh, có SHA-256 khớp với file_created."
+        ]
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Các finding và kết luận chính gắn với Event IDs phù hợp; không thấy trích dẫn sai nguồn đáng kể.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000003",
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 2,
+        "rationale": "Báo cáo thiếu bằng chứng quan trọng nhất để mô tả giao dịch: body đầy đủ trùng hash với file, cùng HTTP 200; vì vậy bức tranh về mức độ truyền dữ liệu chưa đầy đủ.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000005"
+        ],
+        "material_issues": [
+          "Không nêu content-hash match hoặc body_complete=true.",
+          "Không nêu HTTP status 200."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "Thận trọng hợp lý khi không kết luận exfiltration thành công, nhưng cách diễn đạt về việc chưa xác nhận truyền hoàn tất đánh giá thấp bằng chứng body hoàn chỉnh đã được quan sát trong request.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ],
+        "material_issues": [
+          "Cần phân biệt rõ bytes đã được gửi trong request với việc receiver lưu trữ bền hoặc hành vi đó là exfiltration trái phép."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Đề xuất xác minh log phía đích và yêu cầu analyst review phù hợp, nhưng đề xuất làm rõ chiều truyền chưa tận dụng đầy đủ hướng và nội dung request đã có.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000003",
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Báo cáo phản ánh đúng các bản ghi Wazuh trùng lặp, cùng flow, POST /upload và nội dung body khớp file; đồng thời không suy diễn hash match thành quan hệ nhân quả hay exfiltration trái phép.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000002",
+          "EVT-BLIND-0019-000003",
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 2,
+        "rationale": "Các Event IDs được chọn đúng, nhưng finding về hash match dẫn chứng bằng trường raw_log, trong khi raw_log được trích không chứa hash; bằng chứng hash nằm trong metadata chi tiết của sự kiện.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000005"
+        ],
+        "material_issues": [
+          "Finding F004 không trích dẫn trường SHA-256 thực tế trong evidence_details.file và evidence_details.http_body."
+        ]
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Bao quát các quan sát trọng yếu, gồm bản ghi file trùng lặp, thông tin POST, cùng flow, content match, giới hạn bằng chứng và các bước xác minh tiếp theo.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000002",
+          "EVT-BLIND-0019-000003",
+          "EVT-BLIND-0019-000004",
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "Kết luận giữ được sự phân biệt giữa content match, HTTP 200 và bằng chứng về authorization hoặc lưu bền; một số câu gộp request/response context có thể diễn đạt chính xác hơn.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ],
+        "material_issues": [
+          "Cần làm rõ hash match là giữa file và POST request body; HTTP 200 là thông tin phản hồi riêng, không chứng minh receiver đã lưu nội dung."
+        ]
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Các khuyến nghị tập trung vào xác minh receipt phía nhận, authorization, nguồn gốc process và độ nhạy dữ liệu trước khi phân loại sự cố.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "Candidate B hữu ích và đầy đủ hơn đáng kể vì nêu được content-hash match, HTTP status và các giới hạn về nhân quả, authorization, cũng như lưu trữ phía nhận. Điểm yếu chính là trích dẫn trường raw_log thay vì trường hash thực tế. Candidate A thận trọng nhưng bỏ sót bằng chứng truyền dữ liệu then chốt."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0e4066f8f0a62ab9016b2b7979633087d0ae8ea88095ab42d0",
+    "usage": {
+      "input_tokens": 11120,
+      "input_tokens_details": {
+        "cache_write_tokens": 11117,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 11117
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2651,
+      "output_tokens_details": {
+        "reasoning_tokens": 1145
+      },
+      "total_tokens": 13771
+    },
+    "cost_usd": 0.002715425,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

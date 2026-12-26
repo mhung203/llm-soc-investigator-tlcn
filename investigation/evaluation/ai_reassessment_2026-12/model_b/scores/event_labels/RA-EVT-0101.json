@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0101",
+  "task": "event_labels",
+  "input_sha256": "4073733ba64898098b4a3dd7a5428d5eff16c03db89835826731496f24386de6",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791573411.69454 is a failed SSH password for user kali from 192.168.186.185 (rule 5760, severity 5). This is authentication-failure activity that may support an investigation of brute force or credential access, but it does not demonstrate compromise on its own.",
+    "source_event_ids": [
+      "1791573411.69454"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "09ffb30f-2ddf-4aac-8381-b37e1b46b668",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 99,
+      "total_tokens": 762,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000280068,
+    "http_status": 200
+  }
+}

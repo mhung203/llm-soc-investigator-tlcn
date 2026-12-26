@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0190",
+  "task": "event_labels",
+  "input_sha256": "364913b20e1d41bc1404243249a76c745d69e73e020750f765a4af9b2e4892fc",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a Suricata periodic stats/telemetry event (event_type suricata_stats, raw log event_type \"stats\") reporting engine uptime and packet/flow/decoder counters; it contains no security-relevant signature, alert context, or suspicious activity. The three detect alerts referenced only as a count are not expanded here, so this record itself is non-evidentiary operational noise. Source event_id is empty; identified by source_file suricata_eve.json line 4.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2542400b-9d6c-4fa3-9aed-c7be85f8b945",
+    "usage": {
+      "prompt_tokens": 3504,
+      "completion_tokens": 127,
+      "total_tokens": 3631,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3376
+    },
+    "cost_usd": 0.001165968,
+    "http_status": 200
+  }
+}

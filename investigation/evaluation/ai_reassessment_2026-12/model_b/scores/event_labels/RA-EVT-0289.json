@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0289",
+  "task": "event_labels",
+  "input_sha256": "fbcc85f8e8be349673b5e76da579f0ddb63ab794d73527f52ce59d2d79a2a6c0",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575741.101344 is a single PAM authentication failure (rule 5503) for user kali from 192.168.186.185; a failed SSH login does not prove compromise or malicious activity, and no other indicators are present.",
+    "source_event_ids": [
+      "1791575741.101344"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "fba1daec-4a16-4a2f-a420-872a4224249a",
+    "usage": {
+      "prompt_tokens": 688,
+      "completion_tokens": 87,
+      "total_tokens": 775,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 560
+    },
+    "cost_usd": 0.00027316799999999996,
+    "http_status": 200
+  }
+}

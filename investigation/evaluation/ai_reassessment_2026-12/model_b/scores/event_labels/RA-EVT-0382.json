@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0382",
+  "task": "event_labels",
+  "input_sha256": "b67f80121ceda091f88a6b33b611c8c7642038ec91169b9e95893b047d1e1a0f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791580692.139405 is a routine Wazuh archive capture of a `df -P` filesystem output showing tmpfs at 1% usage on /tmp, with no attack indicators or security-relevant context supplied.",
+    "source_event_ids": [
+      "1791580692.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2f06f895-e6ca-45c1-af33-1876a0a74b40",
+    "usage": {
+      "prompt_tokens": 624,
+      "completion_tokens": 83,
+      "total_tokens": 707,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 240
+    },
+    "cost_usd": 0.000173904,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

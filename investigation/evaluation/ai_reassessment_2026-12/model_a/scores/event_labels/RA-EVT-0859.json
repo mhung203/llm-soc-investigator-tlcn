@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0859",
+  "task": "event_labels",
+  "input_sha256": "39c483d1c386af64a19ca3336ef07451a4ea9fc5dbdb53429a2de1c433560390",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The alert reports a file added at a lab path, but this alone does not establish malicious activity or its significance (Event ID 1791583444.184650).",
+    "source_event_ids": [
+      "1791583444.184650"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0f738f17a523bd85016b2b65b0476487d085ced8d8880c5770",
+    "usage": {
+      "input_tokens": 567,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 138,
+      "output_tokens_details": {
+        "reasoning_tokens": 58
+      },
+      "total_tokens": 705
+    },
+    "cost_usd": 0.0001257,
+    "http_status": 200
+  }
+}

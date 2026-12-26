@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0899",
+  "task": "event_labels",
+  "input_sha256": "907c2035d5dd450cfcc2ccc1cb8ee4210af04bdc5084b2dbfc893fe54038f6fe",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583445.188991 is a routine systemd-logind session cleanup message (\"Removed session 135\") with no authentication failure, privilege change, or network activity indicating compromise.",
+    "source_event_ids": [
+      "1791583445.188991"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f6605843-93fc-4973-9537-a356efbf25b3",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 75,
+      "total_tokens": 701,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.00024016800000000002,
+    "http_status": 200
+  }
+}

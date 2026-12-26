@@ -1,0 +1,40 @@
+{
+  "item_id": "HTTP-002",
+  "task": "http_data_exfiltration",
+  "input_sha256": "3f5ba99fdda6dd175e3c5a7089aa9190eec89be02ab0344b93dc5cc6c06b9f7d",
+  "result": {
+    "decision": "true",
+    "confidence_1_to_5": 5,
+    "rationale": "The evidence shows an 89-byte POST payload and a completed HTTP transaction with status 200, supporting successful transfer rather than merely an attempted request.",
+    "supporting_sources": [
+      "suricata_eve.json, flow_id 587510258676591: POST /upload, status 200; fileinfo reports size 89, state CLOSED, gaps false.",
+      "traffic.pcap: POST includes Content-Length: 89 and payload; response fragments include HTTP/1.0 200 OK and “Received”.",
+      "suricata_eve.json, flow_id 587510258676591: flow records packets in both directions (5 each)."
+    ],
+    "against_sources": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0ce0cd4b8180820b016b2b65f4809087d08f10291b49979a32",
+    "usage": {
+      "input_tokens": 12653,
+      "input_tokens_details": {
+        "cache_write_tokens": 12650,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 12650
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 258,
+      "output_tokens_details": {
+        "reasoning_tokens": 97
+      },
+      "total_tokens": 12911
+    },
+    "cost_usd": 0.00171055,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0394",
+  "task": "event_labels",
+  "input_sha256": "fae84fe72dcedc90ba9ca778d3ab9821cf2d51764df17a5a8082929e62cec62f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791580918.140110 is a routine OSSEC/Wazuh archive output of a 'df -P' disk-usage snapshot showing tmpfs at 0% on /proc/acpi. The host is the Wazuh manager, there is no user activity, network flow, or rule match, and it carries no security relevance.",
+    "source_event_ids": [
+      "1791580918.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "58080f58-815e-4451-b710-622e6e6dbb63",
+    "usage": {
+      "prompt_tokens": 620,
+      "completion_tokens": 106,
+      "total_tokens": 726,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 492
+    },
+    "cost_usd": 0.000275568,
+    "http_status": 200
+  }
+}

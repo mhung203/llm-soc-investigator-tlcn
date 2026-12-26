@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0736",
+  "task": "event_labels",
+  "input_sha256": "7bb7b9cedbd2b8293406efac6c1ce19c2df3242f9f18da403bc118a05fc9f115",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583391.171184 records a successful PAM SSH login session opened for user 'kali' on Linux-01 (rule 5501). This is genuine authentication activity that may support a broader investigation but does not itself demonstrate compromise or malicious behavior.",
+    "source_event_ids": [
+      "1791583391.171184"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "335d5088-7850-429e-8b7f-869c8ecd9948",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 90,
+      "total_tokens": 753,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000269268,
+    "http_status": 200
+  }
+}

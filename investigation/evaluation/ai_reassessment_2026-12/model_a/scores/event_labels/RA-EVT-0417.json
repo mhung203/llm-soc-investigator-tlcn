@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0417",
+  "task": "event_labels",
+  "input_sha256": "dcab4fb586a7cfd03445a94e30ef4812f6322ca03a9707948bf74bf3b23fddcd",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is routine `df -P` filesystem output showing an unused tmpfs mount, with no suspicious activity indicated (source event 1791581278.140110).",
+    "source_event_ids": [
+      "1791581278.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_084fb1a403778b55016b2b630a1cb487d09279f479464c657e",
+    "usage": {
+      "input_tokens": 562,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 117,
+      "output_tokens_details": {
+        "reasoning_tokens": 40
+      },
+      "total_tokens": 679
+    },
+    "cost_usd": 0.0001147,
+    "http_status": 200
+  }
+}

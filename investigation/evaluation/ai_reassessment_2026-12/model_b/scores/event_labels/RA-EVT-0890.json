@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0890",
+  "task": "event_labels",
+  "input_sha256": "2758ea425e2fa44493ffecdfc7c20324702caefa6eff1631761f6b77eb62b84c",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583445.188033 records a successful publickey SSH login for user kali from 192.168.186.160 (rule 5715), but the fields show no preceding failures, attack signature, or destination activity to establish whether this is benign or part of an intrusion; the event alone cannot be classified reliably.",
+    "source_event_ids": [
+      "1791583445.188033"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "5d17691c-8d47-4c33-97bf-ba9cf95c4c71",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 103,
+      "total_tokens": 803,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.00029596799999999997,
+    "http_status": 200
+  }
+}

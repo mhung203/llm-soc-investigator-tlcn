@@ -40,22 +40,26 @@ Nhóm quan sát nhiều kênh: 14
 
 ## Đề xuất LLM — cần Analyst xem xét
 
-Các findings cho thấy chuỗi nhiều lần xác thực SSH thất bại đối với user kali, kèm một sự kiện vượt quá số lần thử và một lần ngắt kết nối preauth. Dữ liệu hiện có chưa xác nhận đăng nhập SSH thành công hay account compromise.
+Các finding cho thấy chuỗi thất bại xác thực SSH và password check failure lặp lại, kết nối kết thúc ở trạng thái [preauth], và hệ thống ghi nhận vượt quá số lần thử. Chưa có bằng chứng xác thực thành công hay chiếm quyền tài khoản.
 
 ### F001
 
-Các sự kiện trong incident cho thấy nhiều lần xác thực thất bại đối với user kali và có sự kiện vượt quá số lần thử, phù hợp với mẫu password guessing.
+Quan sát thấy chuỗi nhiều sự kiện ssh_auth_failure và password_check_failure lặp lại.
 
 Trạng thái kiểm tra: Validator: requires_review — cần Analyst xem xét; LLM đề xuất: supported
 
-- EVT-BLIND-0001-000001 / raw_log: Oct 09 18:22:15 linux-01 unix_chkpwd[213646]: password check failed for user (kali)
-- EVT-BLIND-0001-000005 / raw_log: Oct 09 18:22:15 linux-01 sshd-session[213644]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali
-- EVT-BLIND-0001-000025 / raw_log: Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali
-- EVT-BLIND-0001-000026 / raw_log: Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM service(sshd) ignoring max retries; 5 &gt; 3
+- EVT-BLIND-0001-000005 / security_event_type: ssh_auth_failure
+- EVT-BLIND-0001-000006 / security_event_type: ssh_auth_failure
+- EVT-BLIND-0001-000008 / security_event_type: ssh_auth_failure
+- EVT-BLIND-0001-000010 / security_event_type: ssh_auth_failure
+- EVT-BLIND-0001-000012 / security_event_type: ssh_auth_failure
+- EVT-BLIND-0001-000001 / security_event_type: password_check_failure
+- EVT-BLIND-0001-000007 / security_event_type: password_check_failure
+- EVT-BLIND-0001-000011 / security_event_type: password_check_failure
 
 ### F002
 
-Sự kiện EVT-BLIND-0001-000024 có raw_log ghi kết nối bị đóng bởi user đang xác thực kali trước khi xác thực hoàn tất.
+Sự kiện ssh_disconnect cho biết kết nối đã bị đóng bởi authenticating user kali ở trạng thái [preauth].
 
 Trạng thái kiểm tra: Validator: requires_review — cần Analyst xem xét; LLM đề xuất: supported
 
@@ -63,36 +67,35 @@ Trạng thái kiểm tra: Validator: requires_review — cần Analyst xem xét;
 
 ### F003
 
-Dữ liệu hiện có chưa đủ để xác định có đăng nhập SSH thành công hay account compromise.
+Sự kiện ssh_max_retries_exceeded cho biết PAM ghi nhận 4 more authentication failures và max retries là 5 &gt; 3.
 
-Trạng thái kiểm tra: Validator: requires_review — cần Analyst xem xét; LLM đề xuất: insufficient_evidence
+Trạng thái kiểm tra: Validator: requires_review — cần Analyst xem xét; LLM đề xuất: supported
 
-- EVT-BLIND-0001-000024 / raw_log: Oct 09 18:22:40 linux-01 sshd-session[213644]: Connection closed by authenticating user kali 192.168.186.185 port 52374 [preauth]
+- EVT-BLIND-0001-000025 / raw_log: Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali
 - EVT-BLIND-0001-000026 / raw_log: Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM service(sshd) ignoring max retries; 5 &gt; 3
-- Cần bổ sung: Cần source event có security_event_type ssh_auth_success hoặc ssh_session_opened cho cùng incident/user/session để xác nhận đăng nhập thành công.
-- Cần bổ sung: Cần thêm bằng chứng độc lập nếu muốn kết luận account compromise.
 
 ## Severity đề xuất
 
 medium
 
-Bằng chứng hỗ trợ chuỗi xác thực SSH thất bại đáng ngờ và max retries exceeded, phù hợp mức medium theo rubric; chưa có bằng chứng xác thực thành công nên chưa đủ cơ sở để nâng lên high.
+Có chuỗi thất bại xác thực SSH lặp lại, có password check failure và thông báo vượt quá số lần thử trên sshd; điều này phù hợp với password guessing ở mức medium. Chưa có ssh_auth_success hoặc ssh_session_opened để khẳng định đăng nhập thành công hay compromise, nên chưa đủ điều kiện high.
 
 ## MITRE mapping ứng viên
 
-- T1110.001 (supported): Các sự kiện password_check_failure, ssh_auth_failure, ssh_auth_failure_summary và ssh_max_retries_exceeded cho thấy nhiều lần thử mật khẩu qua SSH, phù hợp với Password Guessing.
+- T1110.001 (supported): Nhiều sự kiện ssh_auth_failure và password_check_failure lặp lại, kèm max retries exceeded trên sshd, phù hợp với password guessing.
 
 ## Recommendations
 
-- Rà soát tài khoản kali, chính sách truy cập SSH và lịch sử đăng nhập hợp lệ để xác minh có truy cập thành công hay không.
-- Tìm thêm source events có ssh_auth_success hoặc ssh_session_opened cho cùng incident để làm rõ khả năng compromise.
-- Sau khi analyst review, cân nhắc rate limiting hoặc MFA cho SSH nếu xác nhận đây là hành vi brute-force lặp lại.
+- Xác minh riêng có ssh_auth_success hoặc ssh_session_opened cho user kali trong cùng khung thời gian để phân biệt chuỗi thất bại với đăng nhập thành công.
+- Review chính sách truy cập SSH cho nguồn liên quan và cân nhắc rate limiting hoặc MFA sau khi Analyst review.
+- Rà soát log bổ sung của sshd để xác nhận số lần thử, thời điểm và phạm vi ảnh hưởng của tài khoản kali.
 
 ## Giới hạn của báo cáo
 
-- Source events trong incident này chỉ hỗ trợ chuỗi thất bại xác thực, max retries exceeded và disconnect preauth; không có bằng chứng xác thực thành công trong dữ liệu đã cung cấp.
-- Liên kết PID/parent-child trong evidence_details chưa được xác minh, nên kết luận chỉ giới hạn trong các source evidence đã trích.
-- Kết luận cần SOC Analyst review cuối cùng.
+- Chưa có ssh_auth_success hoặc ssh_session_opened trong source_events để kết luận đăng nhập thành công.
+- ssh_disconnect và ssh_max_retries_exceeded chỉ cho thấy kết nối kết thúc hoặc số lần thử vượt ngưỡng, không tự chứng minh compromise.
+- PID reuse/parent-child linkage unverified trong evidence_details của sshd-session và unix_chkpwd.
+- Kết luận chỉ dựa trên source evidence trong incident hiện tại.
 
 ## Kết quả validator
 

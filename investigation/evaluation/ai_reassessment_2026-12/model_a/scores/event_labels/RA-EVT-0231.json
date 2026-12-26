@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0231",
+  "task": "event_labels",
+  "input_sha256": "a6c7f6ad82acef70c13345ee768ac23d0ff79e9c055375cbb52125d9ee0de077",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "A pre-authentication SSH disconnect alone does not establish malicious activity or compromise; event 1791575681.89334 provides no further context.",
+    "source_event_ids": [
+      "1791575681.89334"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_01ae40a8e738d7e8016b2b61c5b88c87d086e30415ed75047e",
+    "usage": {
+      "input_tokens": 591,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 115,
+      "output_tokens_details": {
+        "reasoning_tokens": 41
+      },
+      "total_tokens": 706
+    },
+    "cost_usd": 0.0001166,
+    "http_status": 200
+  }
+}

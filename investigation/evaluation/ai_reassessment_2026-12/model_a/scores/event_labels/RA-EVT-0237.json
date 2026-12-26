@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0237",
+  "task": "event_labels",
+  "input_sha256": "604aae6ed9a2cf5464fcd205b19eba8e96f28dd817320fb288202613ec01ff83",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575687.91736 records one failed SSH password attempt; alone, it does not reliably distinguish an attack from a benign login error or establish compromise.",
+    "source_event_ids": [
+      "1791575687.91736"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0f04043daa9fcb23016b2b61cfb1d887d08d26309537fe90fc",
+    "usage": {
+      "input_tokens": 600,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 342,
+      "output_tokens_details": {
+        "reasoning_tokens": 263
+      },
+      "total_tokens": 942
+    },
+    "cost_usd": 0.000231,
+    "http_status": 200
+  }
+}

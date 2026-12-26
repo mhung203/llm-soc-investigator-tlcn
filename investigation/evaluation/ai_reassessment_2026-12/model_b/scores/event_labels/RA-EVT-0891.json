@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0891",
+  "task": "event_labels",
+  "input_sha256": "f843fcc7b74e0dc8fbf58f83a2314a701bcf62ecfa81f961cc6cc0e844703e1e",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583445.188033 records a successful PAM session open on sshd for user kali, indicating an authenticated SSH session rather than a failed login. The username is suspicious, but the event alone does not show compromise, so it is supporting context rather than attack evidence.",
+    "source_event_ids": [
+      "1791583445.188033"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c3300703-a283-4ede-9809-0b63d202e328",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 93,
+      "total_tokens": 756,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000272868,
+    "http_status": 200
+  }
+}

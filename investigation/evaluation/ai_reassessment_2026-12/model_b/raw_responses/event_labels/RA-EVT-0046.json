@@ -1,0 +1,32 @@
+{
+  "id": "5c0682b5-86fb-4e18-84b4-cdc05cf8b368",
+  "object": "chat.completion",
+  "created": 1798004762,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_5\":5,\"rationale\":\"The only supplied content (source_event_id 1791570116.59997) is routine filesystem output from a 'df -P' command showing an empty tmpfs mount at /dev; it carries no indicators of attack, compromise, or suspicious activity.\",\"source_event_ids\":[\"1791570116.59997\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 616,
+    "completion_tokens": 83,
+    "total_tokens": 699,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 488
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

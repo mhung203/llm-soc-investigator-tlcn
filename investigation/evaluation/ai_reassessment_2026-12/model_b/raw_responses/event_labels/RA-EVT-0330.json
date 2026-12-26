@@ -1,0 +1,32 @@
+{
+  "id": "d25b8964-6aca-41a7-91c4-0fcbab312226",
+  "object": "chat.completion",
+  "created": 1798005369,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Suricata periodic stats record (uptime/decoder/flow counters) with no security-relevant indicator or target identifiers; 3 aggregate alerts are not described. Source_event_id is empty, so the supplied source reference is suricata_eve.json line 4.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3505,
+    "completion_tokens": 81,
+    "total_tokens": 3586,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3377
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

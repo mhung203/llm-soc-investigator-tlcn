@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0829",
+  "task": "event_labels",
+  "input_sha256": "fad08f1d0c8ca9d7fc0ff0101b984299d396284a4ebb297204c17c056b25e5f6",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583427.181151 is a routine sshd-session disconnect log from an internal host (192.168.186.160); no authentication failure, privilege change, or malicious indicator is present, so it is benign operational noise.",
+    "source_event_ids": [
+      "1791583427.181151"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "220daa05-1dc7-4628-9aac-2a5667630794",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 86,
+      "total_tokens": 737,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000260868,
+    "http_status": 200
+  }
+}

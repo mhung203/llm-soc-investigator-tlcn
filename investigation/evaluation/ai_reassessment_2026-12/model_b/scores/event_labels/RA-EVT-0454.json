@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0454",
+  "task": "event_labels",
+  "input_sha256": "e2e94dee99ade73d8f689e251989fc64bf8d95d5c0af14ff4f0961a5a35a4f4f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581773.140916 is a routine Wazuh archive of 'last -n 20' output showing normal login history (art, kali, lightdm, postgres logins) with no indicators of credential misuse, intrusion, or anomalous behavior.",
+    "source_event_ids": [
+      "1791581773.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "fdc2e84e-0448-478b-800b-885df2a3122b",
+    "usage": {
+      "prompt_tokens": 942,
+      "completion_tokens": 88,
+      "total_tokens": 1030,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 814
+    },
+    "cost_usd": 0.000350568,
+    "http_status": 200
+  }
+}

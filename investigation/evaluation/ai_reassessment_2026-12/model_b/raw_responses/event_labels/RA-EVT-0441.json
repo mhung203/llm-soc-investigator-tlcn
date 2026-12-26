@@ -1,0 +1,32 @@
+{
+  "id": "cdf7ff63-61d2-467a-a599-cbce8d19335d",
+  "object": "chat.completion",
+  "created": 1798005518,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"supporting_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791581655.140916 shows a realtime file creation named 'EX-001-retry-01.txt' under '/home/kali/exfil-lab/', consistent with staging or retry activity in an exfiltration-related directory, but the event alone shows no transfer or exfiltration success. It is therefore contextual support rather than direct attack evidence.\",\"source_event_ids\":[\"1791581655.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 632,
+    "completion_tokens": 109,
+    "total_tokens": 741,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 504
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

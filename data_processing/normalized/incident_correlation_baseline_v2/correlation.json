@@ -1,0 +1,3525 @@
+{
+  "schema_version": "1.0",
+  "source": "existing_classified_events",
+  "ground_truth_used": false,
+  "scenarios": {
+    "ssh_brute_force": {
+      "scenario": "ssh_brute_force",
+      "correlation_window_seconds": 30,
+      "correlation_scope": "source_run",
+      "activity_groups": [
+        {
+          "src_ip": "192.168.186.185",
+          "agent_ip": "192.168.186.186",
+          "user": "kali",
+          "start_time": "2026-10-09T18:22:16.242000+00:00",
+          "end_time": "2026-10-09T18:22:40.213000+00:00",
+          "sshd_pids": [
+            "213644"
+          ],
+          "unique_failure_evidence": 6,
+          "process_groups": [
+            {
+              "sshd_pid": "213644",
+              "start_time": "2026-10-09T18:22:16.242000+00:00",
+              "end_time": "2026-10-09T18:22:40.213000+00:00",
+              "unique_failure_evidence": 6,
+              "evidence": [
+                {
+                  "event_id": "BF-001:alerts.json:2",
+                  "event_ids": [
+                    "BF-001:alerts.json:2",
+                    "BF-001:archives.json:44"
+                  ],
+                  "timestamp": "2026-10-09T18:22:16.242000+00:00"
+                },
+                {
+                  "event_id": "BF-001:alerts.json:3",
+                  "event_ids": [
+                    "BF-001:alerts.json:3",
+                    "BF-001:archives.json:45"
+                  ],
+                  "timestamp": "2026-10-09T18:22:18.202000+00:00"
+                },
+                {
+                  "event_id": "BF-001:alerts.json:5",
+                  "event_ids": [
+                    "BF-001:alerts.json:5",
+                    "BF-001:archives.json:47"
+                  ],
+                  "timestamp": "2026-10-09T18:22:24.203000+00:00"
+                },
+                {
+                  "event_id": "BF-001:alerts.json:7",
+                  "event_ids": [
+                    "BF-001:alerts.json:7",
+                    "BF-001:archives.json:49"
+                  ],
+                  "timestamp": "2026-10-09T18:22:30.204000+00:00"
+                },
+                {
+                  "event_id": "BF-001:alerts.json:9",
+                  "event_ids": [
+                    "BF-001:alerts.json:9",
+                    "BF-001:archives.json:51"
+                  ],
+                  "timestamp": "2026-10-09T18:22:34.248000+00:00"
+                },
+                {
+                  "event_id": "BF-001:alerts.json:11",
+                  "event_ids": [
+                    "BF-001:alerts.json:11",
+                    "BF-001:archives.json:53"
+                  ],
+                  "timestamp": "2026-10-09T18:22:40.213000+00:00"
+                }
+              ]
+            }
+          ],
+          "run_id": "BF-001"
+        },
+        {
+          "src_ip": "192.168.186.185",
+          "agent_ip": "192.168.186.186",
+          "user": "kali",
+          "start_time": "2026-10-09T19:16:37.112000+00:00",
+          "end_time": "2026-10-09T19:17:03.080000+00:00",
+          "sshd_pids": [
+            "240100"
+          ],
+          "unique_failure_evidence": 6,
+          "process_groups": [
+            {
+              "sshd_pid": "240100",
+              "start_time": "2026-10-09T19:16:37.112000+00:00",
+              "end_time": "2026-10-09T19:17:03.080000+00:00",
+              "unique_failure_evidence": 6,
+              "evidence": [
+                {
+                  "event_id": "BF-002:alerts.json:2",
+                  "event_ids": [
+                    "BF-002:alerts.json:2",
+                    "BF-002:archives.json:12"
+                  ],
+                  "timestamp": "2026-10-09T19:16:37.112000+00:00"
+                },
+                {
+                  "event_id": "BF-002:alerts.json:3",
+                  "event_ids": [
+                    "BF-002:alerts.json:3",
+                    "BF-002:archives.json:14"
+                  ],
+                  "timestamp": "2026-10-09T19:16:39.070000+00:00"
+                },
+                {
+                  "event_id": "BF-002:alerts.json:5",
+                  "event_ids": [
+                    "BF-002:alerts.json:5",
+                    "BF-002:archives.json:16"
+                  ],
+                  "timestamp": "2026-10-09T19:16:47.073000+00:00"
+                },
+                {
+                  "event_id": "BF-002:alerts.json:7",
+                  "event_ids": [
+                    "BF-002:alerts.json:7",
+                    "BF-002:archives.json:18"
+                  ],
+                  "timestamp": "2026-10-09T19:16:51.074000+00:00"
+                },
+                {
+                  "event_id": "BF-002:alerts.json:9",
+                  "event_ids": [
+                    "BF-002:alerts.json:9",
+                    "BF-002:archives.json:20"
+                  ],
+                  "timestamp": "2026-10-09T19:16:57.075000+00:00"
+                },
+                {
+                  "event_id": "BF-002:alerts.json:11",
+                  "event_ids": [
+                    "BF-002:alerts.json:11",
+                    "BF-002:archives.json:25"
+                  ],
+                  "timestamp": "2026-10-09T19:17:03.080000+00:00"
+                }
+              ]
+            }
+          ],
+          "run_id": "BF-002"
+        },
+        {
+          "src_ip": "192.168.186.185",
+          "agent_ip": "192.168.186.186",
+          "user": "kali",
+          "start_time": "2026-10-09T19:53:05.718000+00:00",
+          "end_time": "2026-10-09T19:53:17.678000+00:00",
+          "sshd_pids": [
+            "257739"
+          ],
+          "unique_failure_evidence": 5,
+          "process_groups": [
+            {
+              "sshd_pid": "257739",
+              "start_time": "2026-10-09T19:53:05.718000+00:00",
+              "end_time": "2026-10-09T19:53:17.678000+00:00",
+              "unique_failure_evidence": 5,
+              "evidence": [
+                {
+                  "event_id": "BF-003:alerts.json:1",
+                  "event_ids": [
+                    "BF-003:alerts.json:1",
+                    "BF-003:archives.json:2"
+                  ],
+                  "timestamp": "2026-10-09T19:53:05.718000+00:00"
+                },
+                {
+                  "event_id": "BF-003:alerts.json:3",
+                  "event_ids": [
+                    "BF-003:alerts.json:3",
+                    "BF-003:archives.json:5"
+                  ],
+                  "timestamp": "2026-10-09T19:53:07.676000+00:00"
+                },
+                {
+                  "event_id": "BF-003:alerts.json:5",
+                  "event_ids": [
+                    "BF-003:alerts.json:5",
+                    "BF-003:archives.json:7"
+                  ],
+                  "timestamp": "2026-10-09T19:53:11.678000+00:00"
+                },
+                {
+                  "event_id": "BF-003:alerts.json:7",
+                  "event_ids": [
+                    "BF-003:alerts.json:7",
+                    "BF-003:archives.json:9"
+                  ],
+                  "timestamp": "2026-10-09T19:53:15.678000+00:00"
+                },
+                {
+                  "event_id": "BF-003:alerts.json:9",
+                  "event_ids": [
+                    "BF-003:alerts.json:9",
+                    "BF-003:archives.json:11"
+                  ],
+                  "timestamp": "2026-10-09T19:53:17.678000+00:00"
+                }
+              ]
+            }
+          ],
+          "run_id": "BF-003"
+        },
+        {
+          "src_ip": "192.168.186.185",
+          "agent_ip": "192.168.186.186",
+          "user": "kali",
+          "start_time": "2026-10-09T19:53:37.688000+00:00",
+          "end_time": "2026-10-09T19:53:51.689000+00:00",
+          "sshd_pids": [
+            "257996"
+          ],
+          "unique_failure_evidence": 6,
+          "process_groups": [
+            {
+              "sshd_pid": "257996",
+              "start_time": "2026-10-09T19:53:37.688000+00:00",
+              "end_time": "2026-10-09T19:53:51.689000+00:00",
+              "unique_failure_evidence": 6,
+              "evidence": [
+                {
+                  "event_id": "BF-004:alerts.json:2",
+                  "event_ids": [
+                    "BF-004:alerts.json:2",
+                    "BF-004:archives.json:4"
+                  ],
+                  "timestamp": "2026-10-09T19:53:37.688000+00:00"
+                },
+                {
+                  "event_id": "BF-004:alerts.json:3",
+                  "event_ids": [
+                    "BF-004:alerts.json:3",
+                    "BF-004:archives.json:5"
+                  ],
+                  "timestamp": "2026-10-09T19:53:39.684000+00:00"
+                },
+                {
+                  "event_id": "BF-004:alerts.json:5",
+                  "event_ids": [
+                    "BF-004:alerts.json:5",
+                    "BF-004:archives.json:11"
+                  ],
+                  "timestamp": "2026-10-09T19:53:43.685000+00:00"
+                },
+                {
+                  "event_id": "BF-004:archives.json:15",
+                  "event_ids": [
+                    "BF-004:archives.json:15"
+                  ],
+                  "timestamp": "2026-10-09T19:53:45.686000+00:00"
+                },
+                {
+                  "event_id": "BF-004:alerts.json:8",
+                  "event_ids": [
+                    "BF-004:alerts.json:8",
+                    "BF-004:archives.json:17"
+                  ],
+                  "timestamp": "2026-10-09T19:53:49.687000+00:00"
+                },
+                {
+                  "event_id": "BF-004:alerts.json:10",
+                  "event_ids": [
+                    "BF-004:alerts.json:10",
+                    "BF-004:archives.json:19"
+                  ],
+                  "timestamp": "2026-10-09T19:53:51.689000+00:00"
+                }
+              ]
+            }
+          ],
+          "run_id": "BF-004"
+        },
+        {
+          "src_ip": "192.168.186.185",
+          "agent_ip": "192.168.186.186",
+          "user": "kali",
+          "start_time": "2026-10-09T19:54:09.701000+00:00",
+          "end_time": "2026-10-09T19:54:23.696000+00:00",
+          "sshd_pids": [
+            "258304"
+          ],
+          "unique_failure_evidence": 6,
+          "process_groups": [
+            {
+              "sshd_pid": "258304",
+              "start_time": "2026-10-09T19:54:09.701000+00:00",
+              "end_time": "2026-10-09T19:54:23.696000+00:00",
+              "unique_failure_evidence": 6,
+              "evidence": [
+                {
+                  "event_id": "BF-005:alerts.json:2",
+                  "event_ids": [
+                    "BF-005:alerts.json:2",
+                    "BF-005:archives.json:3"
+                  ],
+                  "timestamp": "2026-10-09T19:54:09.701000+00:00"
+                },
+                {
+                  "event_id": "BF-005:alerts.json:3",
+                  "event_ids": [
+                    "BF-005:alerts.json:3",
+                    "BF-005:archives.json:5"
+                  ],
+                  "timestamp": "2026-10-09T19:54:11.693000+00:00"
+                },
+                {
+                  "event_id": "BF-005:alerts.json:5",
+                  "event_ids": [
+                    "BF-005:alerts.json:5",
+                    "BF-005:archives.json:7"
+                  ],
+                  "timestamp": "2026-10-09T19:54:13.694000+00:00"
+                },
+                {
+                  "event_id": "BF-005:alerts.json:7",
+                  "event_ids": [
+                    "BF-005:alerts.json:7",
+                    "BF-005:archives.json:9"
+                  ],
+                  "timestamp": "2026-10-09T19:54:15.736000+00:00"
+                },
+                {
+                  "event_id": "BF-005:alerts.json:9",
+                  "event_ids": [
+                    "BF-005:alerts.json:9",
+                    "BF-005:archives.json:11"
+                  ],
+                  "timestamp": "2026-10-09T19:54:19.695000+00:00"
+                },
+                {
+                  "event_id": "BF-005:alerts.json:11",
+                  "event_ids": [
+                    "BF-005:alerts.json:11",
+                    "BF-005:archives.json:13"
+                  ],
+                  "timestamp": "2026-10-09T19:54:23.696000+00:00"
+                }
+              ]
+            }
+          ],
+          "run_id": "BF-005"
+        },
+        {
+          "src_ip": "192.168.186.185",
+          "agent_ip": "192.168.186.186",
+          "user": "kali",
+          "start_time": "2026-10-09T19:54:41.744000+00:00",
+          "end_time": "2026-10-09T19:54:51.703000+00:00",
+          "sshd_pids": [
+            "258577"
+          ],
+          "unique_failure_evidence": 5,
+          "process_groups": [
+            {
+              "sshd_pid": "258577",
+              "start_time": "2026-10-09T19:54:41.744000+00:00",
+              "end_time": "2026-10-09T19:54:51.703000+00:00",
+              "unique_failure_evidence": 5,
+              "evidence": [
+                {
+                  "event_id": "BF-006:alerts.json:2",
+                  "event_ids": [
+                    "BF-006:alerts.json:2",
+                    "BF-006:archives.json:4"
+                  ],
+                  "timestamp": "2026-10-09T19:54:41.744000+00:00"
+                },
+                {
+                  "event_id": "BF-006:alerts.json:3",
+                  "event_ids": [
+                    "BF-006:alerts.json:3",
+                    "BF-006:archives.json:5"
+                  ],
+                  "timestamp": "2026-10-09T19:54:43.701000+00:00"
+                },
+                {
+                  "event_id": "BF-006:alerts.json:5",
+                  "event_ids": [
+                    "BF-006:alerts.json:5",
+                    "BF-006:archives.json:7"
+                  ],
+                  "timestamp": "2026-10-09T19:54:47.702000+00:00"
+                },
+                {
+                  "event_id": "BF-006:alerts.json:7",
+                  "event_ids": [
+                    "BF-006:alerts.json:7",
+                    "BF-006:archives.json:9"
+                  ],
+                  "timestamp": "2026-10-09T19:54:47.705000+00:00"
+                },
+                {
+                  "event_id": "BF-006:alerts.json:9",
+                  "event_ids": [
+                    "BF-006:alerts.json:9",
+                    "BF-006:archives.json:11"
+                  ],
+                  "timestamp": "2026-10-09T19:54:51.703000+00:00"
+                }
+              ]
+            }
+          ],
+          "run_id": "BF-006"
+        },
+        {
+          "src_ip": "192.168.186.185",
+          "agent_ip": "192.168.186.186",
+          "user": "kali",
+          "start_time": "2026-10-09T19:55:09.713000+00:00",
+          "end_time": "2026-10-09T19:55:21.714000+00:00",
+          "sshd_pids": [
+            "258815"
+          ],
+          "unique_failure_evidence": 5,
+          "process_groups": [
+            {
+              "sshd_pid": "258815",
+              "start_time": "2026-10-09T19:55:09.713000+00:00",
+              "end_time": "2026-10-09T19:55:21.714000+00:00",
+              "unique_failure_evidence": 5,
+              "evidence": [
+                {
+                  "event_id": "BF-007:alerts.json:2",
+                  "event_ids": [
+                    "BF-007:alerts.json:2",
+                    "BF-007:archives.json:4"
+                  ],
+                  "timestamp": "2026-10-09T19:55:09.713000+00:00"
+                },
+                {
+                  "event_id": "BF-007:alerts.json:3",
+                  "event_ids": [
+                    "BF-007:alerts.json:3",
+                    "BF-007:archives.json:5"
+                  ],
+                  "timestamp": "2026-10-09T19:55:11.709000+00:00"
+                },
+                {
+                  "event_id": "BF-007:alerts.json:5",
+                  "event_ids": [
+                    "BF-007:alerts.json:5",
+                    "BF-007:archives.json:7"
+                  ],
+                  "timestamp": "2026-10-09T19:55:13.710000+00:00"
+                },
+                {
+                  "event_id": "BF-007:alerts.json:7",
+                  "event_ids": [
+                    "BF-007:alerts.json:7",
+                    "BF-007:archives.json:9"
+                  ],
+                  "timestamp": "2026-10-09T19:55:17.712000+00:00"
+                },
+                {
+                  "event_id": "BF-007:archives.json:11",
+                  "event_ids": [
+                    "BF-007:archives.json:11"
+                  ],
+                  "timestamp": "2026-10-09T19:55:21.714000+00:00"
+                }
+              ]
+            }
+          ],
+          "run_id": "BF-007"
+        },
+        {
+          "src_ip": "192.168.186.185",
+          "agent_ip": "192.168.186.186",
+          "user": "kali",
+          "start_time": "2026-10-09T19:55:41.763000+00:00",
+          "end_time": "2026-10-09T19:55:55.725000+00:00",
+          "sshd_pids": [
+            "259080"
+          ],
+          "unique_failure_evidence": 6,
+          "process_groups": [
+            {
+              "sshd_pid": "259080",
+              "start_time": "2026-10-09T19:55:41.763000+00:00",
+              "end_time": "2026-10-09T19:55:55.725000+00:00",
+              "unique_failure_evidence": 6,
+              "evidence": [
+                {
+                  "event_id": "BF-008:alerts.json:2",
+                  "event_ids": [
+                    "BF-008:alerts.json:2",
+                    "BF-008:archives.json:4"
+                  ],
+                  "timestamp": "2026-10-09T19:55:41.763000+00:00"
+                },
+                {
+                  "event_id": "BF-008:alerts.json:3",
+                  "event_ids": [
+                    "BF-008:alerts.json:3",
+                    "BF-008:archives.json:5"
+                  ],
+                  "timestamp": "2026-10-09T19:55:43.722000+00:00"
+                },
+                {
+                  "event_id": "BF-008:alerts.json:5",
+                  "event_ids": [
+                    "BF-008:alerts.json:5",
+                    "BF-008:archives.json:7"
+                  ],
+                  "timestamp": "2026-10-09T19:55:45.722000+00:00"
+                },
+                {
+                  "event_id": "BF-008:alerts.json:7",
+                  "event_ids": [
+                    "BF-008:alerts.json:7",
+                    "BF-008:archives.json:9"
+                  ],
+                  "timestamp": "2026-10-09T19:55:47.723000+00:00"
+                },
+                {
+                  "event_id": "BF-008:alerts.json:9",
+                  "event_ids": [
+                    "BF-008:alerts.json:9",
+                    "BF-008:archives.json:11"
+                  ],
+                  "timestamp": "2026-10-09T19:55:51.723000+00:00"
+                },
+                {
+                  "event_id": "BF-008:alerts.json:11",
+                  "event_ids": [
+                    "BF-008:alerts.json:11",
+                    "BF-008:archives.json:13"
+                  ],
+                  "timestamp": "2026-10-09T19:55:55.725000+00:00"
+                }
+              ]
+            }
+          ],
+          "run_id": "BF-008"
+        },
+        {
+          "src_ip": "192.168.186.185",
+          "agent_ip": "192.168.186.186",
+          "user": "kali",
+          "start_time": "2026-10-09T19:56:13.729000+00:00",
+          "end_time": "2026-10-09T19:56:25.731000+00:00",
+          "sshd_pids": [
+            "259338"
+          ],
+          "unique_failure_evidence": 5,
+          "process_groups": [
+            {
+              "sshd_pid": "259338",
+              "start_time": "2026-10-09T19:56:13.729000+00:00",
+              "end_time": "2026-10-09T19:56:25.731000+00:00",
+              "unique_failure_evidence": 5,
+              "evidence": [
+                {
+                  "event_id": "BF-009:alerts.json:2",
+                  "event_ids": [
+                    "BF-009:alerts.json:2",
+                    "BF-009:archives.json:3"
+                  ],
+                  "timestamp": "2026-10-09T19:56:13.729000+00:00"
+                },
+                {
+                  "event_id": "BF-009:alerts.json:3",
+                  "event_ids": [
+                    "BF-009:alerts.json:3",
+                    "BF-009:archives.json:5"
+                  ],
+                  "timestamp": "2026-10-09T19:56:15.729000+00:00"
+                },
+                {
+                  "event_id": "BF-009:alerts.json:5",
+                  "event_ids": [
+                    "BF-009:alerts.json:5",
+                    "BF-009:archives.json:7"
+                  ],
+                  "timestamp": "2026-10-09T19:56:17.730000+00:00"
+                },
+                {
+                  "event_id": "BF-009:alerts.json:7",
+                  "event_ids": [
+                    "BF-009:alerts.json:7",
+                    "BF-009:archives.json:9"
+                  ],
+                  "timestamp": "2026-10-09T19:56:21.730000+00:00"
+                },
+                {
+                  "event_id": "BF-009:alerts.json:9",
+                  "event_ids": [
+                    "BF-009:alerts.json:9",
+                    "BF-009:archives.json:11"
+                  ],
+                  "timestamp": "2026-10-09T19:56:25.731000+00:00"
+                }
+              ]
+            }
+          ],
+          "run_id": "BF-009"
+        },
+        {
+          "src_ip": "192.168.186.185",
+          "agent_ip": "192.168.186.186",
+          "user": "kali",
+          "start_time": "2026-10-09T19:56:45.741000+00:00",
+          "end_time": "2026-10-09T19:56:57.741000+00:00",
+          "sshd_pids": [
+            "259613"
+          ],
+          "unique_failure_evidence": 5,
+          "process_groups": [
+            {
+              "sshd_pid": "259613",
+              "start_time": "2026-10-09T19:56:45.741000+00:00",
+              "end_time": "2026-10-09T19:56:57.741000+00:00",
+              "unique_failure_evidence": 5,
+              "evidence": [
+                {
+                  "event_id": "BF-010:alerts.json:2",
+                  "event_ids": [
+                    "BF-010:alerts.json:2",
+                    "BF-010:archives.json:4"
+                  ],
+                  "timestamp": "2026-10-09T19:56:45.741000+00:00"
+                },
+                {
+                  "event_id": "BF-010:alerts.json:3",
+                  "event_ids": [
+                    "BF-010:alerts.json:3",
+                    "BF-010:archives.json:5"
+                  ],
+                  "timestamp": "2026-10-09T19:56:47.737000+00:00"
+                },
+                {
+                  "event_id": "BF-010:alerts.json:5",
+                  "event_ids": [
+                    "BF-010:alerts.json:5",
+                    "BF-010:archives.json:7"
+                  ],
+                  "timestamp": "2026-10-09T19:56:51.740000+00:00"
+                },
+                {
+                  "event_id": "BF-010:alerts.json:8",
+                  "event_ids": [
+                    "BF-010:alerts.json:8",
+                    "BF-010:archives.json:10"
+                  ],
+                  "timestamp": "2026-10-09T19:56:53.741000+00:00"
+                },
+                {
+                  "event_id": "BF-010:alerts.json:9",
+                  "event_ids": [
+                    "BF-010:alerts.json:9",
+                    "BF-010:archives.json:11"
+                  ],
+                  "timestamp": "2026-10-09T19:56:57.741000+00:00"
+                }
+              ]
+            }
+          ],
+          "run_id": "BF-010"
+        }
+      ],
+      "ungrouped_ssh_failures": [],
+      "password_evidence": {
+        "linked": [
+          {
+            "event_ids": [
+              "BF-001:alerts.json:1",
+              "BF-001:archives.json:42"
+            ],
+            "timestamp": "2026-10-09T18:22:16.242000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "213644",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-001"
+          },
+          {
+            "event_ids": [
+              "BF-001:alerts.json:4",
+              "BF-001:archives.json:46"
+            ],
+            "timestamp": "2026-10-09T18:22:22.202000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "213644",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-001"
+          },
+          {
+            "event_ids": [
+              "BF-001:alerts.json:6",
+              "BF-001:archives.json:48"
+            ],
+            "timestamp": "2026-10-09T18:22:28.203000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "213644",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-001"
+          },
+          {
+            "event_ids": [
+              "BF-001:alerts.json:8",
+              "BF-001:archives.json:50"
+            ],
+            "timestamp": "2026-10-09T18:22:34.205000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "213644",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.043,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-001"
+          },
+          {
+            "event_ids": [
+              "BF-001:alerts.json:10",
+              "BF-001:archives.json:52"
+            ],
+            "timestamp": "2026-10-09T18:22:38.223000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "213644",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 1.99,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-001"
+          },
+          {
+            "event_ids": [
+              "BF-002:alerts.json:1",
+              "BF-002:archives.json:11"
+            ],
+            "timestamp": "2026-10-09T19:16:37.112000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "240100",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-002"
+          },
+          {
+            "event_ids": [
+              "BF-002:alerts.json:4",
+              "BF-002:archives.json:15"
+            ],
+            "timestamp": "2026-10-09T19:16:43.073000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "240100",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 4.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-002"
+          },
+          {
+            "event_ids": [
+              "BF-002:alerts.json:6",
+              "BF-002:archives.json:17"
+            ],
+            "timestamp": "2026-10-09T19:16:49.073000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "240100",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-002"
+          },
+          {
+            "event_ids": [
+              "BF-002:alerts.json:8",
+              "BF-002:archives.json:19"
+            ],
+            "timestamp": "2026-10-09T19:16:55.074000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "240100",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-002"
+          },
+          {
+            "event_ids": [
+              "BF-002:alerts.json:10",
+              "BF-002:archives.json:21"
+            ],
+            "timestamp": "2026-10-09T19:17:01.075000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "240100",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.005,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-002"
+          },
+          {
+            "event_ids": [
+              "BF-003:alerts.json:2",
+              "BF-003:archives.json:3"
+            ],
+            "timestamp": "2026-10-09T19:53:05.718000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "257739",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-003"
+          },
+          {
+            "event_ids": [
+              "BF-003:alerts.json:4",
+              "BF-003:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T19:53:09.678000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "257739",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-003"
+          },
+          {
+            "event_ids": [
+              "BF-003:alerts.json:6",
+              "BF-003:archives.json:8"
+            ],
+            "timestamp": "2026-10-09T19:53:13.677000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "257739",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 1.999,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-003"
+          },
+          {
+            "event_ids": [
+              "BF-003:alerts.json:8",
+              "BF-003:archives.json:10"
+            ],
+            "timestamp": "2026-10-09T19:53:15.721000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "257739",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.043,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-003"
+          },
+          {
+            "event_ids": [
+              "BF-003:alerts.json:10",
+              "BF-003:archives.json:12"
+            ],
+            "timestamp": "2026-10-09T19:53:19.679000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "257739",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-003"
+          },
+          {
+            "event_ids": [
+              "BF-004:alerts.json:1",
+              "BF-004:archives.json:3"
+            ],
+            "timestamp": "2026-10-09T19:53:37.686000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "257996",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.002,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-004"
+          },
+          {
+            "event_ids": [
+              "BF-004:alerts.json:4",
+              "BF-004:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T19:53:39.685000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "257996",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-004"
+          },
+          {
+            "event_ids": [
+              "BF-004:alerts.json:6",
+              "BF-004:archives.json:14"
+            ],
+            "timestamp": "2026-10-09T19:53:43.690000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "257996",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.005,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-004"
+          },
+          {
+            "event_ids": [
+              "BF-004:alerts.json:7",
+              "BF-004:archives.json:16"
+            ],
+            "timestamp": "2026-10-09T19:53:47.686000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "257996",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-004"
+          },
+          {
+            "event_ids": [
+              "BF-004:alerts.json:9",
+              "BF-004:archives.json:18"
+            ],
+            "timestamp": "2026-10-09T19:53:49.688000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "257996",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-004"
+          },
+          {
+            "event_ids": [
+              "BF-005:alerts.json:1",
+              "BF-005:archives.json:2"
+            ],
+            "timestamp": "2026-10-09T19:54:09.701000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258304",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-005"
+          },
+          {
+            "event_ids": [
+              "BF-005:alerts.json:4",
+              "BF-005:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T19:54:13.694000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258304",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-005"
+          },
+          {
+            "event_ids": [
+              "BF-005:alerts.json:6",
+              "BF-005:archives.json:8"
+            ],
+            "timestamp": "2026-10-09T19:54:15.694000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258304",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.042,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-005"
+          },
+          {
+            "event_ids": [
+              "BF-005:alerts.json:8",
+              "BF-005:archives.json:10"
+            ],
+            "timestamp": "2026-10-09T19:54:17.695000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258304",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 1.959,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-005"
+          },
+          {
+            "event_ids": [
+              "BF-005:alerts.json:10",
+              "BF-005:archives.json:12"
+            ],
+            "timestamp": "2026-10-09T19:54:21.696000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258304",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-005"
+          },
+          {
+            "event_ids": [
+              "BF-006:alerts.json:1",
+              "BF-006:archives.json:2"
+            ],
+            "timestamp": "2026-10-09T19:54:41.744000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258577",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-006"
+          },
+          {
+            "event_ids": [
+              "BF-006:alerts.json:4",
+              "BF-006:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T19:54:45.702000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258577",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-006"
+          },
+          {
+            "event_ids": [
+              "BF-006:alerts.json:6",
+              "BF-006:archives.json:8"
+            ],
+            "timestamp": "2026-10-09T19:54:47.703000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258577",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-006"
+          },
+          {
+            "event_ids": [
+              "BF-006:alerts.json:8",
+              "BF-006:archives.json:10"
+            ],
+            "timestamp": "2026-10-09T19:54:49.704000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258577",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 1.999,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-006"
+          },
+          {
+            "event_ids": [
+              "BF-006:alerts.json:10",
+              "BF-006:archives.json:12"
+            ],
+            "timestamp": "2026-10-09T19:54:51.704000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258577",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-006"
+          },
+          {
+            "event_ids": [
+              "BF-007:alerts.json:1",
+              "BF-007:archives.json:3"
+            ],
+            "timestamp": "2026-10-09T19:55:09.711000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258815",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.002,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-007"
+          },
+          {
+            "event_ids": [
+              "BF-007:alerts.json:4",
+              "BF-007:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T19:55:11.711000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258815",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.002,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-007"
+          },
+          {
+            "event_ids": [
+              "BF-007:alerts.json:6",
+              "BF-007:archives.json:8"
+            ],
+            "timestamp": "2026-10-09T19:55:15.711000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258815",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-007"
+          },
+          {
+            "event_ids": [
+              "BF-007:alerts.json:8",
+              "BF-007:archives.json:10"
+            ],
+            "timestamp": "2026-10-09T19:55:19.713000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258815",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-007"
+          },
+          {
+            "event_ids": [
+              "BF-007:alerts.json:9",
+              "BF-007:archives.json:12"
+            ],
+            "timestamp": "2026-10-09T19:55:23.714000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "258815",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-007"
+          },
+          {
+            "event_ids": [
+              "BF-008:alerts.json:1",
+              "BF-008:archives.json:2"
+            ],
+            "timestamp": "2026-10-09T19:55:41.763000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259080",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-008"
+          },
+          {
+            "event_ids": [
+              "BF-008:alerts.json:4",
+              "BF-008:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T19:55:43.724000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259080",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.002,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-008"
+          },
+          {
+            "event_ids": [
+              "BF-008:alerts.json:6",
+              "BF-008:archives.json:8"
+            ],
+            "timestamp": "2026-10-09T19:55:45.723000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259080",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-008"
+          },
+          {
+            "event_ids": [
+              "BF-008:alerts.json:8",
+              "BF-008:archives.json:10"
+            ],
+            "timestamp": "2026-10-09T19:55:49.724000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259080",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 1.999,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-008"
+          },
+          {
+            "event_ids": [
+              "BF-008:alerts.json:10",
+              "BF-008:archives.json:12"
+            ],
+            "timestamp": "2026-10-09T19:55:53.724000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259080",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-008"
+          },
+          {
+            "event_ids": [
+              "BF-009:alerts.json:1",
+              "BF-009:archives.json:4"
+            ],
+            "timestamp": "2026-10-09T19:56:13.729000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259338",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-009"
+          },
+          {
+            "event_ids": [
+              "BF-009:alerts.json:4",
+              "BF-009:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T19:56:15.729000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259338",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-009"
+          },
+          {
+            "event_ids": [
+              "BF-009:alerts.json:6",
+              "BF-009:archives.json:8"
+            ],
+            "timestamp": "2026-10-09T19:56:19.730000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259338",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-009"
+          },
+          {
+            "event_ids": [
+              "BF-009:alerts.json:8",
+              "BF-009:archives.json:10"
+            ],
+            "timestamp": "2026-10-09T19:56:23.731000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259338",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-009"
+          },
+          {
+            "event_ids": [
+              "BF-009:alerts.json:10",
+              "BF-009:archives.json:12"
+            ],
+            "timestamp": "2026-10-09T19:56:27.732000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259338",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-009"
+          },
+          {
+            "event_ids": [
+              "BF-010:alerts.json:1",
+              "BF-010:archives.json:3"
+            ],
+            "timestamp": "2026-10-09T19:56:45.739000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259613",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.002,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-010"
+          },
+          {
+            "event_ids": [
+              "BF-010:alerts.json:4",
+              "BF-010:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T19:56:49.739000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259613",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 2.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-010"
+          },
+          {
+            "event_ids": [
+              "BF-010:alerts.json:6",
+              "BF-010:archives.json:8"
+            ],
+            "timestamp": "2026-10-09T19:56:51.741000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259613",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.001,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-010"
+          },
+          {
+            "event_ids": [
+              "BF-010:alerts.json:7",
+              "BF-010:archives.json:9"
+            ],
+            "timestamp": "2026-10-09T19:56:53.741000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259613",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-010"
+          },
+          {
+            "event_ids": [
+              "BF-010:alerts.json:10",
+              "BF-010:archives.json:12"
+            ],
+            "timestamp": "2026-10-09T19:56:57.741000+00:00",
+            "agent_ip": "192.168.186.186",
+            "user": "kali",
+            "security_event_type": "password_check_failure",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "259613",
+              "src_ip": "192.168.186.185",
+              "user": "kali"
+            },
+            "gap_seconds": 0.0,
+            "link_basis": "host_user_temporal_proximity",
+            "link_confidence": "temporal_support_only",
+            "run_id": "BF-010"
+          }
+        ],
+        "unresolved": []
+      },
+      "additional_evidence": {
+        "linked": [
+          {
+            "event_ids": [
+              "BF-001:alerts.json:12",
+              "BF-001:archives.json:55"
+            ],
+            "timestamp": "2026-10-09T18:22:40.216000+00:00",
+            "security_event_type": "ssh_auth_failure_summary",
+            "agent_ip": "192.168.186.186",
+            "sshd_pid": "213644",
+            "link_status": "process_matched",
+            "link_basis": "agent_ip_and_sshd_pid",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "213644"
+            },
+            "count_as_new_auth_failure": false,
+            "run_id": "BF-001"
+          },
+          {
+            "event_ids": [
+              "BF-001:archives.json:56"
+            ],
+            "timestamp": "2026-10-09T18:22:40.218000+00:00",
+            "security_event_type": "ssh_max_retries_exceeded",
+            "agent_ip": "192.168.186.186",
+            "sshd_pid": "213644",
+            "link_status": "process_matched",
+            "link_basis": "agent_ip_and_sshd_pid",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "213644"
+            },
+            "count_as_new_auth_failure": false,
+            "run_id": "BF-001"
+          },
+          {
+            "event_ids": [
+              "BF-002:alerts.json:12",
+              "BF-002:archives.json:27"
+            ],
+            "timestamp": "2026-10-09T19:17:05.077000+00:00",
+            "security_event_type": "ssh_auth_failure_summary",
+            "agent_ip": "192.168.186.186",
+            "sshd_pid": "240100",
+            "link_status": "process_matched",
+            "link_basis": "agent_ip_and_sshd_pid",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "240100"
+            },
+            "count_as_new_auth_failure": false,
+            "run_id": "BF-002"
+          },
+          {
+            "event_ids": [
+              "BF-002:archives.json:28"
+            ],
+            "timestamp": "2026-10-09T19:17:05.079000+00:00",
+            "security_event_type": "ssh_max_retries_exceeded",
+            "agent_ip": "192.168.186.186",
+            "sshd_pid": "240100",
+            "link_status": "process_matched",
+            "link_basis": "agent_ip_and_sshd_pid",
+            "linked_process": {
+              "agent_ip": "192.168.186.186",
+              "sshd_pid": "240100"
+            },
+            "count_as_new_auth_failure": false,
+            "run_id": "BF-002"
+          }
+        ],
+        "unresolved": []
+      },
+      "disconnect_evidence": {
+        "linked": [
+          {
+            "event_ids": [
+              "BF-001:archives.json:54"
+            ],
+            "timestamp": "2026-10-09T18:22:40.214000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "213644",
+            "raw_log": "Oct 09 18:22:40 linux-01 sshd-session[213644]: Connection closed by authenticating user kali 192.168.186.185 port 52374 [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "process_matched",
+            "link_basis": "agent_ip_and_sshd_pid",
+            "run_id": "BF-001"
+          },
+          {
+            "event_ids": [
+              "BF-002:archives.json:26"
+            ],
+            "timestamp": "2026-10-09T19:17:05.077000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "240100",
+            "raw_log": "Oct 09 19:17:03 linux-01 sshd-session[240100]: Connection closed by authenticating user kali 192.168.186.185 port 35754 [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "process_matched",
+            "link_basis": "agent_ip_and_sshd_pid",
+            "run_id": "BF-002"
+          }
+        ],
+        "unresolved": [
+          {
+            "event_ids": [
+              "BF-001:archives.json:14"
+            ],
+            "timestamp": "2026-10-09T18:16:06.102000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "210454",
+            "raw_log": "Oct 09 18:16:04 linux-01 sshd-session[210454]: Connection closed by 192.168.186.185 port 38268",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-001"
+          },
+          {
+            "event_ids": [
+              "BF-001:archives.json:17"
+            ],
+            "timestamp": "2026-10-09T18:16:20.104000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "210580",
+            "raw_log": "Oct 09 18:16:19 linux-01 sshd-session[210580]: Connection closed by 192.168.186.185 port 35980",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-001"
+          },
+          {
+            "event_ids": [
+              "BF-001:archives.json:41"
+            ],
+            "timestamp": "2026-10-09T18:22:16.201000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "213642",
+            "raw_log": "Oct 09 18:22:14 linux-01 sshd-session[213642]: Received disconnect from 192.168.186.185 port 52372:11: Bye Bye [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-001"
+          },
+          {
+            "event_ids": [
+              "BF-001:archives.json:43"
+            ],
+            "timestamp": "2026-10-09T18:22:16.242000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "213642",
+            "raw_log": "Oct 09 18:22:14 linux-01 sshd-session[213642]: Disconnected from authenticating user kali 192.168.186.185 port 52372 [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-001"
+          },
+          {
+            "event_ids": [
+              "BF-002:archives.json:10"
+            ],
+            "timestamp": "2026-10-09T19:16:37.070000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "240098",
+            "raw_log": "Oct 09 19:16:36 linux-01 sshd-session[240098]: Received disconnect from 192.168.186.185 port 35738:11: Bye Bye [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-002"
+          },
+          {
+            "event_ids": [
+              "BF-002:archives.json:13"
+            ],
+            "timestamp": "2026-10-09T19:16:37.112000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "240098",
+            "raw_log": "Oct 09 19:16:36 linux-01 sshd-session[240098]: Disconnected from authenticating user kali 192.168.186.185 port 35738 [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-002"
+          },
+          {
+            "event_ids": [
+              "BF-003:archives.json:1"
+            ],
+            "timestamp": "2026-10-09T19:53:05.675000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "257737",
+            "raw_log": "Oct 09 19:53:04 linux-01 sshd-session[257737]: Received disconnect from 192.168.186.185 port 34694:11: Bye Bye [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-003"
+          },
+          {
+            "event_ids": [
+              "BF-003:archives.json:4"
+            ],
+            "timestamp": "2026-10-09T19:53:05.718000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "257737",
+            "raw_log": "Oct 09 19:53:04 linux-01 sshd-session[257737]: Disconnected from authenticating user kali 192.168.186.185 port 34694 [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-003"
+          },
+          {
+            "event_ids": [
+              "BF-004:archives.json:1"
+            ],
+            "timestamp": "2026-10-09T19:53:35.683000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "257994",
+            "raw_log": "Oct 09 19:53:35 linux-01 sshd-session[257994]: Received disconnect from 192.168.186.185 port 55504:11: Bye Bye [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-004"
+          },
+          {
+            "event_ids": [
+              "BF-004:archives.json:2"
+            ],
+            "timestamp": "2026-10-09T19:53:35.725000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "257994",
+            "raw_log": "Oct 09 19:53:35 linux-01 sshd-session[257994]: Disconnected from authenticating user kali 192.168.186.185 port 55504 [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-004"
+          },
+          {
+            "event_ids": [
+              "BF-005:archives.json:1"
+            ],
+            "timestamp": "2026-10-09T19:54:09.697000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "258302",
+            "raw_log": "Oct 09 19:54:07 linux-01 sshd-session[258302]: Received disconnect from 192.168.186.185 port 43034:11: Bye Bye [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-005"
+          },
+          {
+            "event_ids": [
+              "BF-005:archives.json:4"
+            ],
+            "timestamp": "2026-10-09T19:54:09.701000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "258302",
+            "raw_log": "Oct 09 19:54:07 linux-01 sshd-session[258302]: Disconnected from authenticating user kali 192.168.186.185 port 43034 [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-005"
+          },
+          {
+            "event_ids": [
+              "BF-006:archives.json:1"
+            ],
+            "timestamp": "2026-10-09T19:54:41.701000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "258567",
+            "raw_log": "Oct 09 19:54:40 linux-01 sshd-session[258567]: Received disconnect from 192.168.186.185 port 47816:11: Bye Bye [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-006"
+          },
+          {
+            "event_ids": [
+              "BF-006:archives.json:3"
+            ],
+            "timestamp": "2026-10-09T19:54:41.744000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "258567",
+            "raw_log": "Oct 09 19:54:40 linux-01 sshd-session[258567]: Disconnected from authenticating user kali 192.168.186.185 port 47816 [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-006"
+          },
+          {
+            "event_ids": [
+              "BF-007:archives.json:1"
+            ],
+            "timestamp": "2026-10-09T19:55:09.708000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "258813",
+            "raw_log": "Oct 09 19:55:08 linux-01 sshd-session[258813]: Received disconnect from 192.168.186.185 port 36212:11: Bye Bye [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-007"
+          },
+          {
+            "event_ids": [
+              "BF-007:archives.json:2"
+            ],
+            "timestamp": "2026-10-09T19:55:09.709000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "258813",
+            "raw_log": "Oct 09 19:55:08 linux-01 sshd-session[258813]: Disconnected from authenticating user kali 192.168.186.185 port 36212 [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-007"
+          },
+          {
+            "event_ids": [
+              "BF-008:archives.json:1"
+            ],
+            "timestamp": "2026-10-09T19:55:41.720000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "259078",
+            "raw_log": "Oct 09 19:55:41 linux-01 sshd-session[259078]: Received disconnect from 192.168.186.185 port 35994:11: Bye Bye [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-008"
+          },
+          {
+            "event_ids": [
+              "BF-008:archives.json:3"
+            ],
+            "timestamp": "2026-10-09T19:55:41.763000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "259078",
+            "raw_log": "Oct 09 19:55:41 linux-01 sshd-session[259078]: Disconnected from authenticating user kali 192.168.186.185 port 35994 [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-008"
+          },
+          {
+            "event_ids": [
+              "BF-009:archives.json:1"
+            ],
+            "timestamp": "2026-10-09T19:56:11.728000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "259336",
+            "raw_log": "Oct 09 19:56:11 linux-01 sshd-session[259336]: Received disconnect from 192.168.186.185 port 39400:11: Bye Bye [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-009"
+          },
+          {
+            "event_ids": [
+              "BF-009:archives.json:2"
+            ],
+            "timestamp": "2026-10-09T19:56:11.729000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "259336",
+            "raw_log": "Oct 09 19:56:11 linux-01 sshd-session[259336]: Disconnected from authenticating user kali 192.168.186.185 port 39400 [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-009"
+          },
+          {
+            "event_ids": [
+              "BF-010:archives.json:1"
+            ],
+            "timestamp": "2026-10-09T19:56:45.737000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "259611",
+            "raw_log": "Oct 09 19:56:43 linux-01 sshd-session[259611]: Received disconnect from 192.168.186.185 port 35620:11: Bye Bye [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-010"
+          },
+          {
+            "event_ids": [
+              "BF-010:archives.json:2"
+            ],
+            "timestamp": "2026-10-09T19:56:45.737000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.185",
+            "user": null,
+            "sshd_pid": "259611",
+            "raw_log": "Oct 09 19:56:43 linux-01 sshd-session[259611]: Disconnected from authenticating user kali 192.168.186.185 port 35620 [preauth]",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "BF-010"
+          },
+          {
+            "event_ids": [
+              "EX-002:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T22:01:41.550000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324085",
+            "raw_log": "Oct 09 22:01:41 linux-01 sshd-session[324085]: Received disconnect from 192.168.186.160 port 46658:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-002"
+          },
+          {
+            "event_ids": [
+              "EX-002:archives.json:7"
+            ],
+            "timestamp": "2026-10-09T22:01:41.552000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324085",
+            "raw_log": "Oct 09 22:01:41 linux-01 sshd-session[324085]: Disconnected from user kali 192.168.186.160 port 46658",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-002"
+          },
+          {
+            "event_ids": [
+              "EX-002:archives.json:16"
+            ],
+            "timestamp": "2026-10-09T22:01:41.574000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324103",
+            "raw_log": "Oct 09 22:01:41 linux-01 sshd-session[324103]: Received disconnect from 192.168.186.160 port 46674:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-002"
+          },
+          {
+            "event_ids": [
+              "EX-002:archives.json:17"
+            ],
+            "timestamp": "2026-10-09T22:01:41.576000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324103",
+            "raw_log": "Oct 09 22:01:41 linux-01 sshd-session[324103]: Disconnected from user kali 192.168.186.160 port 46674",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-002"
+          },
+          {
+            "event_ids": [
+              "EX-002:archives.json:26"
+            ],
+            "timestamp": "2026-10-09T22:01:41.598000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324114",
+            "raw_log": "Oct 09 22:01:41 linux-01 sshd-session[324114]: Received disconnect from 192.168.186.160 port 46680:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-002"
+          },
+          {
+            "event_ids": [
+              "EX-002:archives.json:27"
+            ],
+            "timestamp": "2026-10-09T22:01:41.601000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324114",
+            "raw_log": "Oct 09 22:01:41 linux-01 sshd-session[324114]: Disconnected from user kali 192.168.186.160 port 46680",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-002"
+          },
+          {
+            "event_ids": [
+              "EX-003:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T22:01:59.556000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324260",
+            "raw_log": "Oct 09 22:01:59 linux-01 sshd-session[324260]: Received disconnect from 192.168.186.160 port 46758:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-003"
+          },
+          {
+            "event_ids": [
+              "EX-003:archives.json:7"
+            ],
+            "timestamp": "2026-10-09T22:01:59.558000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324260",
+            "raw_log": "Oct 09 22:01:59 linux-01 sshd-session[324260]: Disconnected from user kali 192.168.186.160 port 46758",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-003"
+          },
+          {
+            "event_ids": [
+              "EX-003:archives.json:16"
+            ],
+            "timestamp": "2026-10-09T22:01:59.581000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324278",
+            "raw_log": "Oct 09 22:01:59 linux-01 sshd-session[324278]: Received disconnect from 192.168.186.160 port 46766:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-003"
+          },
+          {
+            "event_ids": [
+              "EX-003:archives.json:17"
+            ],
+            "timestamp": "2026-10-09T22:01:59.583000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324278",
+            "raw_log": "Oct 09 22:01:59 linux-01 sshd-session[324278]: Disconnected from user kali 192.168.186.160 port 46766",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-003"
+          },
+          {
+            "event_ids": [
+              "EX-003:archives.json:26"
+            ],
+            "timestamp": "2026-10-09T22:01:59.606000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324288",
+            "raw_log": "Oct 09 22:01:59 linux-01 sshd-session[324288]: Received disconnect from 192.168.186.160 port 46778:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-003"
+          },
+          {
+            "event_ids": [
+              "EX-003:archives.json:27"
+            ],
+            "timestamp": "2026-10-09T22:01:59.608000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324288",
+            "raw_log": "Oct 09 22:01:59 linux-01 sshd-session[324288]: Disconnected from user kali 192.168.186.160 port 46778",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-003"
+          },
+          {
+            "event_ids": [
+              "EX-004:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T22:02:17.563000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324434",
+            "raw_log": "Oct 09 22:02:17 linux-01 sshd-session[324434]: Received disconnect from 192.168.186.160 port 56132:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-004"
+          },
+          {
+            "event_ids": [
+              "EX-004:archives.json:7"
+            ],
+            "timestamp": "2026-10-09T22:02:17.565000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324434",
+            "raw_log": "Oct 09 22:02:17 linux-01 sshd-session[324434]: Disconnected from user kali 192.168.186.160 port 56132",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-004"
+          },
+          {
+            "event_ids": [
+              "EX-004:archives.json:16"
+            ],
+            "timestamp": "2026-10-09T22:02:17.588000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324444",
+            "raw_log": "Oct 09 22:02:17 linux-01 sshd-session[324444]: Received disconnect from 192.168.186.160 port 56146:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-004"
+          },
+          {
+            "event_ids": [
+              "EX-004:archives.json:17"
+            ],
+            "timestamp": "2026-10-09T22:02:17.591000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324444",
+            "raw_log": "Oct 09 22:02:17 linux-01 sshd-session[324444]: Disconnected from user kali 192.168.186.160 port 56146",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-004"
+          },
+          {
+            "event_ids": [
+              "EX-004:archives.json:26"
+            ],
+            "timestamp": "2026-10-09T22:02:17.613000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324462",
+            "raw_log": "Oct 09 22:02:17 linux-01 sshd-session[324462]: Received disconnect from 192.168.186.160 port 56152:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-004"
+          },
+          {
+            "event_ids": [
+              "EX-004:archives.json:27"
+            ],
+            "timestamp": "2026-10-09T22:02:17.615000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324462",
+            "raw_log": "Oct 09 22:02:17 linux-01 sshd-session[324462]: Disconnected from user kali 192.168.186.160 port 56152",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-004"
+          },
+          {
+            "event_ids": [
+              "EX-005:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T22:02:35.568000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324608",
+            "raw_log": "Oct 09 22:02:34 linux-01 sshd-session[324608]: Received disconnect from 192.168.186.160 port 33198:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-005"
+          },
+          {
+            "event_ids": [
+              "EX-005:archives.json:7"
+            ],
+            "timestamp": "2026-10-09T22:02:35.570000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324608",
+            "raw_log": "Oct 09 22:02:34 linux-01 sshd-session[324608]: Disconnected from user kali 192.168.186.160 port 33198",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-005"
+          },
+          {
+            "event_ids": [
+              "EX-005:archives.json:16"
+            ],
+            "timestamp": "2026-10-09T22:02:35.593000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324618",
+            "raw_log": "Oct 09 22:02:35 linux-01 sshd-session[324618]: Received disconnect from 192.168.186.160 port 33212:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-005"
+          },
+          {
+            "event_ids": [
+              "EX-005:archives.json:17"
+            ],
+            "timestamp": "2026-10-09T22:02:35.595000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324618",
+            "raw_log": "Oct 09 22:02:35 linux-01 sshd-session[324618]: Disconnected from user kali 192.168.186.160 port 33212",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-005"
+          },
+          {
+            "event_ids": [
+              "EX-005:archives.json:26"
+            ],
+            "timestamp": "2026-10-09T22:02:35.618000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324636",
+            "raw_log": "Oct 09 22:02:35 linux-01 sshd-session[324636]: Received disconnect from 192.168.186.160 port 33224:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-005"
+          },
+          {
+            "event_ids": [
+              "EX-005:archives.json:27"
+            ],
+            "timestamp": "2026-10-09T22:02:35.620000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324636",
+            "raw_log": "Oct 09 22:02:35 linux-01 sshd-session[324636]: Disconnected from user kali 192.168.186.160 port 33224",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-005"
+          },
+          {
+            "event_ids": [
+              "EX-006:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T22:02:53.573000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324782",
+            "raw_log": "Oct 09 22:02:52 linux-01 sshd-session[324782]: Received disconnect from 192.168.186.160 port 59264:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-006"
+          },
+          {
+            "event_ids": [
+              "EX-006:archives.json:7"
+            ],
+            "timestamp": "2026-10-09T22:02:53.575000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324782",
+            "raw_log": "Oct 09 22:02:52 linux-01 sshd-session[324782]: Disconnected from user kali 192.168.186.160 port 59264",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-006"
+          },
+          {
+            "event_ids": [
+              "EX-006:archives.json:16"
+            ],
+            "timestamp": "2026-10-09T22:02:53.598000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324792",
+            "raw_log": "Oct 09 22:02:52 linux-01 sshd-session[324792]: Received disconnect from 192.168.186.160 port 59274:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-006"
+          },
+          {
+            "event_ids": [
+              "EX-006:archives.json:17"
+            ],
+            "timestamp": "2026-10-09T22:02:53.601000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324792",
+            "raw_log": "Oct 09 22:02:52 linux-01 sshd-session[324792]: Disconnected from user kali 192.168.186.160 port 59274",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-006"
+          },
+          {
+            "event_ids": [
+              "EX-006:archives.json:26"
+            ],
+            "timestamp": "2026-10-09T22:02:53.623000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324802",
+            "raw_log": "Oct 09 22:02:53 linux-01 sshd-session[324802]: Received disconnect from 192.168.186.160 port 59282:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-006"
+          },
+          {
+            "event_ids": [
+              "EX-006:archives.json:27"
+            ],
+            "timestamp": "2026-10-09T22:02:53.625000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324802",
+            "raw_log": "Oct 09 22:02:53 linux-01 sshd-session[324802]: Disconnected from user kali 192.168.186.160 port 59282",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-006"
+          },
+          {
+            "event_ids": [
+              "EX-007:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T22:03:11.577000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324956",
+            "raw_log": "Oct 09 22:03:10 linux-01 sshd-session[324956]: Received disconnect from 192.168.186.160 port 59542:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-007"
+          },
+          {
+            "event_ids": [
+              "EX-007:archives.json:7"
+            ],
+            "timestamp": "2026-10-09T22:03:11.580000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324956",
+            "raw_log": "Oct 09 22:03:10 linux-01 sshd-session[324956]: Disconnected from user kali 192.168.186.160 port 59542",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-007"
+          },
+          {
+            "event_ids": [
+              "EX-007:archives.json:16"
+            ],
+            "timestamp": "2026-10-09T22:03:11.602000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324966",
+            "raw_log": "Oct 09 22:03:10 linux-01 sshd-session[324966]: Received disconnect from 192.168.186.160 port 59546:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-007"
+          },
+          {
+            "event_ids": [
+              "EX-007:archives.json:17"
+            ],
+            "timestamp": "2026-10-09T22:03:11.605000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324966",
+            "raw_log": "Oct 09 22:03:10 linux-01 sshd-session[324966]: Disconnected from user kali 192.168.186.160 port 59546",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-007"
+          },
+          {
+            "event_ids": [
+              "EX-007:archives.json:26"
+            ],
+            "timestamp": "2026-10-09T22:03:11.627000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "324976",
+            "raw_log": "Oct 09 22:03:11 linux-01 sshd-session[324976]: Received disconnect from 192.168.186.160 port 59556:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-007"
+          },
+          {
+            "event_ids": [
+              "EX-007:archives.json:27"
+            ],
+            "timestamp": "2026-10-09T22:03:11.630000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "324976",
+            "raw_log": "Oct 09 22:03:11 linux-01 sshd-session[324976]: Disconnected from user kali 192.168.186.160 port 59556",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-007"
+          },
+          {
+            "event_ids": [
+              "EX-008:archives.json:12"
+            ],
+            "timestamp": "2026-10-09T22:03:29.601000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "325130",
+            "raw_log": "Oct 09 22:03:28 linux-01 sshd-session[325130]: Disconnected from user kali 192.168.186.160 port 38344",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-008"
+          },
+          {
+            "event_ids": [
+              "EX-008:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T22:03:29.601000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "325130",
+            "raw_log": "Oct 09 22:03:28 linux-01 sshd-session[325130]: Received disconnect from 192.168.186.160 port 38344:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-008"
+          },
+          {
+            "event_ids": [
+              "EX-008:archives.json:16"
+            ],
+            "timestamp": "2026-10-09T22:03:29.624000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "325140",
+            "raw_log": "Oct 09 22:03:28 linux-01 sshd-session[325140]: Received disconnect from 192.168.186.160 port 38346:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-008"
+          },
+          {
+            "event_ids": [
+              "EX-008:archives.json:17"
+            ],
+            "timestamp": "2026-10-09T22:03:29.624000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "325140",
+            "raw_log": "Oct 09 22:03:28 linux-01 sshd-session[325140]: Disconnected from user kali 192.168.186.160 port 38346",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-008"
+          },
+          {
+            "event_ids": [
+              "EX-008:archives.json:26"
+            ],
+            "timestamp": "2026-10-09T22:03:29.647000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "325150",
+            "raw_log": "Oct 09 22:03:29 linux-01 sshd-session[325150]: Received disconnect from 192.168.186.160 port 38350:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-008"
+          },
+          {
+            "event_ids": [
+              "EX-008:archives.json:27"
+            ],
+            "timestamp": "2026-10-09T22:03:29.647000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "325150",
+            "raw_log": "Oct 09 22:03:29 linux-01 sshd-session[325150]: Disconnected from user kali 192.168.186.160 port 38350",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-008"
+          },
+          {
+            "event_ids": [
+              "EX-009:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T22:03:47.588000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "325304",
+            "raw_log": "Oct 09 22:03:46 linux-01 sshd-session[325304]: Received disconnect from 192.168.186.160 port 56280:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-009"
+          },
+          {
+            "event_ids": [
+              "EX-009:archives.json:7"
+            ],
+            "timestamp": "2026-10-09T22:03:47.591000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "325304",
+            "raw_log": "Oct 09 22:03:46 linux-01 sshd-session[325304]: Disconnected from user kali 192.168.186.160 port 56280",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-009"
+          },
+          {
+            "event_ids": [
+              "EX-009:archives.json:16"
+            ],
+            "timestamp": "2026-10-09T22:03:47.613000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "325314",
+            "raw_log": "Oct 09 22:03:46 linux-01 sshd-session[325314]: Received disconnect from 192.168.186.160 port 56294:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-009"
+          },
+          {
+            "event_ids": [
+              "EX-009:archives.json:17"
+            ],
+            "timestamp": "2026-10-09T22:03:47.615000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "325314",
+            "raw_log": "Oct 09 22:03:46 linux-01 sshd-session[325314]: Disconnected from user kali 192.168.186.160 port 56294",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-009"
+          },
+          {
+            "event_ids": [
+              "EX-009:archives.json:26"
+            ],
+            "timestamp": "2026-10-09T22:03:47.638000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "325324",
+            "raw_log": "Oct 09 22:03:47 linux-01 sshd-session[325324]: Received disconnect from 192.168.186.160 port 56302:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-009"
+          },
+          {
+            "event_ids": [
+              "EX-009:archives.json:27"
+            ],
+            "timestamp": "2026-10-09T22:03:47.641000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "325324",
+            "raw_log": "Oct 09 22:03:47 linux-01 sshd-session[325324]: Disconnected from user kali 192.168.186.160 port 56302",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-009"
+          },
+          {
+            "event_ids": [
+              "EX-010:archives.json:6"
+            ],
+            "timestamp": "2026-10-09T22:04:05.592000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "325478",
+            "raw_log": "Oct 09 22:04:04 linux-01 sshd-session[325478]: Received disconnect from 192.168.186.160 port 40014:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-010"
+          },
+          {
+            "event_ids": [
+              "EX-010:archives.json:7"
+            ],
+            "timestamp": "2026-10-09T22:04:05.595000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "325478",
+            "raw_log": "Oct 09 22:04:04 linux-01 sshd-session[325478]: Disconnected from user kali 192.168.186.160 port 40014",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-010"
+          },
+          {
+            "event_ids": [
+              "EX-010:archives.json:16"
+            ],
+            "timestamp": "2026-10-09T22:04:05.617000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "325488",
+            "raw_log": "Oct 09 22:04:04 linux-01 sshd-session[325488]: Received disconnect from 192.168.186.160 port 40024:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-010"
+          },
+          {
+            "event_ids": [
+              "EX-010:archives.json:17"
+            ],
+            "timestamp": "2026-10-09T22:04:05.620000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "325488",
+            "raw_log": "Oct 09 22:04:04 linux-01 sshd-session[325488]: Disconnected from user kali 192.168.186.160 port 40024",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-010"
+          },
+          {
+            "event_ids": [
+              "EX-010:archives.json:26"
+            ],
+            "timestamp": "2026-10-09T22:04:05.642000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": null,
+            "sshd_pid": "325498",
+            "raw_log": "Oct 09 22:04:05 linux-01 sshd-session[325498]: Received disconnect from 192.168.186.160 port 40040:11: disconnected by user",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-010"
+          },
+          {
+            "event_ids": [
+              "EX-010:archives.json:27"
+            ],
+            "timestamp": "2026-10-09T22:04:05.645000+00:00",
+            "security_event_type": "ssh_disconnect",
+            "agent_ip": "192.168.186.186",
+            "src_ip": "192.168.186.160",
+            "user": "kali",
+            "sshd_pid": "325498",
+            "raw_log": "Oct 09 22:04:05 linux-01 sshd-session[325498]: Disconnected from user kali 192.168.186.160 port 40040",
+            "count_as_new_auth_failure": false,
+            "link_status": "unmatched_session_context",
+            "reason": "no_matching_ssh_process",
+            "run_id": "EX-010"
+          }
+        ]
+      }
+    },
+    "http_data_exfiltration": {
+      "scenario": "http_data_exfiltration",
+      "correlation_window_seconds": 60,
+      "correlation_scope": "source_run",
+      "http_flows": [
+        {
+          "flow_id": "1384299605536744",
+          "request_src_ip": "192.168.186.186",
+          "request_src_port": 50674,
+          "request_dst_ip": "192.168.186.185",
+          "request_dst_port": 8080,
+          "http_url": "/upload",
+          "post_event_id": "EX-001:suricata_eve.json:5",
+          "evidence": [
+            {
+              "event_id": "EX-001:suricata_eve.json:4",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T21:36:00.160887+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-001:suricata_eve.json:5",
+              "security_event_type": "http_post",
+              "timestamp": "2026-10-09T21:40:33.243364+00:00",
+              "direction": "request"
+            }
+          ],
+          "fim_activities": [],
+          "fim_link_status": "unmatched",
+          "run_id": "EX-001"
+        },
+        {
+          "flow_id": "469439295114597",
+          "request_src_ip": "192.168.186.186",
+          "request_src_port": 59522,
+          "request_dst_ip": "192.168.186.185",
+          "request_dst_port": 8080,
+          "http_url": "/upload",
+          "post_event_id": "EX-001:suricata_eve.json:2",
+          "evidence": [
+            {
+              "event_id": "EX-001:suricata_eve.json:1",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T21:19:41.993218+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-001:suricata_eve.json:2",
+              "security_event_type": "http_post",
+              "timestamp": "2026-10-09T21:22:33.293645+00:00",
+              "direction": "request"
+            }
+          ],
+          "fim_activities": [],
+          "fim_link_status": "unmatched",
+          "run_id": "EX-001"
+        },
+        {
+          "flow_id": "995804804214369",
+          "request_src_ip": "192.168.186.186",
+          "request_src_port": 36528,
+          "request_dst_ip": "192.168.186.185",
+          "request_dst_port": 8080,
+          "http_url": "/upload",
+          "post_event_id": "EX-001:suricata_eve.json:8",
+          "evidence": [
+            {
+              "event_id": "EX-001:suricata_eve.json:7",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T21:41:50.724705+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-001:suricata_eve.json:8",
+              "security_event_type": "http_post",
+              "timestamp": "2026-10-09T21:41:50.725137+00:00",
+              "direction": "request"
+            }
+          ],
+          "fim_activities": [],
+          "fim_link_status": "unmatched",
+          "run_id": "EX-001"
+        },
+        {
+          "flow_id": "587510258676591",
+          "request_src_ip": "192.168.186.186",
+          "request_src_port": 49286,
+          "request_dst_ip": "192.168.186.185",
+          "request_dst_port": 8081,
+          "http_url": "/upload",
+          "post_event_id": "EX-002:suricata_eve.json:3",
+          "evidence": [
+            {
+              "event_id": "EX-002:suricata_eve.json:1",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:01:41.411825+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-002:suricata_eve.json:2",
+              "security_event_type": "http_post_context_alert",
+              "timestamp": "2026-10-09T22:01:41.412016+00:00",
+              "direction": "response"
+            },
+            {
+              "event_id": "EX-002:suricata_eve.json:3",
+              "security_event_type": "http_post",
+              "timestamp": "2026-10-09T22:01:41.412016+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-002:suricata_eve.json:4",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:01:41.412016+00:00",
+              "direction": "response"
+            }
+          ],
+          "fim_activities": [
+            {
+              "timestamp": "2026-10-09T22:01:41.154000+00:00",
+              "security_event_type": "file_created",
+              "gap_seconds": 0.258016,
+              "event_ids": [
+                "EX-002:alerts.json:1",
+                "EX-002:archives.json:1"
+              ]
+            }
+          ],
+          "fim_link_status": "matched",
+          "run_id": "EX-002"
+        },
+        {
+          "flow_id": "1016371334322607",
+          "request_src_ip": "192.168.186.186",
+          "request_src_port": 51362,
+          "request_dst_ip": "192.168.186.185",
+          "request_dst_port": 8081,
+          "http_url": "/upload",
+          "post_event_id": "EX-003:suricata_eve.json:3",
+          "evidence": [
+            {
+              "event_id": "EX-003:suricata_eve.json:1",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:01:59.372768+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-003:suricata_eve.json:2",
+              "security_event_type": "http_post_context_alert",
+              "timestamp": "2026-10-09T22:01:59.372963+00:00",
+              "direction": "response"
+            },
+            {
+              "event_id": "EX-003:suricata_eve.json:3",
+              "security_event_type": "http_post",
+              "timestamp": "2026-10-09T22:01:59.372963+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-003:suricata_eve.json:4",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:01:59.372963+00:00",
+              "direction": "response"
+            }
+          ],
+          "fim_activities": [
+            {
+              "timestamp": "2026-10-09T22:01:59.092000+00:00",
+              "security_event_type": "file_created",
+              "gap_seconds": 0.280963,
+              "event_ids": [
+                "EX-003:alerts.json:1",
+                "EX-003:archives.json:1"
+              ]
+            }
+          ],
+          "fim_link_status": "matched",
+          "run_id": "EX-003"
+        },
+        {
+          "flow_id": "1868722627771304",
+          "request_src_ip": "192.168.186.186",
+          "request_src_port": 40362,
+          "request_dst_ip": "192.168.186.185",
+          "request_dst_port": 8081,
+          "http_url": "/upload",
+          "post_event_id": "EX-004:suricata_eve.json:3",
+          "evidence": [
+            {
+              "event_id": "EX-004:suricata_eve.json:1",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:02:17.297098+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-004:suricata_eve.json:2",
+              "security_event_type": "http_post_context_alert",
+              "timestamp": "2026-10-09T22:02:17.297423+00:00",
+              "direction": "response"
+            },
+            {
+              "event_id": "EX-004:suricata_eve.json:3",
+              "security_event_type": "http_post",
+              "timestamp": "2026-10-09T22:02:17.297423+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-004:suricata_eve.json:4",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:02:17.297423+00:00",
+              "direction": "response"
+            }
+          ],
+          "fim_activities": [
+            {
+              "timestamp": "2026-10-09T22:02:17.029000+00:00",
+              "security_event_type": "file_created",
+              "gap_seconds": 0.268423,
+              "event_ids": [
+                "EX-004:alerts.json:1",
+                "EX-004:archives.json:1"
+              ]
+            }
+          ],
+          "fim_link_status": "matched",
+          "run_id": "EX-004"
+        },
+        {
+          "flow_id": "1184517158803135",
+          "request_src_ip": "192.168.186.186",
+          "request_src_port": 58666,
+          "request_dst_ip": "192.168.186.185",
+          "request_dst_port": 8081,
+          "http_url": "/upload",
+          "post_event_id": "EX-005:suricata_eve.json:3",
+          "evidence": [
+            {
+              "event_id": "EX-005:suricata_eve.json:1",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:02:35.205018+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-005:suricata_eve.json:2",
+              "security_event_type": "http_post_context_alert",
+              "timestamp": "2026-10-09T22:02:35.205188+00:00",
+              "direction": "response"
+            },
+            {
+              "event_id": "EX-005:suricata_eve.json:3",
+              "security_event_type": "http_post",
+              "timestamp": "2026-10-09T22:02:35.205188+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-005:suricata_eve.json:4",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:02:35.205188+00:00",
+              "direction": "response"
+            }
+          ],
+          "fim_activities": [
+            {
+              "timestamp": "2026-10-09T22:02:34.932000+00:00",
+              "security_event_type": "file_created",
+              "gap_seconds": 0.273188,
+              "event_ids": [
+                "EX-005:alerts.json:1",
+                "EX-005:archives.json:1"
+              ]
+            }
+          ],
+          "fim_link_status": "matched",
+          "run_id": "EX-005"
+        },
+        {
+          "flow_id": "851141798510889",
+          "request_src_ip": "192.168.186.186",
+          "request_src_port": 37594,
+          "request_dst_ip": "192.168.186.185",
+          "request_dst_port": 8081,
+          "http_url": "/upload",
+          "post_event_id": "EX-006:suricata_eve.json:3",
+          "evidence": [
+            {
+              "event_id": "EX-006:suricata_eve.json:1",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:02:53.119340+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-006:suricata_eve.json:2",
+              "security_event_type": "http_post_context_alert",
+              "timestamp": "2026-10-09T22:02:53.119920+00:00",
+              "direction": "response"
+            },
+            {
+              "event_id": "EX-006:suricata_eve.json:3",
+              "security_event_type": "http_post",
+              "timestamp": "2026-10-09T22:02:53.119920+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-006:suricata_eve.json:4",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:02:53.119920+00:00",
+              "direction": "response"
+            }
+          ],
+          "fim_activities": [
+            {
+              "timestamp": "2026-10-09T22:02:52.843000+00:00",
+              "security_event_type": "file_created",
+              "gap_seconds": 0.27692,
+              "event_ids": [
+                "EX-006:alerts.json:1",
+                "EX-006:archives.json:1"
+              ]
+            }
+          ],
+          "fim_link_status": "matched",
+          "run_id": "EX-006"
+        },
+        {
+          "flow_id": "168153952753815",
+          "request_src_ip": "192.168.186.186",
+          "request_src_port": 59896,
+          "request_dst_ip": "192.168.186.185",
+          "request_dst_port": 8081,
+          "http_url": "/upload",
+          "post_event_id": "EX-007:suricata_eve.json:3",
+          "evidence": [
+            {
+              "event_id": "EX-007:suricata_eve.json:1",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:03:11.140813+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-007:suricata_eve.json:2",
+              "security_event_type": "http_post_context_alert",
+              "timestamp": "2026-10-09T22:03:11.141526+00:00",
+              "direction": "response"
+            },
+            {
+              "event_id": "EX-007:suricata_eve.json:3",
+              "security_event_type": "http_post",
+              "timestamp": "2026-10-09T22:03:11.141526+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-007:suricata_eve.json:4",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:03:11.141526+00:00",
+              "direction": "response"
+            }
+          ],
+          "fim_activities": [
+            {
+              "timestamp": "2026-10-09T22:03:10.863000+00:00",
+              "security_event_type": "file_created",
+              "gap_seconds": 0.278526,
+              "event_ids": [
+                "EX-007:alerts.json:1",
+                "EX-007:archives.json:1"
+              ]
+            }
+          ],
+          "fim_link_status": "matched",
+          "run_id": "EX-007"
+        },
+        {
+          "flow_id": "689311728079274",
+          "request_src_ip": "192.168.186.186",
+          "request_src_port": 59224,
+          "request_dst_ip": "192.168.186.185",
+          "request_dst_port": 8081,
+          "http_url": "/upload",
+          "post_event_id": "EX-008:suricata_eve.json:3",
+          "evidence": [
+            {
+              "event_id": "EX-008:suricata_eve.json:1",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:03:29.138404+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-008:suricata_eve.json:2",
+              "security_event_type": "http_post_context_alert",
+              "timestamp": "2026-10-09T22:03:29.139433+00:00",
+              "direction": "response"
+            },
+            {
+              "event_id": "EX-008:suricata_eve.json:3",
+              "security_event_type": "http_post",
+              "timestamp": "2026-10-09T22:03:29.139433+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-008:suricata_eve.json:4",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:03:29.139433+00:00",
+              "direction": "response"
+            }
+          ],
+          "fim_activities": [
+            {
+              "timestamp": "2026-10-09T22:03:28.851000+00:00",
+              "security_event_type": "file_created",
+              "gap_seconds": 0.288433,
+              "event_ids": [
+                "EX-008:alerts.json:1",
+                "EX-008:archives.json:1"
+              ]
+            }
+          ],
+          "fim_link_status": "matched",
+          "run_id": "EX-008"
+        },
+        {
+          "flow_id": "1534597800376920",
+          "request_src_ip": "192.168.186.186",
+          "request_src_port": 38740,
+          "request_dst_ip": "192.168.186.185",
+          "request_dst_port": 8081,
+          "http_url": "/upload",
+          "post_event_id": "EX-009:suricata_eve.json:3",
+          "evidence": [
+            {
+              "event_id": "EX-009:suricata_eve.json:1",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:03:47.115999+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-009:suricata_eve.json:2",
+              "security_event_type": "http_post_context_alert",
+              "timestamp": "2026-10-09T22:03:47.116813+00:00",
+              "direction": "response"
+            },
+            {
+              "event_id": "EX-009:suricata_eve.json:3",
+              "security_event_type": "http_post",
+              "timestamp": "2026-10-09T22:03:47.116813+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-009:suricata_eve.json:4",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:03:47.116813+00:00",
+              "direction": "response"
+            }
+          ],
+          "fim_activities": [
+            {
+              "timestamp": "2026-10-09T22:03:46.839000+00:00",
+              "security_event_type": "file_created",
+              "gap_seconds": 0.277813,
+              "event_ids": [
+                "EX-009:alerts.json:1",
+                "EX-009:archives.json:1"
+              ]
+            }
+          ],
+          "fim_link_status": "matched",
+          "run_id": "EX-009"
+        },
+        {
+          "flow_id": "1272344950948545",
+          "request_src_ip": "192.168.186.186",
+          "request_src_port": 45952,
+          "request_dst_ip": "192.168.186.185",
+          "request_dst_port": 8081,
+          "http_url": "/upload",
+          "post_event_id": "EX-010:suricata_eve.json:3",
+          "evidence": [
+            {
+              "event_id": "EX-010:suricata_eve.json:1",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:04:05.086133+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-010:suricata_eve.json:2",
+              "security_event_type": "http_post_context_alert",
+              "timestamp": "2026-10-09T22:04:05.086675+00:00",
+              "direction": "response"
+            },
+            {
+              "event_id": "EX-010:suricata_eve.json:3",
+              "security_event_type": "http_post",
+              "timestamp": "2026-10-09T22:04:05.086675+00:00",
+              "direction": "request"
+            },
+            {
+              "event_id": "EX-010:suricata_eve.json:4",
+              "security_event_type": "http_file_transfer",
+              "timestamp": "2026-10-09T22:04:05.086675+00:00",
+              "direction": "response"
+            }
+          ],
+          "fim_activities": [
+            {
+              "timestamp": "2026-10-09T22:04:04.794000+00:00",
+              "security_event_type": "file_created",
+              "gap_seconds": 0.292675,
+              "event_ids": [
+                "EX-010:alerts.json:1",
+                "EX-010:archives.json:1"
+              ]
+            }
+          ],
+          "fim_link_status": "matched",
+          "run_id": "EX-010"
+        }
+      ],
+      "unresolved_http_evidence": []
+    }
+  }
+}

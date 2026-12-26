@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0645",
+  "task": "event_labels",
+  "input_sha256": "e876868823e5da85d644a83e020937cb3d129097a3e662da224a878e595e795d",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Source event 1791583355.161738 is a successful SSH publickey authentication for user kali from 192.168.186.160. A successful login by itself does not demonstrate attack activity; with no further context, this is routine authentication noise.",
+    "source_event_ids": [
+      "1791583355.161738"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "1683c032-e54d-41cc-bab5-d5e172165889",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 90,
+      "total_tokens": 790,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000280368,
+    "http_status": 200
+  }
+}

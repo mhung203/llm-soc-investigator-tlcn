@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0383",
+  "task": "event_labels",
+  "input_sha256": "e878ddbfbe7214be4aa7424dba22fe7b3b0dae7efd8c1ec0e6ed262389d86c27",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791580692.139405 is a Wazuh command output from 'df -P' reporting filesystem usage of /run/credentials/getty@tty1.service at 0%. This is routine diagnostic output with no indication of malicious activity, compromise, or exfiltration.",
+    "source_event_ids": [
+      "1791580692.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f5e2f0e1-e85d-46c3-b114-383cdefbffaa",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 99,
+      "total_tokens": 729,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000270168,
+    "http_status": 200
+  }
+}

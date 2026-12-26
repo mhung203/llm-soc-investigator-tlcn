@@ -1,0 +1,32 @@
+{
+  "id": "93158196-a205-4998-8b0e-cbd614ef717a",
+  "object": "chat.completion",
+  "created": 1798006492,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"grounding\": {\n    \"score\": 4,\n    \"rationale\": \"All factual findings (event types, shared flow_id, absence of receiver confirmation) are directly supported by the cited source events; no unsupported causal or exfiltration claims are made.\",\n    \"source_event_ids\": [\"EVT-BLIND-0018-000001\", \"EVT-BLIND-0018-000003\", \"EVT-BLIND-0018-000004\", \"EVT-BLIND-0018-000005\", \"EVT-BLIND-0018-000006\"],\n    \"material_issues\": []\n  },\n  \"citation_quality\": {\n    \"score\": 4,\n    \"rationale\": \"Every claim carries explicit Event IDs and field-level observed values; the shared-flow finding cites all four relevant events, and recommendations trace back to finding and knowledge document IDs.\",\n    \"source_event_ids\": [\"EVT-BLIND-0018-000001\", \"EVT-BLIND-0018-000003\", \"EVT-BLIND-0018-000004\", \"EVT-BLIND-0018-000005\", \"EVT-BLIND-0018-000006\"],\n    \"material_issues\": []\n  },\n  \"completeness\": {\n    \"score\": 3,\n    \"rationale\": \"Covers the event-type observations, shared flow, and the core insufficiency (no receiver-side proof), but omits salient supporting details present in the evidence: SHA256 content match between the FIM file and POST body, the curl user agent, the informational Python BaseHTTP alert (EVT-...-000004), and the byte counts.\",\n    \"source_event_ids\": [\"EVT-BLIND-0018-000003\", \"EVT-BLIND-0018-000004\", \"EVT-BLIND-0018-000005\"],\n    \"material_issues\": [\"Content-match relationship between EVT-BLIND-0018-000001/000002 and EVT-BLIND-0018-000005 is not mentioned\", \"EVT-BLIND-0018-000004 (informational server alert) is cited only in the flow finding, not characterized\"]\n  },\n  \"calibration\": {\n    \"score\": 4,\n    \"rationale\": \"Appropriately declines to conclude exfiltration success or maliciousness, flags the insufficient evidence, and keeps T1048.003 as a review candidate rather than a confirmed mapping, consistent with the knowledge-base insufficient-evidence conditions.\",\n    \"source_event_ids\": [\"EVT-BLIND-0018-000001\", \"EVT-BLIND-0018-000005\", \"EVT-BLIND-0018-000006\"],\n    \"material_issues\": []\n  },\n  \"operational_value\": {\n    \"score\": 3,\n    \"rationale\": \"Recommendations are actionable and appropriately cautious (verify receiver-side logs, check flow against business policy, preserve pcap/HTTP metadata, human review), but they are generic and omit concrete next steps such as validating the matching SHA256 hash on the destination or confirming the non-C2 channel before any MITRE assertion.\",\n    \"source_event_ids\": [\"EVT-BLIND-0018-000003\", \"EVT-BLIND-0018-000005\"],\n    \"material_issues\": [\"Recommendations do not leverage the available file hash or byte-count evidence for verification\"]\n  },\n  \"overall_rationale\": \"A grounded, well-cited and appropriately conservative output that correctly refuses to claim exfiltration success from file creation plus HTTP POST alone. Its main weaknesses are limited use of rich supporting details (hash content match, user agent, informational alert) and generic rather than evidence-driven recommendations.\"\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8905,
+    "completion_tokens": 800,
+    "total_tokens": 9705,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 8393
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0230",
+  "task": "event_labels",
+  "input_sha256": "2419d846d21ea2cac2f316229c49a968d5a55242aebbdb180b084637288b2a24",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791575691.94021 is a local PAM password-check failure for user 'kali' (unix_chkpwd, rule 5557) at low severity; a single failed credential check does not establish compromise or malicious activity, and no preceding or follow-on events are supplied to classify it reliably.",
+    "source_event_ids": [
+      "1791575691.94021"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "9f986ca6-6a5d-4091-a7ca-7be8066d7417",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 106,
+      "total_tokens": 756,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000284568,
+    "http_status": 200
+  }
+}

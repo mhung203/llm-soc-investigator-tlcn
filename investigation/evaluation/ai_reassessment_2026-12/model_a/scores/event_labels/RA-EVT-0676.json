@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0676",
+  "task": "event_labels",
+  "input_sha256": "35a3f062ff4b740fb4b8b0b5939026cb888f9658bee8df8e710f96074fd2de40",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The informational Python BaseHTTP ServerBanner alert and successful 9-byte POST to /upload do not indicate malicious activity. Source event ID is blank; source: suricata_eve.json, line 2, flow 1184517158803135.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0c3cf65b67c51a6e016b2b648ed27087d0907903a2abc66857",
+    "usage": {
+      "input_tokens": 1028,
+      "input_tokens_details": {
+        "cache_write_tokens": 1025,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1025
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 236,
+      "output_tokens_details": {
+        "reasoning_tokens": 151
+      },
+      "total_tokens": 1264
+    },
+    "cost_usd": 0.000246425,
+    "http_status": 200
+  }
+}

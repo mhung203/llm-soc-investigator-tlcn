@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0629",
+  "task": "event_labels",
+  "input_sha256": "55b5f74c979e47f56b497fc7eca14712531483ed96749f1a1b865f1eac7509a8",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583337.160653 is a routine systemd-logind session removal (session 117) with no authentication failure, compromise, or suspicious network activity indicators; it is benign administrative logging.",
+    "source_event_ids": [
+      "1791583337.160653"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "37129a97-027a-4875-bab0-e735f163ce1d",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 80,
+      "total_tokens": 706,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000246168,
+    "http_status": 200
+  }
+}

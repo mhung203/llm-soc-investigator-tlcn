@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0857",
+  "task": "event_labels",
+  "input_sha256": "437fcd6dc7752dde5b9010e47fbe7b1124f9b61bd2659fe8ccf4749ae01925fc",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Suricata logged a single internal HTTP POST to /upload (status 200, length 9) with a curl user-agent; the source_event_id field is empty, so the required citation is unavailable (referencing source_file suricata_eve.json line 3, flow 1534597800376920). A lone POST does not prove exfiltration or maliciousness, and the event carries no rule/signature alert or other context to classify it reliably.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "8a9c98a5-a169-4da6-97d5-618e825c2008",
+    "usage": {
+      "prompt_tokens": 795,
+      "completion_tokens": 128,
+      "total_tokens": 923,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 667
+    },
+    "cost_usd": 0.000354468,
+    "http_status": 200
+  }
+}

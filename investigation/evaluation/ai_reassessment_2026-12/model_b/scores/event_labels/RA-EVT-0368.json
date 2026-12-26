@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0368",
+  "task": "event_labels",
+  "input_sha256": "d72965703e9608d4e08282bc8e0c0592dd0e587ffeef74e884fb63bd5514bf4a",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791580622.139405 is a routine root cron invocation running /etc/cron.hourly via run-parts, with no unexpected command, network activity, or privilege-change indicators.",
+    "source_event_ids": [
+      "1791580622.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "0d6cb0cd-b42b-4ac4-b858-b4877feb420a",
+    "usage": {
+      "prompt_tokens": 639,
+      "completion_tokens": 74,
+      "total_tokens": 713,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 511
+    },
+    "cost_usd": 0.00024286799999999998,
+    "http_status": 200
+  }
+}

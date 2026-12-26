@@ -1,0 +1,32 @@
+{
+  "id": "98cca381-3a46-46e4-ae35-9647a7f7f5af",
+  "object": "chat.completion",
+  "created": 1798005058,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Suricata flow record (source_event_id empty; source_file suricata_eve.json line 5, flow_id 530146007720087) shows a brief 2-packet IPv6-ICMP message from a link-local fe80:: address to the all-routers multicast ff02::16 (MLDv2 report, ICMPv6 type 143), state 'new' with timeout and no alert. This is routine IPv6 neighbor/multicast maintenance traffic with no attack indicators.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 887,
+    "completion_tokens": 131,
+    "total_tokens": 1018,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 759
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

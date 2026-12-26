@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0481",
+  "task": "event_labels",
+  "input_sha256": "22cea97f534e04f048fa4f0e2015077eff88771d7087c101023e7d3831e8d5c0",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Routine `df -P` filesystem-capacity output showing `/dev/shm` at 1% usage; no suspicious activity is evident (Event 1791582133.140916).",
+    "source_event_ids": [
+      "1791582133.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0c7b6fb49b28249e016b2b635cc64087d08b24ff45e296d5bd",
+    "usage": {
+      "input_tokens": 569,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 119,
+      "output_tokens_details": {
+        "reasoning_tokens": 38
+      },
+      "total_tokens": 688
+    },
+    "cost_usd": 0.00011640000000000001,
+    "http_status": 200
+  }
+}

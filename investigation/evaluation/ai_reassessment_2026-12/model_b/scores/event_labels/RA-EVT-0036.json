@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0036",
+  "task": "event_labels",
+  "input_sha256": "68296499a2064ed38f34b0e2e56d7495b2cfc237aadb5c5375487e66a6df67a3",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570034.59997 is a routine Wazuh ossec 'df -P' disk-usage output showing root filesystem at 23%, with no security-relevant indicators or anomalies.",
+    "source_event_ids": [
+      "1791570034.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "374695d7-b712-448f-800a-00250ccd863f",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 81,
+      "total_tokens": 709,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.000247968,
+    "http_status": 200
+  }
+}

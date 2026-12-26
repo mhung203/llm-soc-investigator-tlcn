@@ -1,0 +1,145 @@
+{
+  "judgment_status": "draft_single_reviewer",
+  "interpretation": "Provisional single-reviewer retrieval sanity check; not an independent semantic relevance evaluation and not a held-out technique test.",
+  "summary": {
+    "scenario_aware": {
+      "case_count": 3,
+      "macro_precision_at_k": 0.8333333333333334,
+      "macro_recall_at_k": 0.8333333333333334,
+      "macro_reciprocal_rank": 0.8333333333333334
+    },
+    "scenario_blind": {
+      "case_count": 4,
+      "macro_precision_at_k": 0.75,
+      "macro_recall_at_k": 0.875,
+      "macro_reciprocal_rank": 0.875
+    }
+  },
+  "cases": [
+    {
+      "case_id": "ssh_authentication_attempts",
+      "mode": "scenario_aware",
+      "top_k": 2,
+      "candidate_count": 4,
+      "retrieved_document_ids": [
+        "PB-SSH-02",
+        "PB-SSH-01"
+      ],
+      "relevant_document_ids": [
+        "MITRE-T1110.001",
+        "PB-SSH-01"
+      ],
+      "relevant_retrieved": 1,
+      "precision_at_k": 0.5,
+      "recall_at_k": 0.5,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "case_id": "ssh_authentication_attempts",
+      "mode": "scenario_blind",
+      "top_k": 2,
+      "candidate_count": 6,
+      "retrieved_document_ids": [
+        "PB-SSH-02",
+        "PB-SSH-01"
+      ],
+      "relevant_document_ids": [
+        "MITRE-T1110.001",
+        "PB-SSH-01"
+      ],
+      "relevant_retrieved": 1,
+      "precision_at_k": 0.5,
+      "recall_at_k": 0.5,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "case_id": "ssh_account_session_review",
+      "mode": "scenario_aware",
+      "top_k": 2,
+      "candidate_count": 4,
+      "retrieved_document_ids": [
+        "PB-SSH-02",
+        "PB-SSH-01"
+      ],
+      "relevant_document_ids": [
+        "PB-SSH-02",
+        "PB-SSH-01"
+      ],
+      "relevant_retrieved": 2,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "ssh_account_session_review",
+      "mode": "scenario_blind",
+      "top_k": 2,
+      "candidate_count": 6,
+      "retrieved_document_ids": [
+        "PB-SSH-02",
+        "PB-SSH-01"
+      ],
+      "relevant_document_ids": [
+        "PB-SSH-02",
+        "PB-SSH-01"
+      ],
+      "relevant_retrieved": 2,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "http_transfer_review",
+      "mode": "scenario_aware",
+      "top_k": 2,
+      "candidate_count": 3,
+      "retrieved_document_ids": [
+        "MITRE-T1048.003",
+        "PB-HTTP-01"
+      ],
+      "relevant_document_ids": [
+        "MITRE-T1048.003",
+        "PB-HTTP-01"
+      ],
+      "relevant_retrieved": 2,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "http_transfer_review",
+      "mode": "scenario_blind",
+      "top_k": 2,
+      "candidate_count": 6,
+      "retrieved_document_ids": [
+        "MITRE-T1048.003",
+        "PB-HTTP-01"
+      ],
+      "relevant_document_ids": [
+        "MITRE-T1048.003",
+        "PB-HTTP-01"
+      ],
+      "relevant_retrieved": 2,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "case_id": "general_source_review",
+      "mode": "scenario_blind",
+      "top_k": 2,
+      "candidate_count": 6,
+      "retrieved_document_ids": [
+        "PB-TRIAGE-01",
+        "PB-SSH-01"
+      ],
+      "relevant_document_ids": [
+        "PB-TRIAGE-01"
+      ],
+      "relevant_retrieved": 1,
+      "precision_at_k": 0.5,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    }
+  ]
+}

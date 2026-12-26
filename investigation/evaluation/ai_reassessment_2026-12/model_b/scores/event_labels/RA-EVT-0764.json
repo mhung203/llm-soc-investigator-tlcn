@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0764",
+  "task": "event_labels",
+  "input_sha256": "995d09ece7f83a51e896c684da78e38c4331fcc1cf3934f666b1b4429bffcdd4",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "The raw log from event 1791583391.174822 is a routine systemd-logind session removal ('Removed session 126') on Linux-01, a normal session lifecycle event with no indicators of attack.",
+    "source_event_ids": [
+      "1791583391.174822"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "685dc845-f9e2-4f6c-8da7-0b480a396dec",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 83,
+      "total_tokens": 709,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000249768,
+    "http_status": 200
+  }
+}

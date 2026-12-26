@@ -1,0 +1,32 @@
+{
+  "id": "018763ff-3e25-471c-a12e-6b66df6497a7",
+  "object": "chat.completion",
+  "created": 1798006098,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"insufficient_evidence\", \"confidence_1_to_5\": 3, \"rationale\": \"The event is a single Suricata fileinfo record for an HTTP POST to /upload with status 200 and a 9-byte file, but the file was not stored (stored: false) and there is no rule signature, threat indicator, or context showing malicious intent or successful exfiltration. A lone POST and HTTP 200 cannot be classified reliably as attack evidence or noise.\", \"source_event_ids\": [\"RA-EVT-0858\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 846,
+    "completion_tokens": 119,
+    "total_tokens": 965,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 718
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

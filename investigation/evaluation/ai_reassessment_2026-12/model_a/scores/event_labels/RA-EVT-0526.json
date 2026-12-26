@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0526",
+  "task": "event_labels",
+  "input_sha256": "02c97f110454652ac41b515db07e3c6ef54a96f3aa60278d802df88292d6d9f7",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "A PAM session-closed message for user kali does not establish malicious activity or its absence; source event 1791583301.149430 lacks relevant session context.",
+    "source_event_ids": [
+      "1791583301.149430"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_07595ea7d1086047016b2b63a3a75887d0b26c67e476872d54",
+    "usage": {
+      "input_tokens": 587,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 233,
+      "output_tokens_details": {
+        "reasoning_tokens": 155
+      },
+      "total_tokens": 820
+    },
+    "cost_usd": 0.0001752,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0416",
+  "task": "event_labels",
+  "input_sha256": "cca5d0c6b676b2d7bb557012173735f7954b8bc7e6fcef5125fe4f0f1ce4fd05",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581278.140110 is a routine Wazuh manager disk-usage output ('df -P') showing /etc/filebeat at 63%; no attack, compromise, or suspicious activity is indicated.",
+    "source_event_ids": [
+      "1791581278.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "30e85379-aa40-4bf2-933f-2bc318f6860c",
+    "usage": {
+      "prompt_tokens": 625,
+      "completion_tokens": 83,
+      "total_tokens": 708,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 497
+    },
+    "cost_usd": 0.000249468,
+    "http_status": 200
+  }
+}

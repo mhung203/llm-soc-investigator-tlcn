@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0554",
+  "task": "event_labels",
+  "input_sha256": "99bf745cc5759d270346487c3af5c4e6ee09e2fba2fc6db054bc3a93094b4592",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583319.151207 only reports that file EX-003.txt was added under /home/kali/exfil-lab via Wazuh realtime monitoring. The path name hints at exfil activity but the event contains no network transfer, destination, upload result, or corroborating process attribution, so it cannot be classified as attack or supporting evidence on its own.",
+    "source_event_ids": [
+      "1791583319.151207"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "45dee0bd-abe3-48f5-ba65-d6910ba931f7",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 111,
+      "total_tokens": 739,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.000283968,
+    "http_status": 200
+  }
+}

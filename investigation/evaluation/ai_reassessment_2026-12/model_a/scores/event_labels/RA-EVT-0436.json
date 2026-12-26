@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0436",
+  "task": "event_labels",
+  "input_sha256": "4b33f10eb9e2e9ad3e0468d2bcb2a292d7abf37d082dcd4e38bc83027c237ef7",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is routine disk-usage output showing a tmpfs mount with 0% use, with no indication of malicious activity (source_event_id 1791581638.140110).",
+    "source_event_ids": [
+      "1791581638.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0a71804c8eb3a179016b2b6322a72887d0a98f50e19911af07",
+    "usage": {
+      "input_tokens": 562,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 78,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 640
+    },
+    "cost_usd": 9.520000000000001e-05,
+    "http_status": 200
+  }
+}

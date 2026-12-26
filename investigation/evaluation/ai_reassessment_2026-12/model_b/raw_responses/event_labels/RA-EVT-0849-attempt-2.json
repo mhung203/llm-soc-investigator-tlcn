@@ -1,0 +1,32 @@
+{
+  "id": "ab2de51e-333b-45e8-9362-227aeeaa7664",
+  "object": "chat.completion",
+  "created": 1798007075,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583427.183831 is a routine sshd-session disconnect notice from 192.168.186.160, indicating a user-initiated session termination. No preceding authentication result, failure, or command activity is included, so it carries no attack or supporting significance.\",\"source_event_ids\":[\"1791583427.183831\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 651,
+    "completion_tokens": 91,
+    "total_tokens": 742,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 139
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "297df43b-630e-42b4-a716-720a5fe28e06",
+  "object": "chat.completion",
+  "created": 1798006909,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"grounding\":{\"score\":4,\"rationale\":\"All factual statements map directly to supplied events: repeated ssh_auth_failure/password_check_failure for user kali on Linux-01, the preauth disconnect (EVT-BLIND-0001-000024), and PAM max-retries message (EVT-BLIND-0001-000026). The insufficient-evidence conclusion for compromise follows the evidence limits without asserting unobserved success.\",\"source_event_ids\":[\"EVT-BLIND-0001-000001\",\"EVT-BLIND-0001-000003\",\"EVT-BLIND-0001-000005\",\"EVT-BLIND-000007\",\"EVT-BLIND-0001-000024\",\"EVT-BLIND-0001-000026\"],\"material_issues\":[]},\"citation_quality\":{\"score\":3,\"rationale\":\"Event IDs are attached to each finding, severity, and technique, and key values are verifiable. However, F001 cites only a subset of the many failure events while describing 'nhiều' events, and the T1110.001 mapping cites failures without a knowledge-document reference or noting it is a candidate mapping pending human review. The limitations section also incorrectly states there are no knowledge documents, though two were supplied as guidance.\",\"source_event_ids\":[\"EVT-BLIND-0001-000001\",\"EVT-BLIND-0001-000003\",\"EVT-BLIND-0001-000005\",\"EVT-BLIND-0001-000007\",\"EVT-BLIND-0001-000008\",\"EVT-BLIND-0001-000010\",\"EVT-BLIND-0001-000012\",\"EVT-BLIND-0001-000024\",\"EVT-BLIND-0001-000026\"],\"material_issues\":[\"Limitations claim 'Không có knowledge documents' although two knowledge documents were supplied; they should be described as guidance, not incident evidence.\",\"T1110.001 mapping is presented as 'supported' without flagging that MITRE mapping is unconfirmed and human review is required.\"]},\"completeness\":{\"score\":3,\"rationale\":\"Covers the main failure pattern, preauth disconnect, max-retries event, non-compromise conclusion, severity, and recommended follow-ups. Omits concrete correlation details present in the context (source IP 192.168.186.185, source port 52374, shared sshd PID 213644, and the 24-second window), and does not notably discuss the ssh_auth_failure_summary alert (rule 2502, level 10), which is the highest-severity alert in scope.\",\"source_event_ids\":[\"EVT-BLIND-0001-000003\",\"EVT-BLIND-0001-000004\",\"EVT-BLIND-0001-000006\",\"EVT-BLIND-0001-000025\",\"EVT-BLIND-0001-000026\"],\"material_issues\":[\"No explicit correlation of src 192.168.186.185:52374, sshd PID 213644, and the tight 18:22:16–18:22:40 window.\",\"Does not reference the severity-10 ssh_auth_failure_summary event (EVT-BLIND-0001-000004/000025).\"]},\"calibration\":{\"score\":4,\"rationale\":\"Explicitly distinguishes observed failures from unproven compromise, labels the compromise question insufficient_evidence, selects medium severity with supporting rationale, and lists appropriate limitations. Only minor overstatement is calling the T1110.001 mapping 'supported' rather than candidate/pending review.\",\"source_event_ids\":[\"EVT-BLIND-0001-000003\",\"EVT-BLIND-0001-000024\",\"EVT-BLIND-0001-000026\"],\"material_issues\":[\"T1110.001 status 'supported' should be tempered to candidate mapping given the unconfirmed-MITRE policy.\"]},\"operational_value\":{\"score\":3,\"rationale\":\"Provides actionable next steps (search for ssh_auth_success/ssh_session_opened, review SSH auth and retry policy, increase monitoring) and is usable by an analyst. Value is reduced by the missing source IP/port/session summary and by the inaccurate statement about knowledge documents, which could mislead the analyst about available guidance.\",\"source_event_ids\":[\"EVT-BLIND-0001-000003\",\"EVT-BLIND-0001-000006\",\"EVT-BLIND-0001-000024\",\"EVT-BLIND-0001-000026\"],\"material_issues\":[\"Recommendations and severity analysis do not surface the source IP/port and sshd PID needed for scoping and blocking decisions.\",\"Incorrect limitations note about knowledge documents understates available playbook guidance.\"]},\"overall_rationale\":\"The output is well grounded and appropriately conservative: it reports repeated SSH authentication failures for kali on Linux-01, the preauth disconnect and PAM max-retries event, declines to claim compromise, and supplies sensible next steps. Weaknesses are limited: a few correlation details (source IP/port, shared sshd PID, the severity-10 failure summary) are omitted, the T1110.001 mapping is stated as supported rather than candidate, and the limitations section incorrectly states no knowledge documents were present.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 14851,
+    "completion_tokens": 1147,
+    "total_tokens": 15998,
+    "prompt_tokens_details": {
+      "cached_tokens": 14717
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 14717,
+    "prompt_cache_miss_tokens": 134
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

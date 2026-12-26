@@ -1,0 +1,32 @@
+{
+  "id": "84640d87-3dcd-423f-b15e-67ac47d46821",
+  "object": "chat.completion",
+  "created": 1798005885,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583373.168322 only shows systemd-logind opening a new local tty session for user 'kali'; without authentication context or subsequent activity, it cannot be classified as attack, benign noise, or supporting evidence.\",\"source_event_ids\":[\"1791583373.168322\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 643,
+    "completion_tokens": 84,
+    "total_tokens": 727,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 515
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

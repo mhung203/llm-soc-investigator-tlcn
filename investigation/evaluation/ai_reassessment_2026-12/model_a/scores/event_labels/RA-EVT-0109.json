@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0109",
+  "task": "event_labels",
+  "input_sha256": "ec2e6fa3f3b61901d4d1a61f314e268f8a3f4da1c44a00363fbcdd3c4a42b78c",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The pre-authentication SSH connection closure shows an incomplete login attempt but does not establish malicious activity or compromise; the event alone is insufficient to classify reliably (source_event_id 1791573425.71254).",
+    "source_event_ids": [
+      "1791573425.71254"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0b4fc7b8d9487e5d016b2b6924bb3487d0afc28cf38d5ac51e",
+    "usage": {
+      "input_tokens": 590,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 234,
+      "output_tokens_details": {
+        "reasoning_tokens": 146
+      },
+      "total_tokens": 824
+    },
+    "cost_usd": 0.000176,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

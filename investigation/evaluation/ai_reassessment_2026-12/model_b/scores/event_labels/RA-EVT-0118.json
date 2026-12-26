@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0118",
+  "task": "event_labels",
+  "input_sha256": "5749c8773992bbb75726a5a5b94ff8a75ebbc179a825d8227d058630a4a7158b",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "The supplied event (source_file suricata_eve.json line 7, timestamp 2026-10-09T19:16:30.370261+00:00) is a periodic Suricata stats record containing only uptime, packet, flow, and decoder counters; it has no rule match, signature, HTTP transaction, or host/user activity and therefore is routine telemetry noise.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f06003ee-5d45-41ae-bb4f-0df093e51d0f",
+    "usage": {
+      "prompt_tokens": 3501,
+      "completion_tokens": 107,
+      "total_tokens": 3608,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3373
+    },
+    "cost_usd": 0.001141068,
+    "http_status": 200
+  }
+}

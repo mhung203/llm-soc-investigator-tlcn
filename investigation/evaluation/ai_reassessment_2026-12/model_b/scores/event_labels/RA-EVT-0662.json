@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0662",
+  "task": "event_labels",
+  "input_sha256": "cbdc56d40ffcb7b22767756e6f8cf8551746b95d0742739430a85c9ed3829c55",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583355.164036 is a routine systemd message confirming a transient session scope deactivated successfully. It contains no authentication activity, network transfer, or anomalous indicators and is therefore benign operational noise.",
+    "source_event_ids": [
+      "1791583355.164036"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "4f74c85c-a369-450d-a5c5-0878034fecf2",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 81,
+      "total_tokens": 707,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000247368,
+    "http_status": 200
+  }
+}

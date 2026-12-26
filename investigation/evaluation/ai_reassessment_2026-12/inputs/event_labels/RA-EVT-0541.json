@@ -1,0 +1,43 @@
+{
+  "item_id": "RA-EVT-0541",
+  "task": "event_labels",
+  "rubric": {
+    "task": "Classify one source event using only the supplied event fields.",
+    "labels": [
+      "attack_evidence",
+      "supporting_evidence",
+      "noise",
+      "insufficient_evidence"
+    ],
+    "rules": [
+      "Failed SSH logins do not prove account compromise.",
+      "A single HTTP POST does not prove successful exfiltration.",
+      "Use insufficient_evidence when the event alone cannot be classified reliably.",
+      "Cite the supplied source_event_id in the rationale."
+    ]
+  },
+  "evidence": {
+    "item_id": "RA-EVT-0541",
+    "source_event_id": "",
+    "source_file": "suricata_eve.json",
+    "source_line": 2,
+    "timestamp": "2026-10-09T22:01:41.412016+00:00",
+    "event_type": "suricata_alert",
+    "source": "suricata",
+    "severity": "3",
+    "host": "",
+    "agent_ip": "",
+    "src_ip": "192.168.186.185",
+    "src_port": "8081",
+    "dst_ip": "192.168.186.186",
+    "dst_port": "49286",
+    "user": "",
+    "process": "",
+    "rule_id": "",
+    "rule_description": "",
+    "signature": "ET INFO Python BaseHTTP ServerBanner",
+    "http_url": "/upload",
+    "flow_id": "587510258676591",
+    "raw_log": "{\"timestamp\": \"2026-10-10T05:01:41.412016+0700\", \"flow_id\": 587510258676591, \"in_iface\": \"vxlan100\", \"event_type\": \"alert\", \"src_ip\": \"192.168.186.185\", \"src_port\": 8081, \"dest_ip\": \"192.168.186.186\", \"dest_port\": 49286, \"proto\": \"TCP\", \"tx_id\": 0, \"alert\": {\"action\": \"allowed\", \"gid\": 1, \"signature_id\": 2034635, \"rev\": 4, \"signature\": \"ET INFO Python BaseHTTP ServerBanner\", \"category\": \"Misc activity\", \"severity\": 3, \"metadata\": {\"affected_product\": [\"Windows_XP_Vista_7_8_10_Server_32_64_Bit\"], \"attack_target\": [\"Client_Endpoint\"], \"confidence\": [\"High\"], \"created_at\": [\"2021_12_08\"], \"deployment\": [\"Perimeter\"], \"signature_severity\": [\"Informational\"], \"tag\": [\"Description_Generated_By_Proofpoint_Nexus\"], \"updated_at\": [\"2026_04_14\"]}}, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}, \"files\": [{\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}], \"app_proto\": \"http\", \"flow\": {\"pkts_toserver\": 5, \"pkts_toclient\": 5, \"bytes_toserver\": 588, \"bytes_toclient\": 439, \"start\": \"2026-10-10T05:01:41.406383+0700\"}}"
+  }
+}

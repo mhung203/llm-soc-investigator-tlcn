@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0768",
+  "task": "event_labels",
+  "input_sha256": "51fcaec1619f4a4ddf2f30963340b68654d3fd4e813abb89f3154eb3bdefb226",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event records an HTTP POST to /upload with status 200 and a 9-byte file, but this alone does not establish malicious activity or successful exfiltration. Reference: suricata_eve.json, line 4 (item RA-EVT-0768); the supplied source_event_id is blank.",
+    "source_event_ids": [
+      "RA-EVT-0768"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0015a0cf12344e0c016b2b6521893c87d0bc503c09ed870e89",
+    "usage": {
+      "input_tokens": 777,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 318,
+      "output_tokens_details": {
+        "reasoning_tokens": 211
+      },
+      "total_tokens": 1095
+    },
+    "cost_usd": 0.0002367,
+    "http_status": 200
+  }
+}

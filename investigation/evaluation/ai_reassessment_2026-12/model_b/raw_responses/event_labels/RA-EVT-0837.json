@@ -1,0 +1,32 @@
+{
+  "id": "bcd852b2-94c0-4ca0-901d-3babd8012ebc",
+  "object": "chat.completion",
+  "created": 1798006071,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791583427.182491 is a routine systemd-logind message creating a local tty user session for 'kali' on Linux-01; no attacking indicators, network activity, or anomalous fields are present, so it is benign operational noise.\", \"source_event_ids\": [\"1791583427.182491\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 643,
+    "completion_tokens": 92,
+    "total_tokens": 735,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 515
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

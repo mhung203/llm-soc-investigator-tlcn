@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0599",
+  "task": "event_labels",
+  "input_sha256": "d9215526a7067b32f6bcde61e3fda072f857dccd3413c2f697e4a4a95e1188d8",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583337.155930 records only that a realtime file was added at /home/kali/exfil-lab/EX-004.txt, with no process, user, source/destination, or transfer context. The filename suggests possible exfil staging but does not establish malicious activity or exfiltration, so it cannot be classified reliably.",
+    "source_event_ids": [
+      "1791583337.155930"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "076da609-d4d7-477f-bbc5-ba51c8095870",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 106,
+      "total_tokens": 734,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.00027796799999999997,
+    "http_status": 200
+  }
+}

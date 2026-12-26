@@ -1,0 +1,32 @@
+{
+  "id": "9635d27d-9f10-4d2d-870a-e991dd718227",
+  "object": "chat.completion",
+  "created": 1798005971,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"insufficient_evidence\", \"confidence_1_to_5\": 3, \"rationale\": \"The event (source_event_id empty; suricata_eve.json line 2, flow 168153952753815) is an informational ET INFO signature for a Python BaseHTTP ServerBanner, allowed, with a 9-byte POST to /upload and status 200. Informational signature matches such as a server banner convey no malicious intent, and the tiny 9-byte body is not evidence of exfiltration. The event alone does not establish attack activity, but neither is it clearly benign baseline traffic, so it cannot be reliably classified.\", \"source_event_ids\": []}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1109,
+    "completion_tokens": 145,
+    "total_tokens": 1254,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 981
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0546",
+  "task": "event_labels",
+  "input_sha256": "d955f84bd9b9d029edf9fb00ad750ee84c36ef039063e9d419eda73f8c7dd085",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583319.152813 records a PAM SSH session opening for user kali on Linux-01 (rule 5501), indicating an account session occurred. It is relevant to investigation timelines but does not by itself establish malicious activity or compromise.",
+    "source_event_ids": [
+      "1791583319.152813"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "84b31143-5914-4d03-ad0f-a058e479aeea",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 87,
+      "total_tokens": 750,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000265668,
+    "http_status": 200
+  }
+}

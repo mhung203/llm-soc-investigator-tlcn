@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0685",
+  "task": "event_labels",
+  "input_sha256": "96f2a79cb8a0de2cafc137f31974de32239977f1e40e8c6e3621c776aa42a0e1",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583373.168759 is a Wazuh PAM alert (rule 5502) recording a normal SSH session closure for user kali with severity 3; session close alone shows no compromise, exfiltration, or anomalous activity.",
+    "source_event_ids": [
+      "1791583373.168759"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c7afa96c-4037-4eaa-aff7-ef9b0465d2a6",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 85,
+      "total_tokens": 736,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000259668,
+    "http_status": 200
+  }
+}

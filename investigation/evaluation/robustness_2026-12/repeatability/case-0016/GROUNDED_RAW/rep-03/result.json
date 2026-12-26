@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0016",
+  "summary": {
+    "text": "Đã quan sát một sự kiện file_created, một sự kiện http_post và một sự kiện http_file_transfer; hai sự kiện HTTP dùng cùng flow_id. Tuy nhiên, dữ liệu hiện có chưa đủ để xác nhận truyền tệp hoặc exfiltration thành công.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0016-000001",
+      "EVT-BLIND-0016-000003",
+      "EVT-BLIND-0016-000005"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện này được phân loại là file_created.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000001",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện này được phân loại là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000005",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Sự kiện này được phân loại là http_file_transfer.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000003",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F004",
+      "statement": "Sự kiện http_file_transfer và http_post dùng cùng flow_id 1868722627771304.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0016-000003",
+          "EVT-BLIND-0016-000005"
+        ]
+      }
+    },
+    {
+      "finding_id": "F005",
+      "statement": "Dữ liệu hiện có chưa đủ để xác định rằng hoạt động HTTP đã truyền tệp thành công hoặc exfiltration thành công.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        }
+      ],
+      "missing_evidence": [
+        "Xác nhận phía đích hoặc log ứng dụng cho thấy tệp đã được nhận và lưu bền.",
+        "Bằng chứng ủy quyền hoặc nghiệp vụ hợp lệ cho transfer này.",
+        "Bản ghi bổ sung cho thấy dữ liệu đã rời khỏi phạm vi kiểm soát của nguồn."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có bằng chứng về file_created, http_post và http_file_transfer; hai sự kiện HTTP cùng flow_id cho thấy hoạt động truyền dữ liệu qua HTTP đáng chú ý. Tuy nhiên, chưa có xác nhận phía đích hoặc bằng chứng đủ để khẳng định truyền tệp/exfiltration thành công.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0016-000001",
+      "EVT-BLIND-0016-000003",
+      "EVT-BLIND-0016-000005"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "HTTP POST và http_file_transfer trên cùng flow_id phù hợp với một ứng viên của kỹ thuật này, nhưng dữ liệu hiện có chưa chứng minh tệp đã được nhận/lưu ở đích hoặc rằng exfiltration đã thành công.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0016-000003",
+        "EVT-BLIND-0016-000005"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh với chủ sở hữu hệ thống hoặc phía đích xem luồng HTTP liên quan có phải lưu lượng hợp lệ hay không, và liệu có log xác nhận nhận tệp thành công hay không.",
+      "related_finding_ids": [
+        "F002",
+        "F003",
+        "F004",
+        "F005"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0016-0002"
+      ]
+    },
+    {
+      "action": "Lưu giữ và đối chiếu metadata HTTP/flow cùng các sự kiện liên quan để SOC Analyst đánh giá tính hợp lệ của transfer trước khi kết luận exfiltration.",
+      "related_finding_ids": [
+        "F002",
+        "F003",
+        "F004",
+        "F005"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0016-0002"
+      ]
+    },
+    {
+      "action": "Nếu transfer không được ủy quyền, áp dụng quy trình phản ứng nội bộ sau khi được phê duyệt bởi người chịu trách nhiệm.",
+      "related_finding_ids": [
+        "F005"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0016-0002"
+      ]
+    }
+  ],
+  "limitations": [
+    "Chỉ có bằng chứng về sự kiện file_created và các sự kiện HTTP liên quan; chưa có xác nhận phía đích về việc nhận hoặc lưu tệp.",
+    "A temporal or content match does not by itself establish causation.",
+    "Conclusions must remain limited to the cited source evidence.",
+    "Chưa có đủ căn cứ để khẳng định exfiltration thành công hoặc tính trái phép của hoạt động HTTP này."
+  ]
+}

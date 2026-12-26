@@ -1,0 +1,32 @@
+{
+  "id": "5fa70a3b-d769-4105-b487-6153437eaed5",
+  "object": "chat.completion",
+  "created": 1798005528,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791581773.140916 is a Wazuh archive record containing routine 'df -P' filesystem output (tmpfs at 1% usage on /dev/shm). It shows no suspicious activity, authentication failure, or data movement, so it is benign monitoring noise.\", \"source_event_ids\": [\"1791581773.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 626,
+    "completion_tokens": 98,
+    "total_tokens": 724,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 498
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

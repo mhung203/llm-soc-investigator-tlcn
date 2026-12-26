@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0823",
+  "task": "event_labels",
+  "input_sha256": "55044d551b37e5bfcddc7ee66a2e7b5df2e21aacc645f695bdb7114e601e3917",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583427.184268 is a routine PAM log recording the closure of a session for user kali, with severity 3 and no accompanying authentication failure, escalation, or anomalous network activity. Session close notices are normal operational telemetry and carry no attack indication on their own.",
+    "source_event_ids": [
+      "1791583427.184268"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "25f4979a-015b-4636-9b99-fe9b292e4d65",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 97,
+      "total_tokens": 748,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000274068,
+    "http_status": 200
+  }
+}

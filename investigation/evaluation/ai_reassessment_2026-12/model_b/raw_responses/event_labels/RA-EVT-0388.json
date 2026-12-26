@@ -1,0 +1,32 @@
+{
+  "id": "3efb9439-4a86-4d5b-8e79-08f89b006fc9",
+  "object": "chat.completion",
+  "created": 1798005451,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"supporting_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791580696.140110 is a Wazuh realtime file-integrity alert on the monitored host showing only an mtime change to '/home/kali/exfil-lab/EX-001-test.txt'; the path name suggests an exfiltration lab artifact and host/agent IP align with the same host, but the record contains no network, process, or user context and cannot establish exfiltration or compromise by itself, so it is supporting rather than attack evidence.\",\"source_event_ids\":[\"1791580696.140110\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 656,
+    "completion_tokens": 135,
+    "total_tokens": 791,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 528
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0093",
+  "task": "event_labels",
+  "input_sha256": "29c12280e2965e80f00efd15f6467419ae035a1846fb2ef3566cdaf6a255d275",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791573397.66152 is a normal sshd-session disconnect before authentication (\"Bye Bye [preauth]\") from an internal host; it shows no failed authentication, compromise, or exfiltration activity.",
+    "source_event_ids": [
+      "1791573397.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "5000f300-6914-477f-8965-0b6824da0113",
+    "usage": {
+      "prompt_tokens": 655,
+      "completion_tokens": 82,
+      "total_tokens": 737,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 527
+    },
+    "cost_usd": 0.000257268,
+    "http_status": 200
+  }
+}

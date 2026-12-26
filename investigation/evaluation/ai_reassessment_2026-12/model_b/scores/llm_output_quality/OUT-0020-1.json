@@ -1,0 +1,96 @@
+{
+  "item_id": "OUT-0020-1",
+  "task": "llm_output_quality",
+  "input_sha256": "dafe2073bd2ffda199bd7069915192e6053fc51505e3d6efc8625ae89db245d1",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "Các quan sát chính (file tạo trên Linux-01, HTTP POST tới /upload, và sự kiện fileinfo HTTPS trên cùng flow) đều khớp event ID tương ứng. Tuy nhiên bản tóm tắt gộp sự tồn tại file_created và HTTP thành cùng chuỗi mà không nêu rõ mối liên kết chỉ dựa trên content/temporal match, và F003 mô tả 'http_file_transfer' theo hướng 185→186 có thể bị hiểu là truyền file thành công khi actual là fileinfo với stored=false/size 9.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000001",
+        "EVT-BLIND-0020-000003",
+        "EVT-BLIND-0020-000005",
+        "EVT-BLIND-0020-000006"
+      ],
+      "material_issues": [
+        "Sự liên kết file_created và HTTP POST được nêu ngầm trong summary mà không làm rõ đây chỉ là content_match, không phải bằng chứng nhân quả.",
+        "F003 gọi sự kiện là http_file_transfer từ 185 đến 186 nhưng không nêu stored=false/size 9, dễ gây hiểu nhầm về việc truyền file đã hoàn tất."
+      ]
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "Mỗi finding đều gắn event ID và field/giá trị tương ứng, có thể kiểm chứng. Tuy nhiên phần evidence của F004 chỉ trích event ID mà không nêu field/value cụ thể cho các tình trạng thiếu bằng chứng, và chưa trích EVT-BLIND-0020-000004 (alert thông tin) khi phân loại mức độ nguy cơ.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000001",
+        "EVT-BLIND-0020-000003",
+        "EVT-BLIND-0020-000004",
+        "EVT-BLIND-0020-000005",
+        "EVT-BLIND-0020-000006"
+      ],
+      "material_issues": [
+        "F004 dựa vào bằng chứng thiếu nhưng chỉ trích event ID chung chung, thiếu tham chiếu trực tiếp đến trường bằng chứng (stored=false, body_bytes, limitation).",
+        "Không đề cập/trích EVT-BLIND-0020-000004 khi đánh giá mức độ nguy cơ hoặc nhiễu alert, bỏ sót bằng chứng đã có."
+      ]
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "Bao quát các sự kiện chính, trạng thái insufficient_evidence, MITRE mapping ở trạng thái ứng viên, và các limitation. Thiếu việc nêu rõ sha256 trùng khớp (7741080a...) giữa FIM và body POST, cũng như việc xem xét chi tiết alert ET INFO Python BaseHTTP ServerBanner và các port 59224/8081, là những thông tin có trong nguồn.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000001",
+        "EVT-BLIND-0020-000003",
+        "EVT-BLIND-0020-000004",
+        "EVT-BLIND-0020-000005"
+      ],
+      "material_issues": [
+        "Không nêu dữ kiện hash sha256 trùng khớp giữa FIM và POST body, vốn là bằng chứng liên kết mạnh nhất trong context.",
+        "Không đưa port nguồn/đích (59224→8081) và bản chất alert thông tin vào phân tích."
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "Giữ mức insufficient_evidence nhất quán; không khẳng định exfiltration hay T1048.003 thành xác nhận, không dùng alert thông tin như bằng chứng, và ghi nhận temporal/content match không chứng minh nhân quả. Đây là mức hiệu chỉnh vừa phải, phù hợp với evidence.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000004",
+        "EVT-BLIND-0020-000005",
+        "EVT-BLIND-0020-000006"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "Đề xuất kiểm tra phía nhận, đối chiếu flow ID, xác minh ngữ cảnh nghiệp vụ của tệp và cần analyst review là thực tế và đúng hướng. Tuy nhiên thiếu các bước cụ thể hơn như đối chiếu hash 7741080a, xác minh kênh non-C2, và ghi lại các trường quantity (byte 89, status 200, stored=false) để analyst theo dõi.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000001",
+        "EVT-BLIND-0020-000003",
+        "EVT-BLIND-0020-000005",
+        "EVT-BLIND-0020-000006"
+      ],
+      "material_issues": [
+        "Khuyến nghị không chỉ rõ đối chiếu sha256 giữa FIM và POST body, vốn là kiểm tra dứt điểm trong dữ liệu hiện có."
+      ]
+    },
+    "overall_rationale": "Đầu ra trung thực, không phóng đại, giữ trạng thái insufficient_evidence và mapping T1048.003 ở dạng ứng viên, có trích dẫn event ID kiểm chứng được. Điểm yếu là thiếu nêu khớp hash và các trường chi tiết (port, alert thông tin, stored=false), đồng thời một số mô tả có thể gây hiểu nhầm về việc truyền file đã hoàn tất. Nhìn chung ở mức 3 - hợp lý nhưng còn khoảng trống về bằng chứng và diễn giải."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d71e1a83-8963-4807-b18a-802917db66a6",
+    "usage": {
+      "prompt_tokens": 8795,
+      "completion_tokens": 1385,
+      "total_tokens": 10180,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 8283
+    },
+    "cost_usd": 0.004149972,
+    "http_status": 200
+  }
+}

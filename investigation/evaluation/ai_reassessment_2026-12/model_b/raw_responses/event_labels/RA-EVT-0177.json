@@ -1,0 +1,32 @@
+{
+  "id": "48fec21d-3f60-4fe2-b5ab-fe49599abdcb",
+  "object": "chat.completion",
+  "created": 1798005143,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791575619.79313 is a routine systemd message indicating xfconfd.service started on Linux-01; no security-relevant indicators or anomalous context are present.\",\"source_event_ids\":[\"1791575619.79313\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 630,
+    "completion_tokens": 71,
+    "total_tokens": 701,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 502
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

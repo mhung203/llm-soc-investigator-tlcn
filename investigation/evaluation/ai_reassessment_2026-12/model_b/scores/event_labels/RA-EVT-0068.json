@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0068",
+  "task": "event_labels",
+  "input_sha256": "361812bde0b98e9582e26b1c2f366d0e6ecd108712ee5c90c94cd89fa6f00423",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570160.66152 is an sshd/PAM notice that PAM ignored the max retries threshold (5 > 3), which reflects authentication failure handling; it shows no successful login, compromise, or other malicious behavior on its own.",
+    "source_event_ids": [
+      "1791570160.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c648fc38-ea4b-4a3d-8dd0-a0ceac057d71",
+    "usage": {
+      "prompt_tokens": 639,
+      "completion_tokens": 86,
+      "total_tokens": 725,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 511
+    },
+    "cost_usd": 0.000257268,
+    "http_status": 200
+  }
+}

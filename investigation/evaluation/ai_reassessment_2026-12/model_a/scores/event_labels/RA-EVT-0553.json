@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0553",
+  "task": "event_labels",
+  "input_sha256": "46d91414606e4455ee47ce93f0ba767c9edb6f7f8d1399a55972d0a8b3700ce1",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This records a routine PAM SSH session closure and contains no indication of malicious activity. Source event: 1791583319.155930.",
+    "source_event_ids": [
+      "1791583319.155930"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_048d3abf60cf8339016b2b63ce0fc087d0b45886ceefd99539",
+    "usage": {
+      "input_tokens": 587,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 161,
+      "output_tokens_details": {
+        "reasoning_tokens": 91
+      },
+      "total_tokens": 748
+    },
+    "cost_usd": 0.00013920000000000002,
+    "http_status": 200
+  }
+}

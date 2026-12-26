@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0888",
+  "task": "event_labels",
+  "input_sha256": "f14b677dfa00cdcc4b51af64dc37537b35cc75bf3e487dbe65b11861d6c0e935",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583445.187651 is a routine systemd-logind session-134 logout notification for Linux-01, with no authentication failure, privilege escalation, network activity, or other malicious indicator.",
+    "source_event_ids": [
+      "1791583445.187651"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "03761989-d5f9-46de-bb39-4365f1cb910f",
+    "usage": {
+      "prompt_tokens": 632,
+      "completion_tokens": 75,
+      "total_tokens": 707,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 504
+    },
+    "cost_usd": 0.000241968,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0046",
+  "task": "event_labels",
+  "input_sha256": "72a264f40cde6e4016077db89989adee14045fbda4f498f1b14dc125db44ccb8",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Routine filesystem capacity output from a 'df -P' check (tmpfs /dev at 0% use) with no security-relevant activity, indicator, or anomaly.",
+    "source_event_ids": [
+      "1791570116.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "5bd06784-199d-4da6-9804-fb7f505edb39",
+    "usage": {
+      "prompt_tokens": 616,
+      "completion_tokens": 70,
+      "total_tokens": 686,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 232
+    },
+    "cost_usd": 0.000155904,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

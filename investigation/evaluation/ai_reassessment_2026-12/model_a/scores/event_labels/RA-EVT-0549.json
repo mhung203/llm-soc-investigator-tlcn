@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0549",
+  "task": "event_labels",
+  "input_sha256": "483fd733a1c9dbce3e8a6a9cac22dfb45f8d70fe3d678f057a9c90ab939b73ba",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The session-opened message confirms a login session but does not establish whether it was authorized or malicious. Source event: 1791583319.154153.",
+    "source_event_ids": [
+      "1791583319.154153"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0962438e5ac08067016b2b63c7e39087d08876aa9a15a32db8",
+    "usage": {
+      "input_tokens": 598,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 178,
+      "output_tokens_details": {
+        "reasoning_tokens": 101
+      },
+      "total_tokens": 776
+    },
+    "cost_usd": 0.00014879999999999998,
+    "http_status": 200
+  }
+}

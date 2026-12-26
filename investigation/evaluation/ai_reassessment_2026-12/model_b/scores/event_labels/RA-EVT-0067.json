@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0067",
+  "task": "event_labels",
+  "input_sha256": "e3d1c505e7d22d004115873f55a4d0199074046997fa7b4b48a6e8af26cfe262",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791570160.66152 is a syslog archive record of repeated PAM authentication failures for user 'kali' from 192.168.186.185, with no success indicator, no session establishment, and no subsequent malicious activity in the supplied fields. Per the rubric, failed SSH logins do not prove account compromise; the event alone is a low-fidelity brute-force/password-guess signal that is not actionable without corroborating successful authentication or attack context.",
+    "source_event_ids": [
+      "1791570160.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "7274a1b0-35a8-45ce-9573-cc2738861dae",
+    "usage": {
+      "prompt_tokens": 689,
+      "completion_tokens": 137,
+      "total_tokens": 826,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 561
+    },
+    "cost_usd": 0.00033346799999999996,
+    "http_status": 200
+  }
+}

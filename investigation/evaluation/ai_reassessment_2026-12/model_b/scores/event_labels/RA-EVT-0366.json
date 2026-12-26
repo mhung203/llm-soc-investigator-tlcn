@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0366",
+  "task": "event_labels",
+  "input_sha256": "41de14699f06a7992cb56a5e11090b0cdb4900a755e6312aae1668ac20bdb7cb",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791580622.139405 is a routine PAM cron session opened for the root user on Linux-01, matching the periodic :17:01 cron cadence. No command, network activity, or anomaly is present.",
+    "source_event_ids": [
+      "1791580622.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "47985caf-793c-4ac6-bde8-3354ad7c263f",
+    "usage": {
+      "prompt_tokens": 644,
+      "completion_tokens": 86,
+      "total_tokens": 730,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 516
+    },
+    "cost_usd": 0.000258768,
+    "http_status": 200
+  }
+}

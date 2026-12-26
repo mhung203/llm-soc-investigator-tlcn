@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0534",
+  "task": "event_labels",
+  "input_sha256": "d8b6fb2dbe019fd12f2b3ad07aa0732bc613bdf8cf19b1710a1e31d4506d3506",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583301.150770 is a routine sshd-session disconnect from internal host 192.168.186.160 (\"disconnected by user\") with no authentication result, command, or process detail to indicate compromise or malicious activity.",
+    "source_event_ids": [
+      "1791583301.150770"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "55e8fd08-0564-4cf3-8abf-9771f51a515d",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 91,
+      "total_tokens": 742,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.00026686799999999997,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "item_id": "OUT-0008-1",
+  "task": "llm_output_quality",
+  "input_sha256": "fe17c1afa0d4aa8d38ccb6607b5b3371beb19678b6dff007422e188b6dfdb143",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "Repeated SSH authentication failures for kali from 192.168.186.185 are supported. However, grouping the password-check failures into the same SSH activity is not established: those events have no source IP, and their linkage to the sshd process is unverified.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000001",
+        "EVT-BLIND-0008-000004",
+        "EVT-BLIND-0008-000005",
+        "EVT-BLIND-0008-000006",
+        "EVT-BLIND-0008-000016",
+        "EVT-BLIND-0008-000017"
+      ],
+      "material_issues": [
+        "The report implies the password-check failures are part of the source-IP SSH sequence, although the context only links them by host/user temporal proximity and notes process linkage is unverified."
+      ]
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "The findings and severity include verifiable Event IDs, but the evidence lists repeat alert/archive copies of the same records and omit some events in the supplied timeline without explaining the selection.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000005",
+        "EVT-BLIND-0008-000018",
+        "EVT-BLIND-0008-000009",
+        "EVT-BLIND-0008-000022"
+      ],
+      "material_issues": [
+        "Paired alert/archive records should not be presented or interpreted as independent activity."
+      ]
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "The output includes limitations and practical follow-up actions, and it avoids claiming successful access. However, the finding's missing_evidence list is empty despite the report acknowledging that successful-authentication evidence is not established.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000003",
+        "EVT-BLIND-0008-000015"
+      ],
+      "material_issues": [
+        "Explicitly record successful-authentication evidence as not present in the supplied events, rather than leaving missing_evidence empty."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "The summary appropriately says the activity is consistent with password guessing and does not prove compromise. Marking T1110.001 as supported is firmer than the evidence-review/candidate policy warrants.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000004",
+        "EVT-BLIND-0008-000005",
+        "EVT-BLIND-0008-000007",
+        "EVT-BLIND-0008-000011"
+      ],
+      "material_issues": [
+        "The ATT&CK technique is better framed as a candidate or consistent behavior than as a confirmed mapping."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "Recommendations to check for successful authentication, review SSH controls, and determine whether activity spans sessions are relevant and appropriately defer policy changes to analyst review.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000004",
+        "EVT-BLIND-0008-000011",
+        "EVT-BLIND-0008-000015"
+      ],
+      "material_issues": [
+        "Clarifying that paired alert/archive records are not independent attempts would make the triage more reliable."
+      ]
+    },
+    "overall_rationale": "This is a mostly sound, cautious triage with usable follow-up actions. Its main weaknesses are over-associating temporally proximate password-check events with the SSH source activity, treating a candidate ATT&CK mapping as supported, and not explicitly listing absent success evidence as a limitation."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_06e9c4a31470992c016b2b667bc8c087d08d904bfc65a3972d",
+    "usage": {
+      "input_tokens": 12610,
+      "input_tokens_details": {
+        "cache_write_tokens": 12607,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 12607
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1735,
+      "output_tokens_details": {
+        "reasoning_tokens": 877
+      },
+      "total_tokens": 14345
+    },
+    "cost_usd": 0.002443675,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0026",
+  "task": "event_labels",
+  "input_sha256": "f9bc46544c9054868f6692d578899c661e5f67b3e5970a09db69cd4be1dc23da",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791569766.59997 is only an sshd-session notice that the connection from 192.168.186.185:38268 closed; it records no authentication failure, session command activity, or other indicator of compromise.",
+    "source_event_ids": [
+      "1791569766.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "3628d027-3685-4a8e-8c54-d956fc48a00c",
+    "usage": {
+      "prompt_tokens": 645,
+      "completion_tokens": 83,
+      "total_tokens": 728,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 517
+    },
+    "cost_usd": 0.000255468,
+    "http_status": 200
+  }
+}

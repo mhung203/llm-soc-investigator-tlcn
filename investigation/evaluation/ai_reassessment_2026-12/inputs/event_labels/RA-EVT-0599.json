@@ -1,0 +1,43 @@
+{
+  "item_id": "RA-EVT-0599",
+  "task": "event_labels",
+  "rubric": {
+    "task": "Classify one source event using only the supplied event fields.",
+    "labels": [
+      "attack_evidence",
+      "supporting_evidence",
+      "noise",
+      "insufficient_evidence"
+    ],
+    "rules": [
+      "Failed SSH logins do not prove account compromise.",
+      "A single HTTP POST does not prove successful exfiltration.",
+      "Use insufficient_evidence when the event alone cannot be classified reliably.",
+      "Cite the supplied source_event_id in the rationale."
+    ]
+  },
+  "evidence": {
+    "item_id": "RA-EVT-0599",
+    "source_event_id": "1791583337.155930",
+    "source_file": "archives.json",
+    "source_line": 1,
+    "timestamp": "2026-10-09T22:02:17.029000+00:00",
+    "event_type": "wazuh_archive",
+    "source": "wazuh",
+    "severity": "5",
+    "host": "Linux-01",
+    "agent_ip": "192.168.186.186",
+    "src_ip": "",
+    "src_port": "",
+    "dst_ip": "",
+    "dst_port": "",
+    "user": "",
+    "process": "",
+    "rule_id": "554",
+    "rule_description": "File added to the system.",
+    "signature": "",
+    "http_url": "",
+    "flow_id": "",
+    "raw_log": "File '/home/kali/exfil-lab/EX-004.txt' added\nMode: realtime\n"
+  }
+}

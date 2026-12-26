@@ -1,0 +1,32 @@
+{
+  "id": "d6d28153-1f22-409c-ae90-0e18424ed8fa",
+  "object": "chat.completion",
+  "created": 1798005296,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791575745.104237 is a Wazuh password-check failure for user kali (unix_chkpwd, rule 5557) on Linux-01 at low severity. A failed credential check alone does not establish compromise or malicious intent, and no linked activity is supplied.\",\"source_event_ids\":[\"1791575745.104237\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 93,
+    "total_tokens": 743,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

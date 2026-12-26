@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0820",
+  "task": "event_labels",
+  "input_sha256": "2dfb1f90ba0d9c1419e98251b11bc46ca35664b1b1671386ab89a232264ec2aa",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This records a PAM session closing for user kali, with no evidence of malicious activity; source event 1791583427.182928.",
+    "source_event_ids": [
+      "1791583427.182928"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0d7ce2841d230587016b2b657486bc87d0a63c885ccb5c4e85",
+    "usage": {
+      "input_tokens": 587,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 155,
+      "output_tokens_details": {
+        "reasoning_tokens": 85
+      },
+      "total_tokens": 742
+    },
+    "cost_usd": 0.0001362,
+    "http_status": 200
+  }
+}

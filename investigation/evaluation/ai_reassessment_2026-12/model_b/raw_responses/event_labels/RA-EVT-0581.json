@@ -1,0 +1,32 @@
+{
+  "id": "e420cf38-4547-40e6-b6ce-9eb755809882",
+  "object": "chat.completion",
+  "created": 1798005713,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583319.155493 is a routine PAM session-closed record for user kali (sshd rule 5502) with no failure, anomaly, or follow-on activity shown; it indicates only that a session ended and provides no evidence of compromise or malicious action.\",\"source_event_ids\":[\"1791583319.155493\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 651,
+    "completion_tokens": 91,
+    "total_tokens": 742,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 523
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0388",
+  "task": "event_labels",
+  "input_sha256": "23b87e9a316105975ed0ee18b28e32f385584e301f262e686d1398a273912316",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event reports only a modification-time change to a file; this alone does not establish malicious activity. Source event 1791580696.140110.",
+    "source_event_ids": [
+      "1791580696.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0d70c7ffeaa8caa4016b2b62e27d0c87d0818fe115716462d4",
+    "usage": {
+      "input_tokens": 593,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 167,
+      "output_tokens_details": {
+        "reasoning_tokens": 91
+      },
+      "total_tokens": 760
+    },
+    "cost_usd": 0.0001428,
+    "http_status": 200
+  }
+}

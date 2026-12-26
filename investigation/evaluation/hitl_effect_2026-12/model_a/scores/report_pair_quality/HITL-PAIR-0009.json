@@ -1,0 +1,147 @@
+{
+  "item_id": "HITL-PAIR-0009",
+  "task": "report_pair_quality",
+  "input_sha256": "cd661e78fe577f973c80156ed850c463245f5b0e19fdc02cbda4893857e4bdb3",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The reported SSH and password-check failures, account, source IP, host, and time ranges are supported. The report appropriately stops short of claiming successful access or compromise.",
+        "source_event_ids": [
+          "EVT-BLIND-0009-000001",
+          "EVT-BLIND-0009-000003",
+          "EVT-BLIND-0009-000010"
+        ],
+        "material_issues": [
+          "The ATT&CK technique is marked supported, although the evidence establishes repeated failures rather than confirmed adversary intent."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Findings and major conclusions cite relevant source Event IDs. For several repeated events, the report cites timestamps but does not repeat the event-type and identity fields for each record.",
+        "source_event_ids": [
+          "EVT-BLIND-0009-000003",
+          "EVT-BLIND-0009-000004",
+          "EVT-BLIND-0009-000006",
+          "EVT-BLIND-0009-000008",
+          "EVT-BLIND-0009-000010"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "The report includes findings, severity, mapping, recommendations, and limitations, but does not clearly distinguish that password-check records lack a client source IP.",
+        "source_event_ids": [
+          "EVT-BLIND-0009-000001",
+          "EVT-BLIND-0009-000003"
+        ],
+        "material_issues": [
+          "The relationship between password-check records and the SSH failures is left less explicit than the evidence warrants."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "It correctly states that the evidence does not establish successful login or compromise. The medium severity is not tied to a supplied severity rubric.",
+        "source_event_ids": [
+          "EVT-BLIND-0009-000003",
+          "EVT-BLIND-0009-000010"
+        ],
+        "material_issues": [
+          "The basis for assigning medium severity is not independently specified in the supplied context."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Recommendations to check for success evidence and review SSH protections are relevant and appropriately subject to analyst review.",
+        "source_event_ids": [
+          "EVT-BLIND-0009-000003",
+          "EVT-BLIND-0009-000001"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "The report accurately describes the repeated failures and explicitly avoids treating the password-check records as proof of the SSH client or a successful login.",
+        "source_event_ids": [
+          "EVT-BLIND-0009-000001",
+          "EVT-BLIND-0009-000003",
+          "EVT-BLIND-0009-000010"
+        ],
+        "material_issues": [
+          "The ATT&CK technique is marked supported, although repeated failures alone do not establish adversary intent."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "The report cites relevant Event IDs for its observations and assessments. As in candidate A, repeated-event field details are not individually cited for every event.",
+        "source_event_ids": [
+          "EVT-BLIND-0009-000003",
+          "EVT-BLIND-0009-000004",
+          "EVT-BLIND-0009-000006",
+          "EVT-BLIND-0009-000008",
+          "EVT-BLIND-0009-000010"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "It covers the key observations and limitations, gives the event counts, and makes the missing client-IP link for password-check records explicit.",
+        "source_event_ids": [
+          "EVT-BLIND-0009-000001",
+          "EVT-BLIND-0009-000003",
+          "EVT-BLIND-0009-000010"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "The report clearly distinguishes observed failures from compromise and notes the unverified process relationship. Its medium severity is nevertheless attributed to a rubric not supplied in the context.",
+        "source_event_ids": [
+          "EVT-BLIND-0009-000003",
+          "EVT-BLIND-0009-000001"
+        ],
+        "material_issues": [
+          "The stated severity rubric is not present in the supplied evidence."
+        ]
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "The specific caveat about client-IP and process linkage helps analysts avoid over-correlating the password-check records, while the proposed follow-up is actionable.",
+        "source_event_ids": [
+          "EVT-BLIND-0009-000001",
+          "EVT-BLIND-0009-000003"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "Candidate B is meaningfully better because it explicitly states the password-check records do not carry the client source IP, explains the limited basis for relating them to the SSH sequence, and reports the counts. Both reports otherwise share similar conclusions and have the same unsupported specificity around the medium severity rating."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0e6b917103763c86016b2b790d570c87d08cd31305b25dc855",
+    "usage": {
+      "input_tokens": 13827,
+      "input_tokens_details": {
+        "cache_write_tokens": 13824,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 13824
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2144,
+      "output_tokens_details": {
+        "reasoning_tokens": 871
+      },
+      "total_tokens": 15971
+    },
+    "cost_usd": 0.0028003,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

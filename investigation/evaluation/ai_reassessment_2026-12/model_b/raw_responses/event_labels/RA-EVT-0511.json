@@ -1,0 +1,32 @@
+{
+  "id": "ba04f2c3-cce3-40a3-9fa3-2fadde8ea46b",
+  "object": "chat.completion",
+  "created": 1798005613,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791583301.147569 is a PAM session-opened record for user kali (rule 5501), which confirms an SSH session existed but does not by itself establish malicious activity or compromise; a benign authorized login is equally plausible. With no preceding authentication outcome, source IP, or corroborating alert context, the event alone cannot be reliably classified.\",\"source_event_ids\":[\"1791583301.147569\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 109,
+    "total_tokens": 772,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

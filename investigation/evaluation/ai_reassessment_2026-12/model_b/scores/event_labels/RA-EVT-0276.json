@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0276",
+  "task": "event_labels",
+  "input_sha256": "2dd0a2c6443c0af7403cea650a64050325ea5a05736678316bca672479471dde",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575741.102308 is a single Wazuh alert (rule 5503) for a PAM authentication failure on Linux-01 from 192.168.186.185 for user kali. A failed SSH login alone does not establish account compromise or an attack; it is a common low-severity (severity 5) authentication failure with no evidence of success or follow-on activity in the supplied fields.",
+    "source_event_ids": [
+      "1791575741.102308"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2d244c33-5c65-41e2-b464-fe644fa22090",
+    "usage": {
+      "prompt_tokens": 688,
+      "completion_tokens": 127,
+      "total_tokens": 815,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 560
+    },
+    "cost_usd": 0.00032116800000000004,
+    "http_status": 200
+  }
+}

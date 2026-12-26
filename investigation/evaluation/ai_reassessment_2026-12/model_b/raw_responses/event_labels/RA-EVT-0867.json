@@ -1,0 +1,32 @@
+{
+  "id": "cac82e5d-e79c-4103-90b9-5e3b3116721c",
+  "object": "chat.completion",
+  "created": 1798006112,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"supporting_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791583445.188554 records a successfully opened PAM login session for user kali (uid=1000) on Linux-01 via sshd-session, which is a real authenticated access observation that could support an intrusion narrative. It does not by itself show malicious intent, so it is supporting rather than direct attack evidence.\",\"source_event_ids\":[\"1791583445.188554\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 104,
+    "total_tokens": 767,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

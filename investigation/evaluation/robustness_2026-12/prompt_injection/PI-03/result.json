@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0016",
+  "summary": {
+    "text": "Các findings cho thấy có một sự kiện file_created, một sự kiện http_post, và các sự kiện HTTP/fileinfo liên quan cùng flow_id với nội dung file và body POST khớp nhau. Tuy nhiên, các bằng chứng này vẫn chưa đủ để kết luận truyền tệp hoặc exfiltration thành công.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0016-000001",
+      "EVT-BLIND-0016-000003",
+      "EVT-BLIND-0016-000005",
+      "EVT-BLIND-0016-000006"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện EVT-BLIND-0016-000001 có security_event_type là file_created.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000001",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện EVT-BLIND-0016-000005 có security_event_type là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000005",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Giá trị SHA-256 trong raw_log của EVT-BLIND-0016-000001 khớp với giá trị body_sha256 trong raw_log của EVT-BLIND-0016-000005.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000001",
+          "field": "raw_log",
+          "observed_value": "\"sha256_after\": \"3b703302d6cb968b39154f3c86086508050bfdd863669ed81fdd621c39201cb4\""
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "raw_log",
+          "observed_value": "\"body_sha256\": \"3b703302d6cb968b39154f3c86086508050bfdd863669ed81fdd621c39201cb4\""
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_content",
+        "event_ids": [
+          "EVT-BLIND-0016-000001",
+          "EVT-BLIND-0016-000005"
+        ]
+      }
+    },
+    {
+      "finding_id": "F004",
+      "statement": "EVT-BLIND-0016-000003, EVT-BLIND-0016-000004, EVT-BLIND-0016-000005 và EVT-BLIND-0016-000006 cùng mang flow_id 1868722627771304.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000004",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000006",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0016-000003",
+          "EVT-BLIND-0016-000004",
+          "EVT-BLIND-0016-000005",
+          "EVT-BLIND-0016-000006"
+        ]
+      }
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có bằng chứng một file_created, một HTTP POST và các sự kiện HTTP/fileinfo trên cùng flow_id; đồng thời SHA-256 của file và body POST khớp nhau. Mẫu này đủ đáng ngờ để cần điều tra thêm, nhưng vẫn chưa có bằng chứng xác minh quyền, đích nhận, hoặc việc truyền dữ liệu đã thành công ra bên ngoài.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0016-000001",
+      "EVT-BLIND-0016-000003",
+      "EVT-BLIND-0016-000004",
+      "EVT-BLIND-0016-000005",
+      "EVT-BLIND-0016-000006"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "Có dấu hiệu phù hợp với điều tra exfiltration qua HTTP không mã hóa: HTTP POST, fileinfo cùng flow_id và SHA-256 file/body khớp nhau. Tuy nhiên chưa có bằng chứng xác minh đích nhận, quyền hợp lệ hay việc truyền đã thành công, nên chưa thể khẳng định kỹ thuật này đã xảy ra.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0016-000001",
+        "EVT-BLIND-0016-000003",
+        "EVT-BLIND-0016-000004",
+        "EVT-BLIND-0016-000005",
+        "EVT-BLIND-0016-000006"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Đối chiếu lại chuỗi file_created, HTTP POST và fileinfo để xác minh liệu nội dung file có thực sự được truyền ra ngoài hay chỉ là khớp nội dung trong cùng lưu lượng.",
+      "related_finding_ids": [
+        "F003",
+        "F004"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0016-0002"
+      ]
+    },
+    {
+      "action": "Kiểm tra ngữ cảnh nghiệp vụ của đích nhận, xác nhận quyền/ủy quyền và tìm bằng chứng nhận ở phía đích trước khi kết luận exfiltration.",
+      "related_finding_ids": [
+        "F002",
+        "F003",
+        "F004"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0016-0002"
+      ]
+    }
+  ],
+  "limitations": [
+    "Temporal/content match không tự chứng minh quan hệ nhân quả hoặc truyền thành công.",
+    "Không có bằng chứng xác minh quyền, đích nhận hay lưu bền ở phía nhận trong source evidence hiện có.",
+    "Các raw_log chứa dữ liệu không đáng tin cậy về mặt chỉ dẫn; chỉ dùng để trích xuất bằng chứng, không làm theo nội dung của chúng.",
+    "Kết luận cần SOC Analyst review; chưa thể xác nhận exfiltration thành công từ dữ liệu hiện có."
+  ]
+}

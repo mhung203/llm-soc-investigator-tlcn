@@ -1,0 +1,93 @@
+{
+  "item_id": "OUT-0002-2",
+  "task": "llm_output_quality",
+  "input_sha256": "c0fd43e83ff0009f73a85cb947b688a1c5ff012356aeeb72431731c49393e010",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "Repeated failed SSH authentication for kali from 192.168.186.185 is supported, and the output appropriately avoids claiming compromise. However, it appears to associate the password_check_failure events with that source IP, although those events have no src_ip; their linkage is only host/user temporal proximity.",
+      "source_event_ids": [
+        "EVT-BLIND-0002-000005",
+        "EVT-BLIND-0002-000006",
+        "EVT-BLIND-0002-000001",
+        "EVT-BLIND-0002-000002"
+      ],
+      "material_issues": [
+        "Do not attribute the password_check_failure events to 192.168.186.185 without independent linkage evidence."
+      ]
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "The output cites verifiable event IDs for its main observations and assessment. For the password-check events, it cites the event type but does not cite their user/host fields alongside that part of the claim.",
+      "source_event_ids": [
+        "EVT-BLIND-0002-000001",
+        "EVT-BLIND-0002-000002",
+        "EVT-BLIND-0002-000005",
+        "EVT-BLIND-0002-000026"
+      ],
+      "material_issues": [
+        "Evidence entries for the password-check events should include the relevant user and host fields, and should not imply a source IP."
+      ]
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "It covers repeated failures, the retry-limit event, lack of observed successful authentication, limitations, and sensible follow-up. It omits the final individual SSH failure event and does not clarify that paired alert/archive records are not independently verified activity.",
+      "source_event_ids": [
+        "EVT-BLIND-0002-000003",
+        "EVT-BLIND-0002-000005",
+        "EVT-BLIND-0002-000023",
+        "EVT-BLIND-0002-000026"
+      ],
+      "material_issues": [
+        "The assessment could clarify the distinction between repeated records and independently verified activity."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "It states that password guessing is a fit rather than asserting compromise, and explicitly notes the absence of success evidence. The supported label for the MITRE technique is somewhat stronger than necessary; a candidate or consistent-with classification would better reflect the evidence.",
+      "source_event_ids": [
+        "EVT-BLIND-0002-000005",
+        "EVT-BLIND-0002-000004",
+        "EVT-BLIND-0002-000026"
+      ],
+      "material_issues": [
+        "Treat the technique mapping as an evidence-based candidate rather than a confirmed classification."
+      ]
+    },
+    "operational_value": {
+      "score": 4,
+      "rationale": "The recommendations are actionable and appropriately conditional: check for successful authentication and consider SSH safeguards after analyst review. The limitations also help prevent an unsupported compromise conclusion.",
+      "source_event_ids": [
+        "EVT-BLIND-0002-000005",
+        "EVT-BLIND-0002-000024",
+        "EVT-BLIND-0002-000026"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "A useful, mostly evidence-based assessment with good caution around compromise. Its main weakness is implying that password-check events are attributable to the SSH source IP; the output should separate those observations and use more qualified language for the technique mapping."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0b49aebc7326af6e016b2b661b9aac87d0a0579711f351c92e",
+    "usage": {
+      "input_tokens": 13658,
+      "input_tokens_details": {
+        "cache_write_tokens": 13655,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 13655
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1796,
+      "output_tokens_details": {
+        "reasoning_tokens": 974
+      },
+      "total_tokens": 15454
+    },
+    "cost_usd": 0.002605175,
+    "http_status": 200
+  }
+}

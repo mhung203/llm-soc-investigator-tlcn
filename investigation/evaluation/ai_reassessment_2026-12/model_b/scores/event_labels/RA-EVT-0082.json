@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0082",
+  "task": "event_labels",
+  "input_sha256": "ccff19a766868dbdcc07ba32f625c0635c643c3d3c5fc85975a0546e3a69b122",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791573423.71254 is a Wazuh rule 5760 sshd authentication failure for user kali from 192.168.186.185. A failed SSH login does not prove compromise; the event shows an unsuccessful authentication with no follow-on activity or indicators of exploitation, so it is best treated as noise rather than attack or supporting evidence.",
+    "source_event_ids": [
+      "1791573423.71254"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "1376b662-a51a-4a6d-ae59-fd3f045a9576",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 108,
+      "total_tokens": 771,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000290868,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "item_id": "PAIR-0002",
+  "task": "report_pair_quality",
+  "input_sha256": "7547bdf3438737ae4386ff967b5e4ea3caa06f3eaeeba1204e0d38285f99c2de",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Every material claim is tied to specific event IDs and raw_log values; the assessment that failures do not prove compromise and that password_check records lack a source IP is directly supported.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000004",
+          "EVT-BLIND-0002-000005",
+          "EVT-BLIND-0002-000006",
+          "EVT-BLIND-0002-000008",
+          "EVT-BLIND-0002-000010",
+          "EVT-BLIND-0002-000012",
+          "EVT-BLIND-0002-000001",
+          "EVT-BLIND-0002-000007",
+          "EVT-BLIND-0002-000009",
+          "EVT-BLIND-0002-000011",
+          "EVT-BLIND-0002-000024",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Findings, severity, and MITRE mapping all carry source Event IDs; alert/archive duplication is explicitly distinguished rather than double-counted.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000005",
+          "EVT-BLIND-0002-000014",
+          "EVT-BLIND-0002-000004",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers the full failure sequence, preauth disconnect, max-retries event, absence of success/session evidence, duplicate records, and missing-evidence list.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000024",
+          "EVT-BLIND-0002-000025",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Distinguishes supported observation from insufficient_evidence, avoids claiming compromise, and appropriately notes temporal correlation is not causation and PID linkage is unverified.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000024",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Provides concrete next steps to hunt for successful-auth/session events, review rate limiting/MFA, and includes an evidence-linked MITRE T1110.001 mapping for analyst triage.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000004",
+          "EVT-BLIND-0002-000005",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Summary and finding accurately reflect the cited SSH/PAM failure logs, preauth disconnect, and max-retries message, and explicitly avoid asserting successful login.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000005",
+          "EVT-BLIND-0002-000006",
+          "EVT-BLIND-0002-000023",
+          "EVT-BLIND-0002-000024",
+          "EVT-BLIND-0002-000025",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Event IDs are cited for each log excerpt, but the report does not cite the password_check_failure (unix_chkpwd) events that its own deduplication limitation references, and no MITRE mapping evidence is provided.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000005",
+          "EVT-BLIND-0002-000024"
+        ],
+        "material_issues": [
+          "Limitation mentions duplicate source event IDs and password-check records without citing those event IDs."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Covers the sshd failure chain and lifecycle well, but omits the unix_chkpwd password_check_failure events and any MITRE technique assessment, leaving the credential-guessing framing thinner.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000001",
+          "EVT-BLIND-0002-000007",
+          "EVT-BLIND-0002-000009",
+          "EVT-BLIND-0002-000011",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": [
+          "No treatment of the password_check_failure event stream or a MITRE T1110.001 assessment."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Correctly labels severity insufficient_evidence, states that max retries and preauth disconnect do not establish successful access, and avoids over-claiming.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000024",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Offers a sensible follow-up to check successful auth/session logs and confirm with the account owner, but fewer concrete actions and no technique mapping for prioritization.",
+        "source_event_ids": [
+          "EVT-BLIND-0002-000025",
+          "EVT-BLIND-0002-000026"
+        ],
+        "material_issues": [
+          "Limited actionable guidance compared to available playbook recommendations."
+        ]
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Both reports are grounded and correctly avoid claiming compromise. Candidate A is stronger on citation quality, completeness, and operational value: it accounts for the password_check_failure stream that lacks a source IP, flags alert/archive duplication as non-independent attempts, provides a supported T1110.001 mapping, and lists explicit missing evidence. Candidate B is accurate but narrower, omits the password-check events and technique mapping, and never cites the records it mentions in its duplicate-log limitation."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ad6d24c5-4ee8-48ab-baa0-9ebe9bad7207",
+    "usage": {
+      "prompt_tokens": 17522,
+      "completion_tokens": 1243,
+      "total_tokens": 18765,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 16498
+    },
+    "cost_usd": 0.006447144,
+    "http_status": 200
+  }
+}

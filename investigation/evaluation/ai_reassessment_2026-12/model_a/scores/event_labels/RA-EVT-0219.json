@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0219",
+  "task": "event_labels",
+  "input_sha256": "be09643cc0238b1f02e4564a04418477dea97e3c588f4250828d280c2abe48cc",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This is an aggregate Suricata statistics record with no event-specific evidence of malicious activity; the source_event_id is blank (suricata_eve.json, line 4).",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_04d8b8598178d62d016b2b61adbd1087d0b499b6621ddb08ae",
+    "usage": {
+      "input_tokens": 3137,
+      "input_tokens_details": {
+        "cache_write_tokens": 3134,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 3134
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 199,
+      "output_tokens_details": {
+        "reasoning_tokens": 128
+      },
+      "total_tokens": 3336
+    },
+    "cost_usd": 0.00049155,
+    "http_status": 200
+  }
+}

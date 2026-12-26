@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0717",
+  "task": "event_labels",
+  "input_sha256": "a07dea4a73dff03d029add46c5fca6747ed14d31ce27f0944b4021d9885cebd5",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583373.170099 is a routine systemd message noting that session-123.scope deactivated successfully; no indicators of malicious activity, compromise, or suspicious behavior are present.",
+    "source_event_ids": [
+      "1791583373.170099"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "5f5f2465-0967-4395-8633-36eacecfe6da",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 73,
+      "total_tokens": 699,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000237768,
+    "http_status": 200
+  }
+}

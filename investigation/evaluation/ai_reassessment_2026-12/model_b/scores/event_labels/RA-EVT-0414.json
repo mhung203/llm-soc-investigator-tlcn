@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0414",
+  "task": "event_labels",
+  "input_sha256": "cbab7a1d6c93e24f2f8abc3927ba63f5762640cac559ef613aa5cd749bbfd8fd",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "The event 1791581278.140110 is a routine Wazuh archive capture of `df -P` output showing a tmpfs filesystem at 0% usage. This is benign host inventory data with no attack or incident relevance.",
+    "source_event_ids": [
+      "1791581278.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "1bae21f1-37b6-4802-a704-823ab0b8bd6d",
+    "usage": {
+      "prompt_tokens": 616,
+      "completion_tokens": 83,
+      "total_tokens": 699,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 488
+    },
+    "cost_usd": 0.000246768,
+    "http_status": 200
+  }
+}

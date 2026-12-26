@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0498",
+  "task": "event_labels",
+  "input_sha256": "10cfe83f945b6ed82c12e523aee72df3872f9569df95cdf6cbbe9390b16e29eb",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Single HTTP POST from an internal host to /upload on an internal 8080 service returning 200 with a 9-byte body and curl user agent. No rule/signature, auth context, or data-loss indicator is present, and a single POST does not establish successful exfiltration; event alone cannot be classified. Source file reference: suricata_eve.json line 8 (flow 995804804214369).",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "79add748-58e3-401c-b591-66f3fdafca0d",
+    "usage": {
+      "prompt_tokens": 793,
+      "completion_tokens": 121,
+      "total_tokens": 914,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 665
+    },
+    "cost_usd": 0.000345468,
+    "http_status": 200
+  }
+}

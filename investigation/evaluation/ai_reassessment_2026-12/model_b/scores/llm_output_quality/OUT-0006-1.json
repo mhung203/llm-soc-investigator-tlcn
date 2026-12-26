@@ -1,0 +1,95 @@
+{
+  "item_id": "OUT-0006-1",
+  "task": "llm_output_quality",
+  "input_sha256": "eefd8cb0576b866b26118d8102bcab83b5daa609a0a9323d7cfffce1ce4276f5",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "All factual statements (repeated ssh_auth_failure/password_check_failure for user kali on Linux-01 from 192.168.186.185, shared sshd pid 258577, absence of success evidence) are directly supported by the cited Event IDs and match the source fields.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000004",
+        "EVT-BLIND-0006-000006",
+        "EVT-BLIND-0006-000008",
+        "EVT-BLIND-0006-000010",
+        "EVT-BLIND-0006-000001",
+        "EVT-BLIND-0006-000002",
+        "EVT-BLIND-0006-000005",
+        "EVT-BLIND-0006-000007",
+        "EVT-BLIND-0006-000009"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Every finding, the severity rationale, and the MITRE mapping carry field-level Event ID citations that resolve to the supplied source events; archive duplicates are not double-counted as independent activity.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000004",
+        "EVT-BLIND-0006-000006",
+        "EVT-BLIND-0006-000008",
+        "EVT-BLIND-0006-000010",
+        "EVT-BLIND-0006-000001",
+        "EVT-BLIND-0006-000005",
+        "EVT-BLIND-0006-000007",
+        "EVT-BLIND-0006-000009"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "Covers the failure sequence, account/host/source IP attribution, missing success evidence, PID-linkage limitation, and analyst review flag; minor gaps include not noting that the auth-failure events share one source port (47824) and a single sshd session, and no explicit contradiction statement beyond the compromise caveat.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000004",
+        "EVT-BLIND-0006-000010",
+        "EVT-BLIND-0006-000003"
+      ],
+      "material_issues": [
+        "Does not mention the persistent single source port 47824 / single sshd session observation that helps bound the pattern."
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "Carefully limits conclusions: states failures do not prove successful login or compromise, labels findings as supported rather than confirmed compromise, explains the medium severity rationale, and avoids treating playbook content as evidence.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000004",
+        "EVT-BLIND-0006-000001"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "Provides actionable next steps (search for ssh_auth_success/ssh_session_opened, validate legitimacy of the source IP, consider rate limiting) and flags PID linkage and missing network evidence; could be strengthened by noting the single-session/single-port pattern and concrete containment or rate-limit guidance per the playbook.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000004",
+        "EVT-BLIND-0006-000010"
+      ],
+      "material_issues": [
+        "Recommendations lack concrete rate-limit/MFA options referenced in the playbook guidance."
+      ]
+    },
+    "overall_rationale": "The output is well-grounded, fully cited at the Event ID level, and appropriately calibrated to only the observed failed SSH authentication sequence without asserting compromise. Minor improvements would be noting the single source port/session and adding more concrete defensive options."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "542ab95f-a5e9-456f-89aa-9954ab16921c",
+    "usage": {
+      "prompt_tokens": 11930,
+      "completion_tokens": 772,
+      "total_tokens": 12702,
+      "prompt_tokens_details": {
+        "cached_tokens": 11776
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 11776,
+      "prompt_cache_miss_tokens": 154
+    },
+    "cost_usd": 0.001043256,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

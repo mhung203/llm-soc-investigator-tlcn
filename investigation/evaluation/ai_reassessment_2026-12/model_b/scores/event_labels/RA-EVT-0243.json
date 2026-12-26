@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0243",
+  "task": "event_labels",
+  "input_sha256": "9015eb20c8faf4ad2df55e893465d9db94e38a93dbb751d94d6266da8ae2f099",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The only supplied event (source_event_id empty; source_file suricata_eve.json line 1; flow_id 1108764170111231) records an SSH protocol version/software banner exchange from 192.168.186.160 to 192.168.186.185:22 (OpenSSH_8.9p1 client, OpenSSH_10.2p1 server) with no signature, rule, auth outcome, or follow-on activity. Such banner-level telemetry is consistent with routine monitoring or scanning but does not establish attack or compromise, nor can it be dismissed as noise without baseline context, so the event alone cannot be classified reliably.",
+    "source_event_ids": [
+      "1108764170111231"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "faf32e7b-31de-4f62-8daa-762bc5c79e88",
+    "usage": {
+      "prompt_tokens": 778,
+      "completion_tokens": 177,
+      "total_tokens": 955,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 650
+    },
+    "cost_usd": 0.000408168,
+    "http_status": 200
+  }
+}

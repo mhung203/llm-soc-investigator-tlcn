@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0657",
+  "task": "event_labels",
+  "input_sha256": "95fd8dc76be33fc6d489042dfc810f3ff87f920fe4df96f0c92ba9648b5e2ac6",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "This records a new local TTY session for user 'kali' but provides no evidence that the session was unauthorized or part of an attack; classify only this event as insufficient evidence (Event ID 1791583355.163599).",
+    "source_event_ids": [
+      "1791583355.163599"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_057d46e769d8aeea016b2b6470b57887d09de0ecb28db9ba0e",
+    "usage": {
+      "input_tokens": 582,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 92,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 674
+    },
+    "cost_usd": 0.00010420000000000001,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0332",
+  "task": "event_labels",
+  "input_sha256": "40f110e042a84a12c149a7a4d0642697c1438810d70787522aee1d7305d92334",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a periodic Suricata engine statistics record (event_type suricata_stats, line 6) containing packet/decode counters and flow memory stats, not an alert or security-relevant activity. The source_event_id field is empty; no indicators of attack are present.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c14ae898-2841-48b4-9ed8-84e3d63d7a35",
+    "usage": {
+      "prompt_tokens": 3505,
+      "completion_tokens": 86,
+      "total_tokens": 3591,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3377
+    },
+    "cost_usd": 0.001117068,
+    "http_status": 200
+  }
+}

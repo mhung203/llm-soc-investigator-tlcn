@@ -1,0 +1,143 @@
+{
+  "incident_id": "INC-BLIND-0022",
+  "output_sha256": "a27fed55a100b0f9df5626919fad1f624504b3587f65daf8b425c184f54bd32d",
+  "schema_valid": true,
+  "context_valid": true,
+  "status": "invalid",
+  "issues": [
+    {
+      "code": "raw_log_excerpt_mismatch",
+      "path": "/findings/3/evidence/2/observed_value",
+      "reason": "Expected a nonempty verbatim raw_log excerpt."
+    },
+    {
+      "code": "raw_log_excerpt_mismatch",
+      "path": "/findings/3/evidence/3/observed_value",
+      "reason": "Expected a nonempty verbatim raw_log excerpt."
+    }
+  ],
+  "review_warnings": [],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "path": "/findings/0",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/0/evidence/0",
+          "event_id": "EVT-BLIND-0022-000001",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "path": "/findings/1",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/1/evidence/0",
+          "event_id": "EVT-BLIND-0022-000005",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "supported_by_rule",
+        "rule_id": "OBS-HTTP-POST"
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "path": "/findings/2",
+      "status": "requires_review",
+      "citations": [
+        {
+          "path": "/findings/2/evidence/0",
+          "event_id": "EVT-BLIND-0022-000006",
+          "status": "valid"
+        }
+      ],
+      "claim": {
+        "status": "supported_by_rule",
+        "rule_id": "OBS-HTTP-FILE-TRANSFER"
+      },
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F004",
+      "path": "/findings/3",
+      "status": "invalid",
+      "citations": [
+        {
+          "path": "/findings/3/evidence/0",
+          "event_id": "EVT-BLIND-0022-000005",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/3/evidence/1",
+          "event_id": "EVT-BLIND-0022-000006",
+          "status": "valid"
+        },
+        {
+          "path": "/findings/3/evidence/2",
+          "event_id": "EVT-BLIND-0022-000005",
+          "status": "invalid"
+        },
+        {
+          "path": "/findings/3/evidence/3",
+          "event_id": "EVT-BLIND-0022-000006",
+          "status": "invalid"
+        }
+      ],
+      "claim": {
+        "status": "requires_review",
+        "rule_id": null
+      },
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "path": "/summary",
+      "status": "requires_review"
+    },
+    {
+      "path": "/severity",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/0",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/1",
+      "status": "requires_review"
+    },
+    {
+      "path": "/recommendations/2",
+      "status": "requires_review"
+    }
+  ],
+  "semantic_validation_performed": false,
+  "structured_claim_validation_performed": true,
+  "human_review_required": true,
+  "relationship_validation_performed": true,
+  "validated_output_sha256": "617897638afe021ae89e9e997a73f65aa69af4f01517dc2210d84e9b0350a24b",
+  "repeatability_key": {
+    "case_id": "case-0022",
+    "condition": "PURE_LLM",
+    "repetition": 3
+  }
+}

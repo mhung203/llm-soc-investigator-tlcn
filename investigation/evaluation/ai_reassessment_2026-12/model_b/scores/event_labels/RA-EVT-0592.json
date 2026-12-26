@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0592",
+  "task": "event_labels",
+  "input_sha256": "ba744d4fc9d6b6d57729185c592a542e88bddf6ca1317ee0a40c2a05746e12f9",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583337.157973 is a routine PAM notification that user kali's SSH session closed; session closure is a normal administrative event and carries no indicator of compromise or attack activity.",
+    "source_event_ids": [
+      "1791583337.157973"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "8b98839e-7fe9-4b43-a4eb-e583aaea14e7",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 75,
+      "total_tokens": 726,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000247668,
+    "http_status": 200
+  }
+}

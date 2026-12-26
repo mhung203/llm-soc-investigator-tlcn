@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0744",
+  "task": "event_labels",
+  "input_sha256": "0a550ef9d454466f6a8ca6df50a07cc542dbdedb71add238f55175b9240688c6",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583391.172142 is a routine systemd-logind notice that session 124 was removed on Linux-01, with no authentication, network, or process indicators suggesting malicious activity.",
+    "source_event_ids": [
+      "1791583391.172142"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "8831d8e7-6176-4e42-82ca-54726f0ae821",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 74,
+      "total_tokens": 700,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000238968,
+    "http_status": 200
+  }
+}

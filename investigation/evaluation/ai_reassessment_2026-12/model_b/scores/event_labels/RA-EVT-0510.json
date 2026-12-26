@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0510",
+  "task": "event_labels",
+  "input_sha256": "de6df4f8df4cf86313c680f3453c1fdb88efcd3ad42ebe6a62609d5c236ffc43",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583301.146866 is a routine successful SSH publickey authentication for user kali from an RFC1918 address (192.168.186.160) to Linux-01. Success on its own is normal administrative activity; there is no indicator of compromise, brute force, or exfiltration in the supplied fields.",
+    "source_event_ids": [
+      "1791583301.146866"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2ce2d75f-adb9-4848-b3f7-d930139151ca",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 101,
+      "total_tokens": 801,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000293568,
+    "http_status": 200
+  }
+}

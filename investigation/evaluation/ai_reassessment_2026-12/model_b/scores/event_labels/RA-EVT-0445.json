@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0445",
+  "task": "event_labels",
+  "input_sha256": "ca23b2343a869774faa017b85342770bb7a00412acd2ef30a25084de08381ffd",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791581773.140916 is a routine ossec collection of `df -P` filesystem usage output (header line only) from host Linux-01, with no authentication, process, network, or rule-trigger fields indicating malicious activity.",
+    "source_event_ids": [
+      "1791581773.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "7ac431b9-423a-47b3-b495-9c4cdacaf5ce",
+    "usage": {
+      "prompt_tokens": 621,
+      "completion_tokens": 92,
+      "total_tokens": 713,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 493
+    },
+    "cost_usd": 0.000259068,
+    "http_status": 200
+  }
+}

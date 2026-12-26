@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0735",
+  "task": "event_labels",
+  "input_sha256": "ef2c026f713632cb55fda7cbb52eb13e076d72e49fbd2ea3d2ab823619e50298",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Wazuh archive event 1791583391.170481 records a successful SSH publickey authentication for user kali from 192.168.186.160, which is an authentication success, not proof of compromise or malicious activity. The event alone does not establish whether this login was legitimate or adversarial, so classification is not reliable.",
+    "source_event_ids": [
+      "1791583391.170481"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "03aad85e-70cd-4a1d-8186-bfeea17e6ca6",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 107,
+      "total_tokens": 807,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000300768,
+    "http_status": 200
+  }
+}

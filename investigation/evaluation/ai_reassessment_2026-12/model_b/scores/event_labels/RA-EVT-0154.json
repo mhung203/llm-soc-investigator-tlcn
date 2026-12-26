@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0154",
+  "task": "event_labels",
+  "input_sha256": "ee94e23d4130afa63a5ade17753c85f33537d531f58d4af1b70455646379d9ae",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Source Event RA-EVT-0154 (suricata_eve.json line 3) is an SSH client-vs-server version observation from 192.168.186.185 to 192.168.186.186:22, showing a libssh 0.11.3 client. The custom libssh library rather than a standard OpenSSH client is mildly anomalous and consistent with tooling, but the event records only banner/version metadata, with no login attempt, authentication result, or payload. It is therefore contextual enrichment only, not evidence of an attack or compromise.",
+    "source_event_ids": [
+      "RA-EVT-0154"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ace29b83-a574-423f-ab3b-6eb62ad67dff",
+    "usage": {
+      "prompt_tokens": 777,
+      "completion_tokens": 153,
+      "total_tokens": 930,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 649
+    },
+    "cost_usd": 0.000379068,
+    "http_status": 200
+  }
+}

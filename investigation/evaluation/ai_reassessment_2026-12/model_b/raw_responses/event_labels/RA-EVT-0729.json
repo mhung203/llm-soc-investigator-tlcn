@@ -1,0 +1,32 @@
+{
+  "id": "a91d20dd-d3c4-4fb2-8a95-85aa8279a912",
+  "object": "chat.completion",
+  "created": 1798005923,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791583391.173045 is a Wazuh PAM alert (rule 5501) reporting that an sshd session was opened for user kali, with uid=1000 and auid=0. A successful PAM session open shows a login did occur, but the fields alone do not establish whether it was benign or malicious, and no supporting activity is supplied.\",\"source_event_ids\":[\"1791583391.173045\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 114,
+    "total_tokens": 777,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

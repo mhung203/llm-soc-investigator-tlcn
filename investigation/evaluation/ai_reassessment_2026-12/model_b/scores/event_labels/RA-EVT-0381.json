@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0381",
+  "task": "event_labels",
+  "input_sha256": "e247fbee03dfd53a77f1ae529255d3c9a3805f9f553ef951234ec6d5220b064f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791580692.139405 is a routine Wazuh archive entry capturing `df -P` output showing tmpfs at 1% usage on /dev/shm. This is normal system monitoring with no security-relevant activity, indicator, or anomaly.",
+    "source_event_ids": [
+      "1791580692.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "53679245-7b4a-45c5-8572-82d35c7e1b9e",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 88,
+      "total_tokens": 714,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.00025576799999999997,
+    "http_status": 200
+  }
+}

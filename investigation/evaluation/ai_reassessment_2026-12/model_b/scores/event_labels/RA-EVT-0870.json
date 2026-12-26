@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0870",
+  "task": "event_labels",
+  "input_sha256": "88dcf20679ace4accf110a824178f06589c8ab633aed14d2540c61c9b472b35f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583445.184650 records a successful SSH publickey authentication for user 'kali' from 192.168.186.160 (rule 5715, severity 3). Publickey auth success is routine administrative activity; no failure burst, privilege change, or post-auth anomaly is present in the supplied fields, so it carries no attack or supporting signal on its own.",
+    "source_event_ids": [
+      "1791583445.184650"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "41462cd4-5775-40ed-a42b-1039589df0b9",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 113,
+      "total_tokens": 813,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000307968,
+    "http_status": 200
+  }
+}

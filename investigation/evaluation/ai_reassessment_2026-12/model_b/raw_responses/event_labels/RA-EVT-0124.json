@@ -1,0 +1,32 @@
+{
+  "id": "35d3a580-4e9c-41c4-918a-7f758834c57b",
+  "object": "chat.completion",
+  "created": 1798005071,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"This is a routine Suricata engine statistics event (uptime, packet/flow counters, zero decoder errors/drops) with no src/dst, rule, signature, or user fields. It is operational telemetry from the source event RA-EVT-0124 (suricata_eve.json line 13) and provides no evidence of compromise or attack activity.\",\"source_event_ids\":[\"RA-EVT-0124\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3503,
+    "completion_tokens": 107,
+    "total_tokens": 3610,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3375
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

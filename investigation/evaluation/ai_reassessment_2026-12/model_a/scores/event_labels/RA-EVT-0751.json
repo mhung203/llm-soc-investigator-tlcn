@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0751",
+  "task": "event_labels",
+  "input_sha256": "19c53046ed83e7fdf1c7383e4a8a33d015b07d382be3114d69b79c857773e402",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This is a routine SSH session-closed message with no indication of malicious activity; source event 1791583391.173045.",
+    "source_event_ids": [
+      "1791583391.173045"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0002b92dabf84b65016b2b6509219487d0936429732002be37",
+    "usage": {
+      "input_tokens": 587,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 139,
+      "output_tokens_details": {
+        "reasoning_tokens": 70
+      },
+      "total_tokens": 726
+    },
+    "cost_usd": 0.0001282,
+    "http_status": 200
+  }
+}

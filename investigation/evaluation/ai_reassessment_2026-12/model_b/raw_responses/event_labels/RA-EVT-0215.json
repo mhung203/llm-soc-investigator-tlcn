@@ -1,0 +1,32 @@
+{
+  "id": "675bc08e-0fac-4405-894b-c0579746bdb4",
+  "object": "chat.completion",
+  "created": 1798005195,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791575663.88434 is a single sshd 'Failed password' for user kali from a LAN address (192.168.186.185); failed SSH logins do not prove compromise, there is no repetition or success indicator, and the event alone shows no attack artifact. Severity 5 is low and consistent with routine background authentication failure noise.\", \"source_event_ids\": [\"1791575663.88434\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 113,
+    "total_tokens": 776,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

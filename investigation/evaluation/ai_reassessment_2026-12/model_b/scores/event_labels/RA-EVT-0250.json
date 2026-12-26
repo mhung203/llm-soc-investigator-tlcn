@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0250",
+  "task": "event_labels",
+  "input_sha256": "be0c100ee8afd2ed79196dd350ee33914baeca7460a20b51bf66e0ccd064064c",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575711.96908 is a low-severity (5) Wazuh alert for a failed unix_chkpwd password check for user 'kali'. A failed password check does not demonstrate compromise; it is a routine authentication failure with no other corroborating fields.",
+    "source_event_ids": [
+      "1791575711.96908"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "13f947e1-843c-4453-9681-b3c6090d8bbd",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 98,
+      "total_tokens": 748,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000274968,
+    "http_status": 200
+  }
+}

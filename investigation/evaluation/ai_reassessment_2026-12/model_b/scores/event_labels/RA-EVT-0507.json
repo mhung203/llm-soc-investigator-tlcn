@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0507",
+  "task": "event_labels",
+  "input_sha256": "2360dfd9e99263db6dc370d3c9ef4e3e16e6ae1bf9eba5b445634a62ead61ed1",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Wazuh alert 1791583301.150770 records a PAM SSH session opened for user kali on Linux-01 (rule 5501). This is a successful interactive/session event, but the fields show no preceding failed logins, command activity, or network connection; it is only weakly indicative of activity and does not by itself establish compromise or attack.",
+    "source_event_ids": [
+      "1791583301.150770"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "6c7a58b8-0e2c-41ba-9ff9-e4bddc0ab6d3",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 110,
+      "total_tokens": 773,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000293268,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "fd3c0ed3-4466-4525-b295-50d9560e576c",
+  "object": "chat.completion",
+  "created": 1798005585,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"A brief, closed HTTP/TCP flow between two private hosts (192.168.186.186 -> 192.168.186.185:8080) with only 8 packets and 770 bytes total, alerted=false, and no signature or rule match. Nothing indicates compromise or exfiltration; it is routine LAN traffic. Note the event has an empty source_event_id field, so only the flow reference (flow_id 469439295114597, suricata_eve.json line 3) is available for citation.\", \"source_event_ids\": [\"469439295114597\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 895,
+    "completion_tokens": 145,
+    "total_tokens": 1040,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 767
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

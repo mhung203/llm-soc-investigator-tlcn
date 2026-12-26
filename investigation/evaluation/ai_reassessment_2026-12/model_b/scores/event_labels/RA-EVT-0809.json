@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0809",
+  "task": "event_labels",
+  "input_sha256": "1a4ffd2a923cec1a7adfd1368ab6799a3f1c4c557a1adbc54e145e24fdef8386",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583409.179545 is a routine systemd-logind session removal on Linux-01, a benign administrative log with no indicators of compromise or adversarial activity.",
+    "source_event_ids": [
+      "1791583409.179545"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "3e9b519b-9888-415c-9552-6c76a5046e6d",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 74,
+      "total_tokens": 700,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000238968,
+    "http_status": 200
+  }
+}

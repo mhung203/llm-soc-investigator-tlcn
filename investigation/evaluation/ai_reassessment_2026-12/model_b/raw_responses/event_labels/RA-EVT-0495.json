@@ -1,0 +1,32 @@
+{
+  "id": "33287c74-9859-4eae-9f89-1daa74603b08",
+  "object": "chat.completion",
+  "created": 1798005589,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"The Suricata event (source_event_id empty; suricata_eve.json line 5) shows only an internal HTTP/1.1 POST to /upload from 192.168.186.186 to 192.168.186.185:8080 using curl, with no response status or payload evidence. A single POST does not prove successful exfiltration, and the event is too thin to classify as attack or supporting evidence.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 789,
+    "completion_tokens": 118,
+    "total_tokens": 907,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 661
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

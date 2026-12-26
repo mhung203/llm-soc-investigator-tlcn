@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0429",
+  "task": "event_labels",
+  "input_sha256": "a0d6a37b4e227015cfd00a555fcb8ee4653e576fa6e153bd6d38d57c3ecc98c8",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581413.140110 is a routine 'df -P' output showing tmpfs usage at 1% on /run/user/1000, with no malicious indicators, anomalous fields, or security-relevant activity.",
+    "source_event_ids": [
+      "1791581413.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a6f9482e-9ce3-4f79-a34a-4f9796caec66",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 81,
+      "total_tokens": 707,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000247368,
+    "http_status": 200
+  }
+}

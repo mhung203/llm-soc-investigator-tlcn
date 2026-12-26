@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0066",
+  "task": "event_labels",
+  "input_sha256": "eab7114685652f223b6744dde1694f97ee999adde5bb4d4749e6a3538ac80c64",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791570160.65667 shows sshd-session on Linux-01 closing a connection from 192.168.186.185 for authenticating user kali before authentication ([preauth]). This indicates an aborted SSH authentication attempt, not a successful login or account compromise; no post-auth activity or failure count is provided, so the event alone cannot be classified reliably.",
+    "source_event_ids": [
+      "1791570160.65667"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e60e32e0-4cbf-42be-a858-79ae210b477a",
+    "usage": {
+      "prompt_tokens": 652,
+      "completion_tokens": 112,
+      "total_tokens": 764,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 524
+    },
+    "cost_usd": 0.000292368,
+    "http_status": 200
+  }
+}

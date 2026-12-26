@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0734",
+  "task": "event_labels",
+  "input_sha256": "786844b80d30042a50599e7166f841251831992236bbbe69c45694e70a12740f",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event reports a file added at /home/kali/exfil-lab/EX-007.txt, but that alone does not establish malicious activity or its purpose. Source event: 1791583390.170481.",
+    "source_event_ids": [
+      "1791583390.170481"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0b2ec1f617d69e48016b2b64f133ac87d09558e062ac6e2ab9",
+    "usage": {
+      "input_tokens": 567,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 172,
+      "output_tokens_details": {
+        "reasoning_tokens": 82
+      },
+      "total_tokens": 739
+    },
+    "cost_usd": 0.0001427,
+    "http_status": 200
+  }
+}

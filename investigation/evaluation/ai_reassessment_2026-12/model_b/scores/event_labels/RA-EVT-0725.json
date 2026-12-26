@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0725",
+  "task": "event_labels",
+  "input_sha256": "c157bfe005699953bdb90af2d54dd8cca4b6991cf86eca3a3d0beaec8c50529f",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Wazuh alert 1791583391.171184 records a successful SSH publickey login for user kali from 192.168.186.160 on Linux-01, which corroborates access activity but alone does not establish compromise or malicious intent.",
+    "source_event_ids": [
+      "1791583391.171184"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "1809e428-6ade-4278-b6dc-9b37d29964a0",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 86,
+      "total_tokens": 786,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000275568,
+    "http_status": 200
+  }
+}

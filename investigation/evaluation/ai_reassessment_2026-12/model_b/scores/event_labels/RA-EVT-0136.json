@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0136",
+  "task": "event_labels",
+  "input_sha256": "6396eea0ff506275ee537253459c09a3fdfeb79aa9aebe9d421def2739d89dda",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791575595.75041 is a single sshd failed-password alert (rule 5760) for user kali from 192.168.186.185 on Linux-01. A lone failed SSH login does not demonstrate compromise or malicious activity, and there is no corroborating context (no repeated attempts in this event, no successful auth, no post-auth activity). Low-severity (5) authentication failure is consistent with routine or background noise.",
+    "source_event_ids": [
+      "1791575595.75041"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "06fbc4fa-ab37-404a-bf76-dee30f14d7f4",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 134,
+      "total_tokens": 797,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000322068,
+    "http_status": 200
+  }
+}

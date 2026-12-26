@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0699",
+  "task": "event_labels",
+  "input_sha256": "2a3a63e9cafdb214daeea8f3f839e0da0e2d73e57e48f40d09897f0da35e2bee",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583373.167419 is a routine systemd-logind message indicating session 121 was removed; it contains no authentication failure, privilege change, network activity, or other indicator of compromise, so it is benign operational noise.",
+    "source_event_ids": [
+      "1791583373.167419"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "711b956b-4a17-4127-b2c7-fc890fbd1398",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 87,
+      "total_tokens": 713,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000254568,
+    "http_status": 200
+  }
+}

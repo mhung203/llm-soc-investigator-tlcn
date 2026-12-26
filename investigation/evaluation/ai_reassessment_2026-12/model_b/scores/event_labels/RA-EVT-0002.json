@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0002",
+  "task": "event_labels",
+  "input_sha256": "895daa8af1bb671b5fbedd79bc71efd1d8d1ba7f2cec73106e790a244a651c5e",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570136.61527 is a single failed SSH PAM authentication for user kali from 192.168.186.185 (rule 5503). A failed login alone does not prove compromise or malicious activity; without repeated attempts or other context it is low-severity noise.",
+    "source_event_ids": [
+      "1791570136.61527"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "0e9fe52e-1f4b-450c-86a7-4fe9e3eb6fca",
+    "usage": {
+      "prompt_tokens": 688,
+      "completion_tokens": 94,
+      "total_tokens": 782,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 560
+    },
+    "cost_usd": 0.000281568,
+    "http_status": 200
+  }
+}

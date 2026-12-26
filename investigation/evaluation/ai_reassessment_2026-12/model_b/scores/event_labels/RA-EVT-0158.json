@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0158",
+  "task": "event_labels",
+  "input_sha256": "0c6f16fe6369d036049d8f05464f661ceeb6f2156f38c106e9334df9f5cdbe60",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791575617.77873 is a Wazuh alert (rule 5557) for a failed PAM password check by unix_chkpwd for user kali. This is authentication-failure telemetry rather than proof of compromise, but it is directly relevant potential reconnaissance or brute-force activity on Linux-01 and warrants correlation with surrounding auth events.",
+    "source_event_ids": [
+      "1791575617.77873"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "5921628f-5d0d-4873-93e6-e24131bff1fa",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 114,
+      "total_tokens": 764,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000294168,
+    "http_status": 200
+  }
+}

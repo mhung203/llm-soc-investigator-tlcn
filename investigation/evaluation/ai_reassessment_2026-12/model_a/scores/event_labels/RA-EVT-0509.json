@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0509",
+  "task": "event_labels",
+  "input_sha256": "c937f39cc9d23aad4c2b979fe9d713a5f18583cee76e26d79089868f44b3cb6a",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event reports a file added under an exfil-lab directory, but gives no evidence that the file addition was unauthorized or malicious. Source event: 1791583301.146429.",
+    "source_event_ids": [
+      "1791583301.146429"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0cd0abcdc08e782e016b2b638956cc87d0809b7c3be38017d0",
+    "usage": {
+      "input_tokens": 567,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 162,
+      "output_tokens_details": {
+        "reasoning_tokens": 78
+      },
+      "total_tokens": 729
+    },
+    "cost_usd": 0.0001377,
+    "http_status": 200
+  }
+}

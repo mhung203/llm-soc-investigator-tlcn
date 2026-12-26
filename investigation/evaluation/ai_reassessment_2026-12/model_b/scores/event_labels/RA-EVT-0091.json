@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0091",
+  "task": "event_labels",
+  "input_sha256": "7f0fd7f6a8fb45239afc53fa15b492e8cc65876e536ece7c0a1470daa9540e4d",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791573357.66152 is a routine Wazuh 'df -P' output entry showing tmpfs at 0% usage for /sys/firmware. This is a benign filesystem health check with no attack or compromise indicator.",
+    "source_event_ids": [
+      "1791573357.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ef66f649-6c59-4193-bd54-3e998aef4ef5",
+    "usage": {
+      "prompt_tokens": 621,
+      "completion_tokens": 85,
+      "total_tokens": 706,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 493
+    },
+    "cost_usd": 0.000250668,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0157",
+  "task": "event_labels",
+  "input_sha256": "c39cc0b205557941cc6971644efa4a286287afda395cd070bc2541a85b4350db",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a periodic Suricata runtime statistics record (event_type=suricata_stats, source_file=suricata_eve.json line 6) containing only engine counters (packet capture, flow, decoder, and detect stats). It contains no attacker/target context, rule match, or suspicious activity and therefore represents benign telemetry noise. Note that the supplied source_event_id field is empty, so the file/line reference identifies the source.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c4d8098a-a0c0-4b5a-b040-a0c79c827941",
+    "usage": {
+      "prompt_tokens": 3504,
+      "completion_tokens": 122,
+      "total_tokens": 3626,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3376
+    },
+    "cost_usd": 0.0011599680000000002,
+    "http_status": 200
+  }
+}

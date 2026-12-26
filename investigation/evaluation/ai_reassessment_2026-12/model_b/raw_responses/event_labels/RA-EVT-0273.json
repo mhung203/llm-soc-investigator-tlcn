@@ -1,0 +1,32 @@
+{
+  "id": "8d189e48-3abc-4dfd-8463-f0397d06fa9c",
+  "object": "chat.completion",
+  "created": 1798005285,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"Suricata internal statistics snapshot (uptime, packet/flow counters, detect engines) with no src/dst IPs, rule match, signature, or alert content beyond aggregate counts; routine telemetry, not threat-related.\",\"source_event_ids\":[\"suricata_eve.json:6\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3504,
+    "completion_tokens": 80,
+    "total_tokens": 3584,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3376
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

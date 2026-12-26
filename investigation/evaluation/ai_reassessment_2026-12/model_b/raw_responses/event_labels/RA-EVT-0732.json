@@ -1,0 +1,32 @@
+{
+  "id": "98ee9962-d003-4b21-9f55-c9c7bc9bfb86",
+  "object": "chat.completion",
+  "created": 1798005928,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"supporting_evidence\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791583391.174385 records a PAM session opened for user kali on Linux-01 via sshd-session, which is relevant to account-activity tracking but by itself does not prove malicious compromise; it is supporting context for SSH access investigation.\", \"source_event_ids\": [\"1791583391.174385\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 94,
+    "total_tokens": 757,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

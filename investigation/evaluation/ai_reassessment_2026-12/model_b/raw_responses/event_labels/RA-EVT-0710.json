@@ -1,0 +1,32 @@
+{
+  "id": "6fef1385-f3ec-4572-94c0-8ce9dc6182fe",
+  "object": "chat.completion",
+  "created": 1798005894,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791583373.168759 records a successful SSH public-key authentication for user kali from 192.168.186.160 (Wazuh rule 5715). A successful login is not itself proof of compromise or malicious activity; without context on whether this source/user is expected on Linux-01, the event cannot be classified reliably.\",\"source_event_ids\":[\"1791583373.168759\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 700,
+    "completion_tokens": 106,
+    "total_tokens": 806,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 572
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

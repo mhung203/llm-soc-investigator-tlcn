@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0795",
+  "task": "event_labels",
+  "input_sha256": "32e5ddf2cd39e44f3c32f74073ab6f33972e5528db3588b16bee41c4cabc2d9c",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "A session disconnect alone does not establish malicious activity or a confirmed benign event (source_event_id: 1791583409.178205).",
+    "source_event_ids": [
+      "1791583409.178205"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0983e898a0b099ad016b2b654bc73487d0b7be7c9d05c571fc",
+    "usage": {
+      "input_tokens": 587,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 150,
+      "output_tokens_details": {
+        "reasoning_tokens": 76
+      },
+      "total_tokens": 737
+    },
+    "cost_usd": 0.0001337,
+    "http_status": 200
+  }
+}

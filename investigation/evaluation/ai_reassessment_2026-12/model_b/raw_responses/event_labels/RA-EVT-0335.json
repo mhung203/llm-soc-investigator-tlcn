@@ -1,0 +1,32 @@
+{
+  "id": "c69c8af6-2c8f-4e47-9991-9c308256b7ab",
+  "object": "chat.completion",
+  "created": 1798005376,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791575805.113506 is a single PAM authentication failure for user kali on Linux-01 from 192.168.186.185. A failed SSH login alone does not indicate account compromise or malicious activity, and no other indicators are present.\",\"source_event_ids\":[\"1791575805.113506\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 688,
+    "completion_tokens": 87,
+    "total_tokens": 775,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 560
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

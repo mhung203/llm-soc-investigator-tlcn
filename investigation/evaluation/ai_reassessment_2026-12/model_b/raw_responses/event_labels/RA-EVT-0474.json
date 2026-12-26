@@ -1,0 +1,32 @@
+{
+  "id": "460ea23c-0214-4e1c-81d9-d57ce0a8e14e",
+  "object": "chat.completion",
+  "created": 1798005559,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"Event 1791582101.140916 is a routine systemd service-start message for xfconfd on Linux-01, with no authentication, network, or suspicious activity indicating an attack.\",\"source_event_ids\":[\"1791582101.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 630,
+    "completion_tokens": 73,
+    "total_tokens": 703,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 502
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

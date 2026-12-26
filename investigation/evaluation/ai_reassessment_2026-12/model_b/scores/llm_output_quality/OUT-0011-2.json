@@ -1,0 +1,81 @@
+{
+  "item_id": "OUT-0011-2",
+  "task": "llm_output_quality",
+  "input_sha256": "87ae4f60e8e47de527c3c123a146d836177d09c0c94d9146bfd787a83ee476bc",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "All factual claims map directly to cited source fields: event type classifications, shared flow_id, POST /upload context, 89-byte body, and the stated plaintext limitation. No unsupported compromise or exfiltration conclusion is asserted.",
+      "source_event_ids": [
+        "EVT-BLIND-0011-000001",
+        "EVT-BLIND-0011-000002"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "Each factual finding names a verifiable event ID and field, and the same-flow relationship cites both events. However, the summary and limitations repeat key source details without explicit event-ID attribution, and recommendation details such as the 89-byte body lack a direct source reference.",
+      "source_event_ids": [
+        "EVT-BLIND-0011-000001",
+        "EVT-BLIND-0011-000002"
+      ],
+      "material_issues": [
+        "Some contextual details in the summary and recommendations are not explicitly tied back to source Event IDs."
+      ]
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "The output accurately covers both observed events, the shared flow, the 89-byte POST body, and the lack of response or receipt evidence. It could more fully capture source, destination, TCP/8080, curl user agent, fileinfo state, stored=false, and body integrity metadata relevant to the playbook.",
+      "source_event_ids": [
+        "EVT-BLIND-0011-000001",
+        "EVT-BLIND-0011-000002"
+      ],
+      "material_issues": [
+        "Omits several relevant event fields, including src/dst ports, hostname, user agent, fileinfo stored/state, and SHA-256 body hash."
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "The insufficient_evidence severity and caveats are appropriately conservative: same flow and HTTP POST do not prove authorization, successful transfer, or impact. MITRE mapping is correctly left empty rather than forcing T1048.003 from POST alone.",
+      "source_event_ids": [
+        "EVT-BLIND-0011-000001",
+        "EVT-BLIND-0011-000002"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "The next steps are practical: verify the /upload service authorization, compare the 89-byte body to expected business data, and collect server or application response logs before deciding on exfiltration. It is useful but could explicitly recommend preserving the pcap and matching the body hash or flow correlation for analyst validation.",
+      "source_event_ids": [
+        "EVT-BLIND-0011-000001",
+        "EVT-BLIND-0011-000002"
+      ],
+      "material_issues": [
+        "Recommendations do not explicitly mention preserving the pcap or using the captured body hash to verify integrity."
+      ]
+    },
+    "overall_rationale": "The output is well grounded and properly calibrated, avoiding premature exfiltration or compromise claims. It is complete enough to support triage but could improve by attributing more contextual details to event IDs and capturing additional flow/file metadata and preservation steps."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "b64698af-5c7a-4834-a816-0d1e7db1dc4f",
+    "usage": {
+      "prompt_tokens": 4900,
+      "completion_tokens": 644,
+      "total_tokens": 5544,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 4388
+    },
+    "cost_usd": 0.0020922719999999996,
+    "http_status": 200
+  }
+}

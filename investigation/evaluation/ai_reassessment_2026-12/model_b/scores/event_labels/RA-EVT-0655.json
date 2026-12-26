@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0655",
+  "task": "event_labels",
+  "input_sha256": "9eae00a425652efa1c7c9a74e95d7ff667b1dde241e0219d8edfee47003586c6",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583355.163078 is a routine sshd publickey authentication success for user kali from 192.168.186.160 on a Linux host. With no preceding failed logins, anomalies, or other context supplied, it is an expected administrative login rather than attack evidence.",
+    "source_event_ids": [
+      "1791583355.163078"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e204b8d8-d81b-4b04-88c6-f861a8062ecf",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 93,
+      "total_tokens": 793,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000283968,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "34ca5ec5-8aa6-4d12-9181-81f259a05a2c",
+  "object": "chat.completion",
+  "created": 1798005498,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Source event 1791581413.140110 is a routine Wazuh archive output of a 'df -P' disk filesystem listing, showing only an empty tmpfs-style mount with 0 blocks used. It contains no authentication, network, or process indicators and is benign system state, not an attack or supporting signal.\",\"source_event_ids\":[\"1791581413.140110\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 629,
+    "completion_tokens": 100,
+    "total_tokens": 729,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 501
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

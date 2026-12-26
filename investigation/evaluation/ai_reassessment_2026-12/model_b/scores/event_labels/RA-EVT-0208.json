@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0208",
+  "task": "event_labels",
+  "input_sha256": "277a2646eb046e73bd96995aae83fdf49ca951212e2feafa603f5d790bbd2aef",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791575653.85734 records a failed password check for user kali via unix_chkpwd (rule 5557). This indicates an unsuccessful authentication attempt, which may support an investigation into credential guessing but does not establish compromise or malicious intent on its own.",
+    "source_event_ids": [
+      "1791575653.85734"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f9c7f9d9-8252-4cab-a320-f17b474e52be",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 96,
+      "total_tokens": 746,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000272568,
+    "http_status": 200
+  }
+}

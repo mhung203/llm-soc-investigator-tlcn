@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0017",
+  "task": "event_labels",
+  "input_sha256": "236705a8b85edd05f5b9d8e366da8001af6e19c8ef31c93e5b4bc7c9a95c6b43",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791569756.59997 is a routine Wazuh ossec output of a 'df -P' filesystem usage check showing 61% usage on the overlay mount. It contains no authentication, network, process, or user activity indicating an attack or precursor, so it is benign monitoring noise.",
+    "source_event_ids": [
+      "1791569756.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "9bd3a9d2-3d02-4efa-a77a-de236ff3e695",
+    "usage": {
+      "prompt_tokens": 618,
+      "completion_tokens": 103,
+      "total_tokens": 721,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 490
+    },
+    "cost_usd": 0.000271368,
+    "http_status": 200
+  }
+}

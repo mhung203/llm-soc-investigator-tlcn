@@ -1,0 +1,32 @@
+{
+  "id": "4a836cc8-1e04-4c7b-af3a-e5b2d3c5886a",
+  "object": "chat.completion",
+  "created": 1798005848,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"supporting_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Suricata HTTP record shows a single internal-to-internal POST to /upload (status 200, curl/8.17.0) from 192.168.186.186 to 192.168.186.185:8081 (flow 1184517158803135, source_line 3). A 200 response and curl upload are potentially notable, but one POST does not prove successful exfiltration or compromise, so this is only corroborative rather than attack evidence.\",\"source_event_ids\":[\"1184517158803135\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 795,
+    "completion_tokens": 134,
+    "total_tokens": 929,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 667
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

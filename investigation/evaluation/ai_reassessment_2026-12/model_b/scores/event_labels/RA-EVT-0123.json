@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0123",
+  "task": "event_labels",
+  "input_sha256": "763f83e8970ba0d471237fa17697bb02cafa923b5747c3e6c2b663e839c74361",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "The event (suricata_eve.json line 12) is a routine Suricata stats/telemetry heartbeat containing only aggregate counters (packet, flow, and protocol statistics), with no alerts, suspicious fields, or indicators of malicious activity. It is benign operational noise.",
+    "source_event_ids": [
+      "suricata_eve.json:12"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "7fd915a5-678d-437c-a379-1ebaa2f4ec6b",
+    "usage": {
+      "prompt_tokens": 3503,
+      "completion_tokens": 91,
+      "total_tokens": 3594,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3375
+    },
+    "cost_usd": 0.0011224680000000002,
+    "http_status": 200
+  }
+}

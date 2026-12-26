@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0586",
+  "task": "event_labels",
+  "input_sha256": "72fea9b973d2dea446dc456ff313950a70330c8df1c6da62c3cf5ca88bd04098",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Suricata alert (signature ET INFO Python BaseHTTP ServerBanner, informational severity 3, action allowed) fired on a single HTTP POST to /upload from 192.168.186.185:8081, with status 200 and only 9 bytes in the uploaded file. The signature is merely a server-banner informational signature, not a malicious rule, and a single small POST does not establish successful exfiltration or compromise; with no corroborating host or network context, the event alone cannot be classified as attack or noise.",
+    "source_event_ids": [
+      ""
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "bc8ad3c7-89de-41a8-bc97-0baba13fffe1",
+    "usage": {
+      "prompt_tokens": 1111,
+      "completion_tokens": 139,
+      "total_tokens": 1250,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 983
+    },
+    "cost_usd": 0.00046246799999999995,
+    "http_status": 200
+  }
+}

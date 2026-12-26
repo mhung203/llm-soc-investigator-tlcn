@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0086",
+  "task": "event_labels",
+  "input_sha256": "3242e5eb019e9956045922b5c9f5518fa903315720150385f2884d6363ccdf5a",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791573357.66152 is a routine Wazuh agent disk-usage output ('df -P') showing a tmpfs mount at 0% utilization, with no security-relevant anomaly, authentication activity, or network behavior.",
+    "source_event_ids": [
+      "1791573357.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "4cefcf48-120e-4f8c-857d-9763f9b7cd5a",
+    "usage": {
+      "prompt_tokens": 616,
+      "completion_tokens": 83,
+      "total_tokens": 699,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 488
+    },
+    "cost_usd": 0.000246768,
+    "http_status": 200
+  }
+}

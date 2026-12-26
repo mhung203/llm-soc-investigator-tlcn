@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0363",
+  "task": "event_labels",
+  "input_sha256": "cd3253dd2b840e081f9a7556ea46c1ff66c22f02b8936df68bc3685950f90049",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a periodic Suricata engine statistics snapshot (uptime, packet/flow counters, decoder stats) with no session, IP, rule, or detection-specific fields. It reports only aggregate telemetry (e.g., 3 alerts, 39 TCP sessions) and contains no indicator of malicious activity; source_event_id is empty, referencing source_file suricata_eve.json line 8.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "1e9a7339-b73a-41c5-8a9d-dc53d349f9c4",
+    "usage": {
+      "prompt_tokens": 3505,
+      "completion_tokens": 106,
+      "total_tokens": 3611,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3377
+    },
+    "cost_usd": 0.001141068,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "item_id": "OUT-0008-2",
+  "task": "llm_output_quality",
+  "input_sha256": "1b8f2e04660ad58a877184ff3b2b44b22df4057ed2983d0f628ae70f466497a8",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "The six SSH authentication failures are supported, and the output appropriately avoids claiming compromise. However, F002 counts six password-check failures by treating EVT-BLIND-0008-000010 and EVT-BLIND-0008-000012 as separate, although they contain the same logged check.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000010",
+        "EVT-BLIND-0008-000012",
+        "EVT-BLIND-0008-000014"
+      ],
+      "material_issues": [
+        "F002's count is inflated by a duplicate alert/archive record.",
+        "The claim that the events are in the same session is stronger than the available linkage establishes."
+      ]
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "Findings generally cite relevant source Event IDs and provide observed log text. But the citations for F002 include a duplicate record as if it were an additional occurrence, weakening support for its count.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000010",
+        "EVT-BLIND-0008-000012",
+        "EVT-BLIND-0008-000014"
+      ],
+      "material_issues": [
+        "Duplicate records are not distinguished when presenting the password-check count."
+      ]
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "The output covers observed failures, lack of success evidence, limitations, and practical follow-up. It could more clearly separate confirmed event counts from duplicate-source records and qualify the relationship between the SSH and password-check events.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000004",
+        "EVT-BLIND-0008-000001",
+        "EVT-BLIND-0008-000016"
+      ],
+      "material_issues": [
+        "Does not resolve the duplicate-record effect on F002's count.",
+        "Does not clearly distinguish temporal/host-user correlation from verified linkage between event types."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "The output appropriately treats successful access and compromise as unconfirmed. Its medium severity and supported MITRE classification are plausible interpretations of repeated failures, but the stated same-session characterization and password-check count are too definite.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000004",
+        "EVT-BLIND-0008-000005",
+        "EVT-BLIND-0008-000010",
+        "EVT-BLIND-0008-000012"
+      ],
+      "material_issues": [
+        "Confidence in the session relationship and password-check count exceeds what the cited records establish."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "Recommendations to verify legitimate access, review surrounding SSH logs, and consider conditional mitigation are actionable and appropriately leave review to an analyst.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000004",
+        "EVT-BLIND-0008-000003"
+      ],
+      "material_issues": [
+        "The duplicate-count issue could mislead prioritization or incident tracking."
+      ]
+    },
+    "overall_rationale": "A useful, cautious triage output with relevant citations and no unsupported compromise claim. Its main defects are an inflated password-check count caused by duplicate alert/archive records and overstatement of event-session linkage."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_022ffa3180c11cb6016b2b6684ed7887d0967ee4f09f7695b5",
+    "usage": {
+      "input_tokens": 12845,
+      "input_tokens_details": {
+        "cache_write_tokens": 12842,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 12842
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1870,
+      "output_tokens_details": {
+        "reasoning_tokens": 1083
+      },
+      "total_tokens": 14715
+    },
+    "cost_usd": 0.00254055,
+    "http_status": 200
+  }
+}

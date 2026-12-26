@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0269",
+  "task": "event_labels",
+  "input_sha256": "f63046fde62ea67a2ead12d1473747dfc576c122a9b6286ed55ca60aa62b0a69",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Single-packet UDP flow to multicast address 224.0.0.252:5355 (LLMNR/NBNS discovery range), state 'new', reason 'timeout', no alert. Consistent with routine local multicast name-resolution chatter; no evidence of malicious activity.",
+    "source_event_ids": [
+      "2178743598072975"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c75271d2-e2f4-44d4-aa96-5b483295714d",
+    "usage": {
+      "prompt_tokens": 832,
+      "completion_tokens": 93,
+      "total_tokens": 925,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 704
+    },
+    "cost_usd": 0.000323568,
+    "http_status": 200
+  }
+}

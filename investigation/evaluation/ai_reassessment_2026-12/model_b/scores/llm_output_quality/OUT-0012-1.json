@@ -1,0 +1,79 @@
+{
+  "item_id": "OUT-0012-1",
+  "task": "llm_output_quality",
+  "input_sha256": "db62c6119cc8885450a5f1b0c25849a0419e2d97e5c83549b10ad48d420003d7",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "All three findings restate observable fields (security_event_type, flow_id) exactly as present in EVT-BLIND-0012-000001 and EVT-BLIND-0012-000002; flow linkage is supported by the identical flow_id in both raw logs, and the output avoids asserting payload content or causation.",
+      "source_event_ids": [
+        "EVT-BLIND-0012-000001",
+        "EVT-BLIND-0012-000002"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Each finding carries explicit event_id plus field and observed_value, and severity/MITRE/recommendation sections cite the relevant event IDs. Knowledge documents are cited only in recommendations as guidance, consistent with policy.",
+      "source_event_ids": [
+        "EVT-BLIND-0012-000001",
+        "EVT-BLIND-0012-000002"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "Covers the core observations, linkage, missing evidence, severity, MITRE handling and next steps, but omits concrete technical details already available in the source: source/destination 192.168.186.186:50674 to 192.168.186.185:8080, POST /upload, curl user agent, 89-byte body with body_sha256, and the absence of any response_line.",
+      "source_event_ids": [
+        "EVT-BLIND-0012-000001",
+        "EVT-BLIND-0012-000002"
+      ],
+      "material_issues": [
+        "No mention of the 89-byte body/hash or that the capture is request-only (no server response recorded), which are directly relevant to the exfiltration question."
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "Severity set to insufficient_evidence with a rationale explaining the gaps; T1048.003 marked insufficient_evidence rather than confirmed, aligning with the playbook rules that HTTP POST alone does not prove exfiltration and technique mapping requires evidence review.",
+      "source_event_ids": [
+        "EVT-BLIND-0012-000001",
+        "EVT-BLIND-0012-000002"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "Useful, safe next steps (correlate destination server logs for the flow_id, preserve PCAP, route to analyst review) that avoid premature containment. Value is limited because the recommendations do not reference the specific endpoint, port, user agent or the body hash that an analyst would use to verify the upload.",
+      "source_event_ids": [
+        "EVT-BLIND-0012-000001",
+        "EVT-BLIND-0012-000002"
+      ],
+      "material_issues": [
+        "Recommendations are generic; they do not name /upload on 192.168.186.185:8080, the curl user agent, or the 89-byte body hash as verification anchors."
+      ]
+    },
+    "overall_rationale": "A well-disciplined, evidence-cited output that correctly refrains from claiming exfiltration or confirming T1048.003. Main gap is completeness of technical detail: network endpoints, endpoint path, user agent, body size/hash and the lack of server response are present in the source but not surfaced, slightly reducing operational usefulness."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "87a1773b-be78-4953-9aae-802c4458ab92",
+    "usage": {
+      "prompt_tokens": 5046,
+      "completion_tokens": 703,
+      "total_tokens": 5749,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 4534
+    },
+    "cost_usd": 0.002206872,
+    "http_status": 200
+  }
+}

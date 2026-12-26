@@ -1,0 +1,32 @@
+{
+  "id": "934c67de-9981-4903-bf0c-db42ac8496a7",
+  "object": "chat.completion",
+  "created": 1798005936,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583391.171705 is a routine systemd log confirming a user session was started on Linux-01; no security-relevant indicator (failed auth, privilege escalation, network transfer, or anomalous process) is present, so it is ordinary operational noise.\",\"source_event_ids\":[\"1791583391.171705\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 630,
+    "completion_tokens": 88,
+    "total_tokens": 718,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 502
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

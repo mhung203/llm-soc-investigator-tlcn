@@ -1,0 +1,32 @@
+{
+  "id": "64d41c14-662d-41cd-9228-e90231e7944e",
+  "object": "chat.completion",
+  "created": 1798005325,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"The supplied event (line 2 of suricata_eve.json, flow_id 1958738202039936) is only an SSH banner/version exchange to port 22 and contains no authentication result, session data, or payload. A lone banner exchange carries no evidence of attack or compromise and is consistent with routine SSH traffic. Note that source_event_id is empty, so the flow_id and source line are cited instead.\",\"source_event_ids\":[\"flow_id:1958738202039936\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 777,
+    "completion_tokens": 122,
+    "total_tokens": 899,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 649
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

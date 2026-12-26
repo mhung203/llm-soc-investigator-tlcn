@@ -1,0 +1,32 @@
+{
+  "id": "6001a9bd-2c56-4264-ae4a-13e53eb19ed5",
+  "object": "chat.completion",
+  "created": 1798005641,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583301.150770 is a routine systemd-logind notice of a new local tty session for user 'kali'; it contains no failure, intrusion indicator, or malicious command context, so it is benign background activity rather than evidence of attack.\",\"source_event_ids\":[\"1791583301.150770\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 643,
+    "completion_tokens": 88,
+    "total_tokens": 731,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 515
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

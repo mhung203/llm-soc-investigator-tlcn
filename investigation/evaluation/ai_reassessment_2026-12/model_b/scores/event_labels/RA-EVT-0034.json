@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0034",
+  "task": "event_labels",
+  "input_sha256": "ea644484a4a4e8594630162ee8264a7d0d910a57350184d51dc7ce30b72db1be",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570034.59997 is a Wazuh archive entry of routine `df -P` filesystem output showing the udev mount at 0% use, with no indicators of malicious activity or security relevance.",
+    "source_event_ids": [
+      "1791570034.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "99000251-c5ff-4b47-9fe0-9dbb7beb20e8",
+    "usage": {
+      "prompt_tokens": 625,
+      "completion_tokens": 81,
+      "total_tokens": 706,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 497
+    },
+    "cost_usd": 0.00024706800000000003,
+    "http_status": 200
+  }
+}

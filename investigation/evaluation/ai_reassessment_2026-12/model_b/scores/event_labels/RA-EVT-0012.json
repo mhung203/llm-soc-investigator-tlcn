@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0012",
+  "task": "event_labels",
+  "input_sha256": "0c798a1bf29961adfa13f6aa58c042e45bd66f81680df402599549d26e1c54b5",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Rule 2502 alert for repeated failed PAM authentication on sshd (user kali from 192.168.186.185); failed SSH logins do not prove compromise and no successful authentication or follow-on activity is shown.",
+    "source_event_ids": [
+      "1791570160.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d0fc4167-5c6a-44c4-8bb7-a2d6c663b768",
+    "usage": {
+      "prompt_tokens": 689,
+      "completion_tokens": 79,
+      "total_tokens": 768,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 561
+    },
+    "cost_usd": 0.000263868,
+    "http_status": 200
+  }
+}

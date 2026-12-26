@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0",
+  "baseline_id": "incident_correlation_baseline_v2",
+  "mode": "raw_to_normalized_to_correlation",
+  "created_at": "2026-12-20T16:04:02.145408+00:00",
+  "updated_at": "2026-12-20T16:04:12.731741+00:00",
+  "status": "ready",
+  "ground_truth_used": false,
+  "source_run_count": 20,
+  "normalized_event_count": 903,
+  "incident_count": 22,
+  "inputs": [
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-001/alerts.json",
+      "sha256": "6d013c093bb2953da4d1f8d8713ac42fef2127e0748fbb6aace59802d9d254c6"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-001/archives.json",
+      "sha256": "a5e3197cc9a1ba1eef553b176201066fbb2b0c2299737dfb19a2337747186562"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-002/alerts.json",
+      "sha256": "673a07f39f8f4058bdf1212e05705fab7c1991410101501850f3adf1d35cf7b0"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-002/archives.json",
+      "sha256": "769f666bf82dfde00fa89ed47d371b655f8fa4a340dbe3c4f6f33394bac84fed"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-002/suricata_eve.json",
+      "sha256": "358324b8ec27a66b6aec6e378a8bfe82010c7c4123d9252004e8be411701c741"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-003/alerts.json",
+      "sha256": "22040c381a423558c5175bbf689e7885360bcdbcc1d37ede7f9a5e4c27542b56"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-003/archives.json",
+      "sha256": "87bdbd779ef2cff53a14db3d6c1517635bbb9da070c321438e543c53290fa40d"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-003/suricata_eve.json",
+      "sha256": "e6d33a41fe04c62e39bb12bff28176987549c00138c9181fb0686b5ee2615c8c"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-004/alerts.json",
+      "sha256": "6919bb44ce44bf4e958da17325633ecd9b99cbed3523cb8008885ba8ea9f847c"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-004/archives.json",
+      "sha256": "e70dc21064c1ac9d09ad745f83ea3be13321d944f2709334cb12014228ccbaf0"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-004/suricata_eve.json",
+      "sha256": "b7c3d11493a0c87c7777d31b9dcc6e06e0e71b88f8dcf3216da5f85756329457"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-005/alerts.json",
+      "sha256": "54df15391c808cb8583a303d18c61321c3510b61c78093b9763f17e118c78820"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-005/archives.json",
+      "sha256": "aee1ae5366773d73d76d742e539eddd29ff2c8e913ea209199fa821423455ffb"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-005/suricata_eve.json",
+      "sha256": "d96a86421c1b9ca30e92b469c49c833bd55af3dc45ced0a59f7e5f394bca28c2"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-006/alerts.json",
+      "sha256": "1f22c46d9603e02b4e94a2946d0f6820afa97674a9a218da829c840dfb9d5e41"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-006/archives.json",
+      "sha256": "0d78337b6cdb589231db8c9665f8c1a68fe27fbcd1fcece2a645e22b7b1aa39a"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-006/suricata_eve.json",
+      "sha256": "2a04109e0a28f84f46ff93de39e6c367c0f87d81ddf2d53c6b0f5a28dadd208b"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-007/alerts.json",
+      "sha256": "a1da3a644a3adaf80dabcbabd8b56c067a72a72600dec214ef47418ee0233dcf"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-007/archives.json",
+      "sha256": "01007b6a93793d252540e976a6d447b3f984b7e34e218ba11987bd1414a501ce"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-007/suricata_eve.json",
+      "sha256": "5a960f6ac1e074480b1c1703fb0e60155080a93b6562c9739f7bda47a88222d0"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-008/alerts.json",
+      "sha256": "993d50949bfcd7ff671ae677155a454b32365ca49fd535a905967830fbce3e0c"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-008/archives.json",
+      "sha256": "d6506b5f6992aded1973bfe81a3435c614a89791072569a05287c8ad3cbf1fef"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-008/suricata_eve.json",
+      "sha256": "b6872b63ecc83bb54b5fb7da284dd1fba2476259346213240ec0701bc1dc7fad"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-009/alerts.json",
+      "sha256": "5a3dc745fef3010522415238f7389223e34958b933bc579158ae3701d904e353"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-009/archives.json",
+      "sha256": "73bf75857c5b5b8485c78205e15e91c17218282ea9b827f6f08eebd078119b49"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-009/suricata_eve.json",
+      "sha256": "2eb9df65bb7d8efa48c1343deb00dcd24fbf89a3c52554e3a413355eca460dc0"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-010/alerts.json",
+      "sha256": "4f5d06eb977cd090362bde3be3a024ea2784933aa52a3eb802e9241134fc2fa9"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-010/archives.json",
+      "sha256": "cf20932f93b678b58b678f1f0f55adb2b93af45be8ec0f0c1342c0229135df27"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/brute_force/BF-010/suricata_eve.json",
+      "sha256": "b98a47065de2b5c364e1d9e36d7ca34b151cb695660637973f8ea21b661c1cdc"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-001/retry-01/alerts.json",
+      "sha256": "5903b35bb2a417e51d79e34c9877cc546534a9b4fd26d1510390c9c65c287692"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-001/retry-01/archives.json",
+      "sha256": "7f005b129e5c6e1c445f727e66c3ef641e866d14eb84ebffd1b99a5c16b8f825"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-001/retry-01/suricata_eve.json",
+      "sha256": "a9e07e980ca66ee2cd718fb268d3e641f1827af1946e85913211691853478aee"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-002/alerts.json",
+      "sha256": "2c88eac1d52b5b156dd0fd0b87a40346a261c156ea7faba329c2abe092053251"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-002/archives.json",
+      "sha256": "360572dfd7c5536a316245e9ef48a1cbf98b705f0fe131a63c35e425484638a2"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-002/suricata_eve.json",
+      "sha256": "5c8d9ffaaf1e98b814e6f27fd627e574273536ad70e22867b5db6612a8a18046"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-003/alerts.json",
+      "sha256": "e5dddd3013e57f8abb861ca75da935f11a1de08f9b0999f517ad2041ad1af63f"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-003/archives.json",
+      "sha256": "f08927ae8b2c47869446f35e7095174b410884c65113586d22d6aec653d81de8"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-003/suricata_eve.json",
+      "sha256": "3a9413d99bf9cb7914289340902b9e191aee6108f54f88c0d8adf6088eef088c"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-004/alerts.json",
+      "sha256": "cdf19a2df75044752cf8850925c201e9932abbe9499dfd304adedca7622fc858"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-004/archives.json",
+      "sha256": "f58fc68f376b536e16c165d299b9e956353fa5a93411fd834131e962a1f5caea"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-004/suricata_eve.json",
+      "sha256": "3004024d1bc0b9edc84065d5a26444cac52ef5fa0d7f120cc2fbc78aed555825"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-005/alerts.json",
+      "sha256": "527d8be930c7c86e2ba0c17589133b6cd478e58797bbc8cddf015b0a6b940f62"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-005/archives.json",
+      "sha256": "3f4a7884e004a64ba3f5337214604468b7da2b4da1d7fc41452cb5d86ffa84b1"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-005/suricata_eve.json",
+      "sha256": "fa185c5cb8db4dbfd1000104d0fc6f0b01d71a728ca4c34a36764755314499f9"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-006/alerts.json",
+      "sha256": "cd22f2137c3591365b36095b7566cfe68685dff2b5985f63260c8155d35399d6"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-006/archives.json",
+      "sha256": "1b11cebaf2ac3ad8fb55c1b93c8886a4a0e84ed2a6dd6d78a074fa8dcbb216cb"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-006/suricata_eve.json",
+      "sha256": "9bd45d200f6e19296517768c550da4b1969b8ee426b6dec8da1070910c9c1aea"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-007/alerts.json",
+      "sha256": "34edae696bc90e94988c02b61809aa35d724f7debce5538e8cd6ab90774c17ca"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-007/archives.json",
+      "sha256": "188a3d59e0a3aa035ef513b1f37d8418c57cf29739777e4f0a6019209985403e"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-007/suricata_eve.json",
+      "sha256": "f8f61c80cce009825e453af3e7409349f6e8b17e410a68714ab47c0c674bfaeb"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-008/alerts.json",
+      "sha256": "09862fd89e55d72ffdbff473979532cdd68e7db46a127aa01b2fd6678229e505"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-008/archives.json",
+      "sha256": "4dce61e01e6c8b00a2cc1ae4ecb758312717ef67ec9440191dbeda02a088d154"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-008/suricata_eve.json",
+      "sha256": "26b377a45afacdcd156363ac8fa9e3109694e9109aead1b74991bf0e2c3bb960"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-009/alerts.json",
+      "sha256": "ef1ed6f7013a79034b37e99cc6952d2adaac87d683b720277144354b399c527e"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-009/archives.json",
+      "sha256": "5b79f2367311438e95688c4debfe9a1681fb1d5bf9c6fff15496f1b4c2d1ea8a"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-009/suricata_eve.json",
+      "sha256": "b8d2d97d173197fd5d64bb755fb910fa8df1032f6b7f6e8d4010a50d9f60b704"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-010/alerts.json",
+      "sha256": "f7d2b73ebd633c6660518462d3cb87045e972b09523f2f9188b8118d887b49e9"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-010/archives.json",
+      "sha256": "d0726bd4cb0b96224ea20f928535c03daf23a83e9d6786d301b9c473e61eacb7"
+    },
+    {
+      "path": "/home/ubuntu-soc/llm-soc/dataset/runs/data_exfiltration/EX-010/suricata_eve.json",
+      "sha256": "a55922bf0d6e0ec07ed2f39ef236d9c92e2cb7a9a4d5b31f0a491ca85af18883"
+    }
+  ],
+  "files_sha256": {
+    "scripts/rebuild_versioned_baseline.py": "fdc90d872d61d9f799bc474244a3a57190a657585ab5eab57f4ca71a1d81590d",
+    "data_processing/normalize_wazuh.py": "fd4d68eef4f34ea82e8d7c9d958f0e8f038d0d4c01065d6576f6bdf203ed034a",
+    "data_processing/normalize_suricata.py": "049ae1b95dd5a4cb734f9a71decab35bbd73b656de2e48791757f913290b0e26",
+    "data_processing/merge_events.py": "096499b4f30f6b016458e1817d731f1bd9892a7f5ec85425786e8de6784ca384",
+    "data_processing/classify_events.py": "2dccc0105dd088352cee74762cc4084dba2d700832fdf15083f540aed7462528",
+    "data_processing/normalized_schema.json": "bbd3573adda0cfc4a4ea60c7f07cb43d740bfbaad62258da9fc2aa8ca5c60765",
+    "data_processing/correlation_key_config.json": "24637ba2cd88ed4d7956079d41b2a69561b96f0794e4c09d0f73019e29b629ad",
+    "correlation/common.py": "ec73015cf73ba463bdb3222ababcbafcf21e6fcfd15fd1022151586f4afbbccf",
+    "correlation/engine.py": "a55f6ed307b002f1a520b5760e5cea434f4779a88d81c63956f301a73bd0f1ea",
+    "correlation/ssh_rules.py": "0c9e5621edad8d573d046c2395140552abc5cec42ec05f23b8ffcc73bd994b67",
+    "correlation/http_rules.py": "0000a07f46f7fe513383b21cb24f67a6e1367b4eafac75d7f1ccefaa03ee681f",
+    "correlation/incident_builder.py": "da128360331693df0d80995c9d4d4be44f64d97507f288494d20c6c30b0c2596",
+    "correlation/incident_schema.json": "3b2a8e379c9f7373f052a0e2bbd40365f91f5524ba186012cac6933fc209f7a1"
+  }
+}

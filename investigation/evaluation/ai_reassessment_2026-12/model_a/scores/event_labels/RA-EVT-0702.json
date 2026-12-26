@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0702",
+  "task": "event_labels",
+  "input_sha256": "6d9235890a2d4c87f5bd1e4927961a96040cb5028b70b7986cfc99fbaf7d3560",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "A routine systemd-logind session was opened for user kali; this event alone shows no suspicious activity. Source event: 1791583373.168322.",
+    "source_event_ids": [
+      "1791583373.168322"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0040f8dd6005f596016b2b64bb777087d086dcbecbfec403d9",
+    "usage": {
+      "input_tokens": 582,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 135,
+      "output_tokens_details": {
+        "reasoning_tokens": 60
+      },
+      "total_tokens": 717
+    },
+    "cost_usd": 0.00012570000000000002,
+    "http_status": 200
+  }
+}

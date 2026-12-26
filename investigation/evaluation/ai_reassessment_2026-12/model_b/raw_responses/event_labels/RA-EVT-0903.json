@@ -1,0 +1,32 @@
+{
+  "id": "9a313f43-387f-40ef-9621-9d0822c57154",
+  "object": "chat.completion",
+  "created": 1798006160,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":4,\"rationale\":\"The event records a 9-byte HTTP POST to /upload from 192.168.186.185 with a 200 response, but the 9-byte length and lack of rule, signature, or context do not indicate malicious or suspicious activity, nor do they prove successful exfiltration or compromise. A single POST alone cannot be classified reliably, so insufficient_evidence is appropriate. Source event_id is empty; citing source_file suricata_eve.json (line 4, flow 1272344950948545).\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 846,
+    "completion_tokens": 135,
+    "total_tokens": 981,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 718
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0018",
+  "task": "event_labels",
+  "input_sha256": "c841c1986822a563c8f2f825a108250a7f16af6f18db06483564dd47b9e51539",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is routine disk-usage output showing a tmpfs filesystem at 0% usage, with no indication of suspicious activity (source event 1791569756.59997).",
+    "source_event_ids": [
+      "1791569756.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0dfd0788a6f0a909016b2b688cd01887d0b76e52c8ac94dd3a",
+    "usage": {
+      "input_tokens": 558,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 115,
+      "output_tokens_details": {
+        "reasoning_tokens": 36
+      },
+      "total_tokens": 673
+    },
+    "cost_usd": 0.0001133,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

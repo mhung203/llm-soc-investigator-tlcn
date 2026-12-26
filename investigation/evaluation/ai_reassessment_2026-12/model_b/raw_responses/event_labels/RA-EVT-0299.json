@@ -1,0 +1,32 @@
+{
+  "id": "d36c3a9f-d337-440f-9e75-9c0163635d32",
+  "object": "chat.completion",
+  "created": 1798005324,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":4,\"rationale\":\"Event RA-EVT-0299 is a bare Suricata SSH protocol/banner record between 192.168.186.160 and 192.168.186.185:22; it carries no authentication result, session outcome, or alert signature, so it neither proves compromise nor can be dismissed as benign activity.\",\"source_event_ids\":[\"RA-EVT-0299\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 778,
+    "completion_tokens": 99,
+    "total_tokens": 877,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 650
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

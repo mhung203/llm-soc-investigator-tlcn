@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0312",
+  "task": "event_labels",
+  "input_sha256": "a40d1fb291f3811a1216986ede47bc29431641c749e1a7aa9485f87ba1f74bf9",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Wazuh alert 1791575783.110738 records a failed PAM/unix_chkpwd password check for user kali on Linux-01, which is weak evidence of credential-guessing or unauthorized access attempts requiring correlation. It is not proof of compromise, and no source IP, authentication method, or subsequent successful login is supplied.",
+    "source_event_ids": [
+      "1791575783.110738"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "3b827b9d-0094-400f-9f88-f8f729963cdf",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 104,
+      "total_tokens": 754,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.00028216799999999996,
+    "http_status": 200
+  }
+}

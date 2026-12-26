@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0835",
+  "task": "event_labels",
+  "input_sha256": "df56cda129e3d43f096b2b459617a9ad4c543b321b219b405e00f009a23afe1a",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583427.181588 is an sshd publickey authentication success for user 'kali' from 192.168.186.160 on host Linux-01 (rule 5715). It is legitimate-looking authentication evidence, not attack proof; without prior failed-login or anomalous context it can only support an investigation as a possible access vector.",
+    "source_event_ids": [
+      "1791583427.181588"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "dcac5b0b-271e-4ccb-98b9-a4bb23c2e564",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 109,
+      "total_tokens": 809,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000303168,
+    "http_status": 200
+  }
+}

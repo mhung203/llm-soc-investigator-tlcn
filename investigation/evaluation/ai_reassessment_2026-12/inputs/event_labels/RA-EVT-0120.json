@@ -1,0 +1,43 @@
+{
+  "item_id": "RA-EVT-0120",
+  "task": "event_labels",
+  "rubric": {
+    "task": "Classify one source event using only the supplied event fields.",
+    "labels": [
+      "attack_evidence",
+      "supporting_evidence",
+      "noise",
+      "insufficient_evidence"
+    ],
+    "rules": [
+      "Failed SSH logins do not prove account compromise.",
+      "A single HTTP POST does not prove successful exfiltration.",
+      "Use insufficient_evidence when the event alone cannot be classified reliably.",
+      "Cite the supplied source_event_id in the rationale."
+    ]
+  },
+  "evidence": {
+    "item_id": "RA-EVT-0120",
+    "source_event_id": "",
+    "source_file": "suricata_eve.json",
+    "source_line": 9,
+    "timestamp": "2026-10-09T19:16:33.584214+00:00",
+    "event_type": "suricata_flow",
+    "source": "suricata",
+    "severity": "",
+    "host": "",
+    "agent_ip": "",
+    "src_ip": "192.168.186.185",
+    "src_port": "57652",
+    "dst_ip": "192.168.186.186",
+    "dst_port": "22",
+    "user": "",
+    "process": "",
+    "rule_id": "",
+    "rule_description": "",
+    "signature": "",
+    "http_url": "",
+    "flow_id": "117408250387882",
+    "raw_log": "{\"timestamp\": \"2026-10-10T02:16:33.584214+0700\", \"flow_id\": 117408250387882, \"in_iface\": \"vxlan100\", \"event_type\": \"flow\", \"src_ip\": \"192.168.186.185\", \"src_port\": 57652, \"dest_ip\": \"192.168.186.186\", \"dest_port\": 22, \"proto\": \"TCP\", \"app_proto\": \"ssh\", \"flow\": {\"pkts_toserver\": 5, \"pkts_toclient\": 4, \"bytes_toserver\": 314, \"bytes_toclient\": 305, \"start\": \"2026-10-10T02:14:22.253354+0700\", \"end\": \"2026-10-10T02:14:22.264540+0700\", \"age\": 0, \"state\": \"closed\", \"reason\": \"timeout\", \"alerted\": false}, \"tcp\": {\"tcp_flags\": \"1f\", \"tcp_flags_ts\": \"17\", \"tcp_flags_tc\": \"1b\", \"syn\": true, \"fin\": true, \"rst\": true, \"psh\": true, \"ack\": true, \"state\": \"closed\"}}"
+  }
+}

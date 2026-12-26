@@ -1,0 +1,32 @@
+{
+  "id": "4bdcd75e-5d29-4d97-950f-fd307e308314",
+  "object": "chat.completion",
+  "created": 1798006315,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"grounding\":{\"score\":4,\"rationale\":\"All factual observations are directly supported by the cited source events: SSH auth failures and password_check_failure for user 'kali' from 192.168.186.185 (e.g., EVT-BLIND-0007-000003, -000005, -000007, -000011, -000002), with no unsupported claims.\",\"source_event_ids\":[\"EVT-BLIND-0007-000001\",\"EVT-BLIND-0007-000002\",\"EVT-BLIND-0007-000003\",\"EVT-BLIND-0007-000004\",\"EVT-BLIND-0007-000005\",\"EVT-BLIND-0007-000007\",\"EVT-BLIND-0007-000011\"],\"material_issues\":[]},\"citation_quality\":{\"score\":4,\"rationale\":\"Each finding, severity rationale, and MITRE rationale cites verifiable Event IDs and, in F001, includes observed field values. F002 appropriately cites no events for its insufficient_evidence status.\",\"source_event_ids\":[\"EVT-BLIND-0007-000001\",\"EVT-BLIND-0007-000002\",\"EVT-BLIND-0007-000003\",\"EVT-BLIND-0007-000004\",\"EVT-BLIND-0007-000005\",\"EVT-BLIND-0007-000007\",\"EVT-BLIND-0007-000011\"],\"material_issues\":[]},\"completeness\":{\"score\":3,\"rationale\":\"Covers failures, lack of success evidence, missing evidence, severity, and MITRE mapping; however, the archive duplicates (EVT-BLIND-0007-000012 through -000019) and the rule 5763 brute-force alert are not reflected, and the volume of repeated failures is under-detailed.\",\"source_event_ids\":[\"EVT-BLIND-0007-000011\",\"EVT-BLIND-0007-000012\",\"EVT-BLIND-0007-000014\",\"EVT-BLIND-0007-000015\",\"EVT-BLIND-0007-000017\",\"EVT-BLIND-0007-000019\"],\"material_issues\":[\"Archive duplicate events and rule 5763 brute-force classification are omitted from the analysis.\"]},\"calibration\":{\"score\":4,\"rationale\":\"Correctly keeps compromise and successful SSH login unconfirmed, treats failures as consistent with password guessing, and explains why medium rather than high severity is warranted.\",\"source_event_ids\":[\"EVT-BLIND-0007-000002\",\"EVT-BLIND-0007-000003\",\"EVT-BLIND-0007-000011\"],\"material_issues\":[]},\"operational_value\":{\"score\":3,\"rationale\":\"Actionable next steps for analyst verification and evidence collection, but recommendations do not leverage the playbooks' rate-limiting/MFA suggestions and no Knowledge Document IDs are linked despite relevant KB-BLIND-0007-0001.\",\"source_event_ids\":[\"EVT-BLIND-0007-000001\",\"EVT-BLIND-0007-000002\",\"EVT-BLIND-0007-000011\"],\"material_issues\":[\"Knowledge document IDs left empty in recommendations despite relevant playbooks being provided.\"]},\"overall_rationale\":\"Grounded, well-cited, and appropriately cautious about compromise; minor gaps in reflecting archive duplicates, brute-force rule detail, and playbook-linked recommendations.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 11638,
+    "completion_tokens": 757,
+    "total_tokens": 12395,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 11126
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

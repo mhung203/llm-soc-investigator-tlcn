@@ -1,0 +1,32 @@
+{
+  "id": "b4ff4458-1c27-425f-afd8-8f936ee0b453",
+  "object": "chat.completion",
+  "created": 1798005484,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_4,\"rationale\":\"Event 1791581278.140110 is a routine disk-space check output (df -P) reporting /dev/shm at 1% usage; it contains no security-relevant indicator, failed authentication, or suspicious activity.\",\"source_event_ids\":[\"1791581278.140110\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 618,
+    "completion_tokens": 75,
+    "total_tokens": 693,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 490
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

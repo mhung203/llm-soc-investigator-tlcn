@@ -1,0 +1,38 @@
+{
+  "item_id": "RA-EVT-0721",
+  "task": "event_labels",
+  "input_sha256": "65ca3e6aa5ba3ace44324c99f7237413424308ead9b96013cf420c1616bdaa44",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The informational Python BaseHTTP ServerBanner alert and successful POST to /upload establish HTTP activity, but do not show that it was malicious or that data was exfiltrated. The supplied source_event_id is blank; source reference: suricata_eve.json:2, flow_id 851141798510889.",
+    "source_event_ids": [
+      "suricata_eve.json:2",
+      "flow_id:851141798510889"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_083ad62d102f60da016b2b64dc179c87d0aa3c4c958c3d70b6",
+    "usage": {
+      "input_tokens": 1026,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 325,
+      "output_tokens_details": {
+        "reasoning_tokens": 206
+      },
+      "total_tokens": 1351
+    },
+    "cost_usd": 0.0002651,
+    "http_status": 200
+  }
+}

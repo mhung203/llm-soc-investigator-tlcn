@@ -1,0 +1,32 @@
+{
+  "id": "9cf907e2-504b-497c-823e-d399dc0879f9",
+  "object": "chat.completion",
+  "created": 1798005546,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"Event 1791581999.140916 is a routine Wazuh archive capture of `df -P` output showing an empty tmpfs mount (/dev at 0% usage). It carries no security-relevant indicator, anomaly, or actionable context, so it is benign operational noise.\",\"source_event_ids\":[\"1791581999.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 616,
+    "completion_tokens": 92,
+    "total_tokens": 708,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 488
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0238",
+  "task": "event_labels",
+  "input_sha256": "38729f1e5b0f5ec45fbc981380fb04eeb5461e1d14cba5b4d46212c03b770e9e",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575687.91736 is a unix_chkpwd password check failure for the local account 'kali' on Linux-01. A failed credential check does not indicate account compromise and shows no attacker-controlled activity or downstream impact, so it is routine authentication noise.",
+    "source_event_ids": [
+      "1791575687.91736"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a81842e5-bd3d-4e85-99b1-0dedd03bb073",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 96,
+      "total_tokens": 746,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000272568,
+    "http_status": 200
+  }
+}

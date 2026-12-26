@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0664",
+  "task": "event_labels",
+  "input_sha256": "0850bc62535ebd8c2d7a46a16958588a17fabcc086ac889d66d376db3b00f319",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583355.164036 is a routine systemd-logind message removing session 119, with no authentication failure, network activity, or security-relevant indicator.",
+    "source_event_ids": [
+      "1791583355.164036"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ac6c8f78-e0ff-4e24-ae0b-1f414f858f86",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 69,
+      "total_tokens": 695,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000232968,
+    "http_status": 200
+  }
+}

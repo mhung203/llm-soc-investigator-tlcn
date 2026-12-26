@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0021",
+  "task": "event_labels",
+  "input_sha256": "291027859b56717bd50b3dfbd3069194e853d5cdc00ef12c343b27ee9f09e8fc",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is routine disk-usage command output for a tmpfs mount, with no indication of malicious activity (Event 1791569756.59997).",
+    "source_event_ids": [
+      "1791569756.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0ea695f206e7db5c016b2b68928bd087d09043761359fc071d",
+    "usage": {
+      "input_tokens": 562,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 113,
+      "output_tokens_details": {
+        "reasoning_tokens": 39
+      },
+      "total_tokens": 675
+    },
+    "cost_usd": 0.0001127,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

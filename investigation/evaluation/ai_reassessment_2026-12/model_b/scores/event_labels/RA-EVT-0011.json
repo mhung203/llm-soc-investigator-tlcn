@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0011",
+  "task": "event_labels",
+  "input_sha256": "5b8cf80ca95805a277194c6a1c0d34152d9a97f714a9c4d06093f467ce2b43a6",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791570160.65667 is a single failed SSH password alert (rule 5760) for user kali from an internal host. Per the rubric, a failed SSH login does not prove account compromise, and nothing in the event indicates follow-on success, lateral movement, or malicious activity; on its own it is routine authentication noise.",
+    "source_event_ids": [
+      "1791570160.65667"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "655bdf14-5ce4-4c54-ab11-16f98575e2ef",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 108,
+      "total_tokens": 771,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000290868,
+    "http_status": 200
+  }
+}

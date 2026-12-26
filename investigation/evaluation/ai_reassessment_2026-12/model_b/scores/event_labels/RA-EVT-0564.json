@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0564",
+  "task": "event_labels",
+  "input_sha256": "4e24cb636f918550a63c4aded9ab969489d3bf29b6b45961c75ccaeb9530bd7c",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583319.153250 is a routine systemd-logind session-removal notice (session 112 removed) on Linux-01, with no authentication, process, or network indicators of malicious activity.",
+    "source_event_ids": [
+      "1791583319.153250"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d113d3c4-564e-4310-89cf-86dfe53b56d3",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 78,
+      "total_tokens": 704,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000243768,
+    "http_status": 200
+  }
+}

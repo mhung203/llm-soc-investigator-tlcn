@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0022",
+  "summary": {
+    "text": "Đã ghi nhận một sự kiện file_created và một cặp sự kiện http_file_transfer/http_post cùng flow_id 1272344950948545; tuy nhiên các bằng chứng hiện có vẫn chưa đủ để kết luận đây là truyền dữ liệu trái phép hoặc exfiltration thành công.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0022-000001",
+      "EVT-BLIND-0022-000003",
+      "EVT-BLIND-0022-000004",
+      "EVT-BLIND-0022-000005",
+      "EVT-BLIND-0022-000006"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "EVT-BLIND-0022-000001 được phân loại là file_created.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0022-000001",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "EVT-BLIND-0022-000003 (http_file_transfer) và EVT-BLIND-0022-000005 (http_post) cùng flow_id 1272344950948545.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000003",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000003",
+          "field": "flow_id",
+          "observed_value": 1272344950948545
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "flow_id",
+          "observed_value": 1272344950948545
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0022-000003",
+          "EVT-BLIND-0022-000005"
+        ]
+      }
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Các bằng chứng hiện có chỉ cho thấy một HTTP POST, một fileinfo liên quan và một alert mang tính thông tin; chưa đủ để kết luận đây là truyền dữ liệu trái phép hoặc exfiltration thành công.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0022-000004",
+          "field": "raw_log",
+          "observed_value": "ET INFO Python BaseHTTP ServerBanner"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000005",
+          "field": "raw_log",
+          "observed_value": "\"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9"
+        },
+        {
+          "event_id": "EVT-BLIND-0022-000006",
+          "field": "raw_log",
+          "observed_value": "\"stored\": false, \"size\": 9"
+        }
+      ],
+      "missing_evidence": [
+        "Log phía nhận hoặc ứng dụng để xác nhận payload đã được ghi hoặc xử lý.",
+        "Xác nhận ngữ cảnh nghiệp vụ cho luồng /upload để biết đây có phải traffic mong đợi hay không.",
+        "Bằng chứng bổ sung cho thấy việc truyền là trái phép hoặc đã được nhận/lưu bền vững ở đích."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Các sự kiện hiện có chỉ cho thấy file_created, một HTTP POST và fileinfo trên cùng flow, cùng một alert mang tính thông tin. Nguồn dữ liệu còn nêu rõ trạng thái stored=false trong fileinfo và không có xác nhận phía nhận hoặc ngữ cảnh nghiệp vụ để kết luận truyền dữ liệu trái phép hay exfiltration thành công. Do đó chưa đủ căn cứ để áp dụng mức low/medium/high/critical.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0022-000003",
+      "EVT-BLIND-0022-000004",
+      "EVT-BLIND-0022-000005",
+      "EVT-BLIND-0022-000006"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "HTTP POST và fileinfo trên cùng flow 1272344950948545 phù hợp với một ứng viên exfiltration qua HTTP không mã hóa, nhưng nguồn dữ liệu chỉ cho thấy chỉ báo truyền dữ liệu và một alert informational; không có bằng chứng xác nhận quyền hạn, file read hoặc việc nhận/lưu bền vững ở đích.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0022-000003",
+        "EVT-BLIND-0022-000004",
+        "EVT-BLIND-0022-000005",
+        "EVT-BLIND-0022-000006"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Kiểm tra log phía nhận/ứng dụng cho phiên HTTP POST /upload để xác nhận dữ liệu có được ghi hoặc xử lý hay không.",
+      "related_finding_ids": [
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0022-0002"
+      ]
+    },
+    {
+      "action": "Đối chiếu lưu lượng này với nghiệp vụ của hệ thống và bảo tồn metadata flow/HTTP để SOC Analyst review thủ công.",
+      "related_finding_ids": [
+        "F002",
+        "F003"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0022-0002",
+        "KB-BLIND-0022-0001"
+      ]
+    }
+  ],
+  "limitations": [
+    "Không có log phía nhận/ứng dụng trong context để xác nhận file đã được lưu hoặc xử lý tại đích.",
+    "Các quan sát cùng flow hoặc alert mang tính thông tin không tự chứng minh truyền dữ liệu trái phép hoặc exfiltration thành công.",
+    "Kết luận vẫn cần SOC Analyst review thủ công."
+  ]
+}

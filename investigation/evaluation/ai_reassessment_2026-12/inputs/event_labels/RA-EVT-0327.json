@@ -1,0 +1,43 @@
+{
+  "item_id": "RA-EVT-0327",
+  "task": "event_labels",
+  "rubric": {
+    "task": "Classify one source event using only the supplied event fields.",
+    "labels": [
+      "attack_evidence",
+      "supporting_evidence",
+      "noise",
+      "insufficient_evidence"
+    ],
+    "rules": [
+      "Failed SSH logins do not prove account compromise.",
+      "A single HTTP POST does not prove successful exfiltration.",
+      "Use insufficient_evidence when the event alone cannot be classified reliably.",
+      "Cite the supplied source_event_id in the rationale."
+    ]
+  },
+  "evidence": {
+    "item_id": "RA-EVT-0327",
+    "source_event_id": "",
+    "source_file": "suricata_eve.json",
+    "source_line": 1,
+    "timestamp": "2026-10-09T19:56:11.303728+00:00",
+    "event_type": "suricata_ssh",
+    "source": "suricata",
+    "severity": "",
+    "host": "",
+    "agent_ip": "",
+    "src_ip": "192.168.186.160",
+    "src_port": "38992",
+    "dst_ip": "192.168.186.185",
+    "dst_port": "22",
+    "user": "",
+    "process": "",
+    "rule_id": "",
+    "rule_description": "",
+    "signature": "",
+    "http_url": "",
+    "flow_id": "779305824781011",
+    "raw_log": "{\"timestamp\": \"2026-10-10T02:56:11.303728+0700\", \"flow_id\": 779305824781011, \"in_iface\": \"vxlan100\", \"event_type\": \"ssh\", \"src_ip\": \"192.168.186.160\", \"src_port\": 38992, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 22, \"proto\": \"TCP\", \"tx_id\": 0, \"ssh\": {\"client\": {\"proto_version\": \"2.0\", \"software_version\": \"OpenSSH_8.9p1\"}, \"server\": {\"proto_version\": \"2.0\", \"software_version\": \"OpenSSH_10.2p1\"}}}"
+  }
+}

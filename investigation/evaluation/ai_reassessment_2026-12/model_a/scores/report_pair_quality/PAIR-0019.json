@@ -1,0 +1,145 @@
+{
+  "item_id": "PAIR-0019",
+  "task": "report_pair_quality",
+  "input_sha256": "d77737af9188d04e093ee38786e03989e107ff0ca8f72b6996ea7c4248701334",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Claims are consistent with the file, HTTP, flow, and hash evidence, and the report avoids treating the match or HTTP 200 as proof of unauthorized exfiltration or durable receipt.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000002",
+          "EVT-BLIND-0019-000003",
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "The findings cite relevant Event IDs and fields, but the hash-match finding cites the POST raw log rather than the event’s specific body-hash evidence detail.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000005"
+        ],
+        "material_issues": [
+          "F004 does not cite the specific SHA-256 fields that substantiate its hash-match claim."
+        ]
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers the duplicate file records, POST and same-flow fileinfo, content match, limitations, missing evidence, and relevant next steps. The informational alert is not discussed, but it does not change the main assessment.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000002",
+          "EVT-BLIND-0019-000003",
+          "EVT-BLIND-0019-000004",
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Uses insufficient evidence for the exfiltration conclusion and MITRE mapping, while distinguishing content match and HTTP status from authorization, causation, and durable receipt.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Provides actionable verification steps for receiver-side records, process origin, authorization, data sensitivity, and evidence preservation without recommending unapproved containment.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "The report accurately describes the file and POST observations and treats the hash match and HTTP 200 as insufficient to establish file-read, unauthorized activity, or durable receipt.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000005"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "It identifies the principal source events, but the cited raw-log excerpt does not itself show the body hash or the calculated time gap used in the finding.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000005"
+        ],
+        "material_issues": [
+          "The hash-match and time-gap claims would be more directly supported by citing the relevant event evidence details."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Captures the central file-to-POST content-match assessment and its key limitations, but omits the same-flow fileinfo records, duplicate Wazuh observation, and discussion of the informational alert.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000003",
+          "EVT-BLIND-0019-000004",
+          "EVT-BLIND-0019-000005",
+          "EVT-BLIND-0019-000006"
+        ],
+        "material_issues": [
+          "Several supporting observations in the supplied context are not addressed."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Leaves severity unresolved and does not assert exfiltration or a MITRE technique from the available observations.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000005"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Recommends useful checks of application logs, process audit, authorization, and receipt, but offers fewer distinct investigative and preservation steps than candidate A.",
+        "source_event_ids": [
+          "EVT-BLIND-0019-000001",
+          "EVT-BLIND-0019-000005"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Both reports are cautious and broadly grounded. Candidate A is more complete and provides a fuller investigation plan, including the same-flow fileinfo evidence, duplicate file records, and explicit limits on interpreting stored=false. Candidate B is concise and sound on the central content match, but covers less of the supplied context."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_05a7f1bce24427b9016b2b6833cfac87d0993f4f1aaa7521b1",
+    "usage": {
+      "input_tokens": 10719,
+      "input_tokens_details": {
+        "cache_write_tokens": 10716,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 10716
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2380,
+      "output_tokens_details": {
+        "reasoning_tokens": 1073
+      },
+      "total_tokens": 13099
+    },
+    "cost_usd": 0.0025298,
+    "http_status": 200
+  }
+}

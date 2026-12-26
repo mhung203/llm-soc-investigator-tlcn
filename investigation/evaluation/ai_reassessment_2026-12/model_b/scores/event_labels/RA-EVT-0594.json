@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0594",
+  "task": "event_labels",
+  "input_sha256": "ebc993b8d9e3a1e2616ccfba8890c96507bd97709d607c64c59899a7c31ff760",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583337.158876 records a PAM session opened for user kali via sshd-session on Linux-01. This indicates a successful authenticated SSH session, which is relevant identity/access telemetry and can corroborate later activity, but on its own it is not evidence of compromise—logging in as kali (including via sudo, shown by uid=0) is not inherently malicious. Classified as supporting rather than attack evidence because the alert lacks any failure pattern, anomalous source IP, or suspicious follow-on action.",
+    "source_event_ids": [
+      "1791583337.158876"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "fe542ed5-3082-4d99-8656-d566a5ecb2f4",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 148,
+      "total_tokens": 811,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000338868,
+    "http_status": 200
+  }
+}

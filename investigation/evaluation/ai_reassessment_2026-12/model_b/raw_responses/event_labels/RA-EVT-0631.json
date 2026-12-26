@@ -1,0 +1,32 @@
+{
+  "id": "f4073196-874e-4924-a337-7ed4edd8acd5",
+  "object": "chat.completion",
+  "created": 1798005781,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"insufficient_evidence\", \"confidence_1_to_5\": 3, \"rationale\": \"The Suricata alert is informational (ET INFO Python BaseHTTP ServerBanner, severity 3, action allowed) and the HTTP POST to /upload returned status 200 with only 9 bytes and no stored file, so it neither proves compromise nor successful exfiltration. The source_event_id field is empty; the only citable reference is suricata_eve.json line 2 / flow 1868722627771304.\", \"source_event_ids\": [\"flow_id:1868722627771304\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1111,
+    "completion_tokens": 131,
+    "total_tokens": 1242,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 983
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

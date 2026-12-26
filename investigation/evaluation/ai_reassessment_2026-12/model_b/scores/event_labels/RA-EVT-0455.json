@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0455",
+  "task": "event_labels",
+  "input_sha256": "2bac83c9a99f6e5980645fa0d89900dd91d3d2dd3e7811707363438fe5c8c328",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581773.140916 is a routine ossec netstat inventory output listing SSH listeners on ports 22; it contains no suspicious activity, authentication data, or network connection details that would indicate an attack.",
+    "source_event_ids": [
+      "1791581773.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "1e2acfa7-e90f-4888-8142-d3643738eb75",
+    "usage": {
+      "prompt_tokens": 644,
+      "completion_tokens": 78,
+      "total_tokens": 722,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 516
+    },
+    "cost_usd": 0.00024916799999999997,
+    "http_status": 200
+  }
+}

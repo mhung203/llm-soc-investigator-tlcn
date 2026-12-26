@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0666",
+  "task": "event_labels",
+  "input_sha256": "2ef8b7dc1dd0c6ad32dd8a617cde665f71c9f243f5604fc3b714527d6d2dee1f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583355.164418 records a successful PAM session opening for user kali via sshd on Linux-01. The root context in the log line reflects the privileged parent sshd process, and there is no evidence of failed-authentication brute force, privilege escalation, lateral movement, or exfiltration in this event. A routine local login session alone is not attack evidence; it is benign administrative activity, though the context that made the login successful is not fully shown, so classification is tentative.",
+    "source_event_ids": [
+      "1791583355.164418"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "eec0b5f4-e95e-4721-8b48-884623644da0",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 136,
+      "total_tokens": 799,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.00032446799999999996,
+    "http_status": 200
+  }
+}

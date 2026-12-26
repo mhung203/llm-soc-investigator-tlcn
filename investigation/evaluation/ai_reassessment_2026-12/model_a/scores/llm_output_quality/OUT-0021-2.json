@@ -1,0 +1,88 @@
+{
+  "item_id": "OUT-0021-2",
+  "task": "llm_output_quality",
+  "input_sha256": "e31f9fc7d7cfea1d9344cbad5dbe4f5899d129040d137cb2f3d76444b657062c",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "The findings and uncertainty are largely grounded. However, the output understates the packet evidence: the captured POST body is complete and its SHA-256 matches the newly created file, supporting transmission of those bytes, though not durable receipt or authorization.",
+      "source_event_ids": [
+        "EVT-BLIND-0021-000001",
+        "EVT-BLIND-0021-000005"
+      ],
+      "material_issues": [
+        "It says evidence does not confirm that data left the environment without acknowledging the complete captured request body and matching file hash."
+      ]
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "The factual findings cite verifiable Event IDs, and the same-flow claim is supported with IDs for each event. No material citation defect is apparent.",
+      "source_event_ids": [
+        "EVT-BLIND-0021-000001",
+        "EVT-BLIND-0021-000003",
+        "EVT-BLIND-0021-000005",
+        "EVT-BLIND-0021-000006"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 2,
+      "rationale": "It omits a central piece of evidence: the complete 89-byte POST body has the same SHA-256 as the created file. It also omits the observed HTTP 200 response, while appropriately noting that durable receipt and authorization remain unverified.",
+      "source_event_ids": [
+        "EVT-BLIND-0021-000001",
+        "EVT-BLIND-0021-000005"
+      ],
+      "material_issues": [
+        "Does not report the file-to-request body hash match or complete body capture.",
+        "Does not report the HTTP 200 response."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "It appropriately avoids asserting malicious or unauthorized exfiltration, but is overly cautious in describing whether transmission occurred: the packet evidence supports that the matching bytes were sent, without proving durable receipt or malicious intent.",
+      "source_event_ids": [
+        "EVT-BLIND-0021-000005",
+        "EVT-BLIND-0021-000006"
+      ],
+      "material_issues": [
+        "The distinction between observed network transmission and unverified receiver-side persistence is not maintained."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "The recommendations to check destination-side logs and authorization are relevant, but should also direct analysts to validate and preserve the captured request body and its hash match.",
+      "source_event_ids": [
+        "EVT-BLIND-0021-000001",
+        "EVT-BLIND-0021-000005"
+      ],
+      "material_issues": [
+        "Does not recommend validating or preserving the packet-level file match."
+      ]
+    },
+    "overall_rationale": "The output is cautious, cited, and useful, but it misses the strongest transmission evidence: the complete POST body matches the created file by hash. It should distinguish observed transmission from unverified durable receipt and authorization."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0b40f70f0cc68016016b2b6755bcb487d0b0af423bfd56f54f",
+    "usage": {
+      "input_tokens": 7862,
+      "input_tokens_details": {
+        "cache_write_tokens": 7859,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 7859
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1788,
+      "output_tokens_details": {
+        "reasoning_tokens": 1080
+      },
+      "total_tokens": 9650
+    },
+    "cost_usd": 0.001876675,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "2a2bcad0-8d3f-491a-ab52-cf8c36fac461",
+  "object": "chat.completion",
+  "created": 1798005625,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791583301.148527 records an SSH public-key authentication success for user kali from an internal host, but a successful login alone does not establish malicious activity or compromise context.\",\"source_event_ids\":[\"1791583301.148527\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 700,
+    "completion_tokens": 73,
+    "total_tokens": 773,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 572
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

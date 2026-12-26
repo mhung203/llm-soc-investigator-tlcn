@@ -1,0 +1,160 @@
+{
+  "item_id": "HITL-PAIR-0001",
+  "task": "report_pair_quality",
+  "input_sha256": "daf9f49c22112c67264a365cb78040c8d168e52fb78c685a47eb61ef25e860fd",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "All factual claims map to supplied event fields or raw logs, including the duplicate alert/archive pairs, pre-auth disconnect, PAM summary and max-retries message; the password-guessing language is framed as consistency, not proof.",
+        "source_event_ids": [
+          "EVT-BLIND-0001-000003",
+          "EVT-BLIND-0001-000004",
+          "EVT-BLIND-0001-000005",
+          "EVT-BLIND-0001-000006",
+          "EVT-BLIND-0001-000008",
+          "EVT-BLIND-0001-000010",
+          "EVT-BLIND-0001-000012",
+          "EVT-BLIND-0001-000015",
+          "EVT-BLIND-0001-000024",
+          "EVT-BLIND-0001-000026"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Evidence is cited per finding, severity, MITRE mapping and summary, with field names and observed values; it covers primary failures, password checks and the terminating records.",
+        "source_event_ids": [
+          "EVT-BLIND-0001-000001",
+          "EVT-BLIND-0001-000003",
+          "EVT-BLIND-0001-000004",
+          "EVT-BLIND-0001-000005",
+          "EVT-BLIND-0001-000007",
+          "EVT-BLIND-0001-000009",
+          "EVT-BLIND-0001-000011",
+          "EVT-BLIND-0001-000024",
+          "EVT-BLIND-0001-000026"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers the repeated failure timeline, password-check records, source-IP limitations, duplicate records, PAM/max-retries, pre-auth disconnect, missing success evidence and follow-up checks.",
+        "source_event_ids": [
+          "EVT-BLIND-0001-000001",
+          "EVT-BLIND-0001-000003",
+          "EVT-BLIND-0001-000004",
+          "EVT-BLIND-0001-000024",
+          "EVT-BLIND-0001-000026"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Severity is medium for suspicious failed authentication without asserting compromise; F004 explicitly marks successful login and compromise as insufficient evidence.",
+        "source_event_ids": [
+          "EVT-BLIND-0001-000004",
+          "EVT-BLIND-0001-000024",
+          "EVT-BLIND-0001-000026"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Provides actionable next steps—searching for success/session evidence and reviewing the kali account, rate limiting and MFA—while warning against counting duplicates as independent attempts.",
+        "source_event_ids": [
+          "EVT-BLIND-0001-000024",
+          "EVT-BLIND-0001-000026"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 3,
+        "rationale": "Core findings are supported, but the assessment and MITRE rationale refer to password-check failures without citing the unix_chkpwd event IDs that contain them.",
+        "source_event_ids": [
+          "EVT-BLIND-0001-000003",
+          "EVT-BLIND-0001-000004",
+          "EVT-BLIND-0001-000026"
+        ],
+        "material_issues": [
+          "MITRE rationale mentions password check failure but its evidence list omits the password_check_failure events."
+        ]
+      },
+      "citation_quality": {
+        "score": 2,
+        "rationale": "Citations are present and accurate for the few events cited, but the summary, assessment, severity and MITRE mapping rely on only three events and omit most individual SSH failures and all password_check_failure records.",
+        "source_event_ids": [
+          "EVT-BLIND-0001-000003",
+          "EVT-BLIND-0001-000004",
+          "EVT-BLIND-0001-000026"
+        ],
+        "material_issues": [
+          "Repeated-failure and password-check observations are not adequately cited.",
+          "No distinction is drawn between alert and archive duplicates."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Summarizes the main conclusion and appropriately lists missing success evidence, but omits most of the failure timeline, password-check records and duplicate alert/archive issue.",
+        "source_event_ids": [
+          "EVT-BLIND-0001-000003",
+          "EVT-BLIND-0001-000004",
+          "EVT-BLIND-0001-000024",
+          "EVT-BLIND-0001-000026"
+        ],
+        "material_issues": [
+          "Does not account for the full set of individual failures or the password_check_failure records."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Appropriately keeps severity at medium and marks successful login or compromise as insufficient evidence; the disconnect is described as pre-auth.",
+        "source_event_ids": [
+          "EVT-BLIND-0001-000003",
+          "EVT-BLIND-0001-000024",
+          "EVT-BLIND-0001-000026"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The recommendations are useful and cautious, but they lack the duplicate-record and source-IP caveats that help analysts interpret the evidence correctly.",
+        "source_event_ids": [
+          "EVT-BLIND-0001-000004",
+          "EVT-BLIND-0001-000024",
+          "EVT-BLIND-0001-000026"
+        ],
+        "material_issues": [
+          "Guidance omits that alert/archive pairs duplicate the same attempts and that password-check records lack a source IP."
+        ]
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Candidate A is more completely grounded and better cited: it covers the individual failures, missing source IP on password checks, duplicate alert/archive pairs and pre-auth disconnect, while preserving the same cautious conclusion as B. B reaches the same broad assessment but uses a narrow three-event citation set and omits evidence-handling caveats."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e66c7961-554a-4e84-b336-a6106a196804",
+    "usage": {
+      "prompt_tokens": 17970,
+      "completion_tokens": 1540,
+      "total_tokens": 19510,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 16946
+    },
+    "cost_usd": 0.006937944000000001,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

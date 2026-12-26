@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0191",
+  "task": "event_labels",
+  "input_sha256": "116579c239c7ee712c7719173f03e0ba90e177a5be9c436aa9ec4c9c8066aba6",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "The supplied event (source_event_id blank; suricata_eve.json line 5) is a routine Suricata stats/telemetry record reporting uptime, packet/flow counters, and engine rule counts, with no alert or threat indicator fields. It contains no investigative signal about malicious activity.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "4f45deb2-f0a8-45cf-8e04-0ebb4272652d",
+    "usage": {
+      "prompt_tokens": 3504,
+      "completion_tokens": 86,
+      "total_tokens": 3590,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3376
+    },
+    "cost_usd": 0.001116768,
+    "http_status": 200
+  }
+}

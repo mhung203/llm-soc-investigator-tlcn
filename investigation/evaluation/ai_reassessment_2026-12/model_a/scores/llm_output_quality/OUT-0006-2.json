@@ -1,0 +1,103 @@
+{
+  "item_id": "OUT-0006-2",
+  "task": "llm_output_quality",
+  "input_sha256": "9dc26decf7558645a33af2bb43bd4446e4517161adbb7e4dc0643437a9ff0071",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "The core account of repeated SSH and password-check failures is supported, and the output appropriately avoids claiming compromise. However, it calls severity “medium” according to a rubric that is not supplied, and marks T1110.001 supported despite the context requiring evidence review for mapping.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000003",
+        "EVT-BLIND-0006-000006",
+        "EVT-BLIND-0006-000010",
+        "EVT-BLIND-0006-000001",
+        "EVT-BLIND-0006-000005",
+        "EVT-BLIND-0006-000002"
+      ],
+      "material_issues": [
+        "The stated severity rubric is not present in the supplied context.",
+        "MITRE mapping should be presented as a candidate or assessment, not confirmed as supported."
+      ]
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "Findings and severity include verifiable Event IDs that support the cited observations. The summary and broader repeated-activity claims cite only a subset of the distinct failures, so the event trail is not fully represented.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000003",
+        "EVT-BLIND-0006-000006",
+        "EVT-BLIND-0006-000010",
+        "EVT-BLIND-0006-000001",
+        "EVT-BLIND-0006-000005",
+        "EVT-BLIND-0006-000002"
+      ],
+      "material_issues": [
+        "Several distinct failure events are omitted from citations for the repeated-activity summary."
+      ]
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "The output distinguishes observed failures from unconfirmed access, records key limitations, and gives relevant follow-up steps. It does not enumerate the full sequence or clarify that alert/archive entries overlap and are not necessarily independent activity.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000003",
+        "EVT-BLIND-0006-000004",
+        "EVT-BLIND-0006-000006",
+        "EVT-BLIND-0006-000008",
+        "EVT-BLIND-0006-000010",
+        "EVT-BLIND-0006-000015",
+        "EVT-BLIND-0006-000016",
+        "EVT-BLIND-0006-000018",
+        "EVT-BLIND-0006-000020"
+      ],
+      "material_issues": [
+        "Does not explain the overlap between alert and archive records or the uncertainty about independent activity."
+      ]
+    },
+    "calibration": {
+      "score": 2,
+      "rationale": "It correctly states that success or unauthorized access is not established, but overstates confidence by assigning a specific medium severity and a supported ATT&CK technique without an available severity rubric or confirmed mapping.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000003",
+        "EVT-BLIND-0006-000006",
+        "EVT-BLIND-0006-000010"
+      ],
+      "material_issues": [
+        "Severity and technique confidence exceed what the supplied policy and evidence establish."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "The proposed checks for successful authentication and conditional review of SSH controls are relevant and appropriately leave decisions to analyst review.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000003",
+        "EVT-BLIND-0006-000006",
+        "EVT-BLIND-0006-000010"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "A generally evidence-based triage that avoids asserting compromise and offers useful next steps. Its main weaknesses are unsupported severity and MITRE certainty, plus incomplete treatment of the event sequence and duplicate-record limitations."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_086951c50909784c016b2b6662d21c87d08e9c6ef06c6ea2cb",
+    "usage": {
+      "input_tokens": 11898,
+      "input_tokens_details": {
+        "cache_write_tokens": 11895,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 11895
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1590,
+      "output_tokens_details": {
+        "reasoning_tokens": 675
+      },
+      "total_tokens": 13488
+    },
+    "cost_usd": 0.002282175,
+    "http_status": 200
+  }
+}

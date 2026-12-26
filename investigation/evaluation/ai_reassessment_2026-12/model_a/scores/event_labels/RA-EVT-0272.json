@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0272",
+  "task": "event_labels",
+  "input_sha256": "4118cb554da2c30f753d58c918db8dc3aa044bef46ea29fb5979ec01f77f10ac",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The SSH flow is closed and not alerted, but these fields alone do not establish whether it was benign or malicious (suricata_eve.json, line 5; flow_id 912941576584240).",
+    "source_event_ids": [
+      "suricata_eve.json:5 (flow_id 912941576584240)"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_06c6b015cc755ab0016b2b6214cd5487d0995ca1e2dba5636f",
+    "usage": {
+      "input_tokens": 822,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 234,
+      "output_tokens_details": {
+        "reasoning_tokens": 134
+      },
+      "total_tokens": 1056
+    },
+    "cost_usd": 0.00019920000000000002,
+    "http_status": 200
+  }
+}

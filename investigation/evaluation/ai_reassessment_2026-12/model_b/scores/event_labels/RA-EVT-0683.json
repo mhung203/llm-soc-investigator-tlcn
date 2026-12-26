@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0683",
+  "task": "event_labels",
+  "input_sha256": "c6d05ba6c4861d937a0818059ab02d5844bac9c520d8536fa6d97d1ca8b20c9b",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583373.167801 is a Wazuh alert for sshd authentication success for user kali from 192.168.186.160 using publickey. A successful SSH login is not by itself evidence of compromise or malicious activity; without failure history, authorization context, or follow-on actions, this single event cannot be classified reliably.",
+    "source_event_ids": [
+      "1791583373.167801"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "95d6b0bb-263e-4d72-87b8-38dc0f7d40c5",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 106,
+      "total_tokens": 806,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000299568,
+    "http_status": 200
+  }
+}

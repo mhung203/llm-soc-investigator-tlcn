@@ -1,0 +1,81 @@
+{
+  "item_id": "OUT-0013-2",
+  "task": "llm_output_quality",
+  "input_sha256": "dc54d77ccfecc8cb57aa03e929dcbb883df6585c521cea73a3bdcc96a3831f5e",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "The output accurately reports the two event classifications and their shared flow ID, and does not treat the POST as proof of unauthorized exfiltration.",
+      "source_event_ids": [
+        "EVT-BLIND-0013-000001",
+        "EVT-BLIND-0013-000002"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Factual findings and the summary cite the relevant Event IDs; the same-flow assessment cites both events.",
+      "source_event_ids": [
+        "EVT-BLIND-0013-000001",
+        "EVT-BLIND-0013-000002"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "It includes useful next steps and limitations, but omits key observed HTTP details, notably the POST to /upload, HTTP status 200, and the captured complete request body.",
+      "source_event_ids": [
+        "EVT-BLIND-0013-000001",
+        "EVT-BLIND-0013-000002"
+      ],
+      "material_issues": [
+        "Does not report the HTTP response status or captured body details that would help distinguish an HTTP-level response from durable receipt or processing."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "The output appropriately treats authorization and durable receipt as unconfirmed, but its broad statement that successful transmission cannot be concluded does not acknowledge the observed HTTP 200 response.",
+      "source_event_ids": [
+        "EVT-BLIND-0013-000001",
+        "EVT-BLIND-0013-000002"
+      ],
+      "material_issues": [
+        "Should distinguish the observed HTTP-level 200 response from proof of durable receipt, authorization, or malicious exfiltration."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "Recommendations to verify whether the upload was expected and to obtain destination-side evidence are relevant and appropriately non-disruptive, though the report could better direct analysts to review the captured HTTP transaction and server response.",
+      "source_event_ids": [
+        "EVT-BLIND-0013-000001",
+        "EVT-BLIND-0013-000002"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "The output is cautious, evidence-linked, and avoids claiming exfiltration or unauthorized activity. Its main limitation is that it omits important HTTP observations and does not clearly separate an HTTP 200 response from proof of durable data receipt."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0b685a73ee15ec1a016b2b66d5fdb087d08e888da8328ba661",
+    "usage": {
+      "input_tokens": 4494,
+      "input_tokens_details": {
+        "cache_write_tokens": 4491,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 4491
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 991,
+      "output_tokens_details": {
+        "reasoning_tokens": 386
+      },
+      "total_tokens": 5485
+    },
+    "cost_usd": 0.001057175,
+    "http_status": 200
+  }
+}

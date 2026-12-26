@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0045",
+  "task": "event_labels",
+  "input_sha256": "b2dfa191d15c44228c7f69aaeb26117e661f1457bee9a3b5140318e4e8426139",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a routine disk-usage report with no indication of malicious activity (source event 1791570116.59997).",
+    "source_event_ids": [
+      "1791570116.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_017b6b44a88ebc43016b2b68b43a5087d0a911e65663b790cb",
+    "usage": {
+      "input_tokens": 559,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 121,
+      "output_tokens_details": {
+        "reasoning_tokens": 52
+      },
+      "total_tokens": 680
+    },
+    "cost_usd": 0.00011640000000000001,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

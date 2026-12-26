@@ -1,0 +1,32 @@
+{
+  "id": "adef6aff-72b5-4c9a-9419-c819a48846e6",
+  "object": "chat.completion",
+  "created": 1798006186,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"decision\":\"true\",\"confidence_1_to_5\":4,\"rationale\":\"Suricata flow 168153952753815 shows a POST /upload from 192.168.186.186 to 192.168.186.185:8081 with status 200, and the paired pcap/ASCII view contains the 89-byte body plus an HTTP/1.0 200 OK response, indicating receipt and acknowledgment. The 89-byte file EX-007.txt was created at 22:03:10 (alerts.json Event 1791583390.170481). Fileinfo sizes (89 vs 9) differ, so the exact transferred byte accounting is slightly ambiguous, but the 200 response and body capture support successful transfer.\",\"supporting_sources\":[\"suricata_eve.json flow_id 168153952753815 (http event, status 200, length 9)\",\"traffic.pcap ASCII fragments: POST /upload Content-Length 89 and HTTP/1.0 200 OK response\",\"alerts.json Event 1791583390.170481 EX-007.txt added, size_after 89\"],\"against_sources\":[\"suricata_eve.json fileinfo size 9 vs pcap body 89 (inconsistent size accounting)\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15127,
+    "completion_tokens": 271,
+    "total_tokens": 15398,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 14999
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

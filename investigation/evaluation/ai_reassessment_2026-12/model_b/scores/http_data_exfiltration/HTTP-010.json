@@ -1,0 +1,42 @@
+{
+  "item_id": "HTTP-010",
+  "task": "http_data_exfiltration",
+  "input_sha256": "93b2655f42c5eb219ef34e693a73014d4b857a779a1578fe15a717e38be34c5c",
+  "result": {
+    "decision": "true",
+    "confidence_1_to_5": 4,
+    "rationale": "Confirmed HTTP data transfer: traffic.pcap contains a request POST /upload with Content-Length: 89 and X-Filename: EX-010.txt, matching an 89-byte file added at /home/kali/exfil-lab/EX-010.txt (alerts.json/archives.json Event 1791583444.184650). Suricata flow 1272344950948545 records the same POST to 192.168.186.185:8081 and includes a server-side HTTP/1.0 200 OK response (588 bytes to server, 439 from client), confirming delivery. Confidence is not maximal because stored=false/gaps=false and only small packet counts are shown, so content transfer is inferred from the 89-byte Content-Length and matching file size rather than verified payload capture.",
+    "supporting_sources": [
+      "traffic.pcap ascii_fragments_lossy_view: POST /upload with Content-Length: 89 and X-Filename: EX-010.txt",
+      "traffic.pcap ascii_fragments_lossy_view: server HTTP/1.0 200 OK response",
+      "suricata_eve.json flow_id 1272344950948545: event_type http POST /upload status 200",
+      "alerts.json Event 1791583444.184650: /home/kali/exfil-lab/EX-010.txt size_after 89"
+    ],
+    "against_sources": [
+      "suricata_eve.json fileinfo stored=false and gaps=false (payload not retained)",
+      "suricata_eve.json http length field reports 9, inconsistent with Content-Length 89"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ef54d3df-abc5-45bd-8bfb-58921ca6e10b",
+    "usage": {
+      "prompt_tokens": 15142,
+      "completion_tokens": 378,
+      "total_tokens": 15520,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 15014
+    },
+    "cost_usd": 0.004958568,
+    "http_status": 200
+  }
+}

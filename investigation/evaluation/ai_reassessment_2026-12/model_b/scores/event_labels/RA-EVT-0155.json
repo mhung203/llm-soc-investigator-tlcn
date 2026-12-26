@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0155",
+  "task": "event_labels",
+  "input_sha256": "99c2c0f1c1b06127c463221f54415704f5190eb8d17724d598e502e3a1ea7802",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "The source_event_id is empty, so no supplied identifier can be cited; the event is a Suricata statistics dump (suricata_stats) at line 4 with no alert, signature, IP, user, process, URL, or flow identifiers. It shows only aggregate counters (e.g., detect.alert=3, tcp.sessions=18, app_layer http=3), which are routine telemetry and do not indicate attack activity or compromise.",
+    "source_event_ids": [
+      ""
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "372222b7-8e26-4c3f-bc44-996844aa2b2f",
+    "usage": {
+      "prompt_tokens": 3504,
+      "completion_tokens": 120,
+      "total_tokens": 3624,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3376
+    },
+    "cost_usd": 0.001157568,
+    "http_status": 200
+  }
+}

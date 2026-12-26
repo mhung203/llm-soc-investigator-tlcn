@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0380",
+  "task": "event_labels",
+  "input_sha256": "30da71d087875b7f12d28bea9d01c1716776484d2301e31bd1751c2a90b48e9a",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791580692.139405 is routine output from a 'df -P' disk-usage check showing a tmpfs mount at 1% usage, with no indicators of compromise or security relevance.",
+    "source_event_ids": [
+      "1791580692.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d593af49-d5f5-44c8-af60-8875e2ea4bfd",
+    "usage": {
+      "prompt_tokens": 622,
+      "completion_tokens": 81,
+      "total_tokens": 703,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 238
+    },
+    "cost_usd": 0.000170904,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

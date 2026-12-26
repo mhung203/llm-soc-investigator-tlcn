@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0425",
+  "task": "event_labels",
+  "input_sha256": "0743b3975210776891664eb012a3d53368bdd3b1fffd4940de15805f3481a799",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Source event 1791581413.140110 is a routine Wazuh ossec output from 'df -P' showing tmpfs /dev/shm at 1% usage. It contains no authentication, network, process execution, or file-integrity signal and does not support either attack or benign-activity inference beyond normal monitoring.",
+    "source_event_ids": [
+      "1791581413.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "92f87ef8-77ae-403b-8e8d-7e09c1d2f294",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 103,
+      "total_tokens": 729,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.00027376799999999997,
+    "http_status": 200
+  }
+}

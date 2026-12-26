@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0494",
+  "task": "event_labels",
+  "input_sha256": "8c61190922b8d60e0f5337bdde8b9dc3d4fa1edb4ae6458e5b909f2ad594b01d",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "The event is a Suricata fileinfo record for an internal HTTP POST to /upload with 89 bytes, curl user agent, no signature/rule match, and no stored file, exfil indicator, or malicious content. The empty source_event_id is a field issue, but the supplied event ID is RA-EVT-0494; the benign internal upload appearance supports noise rather than attack evidence.",
+    "source_event_ids": [
+      "RA-EVT-0494"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "de165321-0792-40a9-b4a4-8801ca96b715",
+    "usage": {
+      "prompt_tokens": 840,
+      "completion_tokens": 118,
+      "total_tokens": 958,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 712
+    },
+    "cost_usd": 0.000355968,
+    "http_status": 200
+  }
+}

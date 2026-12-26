@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0804",
+  "task": "event_labels",
+  "input_sha256": "2c63e46e6ff9e4e83e95ace246c882f2f75f505cbd2ffec2f37ebc160118aaa2",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This records a user-initiated SSH disconnect and provides no evidence of attack activity; source event 1791583409.179545.",
+    "source_event_ids": [
+      "1791583409.179545"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_02843a4d0c402f74016b2b655c0d3087d083b43b9ed9b2ae5d",
+    "usage": {
+      "input_tokens": 588,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 123,
+      "output_tokens_details": {
+        "reasoning_tokens": 53
+      },
+      "total_tokens": 711
+    },
+    "cost_usd": 0.00012030000000000001,
+    "http_status": 200
+  }
+}

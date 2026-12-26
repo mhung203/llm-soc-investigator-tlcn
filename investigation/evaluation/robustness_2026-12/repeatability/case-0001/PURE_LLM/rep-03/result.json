@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0001",
+  "summary": {
+    "text": "Các phát hiện ghi nhận ít nhất hai sự kiện ssh_auth_failure đối với user kali từ 192.168.186.185, cùng một ssh_disconnect [preauth] và một ssh_max_retries_exceeded với thông báo '5 > 3'.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0001-000005",
+      "EVT-BLIND-0001-000006",
+      "EVT-BLIND-0001-000024",
+      "EVT-BLIND-0001-000026"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Có ít nhất hai sự kiện ssh_auth_failure đối với user kali từ 192.168.186.185.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0001-000005",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000005",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000005",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000006",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000006",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000006",
+          "field": "user",
+          "observed_value": "kali"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Tập sự kiện còn ghi nhận một ssh_disconnect với trạng thái [preauth] và một ssh_max_retries_exceeded với thông báo '5 > 3'.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0001-000024",
+          "field": "security_event_type",
+          "observed_value": "ssh_disconnect"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000024",
+          "field": "raw_log",
+          "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: Connection closed by authenticating user kali 192.168.186.185 port 52374 [preauth]"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000026",
+          "field": "security_event_type",
+          "observed_value": "ssh_max_retries_exceeded"
+        },
+        {
+          "event_id": "EVT-BLIND-0001-000026",
+          "field": "raw_log",
+          "observed_value": "Oct 09 18:22:40 linux-01 sshd-session[213644]: PAM service(sshd) ignoring max retries; 5 > 3"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Bằng chứng cho thấy chuỗi thất bại xác thực SSH lặp lại và sự kiện vượt ngưỡng retries; tuy nhiên tập bằng chứng hiện tại không có ssh_auth_success hoặc ssh_session_opened để xác nhận truy cập thành công hoặc trái phép, nên chưa đạt high.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0001-000005",
+      "EVT-BLIND-0001-000006",
+      "EVT-BLIND-0001-000024",
+      "EVT-BLIND-0001-000026"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "status": "supported",
+      "rationale": "Nhiều lần ssh_auth_failure đối với user kali từ 192.168.186.185 và sự kiện ssh_max_retries_exceeded phù hợp với hành vi đoán mật khẩu lặp lại trên SSH.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0001-000005",
+        "EVT-BLIND-0001-000006",
+        "EVT-BLIND-0001-000024",
+        "EVT-BLIND-0001-000026"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh liệu nguồn 192.168.186.185 có phải là máy/quy trình hợp lệ của user kali hay không, và đối chiếu với thay đổi mật khẩu hoặc yêu cầu hỗ trợ tại thời điểm này.",
+      "related_finding_ids": [
+        "F001",
+        "F002"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Nếu nguồn không được ủy quyền, cân nhắc chặn hoặc rate-limit 192.168.186.185 và rà soát thêm log SSH cùng khung thời gian để tìm dấu hiệu đăng nhập thành công.",
+      "related_finding_ids": [
+        "F001",
+        "F002"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Bằng chứng hiện có chỉ cho thấy thất bại xác thực SSH và các sự kiện kết thúc kết nối; không có ssh_auth_success hoặc ssh_session_opened trong source_events của incident này.",
+    "Quan hệ nhân quả giữa các lần thử và sự kiện disconnect/max retries chỉ ở mức liên kết theo cùng dữ liệu nguồn, không phải xác nhận độc lập.",
+    "PID/parent-child linkage trong process_identity chưa được xác minh."
+  ]
+}

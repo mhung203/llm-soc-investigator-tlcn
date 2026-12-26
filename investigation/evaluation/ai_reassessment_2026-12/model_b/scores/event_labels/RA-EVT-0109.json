@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0109",
+  "task": "event_labels",
+  "input_sha256": "ec2e6fa3f3b61901d4d1a61f314e268f8a3f4da1c44a00363fbcdd3c4a42b78c",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791573425.71254 is an sshd-session log showing a preauth connection from 192.168.186.185 closed by an authenticating user 'kali'. It records no successful authentication or failure explicitly and no compromise indicator, so it cannot be classified reliably as attack, supporting, or noise.",
+    "source_event_ids": [
+      "1791573425.71254"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "b0ba30b8-ce6e-46c6-a161-d5066d9a1821",
+    "usage": {
+      "prompt_tokens": 652,
+      "completion_tokens": 102,
+      "total_tokens": 754,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 524
+    },
+    "cost_usd": 0.000280368,
+    "http_status": 200
+  }
+}

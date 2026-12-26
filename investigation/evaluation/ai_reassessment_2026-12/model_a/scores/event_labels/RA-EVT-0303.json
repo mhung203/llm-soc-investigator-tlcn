@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0303",
+  "task": "event_labels",
+  "input_sha256": "c263454be2b0ee69b0c01e7384dbb2e477e655ddaa48eee2b1ae8f64f5159099",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "The SSH flow shows bidirectional traffic and a closed, unalerted connection, but no authentication outcome or other evidence establishes whether it was malicious. Source: suricata_eve.json, line 5, flow_id 1918743456380169; source_event_id was not supplied.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_019d1bd66719e950016b2b624b847c87d0845becd37ce67842",
+    "usage": {
+      "input_tokens": 824,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 234,
+      "output_tokens_details": {
+        "reasoning_tokens": 138
+      },
+      "total_tokens": 1058
+    },
+    "cost_usd": 0.00019940000000000002,
+    "http_status": 200
+  }
+}

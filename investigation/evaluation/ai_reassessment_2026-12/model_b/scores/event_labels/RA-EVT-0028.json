@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0028",
+  "task": "event_labels",
+  "input_sha256": "cdbc0c22ad5f45c5d72c466fc16225f472276d66dbcb606b17f95295aa78fc39",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791569778.59997 is a local xfce4-screensaver PAM setuid failure ('Operation not permitted') on Linux-01, with a generic rule 1002 description and severity 2. No authentication failure, network activity, or external source is present; this is routine local system noise rather than attack or supporting evidence.",
+    "source_event_ids": [
+      "1791569778.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a5f25adf-cdc4-4ee1-9a28-79b33ce79293",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 111,
+      "total_tokens": 774,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000294468,
+    "http_status": 200
+  }
+}

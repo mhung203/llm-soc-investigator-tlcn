@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0598",
+  "task": "event_labels",
+  "input_sha256": "56bfe3e490660d15cf88259b3a74afd4e243638aa27bd437a78fcda104dcbfab",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583337.160653 is a low-severity PAM log recording that an sshd session for user kali closed normally; a session close by itself shows neither failed authentication, compromise, nor malicious activity.",
+    "source_event_ids": [
+      "1791583337.160653"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "11e2cf0d-6817-4c12-a1b0-b6c9ebef3b40",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 79,
+      "total_tokens": 730,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000252468,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0488",
+  "task": "event_labels",
+  "input_sha256": "3c19c2a80e5be75225e034731d9e1fdcf592c469e8364a41e0869d482da1bd92",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This records a root-owned CRON session opening for root, with no indication of suspicious activity; the event alone is consistent with routine scheduled-task activity (source_event_id: 1791582301.140916).",
+    "source_event_ids": [
+      "1791582301.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0cbb4bbbffe2e2e7016b2b6366fc7087d0a2c20fa37b02d1ce",
+    "usage": {
+      "input_tokens": 582,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 144,
+      "output_tokens_details": {
+        "reasoning_tokens": 58
+      },
+      "total_tokens": 726
+    },
+    "cost_usd": 0.00013020000000000002,
+    "http_status": 200
+  }
+}

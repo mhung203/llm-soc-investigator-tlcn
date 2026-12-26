@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0317",
+  "task": "event_labels",
+  "input_sha256": "470ad211a89ff3142bd3368d0b5c95fdc31096ce91a24422de31c470851c483b",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791575773.106943 is a single Wazuh archive entry for a PAM SSH authentication failure (rule 5503) against user 'kali' from 192.168.186.185. One failed login is not evidence of compromise or attack; it is routine authentication noise absent broader patterns in this event. Classification could change if correlated with repeated attempts or other suspicious activity.",
+    "source_event_ids": [
+      "1791575773.106943"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "079da55e-667f-4fbc-8837-a688c3afcbca",
+    "usage": {
+      "prompt_tokens": 688,
+      "completion_tokens": 120,
+      "total_tokens": 808,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 560
+    },
+    "cost_usd": 0.000312768,
+    "http_status": 200
+  }
+}

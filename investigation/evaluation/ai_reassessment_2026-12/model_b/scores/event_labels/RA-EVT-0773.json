@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0773",
+  "task": "event_labels",
+  "input_sha256": "bd34f8e794e913bfeef5ab3651b5058889600977332ee0bd25d56c5b4c098a5d",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583409.177247 records a successful sshd publickey authentication for user kali from 192.168.186.160 on Linux-01 (Wazuh rule 5715, severity 3). It is a successful SSH login, not a failed attempt, but is not by itself proof of compromise; it may usefully corroborate broader risk indicators.",
+    "source_event_ids": [
+      "1791583409.177247"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "fa7df24a-f70d-40ed-97cf-e561ae0cfa3d",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 112,
+      "total_tokens": 812,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000306768,
+    "http_status": 200
+  }
+}

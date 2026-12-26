@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0527",
+  "task": "event_labels",
+  "input_sha256": "a44112de2ac7b07e4fc291557ff8e3000d6dbc5d7b71c4ed1e62c1722b4c279c",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "A routine systemd message reports successful deactivation of a session scope; it contains no evidence of malicious activity (source event 1791583301.149867).",
+    "source_event_ids": [
+      "1791583301.149867"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_09a65758cbcab987016b2b63a589d087d088bb7d216163de10",
+    "usage": {
+      "input_tokens": 565,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 104,
+      "output_tokens_details": {
+        "reasoning_tokens": 28
+      },
+      "total_tokens": 669
+    },
+    "cost_usd": 0.0001085,
+    "http_status": 200
+  }
+}

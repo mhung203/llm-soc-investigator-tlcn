@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0505",
+  "task": "event_labels",
+  "input_sha256": "3423dc12b1be0c30ac003355f6c0b34b81a4d138de93b80a4f5f8b2acc035dc0",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583301.149867 is a routine Wazuh rule 5502 PAM notice recording that an sshd session for user kali was closed; a session-close log alone indicates no failed authentication, compromise, or malicious activity, and is benign operational telemetry.",
+    "source_event_ids": [
+      "1791583301.149867"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "db31997c-8f34-4b9b-b234-2032e1ccfd33",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 91,
+      "total_tokens": 742,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.00026686799999999997,
+    "http_status": 200
+  }
+}

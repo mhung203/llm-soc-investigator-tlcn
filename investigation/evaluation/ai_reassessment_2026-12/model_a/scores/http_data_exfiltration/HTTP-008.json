@@ -1,0 +1,39 @@
+{
+  "item_id": "HTTP-008",
+  "task": "http_data_exfiltration",
+  "input_sha256": "7e532e967c41ab5a350ddec074659c21cc3f84fbb17e02a39e9ba133072cabbe",
+  "result": {
+    "decision": "true",
+    "confidence_1_to_5": 5,
+    "rationale": "The packet capture shows an 89-byte POST body for EX-008.txt and a subsequent HTTP/1.0 200 OK response with “Received.” Suricata also records the POST as status 200 and the upload file as CLOSED at 89 bytes, supporting successful transfer.",
+    "supporting_sources": [
+      "traffic.pcap, flow to 192.168.186.185:8081: POST /upload with Content-Length: 89 and the EX-008.txt payload; response HTTP/1.0 200 OK with “Received”",
+      "suricata_eve.json, flow_id 689311728079274: HTTP POST /upload, status 200; fileinfo size 89, state CLOSED, gaps false"
+    ],
+    "against_sources": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_056ce969c95be1de016b2b6604da5487d09d4bfd173ffc2935",
+    "usage": {
+      "input_tokens": 12662,
+      "input_tokens_details": {
+        "cache_write_tokens": 12659,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 12659
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 298,
+      "output_tokens_details": {
+        "reasoning_tokens": 117
+      },
+      "total_tokens": 12960
+    },
+    "cost_usd": 0.001731675,
+    "http_status": 200
+  }
+}

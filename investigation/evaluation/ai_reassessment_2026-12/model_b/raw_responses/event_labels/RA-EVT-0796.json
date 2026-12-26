@@ -1,0 +1,32 @@
+{
+  "id": "ca20d366-48b0-43ad-8c17-03d11bcafa2c",
+  "object": "chat.completion",
+  "created": 1798006014,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583409.178205 is a routine PAM notice that an sshd session for user kali was closed. Rule 5502 only records session teardown; it carries no authentication failure, privilege change, or other malicious indicator and is not evidence of compromise or exfiltration.\",\"source_event_ids\":[\"1791583409.178205\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 651,
+    "completion_tokens": 94,
+    "total_tokens": 745,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 523
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

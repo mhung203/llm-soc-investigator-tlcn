@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0314",
+  "task": "event_labels",
+  "input_sha256": "3d889e6a53d626ded317263dd734ee38f5a430b0507c8465f892a34e461dd299",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791575787.111640 is a low-severity (5) unix_chkpwd password check failure for user 'kali' on Linux-01, with no source IP, destination, or follow-on activity. A failed local password check alone indicates an unsuccessful authentication attempt, not compromise or an attack in progress; it is a routine/benign authentication failure without corroborating evidence.",
+    "source_event_ids": [
+      "1791575787.111640"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "5079b50f-0160-4585-a440-fef78d3362e4",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 116,
+      "total_tokens": 766,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000296568,
+    "http_status": 200
+  }
+}

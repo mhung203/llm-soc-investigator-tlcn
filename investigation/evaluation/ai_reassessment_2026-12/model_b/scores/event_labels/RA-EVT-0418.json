@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0418",
+  "task": "event_labels",
+  "input_sha256": "18cbae32901d469c3c2acbda8e359581b91550398bbe4f3e0497e03b33d001a4",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791581278.140110 is a routine Wazuh `df -P` disk-usage output showing a tmpfs filesystem at 0% usage; it contains no authentication, process, network, or file-activity indicators suggesting attack or supporting evidence.",
+    "source_event_ids": [
+      "1791581278.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "3fae9860-626a-495c-936b-27f3a19e2f6d",
+    "usage": {
+      "prompt_tokens": 620,
+      "completion_tokens": 89,
+      "total_tokens": 709,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 492
+    },
+    "cost_usd": 0.00025516799999999995,
+    "http_status": 200
+  }
+}

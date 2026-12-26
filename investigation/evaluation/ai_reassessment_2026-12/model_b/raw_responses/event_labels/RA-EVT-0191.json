@@ -1,0 +1,32 @@
+{
+  "id": "4f45deb2-f0a8-45cf-8e04-0ebb4272652d",
+  "object": "chat.completion",
+  "created": 1798005162,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"The supplied event (source_event_id blank; suricata_eve.json line 5) is a routine Suricata stats/telemetry record reporting uptime, packet/flow counters, and engine rule counts, with no alert or threat indicator fields. It contains no investigative signal about malicious activity.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3504,
+    "completion_tokens": 86,
+    "total_tokens": 3590,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3376
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

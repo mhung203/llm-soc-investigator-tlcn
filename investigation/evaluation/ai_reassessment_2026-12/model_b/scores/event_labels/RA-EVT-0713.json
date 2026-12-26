@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0713",
+  "task": "event_labels",
+  "input_sha256": "864d40b5baa3c8a26b0f4ed102790a36ddeac8a81e542dfee12d0510b17108c9",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583373.169662 is a routine systemd log entry noting that session-123.scope was started for user kali; it shows no attack indicators, no network activity, and no failed authentication. It is routine Linux session management activity rather than evidence of compromise.",
+    "source_event_ids": [
+      "1791583373.169662"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "bec98919-c4f0-4c64-bb25-2e4464871ace",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 90,
+      "total_tokens": 720,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000259368,
+    "http_status": 200
+  }
+}

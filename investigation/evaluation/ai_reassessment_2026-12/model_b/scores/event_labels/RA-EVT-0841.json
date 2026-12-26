@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0841",
+  "task": "event_labels",
+  "input_sha256": "5cdf38ef9e3253cc1aff10ee1c745d4cad0d0171296eb5cd2b0aa04c8f1d1a35",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583427.182491 is a routine PAM session-close record (rule 5502) for user kali; it contains no authentication failure, privilege change, or malicious activity, and the absence of any preceding suspicious context makes it benign administrative noise.",
+    "source_event_ids": [
+      "1791583427.182491"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "46186b7b-d499-4a7c-b166-6e5ae400448a",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 93,
+      "total_tokens": 744,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.00026926799999999997,
+    "http_status": 200
+  }
+}

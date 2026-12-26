@@ -1,0 +1,32 @@
+{
+  "id": "ff021b7b-cb94-4471-bc96-4d8a990811e3",
+  "object": "chat.completion",
+  "created": 1798005421,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Source event 1791581655.140916 is a low-severity (5) Wazuh rule 554 alert for a file added in realtime under /home/kali/exfil-lab/. The filename suggests exfiltration testing, but the event alone shows only file creation, with no evidence of attacker activity, data content, transfer, or confirmed exfiltration; a single file-added alert cannot be reliably classified without additional context.\",\"source_event_ids\":[\"1791581655.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 632,
+    "completion_tokens": 125,
+    "total_tokens": 757,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 504
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

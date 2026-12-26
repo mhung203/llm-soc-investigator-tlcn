@@ -1,0 +1,39 @@
+{
+  "item_id": "HTTP-005",
+  "task": "http_data_exfiltration",
+  "input_sha256": "875dd3c631767f4e05fc002fe571fc9d9c940d63c3613339b585ef300e5aa2c9",
+  "result": {
+    "decision": "true",
+    "confidence_1_to_5": 5,
+    "rationale": "The evidence confirms a completed HTTP upload: the PCAP shows the POST body and a 200 OK response, while Suricata records the transaction with status 200 and a closed, gap-free 89-byte file transfer.",
+    "supporting_sources": [
+      "traffic.pcap, flow to 192.168.186.185:8081: POST /upload includes Content-Length: 89 and the payload, followed by HTTP/1.0 200 OK.",
+      "suricata_eve.json, flow_id 1184517158803135: HTTP POST /upload has status 200; fileinfo reports size 89, state CLOSED, and gaps false."
+    ],
+    "against_sources": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0e5f4d59ebe882ec016b2b65fd512c87d0ab8f5db20ce8da26",
+    "usage": {
+      "input_tokens": 12684,
+      "input_tokens_details": {
+        "cache_write_tokens": 12681,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 12681
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 281,
+      "output_tokens_details": {
+        "reasoning_tokens": 116
+      },
+      "total_tokens": 12965
+    },
+    "cost_usd": 0.001725925,
+    "http_status": 200
+  }
+}

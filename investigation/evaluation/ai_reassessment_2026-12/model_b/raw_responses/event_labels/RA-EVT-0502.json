@@ -1,0 +1,32 @@
+{
+  "id": "33faa37a-fd57-4b1d-9cc9-ff6b24ff2535",
+  "object": "chat.completion",
+  "created": 1798005599,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791583301.148527 is a routine PAM session-closed alert (rule 5502) for user kali on Linux-01; it records session teardown with no indication of compromise, failed authentication, or exfiltration activity, so it carries no security-relevant signal on its own.\", \"source_event_ids\": [\"1791583301.148527\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 651,
+    "completion_tokens": 103,
+    "total_tokens": 754,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 523
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

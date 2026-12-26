@@ -1,0 +1,32 @@
+{
+  "id": "ae8201ba-f1dd-4f79-8a6c-d014781e6b5f",
+  "object": "chat.completion",
+  "created": 1798005493,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"Event 1791581413.140110 is a routine Wazuh archive output of a df -P filesystem check showing udev at /dev with 0% usage; no suspicious activity, authentication, or network indicators are present.\",\"source_event_ids\":[\"1791581413.140110\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 625,
+    "completion_tokens": 83,
+    "total_tokens": 708,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 497
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

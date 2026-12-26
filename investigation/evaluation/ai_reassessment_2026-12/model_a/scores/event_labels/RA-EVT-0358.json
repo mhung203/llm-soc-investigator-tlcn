@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0358",
+  "task": "event_labels",
+  "input_sha256": "ac2a46c912d7f75f5ecc027d9a460f59922f3221c1b9e7c00da30c50720ae18b",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event RA-EVT-0358 (Suricata flow 85816784959799) records SSH client/server software versions but no authentication outcome or malicious activity, so it cannot be reliably classified on its own.",
+    "source_event_ids": [
+      "RA-EVT-0358"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0d3b8cb9f0c3b985016b2b62b4607487d0846794acd4c653b8",
+    "usage": {
+      "input_tokens": 712,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 226,
+      "output_tokens_details": {
+        "reasoning_tokens": 139
+      },
+      "total_tokens": 938
+    },
+    "cost_usd": 0.0001842,
+    "http_status": 200
+  }
+}

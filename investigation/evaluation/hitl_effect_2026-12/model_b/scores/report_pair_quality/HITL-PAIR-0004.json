@@ -1,0 +1,216 @@
+{
+  "item_id": "HITL-PAIR-0004",
+  "task": "report_pair_quality",
+  "input_sha256": "a580f5a79311dba0247112d1d720272b53128df4331cc2f1d7956391f4f0442e",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Các phát biểu chính được nối trực tiếp với raw_log của từng Event ID và giới hạn đúng ở việc xác thực thất bại; không suy diễn compromise hay causation.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000002",
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000004",
+          "EVT-BLIND-0004-000005",
+          "EVT-BLIND-0004-000006",
+          "EVT-BLIND-0004-000007",
+          "EVT-BLIND-0004-000008",
+          "EVT-BLIND-0004-000009",
+          "EVT-BLIND-0004-000010",
+          "EVT-BLIND-0004-000013"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Các finding, severity và MITRE đều dẫn Event ID cụ thể; phần evidence ghi field raw_log và observed_value khớp với sự kiện nguồn.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000002",
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000004",
+          "EVT-BLIND-0004-000005",
+          "EVT-BLIND-0004-000006",
+          "EVT-BLIND-0004-000007",
+          "EVT-BLIND-0004-000008",
+          "EVT-BLIND-0004-000009",
+          "EVT-BLIND-0004-000010",
+          "EVT-BLIND-0004-000013"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Bao gồm tóm tắt, hai nhóm sự kiện chính, đánh giá severity, MITRE, khuyến nghị, thiếu bằng chứng đăng nhập thành công và các hạn chế về PID/causation.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000002",
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000004",
+          "EVT-BLIND-0004-000005",
+          "EVT-BLIND-0004-000006",
+          "EVT-BLIND-0004-000007",
+          "EVT-BLIND-0004-000008",
+          "EVT-BLIND-0004-000009",
+          "EVT-BLIND-0004-000010",
+          "EVT-BLIND-0004-000013"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Mức medium được giải thích bằng chuỗi thất bại lặp lại và không nâng lên high do thiếu bằng chứng thành công; các tuyên bố không vượt quá dữ liệu.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000002",
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000004",
+          "EVT-BLIND-0004-000005",
+          "EVT-BLIND-0004-000006",
+          "EVT-BLIND-0004-000007",
+          "EVT-BLIND-0004-000008",
+          "EVT-BLIND-0004-000009",
+          "EVT-BLIND-0004-000010",
+          "EVT-BLIND-0004-000013"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Khuyến nghị thực tế gồm xác minh tài khoản/nguồn, tìm riêng bằng chứng đăng nhập thành công, rà soát chính sách SSH và cân nhắc rate limiting/MFA sau xác nhận.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000002",
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000004",
+          "EVT-BLIND-0004-000005",
+          "EVT-BLIND-0004-000006",
+          "EVT-BLIND-0004-000007",
+          "EVT-BLIND-0004-000008",
+          "EVT-BLIND-0004-000009",
+          "EVT-BLIND-0004-000010",
+          "EVT-BLIND-0004-000013"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Các phát biểu chính được nối trực tiếp với raw_log của từng Event ID và giới hạn đúng ở việc xác thực thất bại; không suy diễn compromise hay causation.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000002",
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000004",
+          "EVT-BLIND-0004-000005",
+          "EVT-BLIND-0004-000006",
+          "EVT-BLIND-0004-000007",
+          "EVT-BLIND-0004-000008",
+          "EVT-BLIND-0004-000009",
+          "EVT-BLIND-0004-000010",
+          "EVT-BLIND-0004-000013"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Các finding, severity và MITRE đều dẫn Event ID cụ thể; evidence ghi field raw_log và observed_value khớp với sự kiện nguồn.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000002",
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000004",
+          "EVT-BLIND-0004-000005",
+          "EVT-BLIND-0004-000006",
+          "EVT-BLIND-0004-000007",
+          "EVT-BLIND-0004-000008",
+          "EVT-BLIND-0004-000009",
+          "EVT-BLIND-0004-000010",
+          "EVT-BLIND-0004-000013"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Bao gồm tóm tắt, hai nhóm sự kiện chính, đánh giá severity, MITRE, khuyến nghị, thiếu bằng chứng đăng nhập thành công và các hạn chế về PID/causation.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000002",
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000004",
+          "EVT-BLIND-0004-000005",
+          "EVT-BLIND-0004-000006",
+          "EVT-BLIND-0004-000007",
+          "EVT-BLIND-0004-000008",
+          "EVT-BLIND-0004-000009",
+          "EVT-BLIND-0004-000010",
+          "EVT-BLIND-0004-000013"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Mức medium được giải thích bằng chuỗi thất bại lặp lại và không nâng lên high do thiếu bằng chứng thành công; các tuyên bố không vượt quá dữ liệu.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000002",
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000004",
+          "EVT-BLIND-0004-000005",
+          "EVT-BLIND-0004-000006",
+          "EVT-BLIND-0004-000007",
+          "EVT-BLIND-0004-000008",
+          "EVT-BLIND-0004-000009",
+          "EVT-BLIND-0004-000010",
+          "EVT-BLIND-0004-000013"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Khuyến nghị thực tế gồm xác minh tài khoản/nguồn, tìm riêng bằng chứng đăng nhập thành công, rà soát chính sách SSH và cân nhắc rate limiting/MFA sau xác nhận.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000002",
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000004",
+          "EVT-BLIND-0004-000005",
+          "EVT-BLIND-0004-000006",
+          "EVT-BLIND-0004-000007",
+          "EVT-BLIND-0004-000008",
+          "EVT-BLIND-0004-000009",
+          "EVT-BLIND-0004-000010",
+          "EVT-BLIND-0004-000013"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "tie",
+    "comparison_rationale": "Hai báo cáo gần như đồng nhất về bằng chứng, trích dẫn Event ID, mức độ nghiêm trọng, ánh xạ MITRE, khuyến nghị và giới hạn. Khác biệt chính là cách diễn đạt viết tắt 'כגון' trong candidate_a và một chi tiết hạn chế thêm trong candidate_b; không tạo khác biệt có ý nghĩa về chất lượng."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "43cb2c6f-87c1-434c-be33-701a6093ef77",
+    "usage": {
+      "prompt_tokens": 15672,
+      "completion_tokens": 2226,
+      "total_tokens": 17898,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 14520
+    },
+    "cost_usd": 0.007034112,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

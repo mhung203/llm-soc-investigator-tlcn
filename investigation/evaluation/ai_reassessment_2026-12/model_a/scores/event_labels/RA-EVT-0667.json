@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0667",
+  "task": "event_labels",
+  "input_sha256": "8a9eefd38abc8f84ae066661ab531973d84ad0518f84eefe274180fd89b2ae08",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "A routine systemd-logind session creation for user 'kali' is recorded, with no evidence of suspicious activity or compromise in event 1791583355.164939.",
+    "source_event_ids": [
+      "1791583355.164939"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0b78314491dec71d016b2b647fff3c87d08365d180e4d1551d",
+    "usage": {
+      "input_tokens": 582,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 243,
+      "output_tokens_details": {
+        "reasoning_tokens": 165
+      },
+      "total_tokens": 825
+    },
+    "cost_usd": 0.0001797,
+    "http_status": 200
+  }
+}

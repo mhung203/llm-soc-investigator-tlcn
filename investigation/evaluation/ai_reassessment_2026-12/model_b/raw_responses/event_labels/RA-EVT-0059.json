@@ -1,0 +1,32 @@
+{
+  "id": "b254bb36-c76e-4e1b-a61f-0238b0e3d7ad",
+  "object": "chat.completion",
+  "created": 1798004777,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791570144.62967 is a single failed SSH password for user kali from 192.168.186.185, with no success follow-on, lateral movement, or other malicious indicators; per rubric, failed SSH logins alone do not prove compromise, and this appears to be routine authentication failure noise.\",\"source_event_ids\":[\"1791570144.62967\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 98,
+    "total_tokens": 761,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

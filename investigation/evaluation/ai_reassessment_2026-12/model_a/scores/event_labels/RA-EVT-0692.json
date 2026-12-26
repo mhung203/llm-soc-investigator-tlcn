@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0692",
+  "task": "event_labels",
+  "input_sha256": "6ca7aaff38114556520be707d2a7f826bcf06acb5c4b20762ce77962ec80ed12",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "A new TTY session for user 'kali' is recorded, but the event alone does not establish whether the session is authorized or malicious (source_event_id: 1791583373.166982).",
+    "source_event_ids": [
+      "1791583373.166982"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0cd7a6fad92ea938016b2b64ac6b1887d0adadbc31ae1c8bf5",
+    "usage": {
+      "input_tokens": 582,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 151,
+      "output_tokens_details": {
+        "reasoning_tokens": 63
+      },
+      "total_tokens": 733
+    },
+    "cost_usd": 0.0001337,
+    "http_status": 200
+  }
+}

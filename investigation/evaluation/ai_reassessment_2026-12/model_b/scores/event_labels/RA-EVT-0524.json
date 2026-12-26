@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0524",
+  "task": "event_labels",
+  "input_sha256": "720f0357f43a714fa86ce0880eb982fec75faab91225d8b4fb6d735ec0aaceaf",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583301.149430 is a routine sshd-session disconnect notice from a user-initiated session; no authentication failure, suspicious command, or exfil indicator is present, so it is not useful evidence of an attack.",
+    "source_event_ids": [
+      "1791583301.149430"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "58db09db-f9ee-43d7-a89e-f7da0f83729c",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 82,
+      "total_tokens": 733,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000256068,
+    "http_status": 200
+  }
+}

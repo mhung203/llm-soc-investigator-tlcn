@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0704",
+  "task": "event_labels",
+  "input_sha256": "c137d255518d96ebb7ec6d08f7b992915a2907e1bc6b87fdb4fd4c23e6d817e7",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583373.168322 is a routine sshd-session disconnect notice from an internal IP, with no authentication failure, success, or other malicious indicator in the supplied fields.",
+    "source_event_ids": [
+      "1791583373.168322"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "6cb07dc7-0d15-4cfb-8d66-f766347a7edb",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 72,
+      "total_tokens": 723,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.00024406799999999998,
+    "http_status": 200
+  }
+}

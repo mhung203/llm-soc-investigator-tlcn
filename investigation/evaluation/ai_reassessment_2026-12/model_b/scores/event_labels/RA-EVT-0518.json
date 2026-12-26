@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0518",
+  "task": "event_labels",
+  "input_sha256": "fe067486cf4b93016cde9e77ab7bafa36e64c8e3be90815453b0ebb136b2d278",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583301.148527 is a routine systemd-logind session logout message with no authentication failure, privilege change, or process/network anomaly; benign expected activity.",
+    "source_event_ids": [
+      "1791583301.148527"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e126d321-a878-48da-b6d2-2b534709523f",
+    "usage": {
+      "prompt_tokens": 632,
+      "completion_tokens": 75,
+      "total_tokens": 707,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 504
+    },
+    "cost_usd": 0.000241968,
+    "http_status": 200
+  }
+}

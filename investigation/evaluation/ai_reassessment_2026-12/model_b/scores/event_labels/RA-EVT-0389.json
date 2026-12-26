@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0389",
+  "task": "event_labels",
+  "input_sha256": "299fd2db1b4be339a5337ac2c40ad8d00834bdf8f63c83c405da81d10e42eca0",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791580918.140110 is a Wazuh archive capture of routine `df -P` disk-usage command output on the wazuh.manager host, containing only a filesystem header with no anomalous rule hit, user activity, or network indicator; it is benign telemetry, not attack or corroborating evidence.",
+    "source_event_ids": [
+      "1791580918.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "6b3dea12-de7f-407e-8d1a-411d76d1d013",
+    "usage": {
+      "prompt_tokens": 615,
+      "completion_tokens": 107,
+      "total_tokens": 722,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 487
+    },
+    "cost_usd": 0.000275268,
+    "http_status": 200
+  }
+}

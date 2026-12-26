@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0236",
+  "task": "event_labels",
+  "input_sha256": "1577772120be1fa6be70735888c1c642aa45405412ce016d9ef1ca301450a67f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575685.90836 is a single local unix_chkpwd password check failure for user kali on Linux-01 (rule 5557), which is an authentication failure and does not by itself demonstrate compromise or intrusion activity; without corroborating evidence it is best treated as routine noise.",
+    "source_event_ids": [
+      "1791575685.90836"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "8e7acaa4-c82e-4b20-8279-ebb16328f662",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 100,
+      "total_tokens": 750,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000277368,
+    "http_status": 200
+  }
+}

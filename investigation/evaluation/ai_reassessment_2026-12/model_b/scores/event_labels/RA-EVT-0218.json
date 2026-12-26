@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0218",
+  "task": "event_labels",
+  "input_sha256": "7b8be552595779223034c7cdbaff0a7decdbbf0e9f1fbb338ba6547b47f35837",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event (suricata_eve.json line 3, flow_id 896049470281725) only shows the SSH protocol version exchange between two internal hosts, with no authentication result, command activity, or alert. A client software_version of libssh_0.11.3 is a common library used by both legitimate tools and scanners, so the event alone cannot be classified as attack, supporting, or benign.",
+    "source_event_ids": [
+      "896049470281725"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "41e2cc17-0c3a-4125-8c2b-18b3fa139933",
+    "usage": {
+      "prompt_tokens": 775,
+      "completion_tokens": 118,
+      "total_tokens": 893,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 647
+    },
+    "cost_usd": 0.00033646800000000003,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0390",
+  "task": "event_labels",
+  "input_sha256": "f24a174941dc42776c498177f47960f303f0daa01e049616cda3ad420880898c",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The event (1791580918.140110) is a routine Wazuh ossec output of a `df -P` filesystem usage check showing the root overlay at 63% capacity; there is no security-relevant activity, anomaly, or indicator in the record.",
+    "source_event_ids": [
+      "1791580918.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ccafd3a6-9107-4f40-9a71-cb39bae90c81",
+    "usage": {
+      "prompt_tokens": 618,
+      "completion_tokens": 90,
+      "total_tokens": 708,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 490
+    },
+    "cost_usd": 0.00025576799999999997,
+    "http_status": 200
+  }
+}

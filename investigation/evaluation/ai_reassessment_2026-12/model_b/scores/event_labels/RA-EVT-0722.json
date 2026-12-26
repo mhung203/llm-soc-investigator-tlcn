@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0722",
+  "task": "event_labels",
+  "input_sha256": "3e298c807d4ad1a38e22da7bb83b278059d27cec58dbf2b08be52f73f1b157e9",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "RA-EVT-0722 shows a single HTTP POST from internal 192.168.186.186 to 192.168.186.185:8081 at /upload returning 200 with a 9-byte body. Internal-to-internal HTTP with curl is not inherently malicious, and a single POST with a small response and no signature, rule hit, or content inspection does not establish exfiltration or compromise; the event alone lacks context to classify it reliably.",
+    "source_event_ids": [
+      "RA-EVT-0722"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "98db67f5-7ee1-4b45-8df5-65cf3500f9ce",
+    "usage": {
+      "prompt_tokens": 793,
+      "completion_tokens": 130,
+      "total_tokens": 923,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 665
+    },
+    "cost_usd": 0.00035626799999999997,
+    "http_status": 200
+  }
+}

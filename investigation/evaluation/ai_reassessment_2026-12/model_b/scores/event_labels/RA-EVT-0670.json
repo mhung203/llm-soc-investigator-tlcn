@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0670",
+  "task": "event_labels",
+  "input_sha256": "befe58c958e3a8126dd55a659b25d9070f67d43e79a0ff02170bc3f39cbe3090",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583355.164939 is only an SSH session disconnect for user kali from 192.168.186.160 (port 33224). No authentication outcome, command activity, or other malicious indicator is present; a disconnect alone does not indicate compromise or attack activity.",
+    "source_event_ids": [
+      "1791583355.164939"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "06b6a7b2-08a5-4c46-9d1d-61d33958e888",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 96,
+      "total_tokens": 746,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000272568,
+    "http_status": 200
+  }
+}

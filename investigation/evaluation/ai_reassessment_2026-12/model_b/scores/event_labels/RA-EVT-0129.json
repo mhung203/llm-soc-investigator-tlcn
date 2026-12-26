@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0129",
+  "task": "event_labels",
+  "input_sha256": "b51e0780f2edb45da462e627579c8ce66f4a4e1452706f2587d0cf9556377913",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This is a routine Suricata stats/telemetry record (source line 18, timestamp 2026-10-09T19:17:26.375088+00:00) reporting aggregate counters (packets, flows, decoder errors, app-layer totals) with no alert, rule match, signature, or host/IP attribution; it contains no indicator of malicious activity or compromise, only benign operational noise. Note the source_event_id field is empty, so source_file line 18 is cited instead.",
+    "source_event_ids": [
+      "suricata_eve.json:18"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f435295e-b3cc-47aa-9b28-dd58ebec5f74",
+    "usage": {
+      "prompt_tokens": 3503,
+      "completion_tokens": 143,
+      "total_tokens": 3646,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3375
+    },
+    "cost_usd": 0.0011848680000000002,
+    "http_status": 200
+  }
+}

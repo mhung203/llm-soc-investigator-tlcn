@@ -14,6 +14,7 @@ from pathlib import Path
 from investigation.evaluation.run_current_robustness import (
     PROJECT_ROOT,
     RUN_ROOT,
+    ROBUSTNESS_ROOT,
     _canonical_hash,
     _repeatability_plan,
     _write_json,
@@ -21,7 +22,7 @@ from investigation.evaluation.run_current_robustness import (
 from investigation.runtime.core.evidence_validator import validate_investigation_output
 
 
-REPEATABILITY_ROOT = RUN_ROOT / "coordinator/robustness/repeatability"
+REPEATABILITY_ROOT = ROBUSTNESS_ROOT / "repeatability"
 EVENT_ID_PATTERN = re.compile(r"EVT-BLIND-\d{4}-\d{5,6}(?!\d)")
 TECHNIQUE_PATTERN = re.compile(r"T\d{4}(?:\.\d{3})?")
 METRICS = ("json_exact", "severity_exact", "finding_count_exact",
@@ -241,6 +242,20 @@ def analyze(*, write=False):
         }
         _write_json(manifest_path, manifest)
         _write_json(REPEATABILITY_ROOT / "analysis_summary.json", summary)
+        lines = [
+            "# Repeatability analysis", "",
+            "36 output mới trên 6 case, 2 điều kiện, 3 lần lặp mỗi nhóm. Các chỉ số dưới đây đo độ ổn định trong mẫu đã chọn; chúng không đo accuracy tổng quát.", "",
+            "| Metric | Đồng nhất | Trung bình | Bootstrap 95% CI |", "|---|---:|---:|---:|",
+        ]
+        for metric, values in pair_metrics.items():
+            exact = "—" if values["exact_count"] is None else f"{values['exact_count']}/{values['pair_count']}"
+            interval = values["cluster_bootstrap_95_ci"]
+            lines.append(f"| {metric} | {exact} | {values['mean']:.3f} | [{interval[0]:.3f}, {interval[1]:.3f}] |")
+        lines.extend([
+            "", f"Schema hợp lệ: {summary['schema_valid_outputs']}/{summary['completed_responses']}. Evidence validator: {status_counts.get('requires_review', 0)} cần rà soát, {status_counts.get('invalid', 0)} invalid.",
+            f"Có {summary['outputs_with_any_validator_issue']} output chứa ít nhất một lỗi validator. Chi tiết nằm ở `per_output_validation.csv`; thống kê theo nhóm ở `per_group_stability.csv`.", "",
+        ])
+        (REPEATABILITY_ROOT / "analysis_summary.md").write_text("\n".join(lines), encoding="utf-8")
         for filename, data in (("per_output_validation.csv", rows), ("per_group_stability.csv", group_rows)):
             path = REPEATABILITY_ROOT / filename
             fieldnames = [key for key in data[0] if key not in ("issue_counts", "attack_ids", "evidence_ids")]

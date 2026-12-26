@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0220",
+  "task": "event_labels",
+  "input_sha256": "4462abdbda07a557aea78bb49da340807afa0c614eee144cb3f376a07f7c02d1",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a Suricata periodic stats/diagnostics record (uptime, packet counters, flow/detect/app-layer tallies) with no security-relevant indicators, no alerts tied to a host, and no attack activity to interpret. The 3 alerts noted are only an aggregate counter with no rule details, so nothing classifiable as attack or supporting evidence is present.",
+    "source_event_ids": [
+      "RA-EVT-0220"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "275aa235-7dfc-4ee8-b356-2403115a44ec",
+    "usage": {
+      "prompt_tokens": 3504,
+      "completion_tokens": 106,
+      "total_tokens": 3610,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3376
+    },
+    "cost_usd": 0.0011407680000000001,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "item_id": "OUT-0020-2",
+  "task": "llm_output_quality",
+  "input_sha256": "1585fbae902d874950a36e640257db7c02608cc61cfd4a5209c5341f36464c7b",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "The output’s central conclusion is cautious and supported. However, it understates the observed network transfer: the POST body was fully captured, matched the created file’s hash, and the HTTP record shows status 200 (EVT-BLIND-0020-000001, EVT-BLIND-0020-000003, EVT-BLIND-0020-000005). These observations still do not establish durable receipt or malicious exfiltration.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000001",
+        "EVT-BLIND-0020-000003",
+        "EVT-BLIND-0020-000005"
+      ],
+      "material_issues": [
+        "Does not distinguish evidence of a completed HTTP exchange/body transmission from unverified durable receipt or exfiltration."
+      ]
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Findings and summary cite source Event IDs, and the cited fields support the stated event observations and shared-flow relationship.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000001",
+        "EVT-BLIND-0020-000003",
+        "EVT-BLIND-0020-000005",
+        "EVT-BLIND-0020-000006"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "It addresses the key uncertainty and requests receiver-side validation, but omits the strongest available transfer details: complete 89-byte request body, matching hash and HTTP 200 response. It also does not characterize the server-banner alert as informational.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000001",
+        "EVT-BLIND-0020-000004",
+        "EVT-BLIND-0020-000005"
+      ],
+      "material_issues": [
+        "Leaves out relevant body-integrity and response evidence.",
+        "Does not mention the informational nature of the alert."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "It appropriately avoids claiming successful exfiltration, but its broad statement that there is insufficient evidence for transfer completion is more cautious than the observed complete request body and HTTP 200 response warrant. Durable receipt and malicious intent remain unconfirmed.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000003",
+        "EVT-BLIND-0020-000005",
+        "EVT-BLIND-0020-000006"
+      ],
+      "material_issues": [
+        "Conflates observed HTTP transmission with unverified durable receipt."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "The receiver-side logging, endpoint telemetry, and transaction-evidence recommendations are relevant and appropriately call for analyst review. The output could be more actionable by including the destination, URI, body size/hash, and observed response in its handoff.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000005",
+        "EVT-BLIND-0020-000006"
+      ],
+      "material_issues": [
+        "Recommendations and handoff omit useful observed transfer indicators."
+      ]
+    },
+    "overall_rationale": "A well-cited, safe assessment that correctly avoids asserting successful exfiltration. Its main weakness is underreporting concrete evidence of the HTTP exchange and failing to separate that evidence from the still-unknown durable receipt and intent."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_092c8d17c74192dd016b2b67484f2487d095428212a15f1868",
+    "usage": {
+      "input_tokens": 7766,
+      "input_tokens_details": {
+        "cache_write_tokens": 7763,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 7763
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1299,
+      "output_tokens_details": {
+        "reasoning_tokens": 501
+      },
+      "total_tokens": 9065
+    },
+    "cost_usd": 0.001620175,
+    "http_status": 200
+  }
+}

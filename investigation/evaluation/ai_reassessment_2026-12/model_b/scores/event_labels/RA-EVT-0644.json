@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0644",
+  "task": "event_labels",
+  "input_sha256": "4f8de7944b6f1ea7d13ab4575689de8792a5cd6d40b4f9d12c635f5c95eb02db",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583354.160653 records a realtime file addition (/home/kali/exfil-lab/EX-005.txt) on Linux-01. The directory name and filename suggest possible exfiltration staging, but a file-added event alone does not prove data theft; it is context that could support a broader attack narrative.",
+    "source_event_ids": [
+      "1791583354.160653"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "7e4b97a1-3e5c-4c71-8d4c-ccec6f51adc1",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 103,
+      "total_tokens": 731,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.000274368,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0346",
+  "task": "event_labels",
+  "input_sha256": "f83133dca793705409d04ab7e2305a5a898cd32b0b3304f51c98845042a04667",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575805.112542 is a single failed password check for user 'kali' via unix_chkpwd (rule 5557). A failed authentication attempt does not establish compromise or malicious activity, and no other corroborating indicators (network activity, privilege change, or follow-on events) are present.",
+    "source_event_ids": [
+      "1791575805.112542"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d5ced017-37f8-4f44-9f01-4971d0e8e29d",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 99,
+      "total_tokens": 749,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000276168,
+    "http_status": 200
+  }
+}

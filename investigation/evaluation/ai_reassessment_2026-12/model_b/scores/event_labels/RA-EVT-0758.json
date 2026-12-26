@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0758",
+  "task": "event_labels",
+  "input_sha256": "648536374bb52679c7b157a10948a1b7a97888b544f282022b0e083cdddcc392",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583391.174385 is a benign systemd log recording the start of a local user session (user kali) on Linux-01, with no src_ip, rule, signature, or HTTP activity supplied; nothing indicates attack or supporting suspicious behavior.",
+    "source_event_ids": [
+      "1791583391.174385"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ed1aa84d-9607-49fe-82f8-3ef37e76c3aa",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 87,
+      "total_tokens": 717,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.00025576799999999997,
+    "http_status": 200
+  }
+}

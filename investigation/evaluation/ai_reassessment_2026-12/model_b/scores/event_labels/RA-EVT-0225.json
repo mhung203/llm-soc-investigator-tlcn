@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0225",
+  "task": "event_labels",
+  "input_sha256": "c9d40ad6848b641e7d8ef88d16eb9daa75d74f9600e76960691f7fe4c0879bc0",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791575687.91736 is a single Wazuh alert (rule 5760) for a failed SSH password for user 'kali' from 192.168.186.185. A failed SSH login does not prove account compromise, and the event shows no successful authentication or follow-on activity, so it is routine authentication noise rather than attack evidence.",
+    "source_event_ids": [
+      "1791575687.91736"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "7760c40e-eac7-4af1-95b1-9e027e87ea67",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 110,
+      "total_tokens": 773,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000293268,
+    "http_status": 200
+  }
+}

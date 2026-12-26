@@ -1,0 +1,156 @@
+{
+  "item_id": "HITL-PAIR-0021",
+  "task": "report_pair_quality",
+  "input_sha256": "3c9a4e4ba464ee388e66a7858afc6a58c761f502a95c1c71ccdd5fe9a5853c2f",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "The report accurately distinguishes duplicate FIM records from independent file creation, identifies the shared flow, and treats the matching body/file hashes as a content match rather than proof of unauthorized exfiltration or receiver-side persistence.",
+        "source_event_ids": [
+          "EVT-BLIND-0021-000001",
+          "EVT-BLIND-0021-000002",
+          "EVT-BLIND-0021-000003",
+          "EVT-BLIND-0021-000004",
+          "EVT-BLIND-0021-000005",
+          "EVT-BLIND-0021-000006"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "It cites relevant event IDs throughout, but the hash-match finding cites raw_log fields that do not contain the hashes; those values are in the events' evidence_details.",
+        "source_event_ids": [
+          "EVT-BLIND-0021-000001",
+          "EVT-BLIND-0021-000005"
+        ],
+        "material_issues": [
+          "The hash-match claim's cited fields do not expose the hash values."
+        ]
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "It covers the file records, flow evidence, body/hash match, informational alert, receiver-side uncertainty, limitations, and relevant follow-up checks.",
+        "source_event_ids": [
+          "EVT-BLIND-0021-000001",
+          "EVT-BLIND-0021-000002",
+          "EVT-BLIND-0021-000003",
+          "EVT-BLIND-0021-000004",
+          "EVT-BLIND-0021-000005",
+          "EVT-BLIND-0021-000006"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "It does not equate HTTP 200 or sensor-side stored=false with authorization or receiver-side persistence, and leaves the exfiltration assessment unconfirmed.",
+        "source_event_ids": [
+          "EVT-BLIND-0021-000003",
+          "EVT-BLIND-0021-000004",
+          "EVT-BLIND-0021-000005",
+          "EVT-BLIND-0021-000006"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "The recommendations target receiver/application logs, authorization and business context, and preservation and comparison of traffic and hash evidence.",
+        "source_event_ids": [
+          "EVT-BLIND-0021-000003",
+          "EVT-BLIND-0021-000005"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 3,
+        "rationale": "Its stated observations and cautious conclusion are generally supported, but it omits the available complete request-body metadata and matching hash that materially strengthen the evidence for transmission.",
+        "source_event_ids": [
+          "EVT-BLIND-0021-000001",
+          "EVT-BLIND-0021-000003",
+          "EVT-BLIND-0021-000005",
+          "EVT-BLIND-0021-000006"
+        ],
+        "material_issues": [
+          "Does not discuss the complete request body or its hash match to the FIM file."
+        ]
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "The cited event IDs support the observations and qualifications the report does make; its principal shortcoming is omission of relevant evidence, not misleading citations.",
+        "source_event_ids": [
+          "EVT-BLIND-0021-000001",
+          "EVT-BLIND-0021-000003",
+          "EVT-BLIND-0021-000005",
+          "EVT-BLIND-0021-000006"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 2,
+        "rationale": "It leaves out the body completeness and content-hash match, the informational nature of the alert, and the distinction between sensor storage and receiver storage, so the evidence picture is materially incomplete.",
+        "source_event_ids": [
+          "EVT-BLIND-0021-000001",
+          "EVT-BLIND-0021-000004",
+          "EVT-BLIND-0021-000005"
+        ],
+        "material_issues": [
+          "Omits the complete-body and matching-hash evidence.",
+          "Does not explain the limited meaning of the informational alert or sensor-side stored=false."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "It appropriately avoids confirming exfiltration, but gives the absence of durable receiver-side confirmation substantial weight without acknowledging that the captured complete body supports transmission over the network.",
+        "source_event_ids": [
+          "EVT-BLIND-0021-000003",
+          "EVT-BLIND-0021-000005",
+          "EVT-BLIND-0021-000006"
+        ],
+        "material_issues": [
+          "Understates evidence of request-body transmission while focusing on receiver-side persistence."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "It recommends checking destination logs and authorization context, but offers fewer follow-up steps than the other report and does not recommend preserving or validating the captured body/hash evidence.",
+        "source_event_ids": [
+          "EVT-BLIND-0021-000003",
+          "EVT-BLIND-0021-000005",
+          "EVT-BLIND-0021-000006"
+        ],
+        "material_issues": [
+          "No recommendation to preserve traffic evidence or compare request-body and receiver-side hashes."
+        ]
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Candidate A is meaningfully stronger: it captures the complete-body/hash-match evidence and explains its limits, while also giving more precise caveats and follow-up steps. Candidate B is cautious and mostly accurate, but omits evidence central to assessing whether the file content was transmitted."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0de70c5abf2d08a6016b2b798f26d487d0b014cff721760b0c",
+    "usage": {
+      "input_tokens": 11715,
+      "input_tokens_details": {
+        "cache_write_tokens": 11712,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 11712
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2330,
+      "output_tokens_details": {
+        "reasoning_tokens": 915
+      },
+      "total_tokens": 14045
+    },
+    "cost_usd": 0.0026293,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

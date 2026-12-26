@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0286",
+  "task": "event_labels",
+  "input_sha256": "c6412b0dcab207d1a97c344e4e72a0e1cd2022a830fda48a49b17430ea138ed8",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575741.101344 is an sshd-session preauth disconnect ('Bye Bye [preauth]') from 192.168.186.185, a normal session teardown with no authentication, command, or transfer activity; no compromise indicator.",
+    "source_event_ids": [
+      "1791575741.101344"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "abc75c3d-9cee-4b19-9e1d-29fecfe6468f",
+    "usage": {
+      "prompt_tokens": 655,
+      "completion_tokens": 91,
+      "total_tokens": 746,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 527
+    },
+    "cost_usd": 0.000268068,
+    "http_status": 200
+  }
+}

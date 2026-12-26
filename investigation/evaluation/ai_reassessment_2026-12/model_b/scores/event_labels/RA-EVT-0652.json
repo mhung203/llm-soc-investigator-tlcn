@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0652",
+  "task": "event_labels",
+  "input_sha256": "12a0c0a4bd123688ecfea71cea97f4a9cb5aa751a04e1900639af9d0ebb0df99",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583355.162696 is a routine systemd message reporting that a session scope deactivated successfully, with no authentication, network, or process-abuse indicators. It is benign background activity, not evidence of an attack or a supporting compromise indicator.",
+    "source_event_ids": [
+      "1791583355.162696"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "4c918a55-3c09-4daa-9c6c-3a0d017b0c08",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 91,
+      "total_tokens": 717,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000259368,
+    "http_status": 200
+  }
+}

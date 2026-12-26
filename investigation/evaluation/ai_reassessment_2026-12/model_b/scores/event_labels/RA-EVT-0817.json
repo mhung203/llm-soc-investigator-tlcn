@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0817",
+  "task": "event_labels",
+  "input_sha256": "893e3a13c4b273a78216d08758c68df47ddd118be2e8c7908470488e76859697",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791583427.181588 is a routine Wazuh alert (rule 5502) recording a normal PAM session close for user kali on Linux-01; severity 3 and no indicators of failed authentication, privilege escalation, or data transfer.",
+    "source_event_ids": [
+      "1791583427.181588"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "70f31387-9c15-4b23-99d0-054d3f1b650e",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 88,
+      "total_tokens": 739,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000263268,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "b05958eb-b12e-4cf8-8b16-1934195a4d39",
+  "object": "chat.completion",
+  "created": 1798005185,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791575649.83747 shows sshd-session logging a preauth disconnection for user 'kali' from 192.168.186.185; there is no authentication success or other evidence of compromise, so it does not support an attack narrative on its own.\", \"source_event_ids\": [\"1791575649.83747\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 97,
+    "total_tokens": 749,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 524
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

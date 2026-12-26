@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0411",
+  "task": "event_labels",
+  "input_sha256": "f124349c254d702fe79b139d17ff042b7c23f7b59130d55a830ff1cf2844afcc",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581102.140110 is a routine root CRON invocation of debian-sa1 (sysstat accounting), a standard scheduled task with no anomalous command, network, or authentication activity.",
+    "source_event_ids": [
+      "1791581102.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "103836af-3daa-4b43-9369-d2cbc1cb98b5",
+    "usage": {
+      "prompt_tokens": 646,
+      "completion_tokens": 80,
+      "total_tokens": 726,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 518
+    },
+    "cost_usd": 0.000252168,
+    "http_status": 200
+  }
+}

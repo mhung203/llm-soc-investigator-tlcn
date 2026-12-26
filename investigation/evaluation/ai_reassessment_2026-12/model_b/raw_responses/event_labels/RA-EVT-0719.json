@@ -1,0 +1,32 @@
+{
+  "id": "2dea85d9-5ec9-4d99-b97f-a486bab18a64",
+  "object": "chat.completion",
+  "created": 1798005906,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583373.170099 is a routine systemd-logind message recording session 123 removal on Linux-01, with no authentication failure, anomalous process, network indicators, or other evidence of malicious activity.\",\"source_event_ids\":[\"1791583373.170099\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 626,
+    "completion_tokens": 78,
+    "total_tokens": 704,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 498
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

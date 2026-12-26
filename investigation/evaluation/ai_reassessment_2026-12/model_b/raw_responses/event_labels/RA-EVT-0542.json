@@ -1,0 +1,32 @@
+{
+  "id": "a372d2ba-2dfe-491d-a352-01bc883b382d",
+  "object": "chat.completion",
+  "created": 1798005657,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Source line 3 (source_event_id empty) records only an internal HTTP POST to /upload with curl returning status 200 and a 9-byte response; a single HTTP POST with no payload size or content does not establish data exfiltration or malicious activity, nor is benign upload demonstrable from the event alone.\",\"source_event_ids\":[\"\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 793,
+    "completion_tokens": 94,
+    "total_tokens": 887,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 665
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

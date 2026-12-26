@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0479",
+  "task": "event_labels",
+  "input_sha256": "135407aed3551462df4aa18c389f6a87b856ba79ebf0695cb33381c2ab510cf1",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791582133.140916 is a routine Wazuh command output line from a 'df -P' disk-usage check showing tmpfs at 1% utilization on /run, with no user, process, network, or authentication indicators. It is benign host monitoring data rather than attack-related activity.",
+    "source_event_ids": [
+      "1791582133.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "3649657d-ebe9-4328-8ce6-9a6d6045ada2",
+    "usage": {
+      "prompt_tokens": 622,
+      "completion_tokens": 103,
+      "total_tokens": 725,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 494
+    },
+    "cost_usd": 0.000272568,
+    "http_status": 200
+  }
+}

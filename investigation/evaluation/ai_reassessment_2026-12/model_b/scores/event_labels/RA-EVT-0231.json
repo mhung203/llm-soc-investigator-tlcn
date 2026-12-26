@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0231",
+  "task": "event_labels",
+  "input_sha256": "a6c7f6ad82acef70c13345ee768ac23d0ff79e9c055375cbb52125d9ee0de077",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575681.89334 is an sshd-session disconnect logged during preauth by 192.168.186.185. There is no authentication success, payload, or other context to determine compromise or benign activity, so the event alone cannot be classified reliably.",
+    "source_event_ids": [
+      "1791575681.89334"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "72871aa5-a9bd-4da5-bc1d-7d66f3b13e9e",
+    "usage": {
+      "prompt_tokens": 655,
+      "completion_tokens": 97,
+      "total_tokens": 752,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 527
+    },
+    "cost_usd": 0.000275268,
+    "http_status": 200
+  }
+}

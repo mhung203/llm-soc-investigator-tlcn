@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0350",
+  "task": "event_labels",
+  "input_sha256": "be07065723d3e5a54b02df44107c13b67c5361edade7ba1639802ffa350178b1",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575811.114949 is a single failed SSH password authentication for user kali from 192.168.186.185 (Wazuh rule 5760). Per rubric, failed SSH logins do not prove compromise, and no follow-on or corroborating activity is shown; this is a routine auth failure rather than attack evidence.",
+    "source_event_ids": [
+      "1791575811.114949"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a314cf7f-b1da-472e-bbf2-984fc06845bb",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 104,
+      "total_tokens": 767,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 151
+    },
+    "cost_usd": 0.000173172,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

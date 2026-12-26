@@ -1,0 +1,32 @@
+{
+  "id": "123ff92d-5ab2-4d2a-ab8c-c3b84c7c3980",
+  "object": "chat.completion",
+  "created": 1798006209,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"type\":\"json_object\",\"grounding\":{\"score\":3,\"rationale\":\"All core statements (repeated ssh_auth_failure/password_check_failure by user kalOn Linux-01, preauth disconnect, PAM max-retries message, absence of success evidence) trace to supplied events. Weakness: the no-compromise conclusion cites only failure events and omits the SSH auth-failure summary (EVT-BLIND-0001-000004/000025), a more on-point record.\",\"source_event_ids\":[\"EVT-BLIND-0001-000001\",\"EVT-BLIND-0001-000003\",\"EVT-BLIND-0001-000005\",\"EVT-BLIND-0001-000007\",\"EVT-BLIND-0001-000024\",\"EVT-BLIND-0001-000026\"],\"material_issues\":[\"F004 'no success/compromise' rationale omits EVT-BLIND-0001-000004/000025 (auth-failure summary), the most directly relevant supporting event for the failure-only assessment.\"]},\"citation_quality\":{\"score\":3,\"rationale\":\"Findings cite concrete Event IDs with field-level observed values, and the summary/severity blocks list their sources. However, citations are non-exhaustive: only a few of the many repeated failures and the archive duplicates are referenced, and the severity block omits the summary event. No fabricated IDs were found.\",\"source_event_ids\":[\"EVT-BLIND-0001-000001\",\"EVT-BLIND-0001-000003\",\"EVT-BLIND-0001-000005\",\"EVT-BLIND-0001-000007\",\"EVT-BLIND-0001-000024\",\"EVT-BLIND-0001-000026\"],\"material_issues\":[\"Repeated-failure count is not cited against all associated Event IDs (e.g., EVT-BLIND-0001-000006/000008/000010/000012 and their archive pairs).\",\"Auth-failure summary events EVT-BLIND-0001-000004/000025 are not cited anywhere despite being the strongest summary evidence.\"]},\"completeness\":{\"score\":3,\"rationale\":\"Covers the timeline window, affected user/host, event types, disconnect, max retries, missing success evidence, and limitation caveats. Does not organize repeated attempts by source IP/port and session (192.168.186.185:52374, sshd PID 213644) as the playbook recommends, and omits the PAM summary event.\",\"source_event_ids\":[\"EVT-BLIND-0001-000003\",\"EVT-BLIND-0001-000004\",\"EVT-BLIND-0001-000024\",\"EVT-BLIND-0001-000026\"],\"material_issues\":[\"No correlation narrative of src_ip/port (192.168.186.185:52374) and sshd PID 213644 across the retry sequence.\",\"Auth-failure summary (4 more failures / more than one miss) not incorporated.\"]},\"calibration\":{\"score\":4,\"rationale\":\"Correctly marks the login/compromise question insufficient_evidence, attributes suspicion to repeated failures rather than proving compromise, flags PID/linkage and non-causality limitations, and maps T1110.001 only as a technique candidate with caveats. Severity medium is proportionate.\",\"source_event_ids\":[\"EVT-BLIND-0001-000003\",\"EVT-BLIND-0001-000024\",\"EVT-BLIND-0001-000026\"],\"material_issues\":[]},\"operational_value\":{\"score\":3,\"rationale\":\"Provides an actionable next step (search ssh_auth_success/ssh_session_opened for kali on Linux-01), hardening recommendations on SSH policy/rate limits, and clear limits. Could be strengthened by naming the source host 192.168.186.185 as the monitoring target and by calling out the max-retry PAM configuration issue.\",\"source_event_ids\":[\"EVT-BLIND-0001-000003\",\"EVT-BLIND-0001-000024\",\"EVT-BLIND-0001-000026\"],\"material_issues\":[\"Recommendation references 'nguồn được ghi nhận' without pinning the specific source IP for follow-up.\",\"PAM 'ignoring max retries; 5 > 3' is noted as an observation but not tied to a concrete sshd/PAM configuration check.\"]},\"overall_rationale\":\"Sound, conservative SOC output: every material claim is backed by supplied Event IDs and the compromise question is correctly left as insufficient evidence. Deductions for thin citation coverage, omitting the auth-failure summary events, and lacking a source IP/session-correlated retry narrative.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 14851,
+    "completion_tokens": 1035,
+    "total_tokens": 15886,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 14339
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

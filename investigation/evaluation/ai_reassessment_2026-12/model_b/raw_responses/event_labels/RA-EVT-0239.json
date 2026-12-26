@@ -1,0 +1,32 @@
+{
+  "id": "f1966603-7b06-4eb5-b6cc-212add97f06c",
+  "object": "chat.completion",
+  "created": 1798005230,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791575687.92221 is a single sshd authentication failure (rule 5760, failed password for user kali from 192.168.186.185), which indicates an unsuccessful login attempt rather than account compromise or attack evidence; no follow-on activity is present in the supplied fields.\",\"source_event_ids\":[\"1791575687.92221\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 95,
+    "total_tokens": 758,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

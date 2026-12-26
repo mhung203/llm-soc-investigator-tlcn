@@ -1,0 +1,32 @@
+{
+  "id": "8dd2fc92-4c9b-48c0-9bdf-620e284ebd8b",
+  "object": "chat.completion",
+  "created": 1798005882,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"insufficient_evidence\", \"confidence_1_to_5\": 3, \"rationale\": \"Event 1791583373.167419 records a successful SSH publickey authentication for user 'kali' from 192.168.186.160 on Linux-01 (rule 5715). This confirms authentication, not compromise, and the event alone lacks context to determine whether the login is malicious or legitimate administrative activity.\", \"source_event_ids\": [\"1791583373.167419\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 700,
+    "completion_tokens": 106,
+    "total_tokens": 806,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 572
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0025",
+  "task": "event_labels",
+  "input_sha256": "e9eb257ad62d1b76bde8c0b2b21b7b7a3b4e9d0e4c91b0920ae36b5e4c6d7835",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791569756.59997 is a routine Wazuh ossec command output of 'df -P' showing only a filesystem usage table header on the manager host. No indicators of attack, authentication activity, or network transfer are present, so it is benign system-monitoring telemetry.",
+    "source_event_ids": [
+      "1791569756.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ba72c6fa-5a8a-41f3-ae25-3856f3353d5b",
+    "usage": {
+      "prompt_tokens": 615,
+      "completion_tokens": 100,
+      "total_tokens": 715,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 487
+    },
+    "cost_usd": 0.000266868,
+    "http_status": 200
+  }
+}

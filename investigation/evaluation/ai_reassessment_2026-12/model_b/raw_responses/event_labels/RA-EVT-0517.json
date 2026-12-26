@@ -1,0 +1,32 @@
+{
+  "id": "474c849f-eba4-43f2-9ca7-85cdcdeea5ee",
+  "object": "chat.completion",
+  "created": 1798005622,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"Event 1791583301.148527 is a routine systemd journal message confirming a session scope deactivated successfully; it shows no attack indicators, anomalous authentication, or data movement and is unrelated to compromise activity.\",\"source_event_ids\":[\"1791583301.148527\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 626,
+    "completion_tokens": 76,
+    "total_tokens": 702,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 498
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

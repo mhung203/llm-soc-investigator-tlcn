@@ -1,0 +1,32 @@
+{
+  "id": "1ac6623e-9f7b-40e9-9eae-8af27dfbf9f4",
+  "object": "chat.completion",
+  "created": 1798004712,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"insufficient_evidence\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791570148.63452 is a single Wazuh alert for a failed unix_chkpwd password check on Linux-01 for user 'kali'. Failed password checks do not prove authentication success or account compromise; there is no additional context (e.g., brute-force pattern, successful login, privilege escalation, or persistence) to determine whether this is benign noise or an attack precursor, so the event alone cannot be classified reliably.\", \"source_event_ids\": [\"1791570148.63452\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 131,
+    "total_tokens": 781,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "c12d9b5f-f9f0-4e94-ac96-a44888caa15d",
+  "object": "chat.completion",
+  "created": 1798005791,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583355.162696 is a routine PAM record of an sshd session closing for user kali (rule 5502, severity 3), with no authentication failure, privilege escalation, or other anomalous indicator; a session close alone is normal operational activity.\",\"source_event_ids\":[\"1791583355.162696\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 651,
+    "completion_tokens": 89,
+    "total_tokens": 740,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 523
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

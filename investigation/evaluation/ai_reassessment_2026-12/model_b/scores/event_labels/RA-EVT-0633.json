@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0633",
+  "task": "event_labels",
+  "input_sha256": "a960606e58444b3140cc5cd70cdeee6f8deeb79711338477fae132d3cc45a32e",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "The event shows a single HTTP POST to /upload with a 200 status and a 9-byte fileinfo object marked stored=false, but no exfiltration, malicious content, or authenticated user context is evidenced. A single HTTP POST does not prove successful exfiltration, so the event alone cannot be reliably classified.",
+    "source_event_ids": [
+      "RA-EVT-0633"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "987a52e2-bbe1-4897-8ac4-f26e4eab4957",
+    "usage": {
+      "prompt_tokens": 846,
+      "completion_tokens": 104,
+      "total_tokens": 950,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 718
+    },
+    "cost_usd": 0.000340968,
+    "http_status": 200
+  }
+}

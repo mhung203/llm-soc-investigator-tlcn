@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0369",
+  "task": "event_labels",
+  "input_sha256": "44d97a474504c32c4bf63d8f6e7212dde9c09a84d63c1c039cdd603872a48670",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791580666.139405 is a kernel virtio_gpu driver error (drm/virtio_gpu_dequeue_ctrl_func, response 0x1202, command 0x103) on Linux-01, logged under the generic rule 1002 'Unknown problem somewhere in the system.' This is a benign graphics/virtio device message with no user activity, network source, or exploitation indicator, so it is noise rather than attack or supporting evidence.",
+    "source_event_ids": [
+      "1791580666.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "5003f7cf-d530-4d4f-b723-fc652457df83",
+    "usage": {
+      "prompt_tokens": 659,
+      "completion_tokens": 132,
+      "total_tokens": 791,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 531
+    },
+    "cost_usd": 0.000318468,
+    "http_status": 200
+  }
+}

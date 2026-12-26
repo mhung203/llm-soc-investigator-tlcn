@@ -1,0 +1,87 @@
+{
+  "item_id": "OUT-0020-2",
+  "task": "llm_output_quality",
+  "input_sha256": "1585fbae902d874950a36e640257db7c02608cc61cfd4a5209c5341f36464c7b",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "All factual statements are directly traceable to the supplied events: file_created, http_post/http_file_transfer types, shared flow_id, and the absence of receiver-side confirmation. No unsupported assertions or fabricated telemetry.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000001",
+        "EVT-BLIND-0020-000003",
+        "EVT-BLIND-0020-000005",
+        "EVT-BLIND-0020-000006"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Each finding cites exact Event IDs with observed field and value, and relationship claims correctly reference both flow participants. Source Event IDs are present for every factual finding.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000001",
+        "EVT-BLIND-0020-000003",
+        "EVT-BLIND-0020-000005",
+        "EVT-BLIND-0020-000006"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "Covers core events, shared-flow relationship, and key missing receiver-side evidence well. Omits explicit handling of the SHA256 content match between the created file and POST body (REL-da4fc81b1d226b32116f), the informational Suricata alert EVT-BLIND-0020-000004, and attacker/destination context.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000001",
+        "EVT-BLIND-0020-000004",
+        "EVT-BLIND-0020-000005"
+      ],
+      "material_issues": [
+        "FIM/POST SHA256 content match and its non-causality limitation not explicitly assessed",
+        "Informational server-banner alert EVT-BLIND-0020-000004 not addressed or dismissed"
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "Correctly avoids declaring successful exfiltration or transfer completion, distinguishes observation from impact, and sets severity to insufficient_evidence with stated rationale. MITRE list left empty appropriately.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000001",
+        "EVT-BLIND-0020-000005",
+        "EVT-BLIND-0020-000006"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "Actionable and safe next steps focused on receiver-side and application logs, plus explicit human-review limitation. Could add immediate triage guidance such as identifying the internal 192.168.186.185:8081 server, confirming POST body integrity, and preserving flow/pcap evidence as suggested by the playbook.",
+      "source_event_ids": [
+        "EVT-BLIND-0020-000001",
+        "EVT-BLIND-0020-000005",
+        "EVT-BLIND-0020-000006"
+      ],
+      "material_issues": [
+        "Recommendations omit destination/host identification for 192.168.186.185 and evidence preservation steps"
+      ]
+    },
+    "overall_rationale": "Grounded, well-cited assessment that properly limits conclusions to insufficient_evidence. Minor gaps are the unaddressed informational alert, the SHA256 content-match nuance, and slightly thin operational triage guidance."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "482fd34b-a24a-4a49-9e37-f74593063130",
+    "usage": {
+      "prompt_tokens": 8374,
+      "completion_tokens": 796,
+      "total_tokens": 9170,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 7862
+    },
+    "cost_usd": 0.003316872,
+    "http_status": 200
+  }
+}

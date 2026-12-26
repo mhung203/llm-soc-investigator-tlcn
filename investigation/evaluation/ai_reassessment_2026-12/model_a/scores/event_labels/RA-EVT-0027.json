@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0027",
+  "task": "event_labels",
+  "input_sha256": "d2a2a2359f6a67d173f9f8ad6aa8e080687bede39447db106b076e10a10b193e",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The event records an XFCE screensaver dialog unlocking the login keyring, with no attack indicators in the supplied fields (source event 1791569778.59997).",
+    "source_event_ids": [
+      "1791569778.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0f6f07a6ce9cb31e016b2b689b4a3087d0af3954523ae429bc",
+    "usage": {
+      "input_tokens": 576,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 127,
+      "output_tokens_details": {
+        "reasoning_tokens": 49
+      },
+      "total_tokens": 703
+    },
+    "cost_usd": 0.0001211,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

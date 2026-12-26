@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0244",
+  "task": "event_labels",
+  "input_sha256": "1d39b55d45c9a4eb28ea7485c54a5c90189d7ac3aaf47483591f927d1b14243f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This Suricata SSH event (source_file suricata_eve.json, source_line 2) records only a TCP/22 connection and protocol version banner exchange (libssh_0.11.3 to OpenSSH_10.2p1), with no authentication result, rule match, or malicious signature. Fields such as source_event_id, severity, rule_id, and user are empty, so no compromise or attack behavior is shown; this is routine protocol metadata and should be treated as benign noise, though it could serve as baseline context only if correlated with other detections.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "556cb169-9991-44e2-b22c-b5f818afb69f",
+    "usage": {
+      "prompt_tokens": 777,
+      "completion_tokens": 144,
+      "total_tokens": 921,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 649
+    },
+    "cost_usd": 0.00036826799999999994,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0486",
+  "task": "event_labels",
+  "input_sha256": "82895e06d9c0164dbe9acb2d78941982fc82122af37263dc477da887ad6d0341",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791582133.140916 is a routine Wazuh archive of `last -n 20` login-history output on Linux-01, showing ordinary interactive console/session entries (art, kali, lightdm, postgres) with no authentication failures, privilege changes, network activity, or other indicators of malicious behavior.",
+    "source_event_ids": [
+      "1791582133.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "4a587e50-aeab-4778-a549-246bdf44bdc4",
+    "usage": {
+      "prompt_tokens": 942,
+      "completion_tokens": 101,
+      "total_tokens": 1043,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 814
+    },
+    "cost_usd": 0.00036616799999999994,
+    "http_status": 200
+  }
+}

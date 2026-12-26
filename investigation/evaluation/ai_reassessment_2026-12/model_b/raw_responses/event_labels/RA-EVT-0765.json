@@ -1,0 +1,32 @@
+{
+  "id": "8343f53a-3249-403b-92a9-53c88cd5dd5d",
+  "object": "chat.completion",
+  "created": 1798005970,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"insufficient_evidence\", \"confidence_1_to_5\": 3, \"rationale\": \"The single fileinfo event for RA-EVT-0765 shows an HTTP POST to /upload returning status 200 with an 89-byte file object, but no alert signature, rule description, or indicator of malicious content is present. An HTTP POST and successful status code do not by themselves prove exfiltration or compromise, and the event alone lacks context to classify reliably.\", \"source_event_ids\": [\"RA-EVT-0765\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 844,
+    "completion_tokens": 115,
+    "total_tokens": 959,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 716
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

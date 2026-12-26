@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0856",
+  "task": "event_labels",
+  "input_sha256": "f5c74f66b4f5fe2ad297ae387c28cd93f92c12d4e927a7d51e2d0ba1690f2f21",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The informational Python BaseHTTP ServerBanner signature and HTTP 200 response do not indicate malicious activity; the POST alone does not establish exfiltration. The supplied source_event_id is blank; reference: suricata_eve.json line 2, flow_id 1534597800376920.",
+    "source_event_ids": [
+      "suricata_eve.json:2 (flow_id 1534597800376920)"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0706e7512a272603016b2b65aabd6887d089d6a57fc5cc1953",
+    "usage": {
+      "input_tokens": 1028,
+      "input_tokens_details": {
+        "cache_write_tokens": 1025,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1025
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 342,
+      "output_tokens_details": {
+        "reasoning_tokens": 229
+      },
+      "total_tokens": 1370
+    },
+    "cost_usd": 0.00029942500000000003,
+    "http_status": 200
+  }
+}

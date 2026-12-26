@@ -1,0 +1,32 @@
+{
+  "id": "1b78e3bc-4f65-45cd-bcb5-9fe01a9f8b8d",
+  "object": "chat.completion",
+  "created": 1798005840,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 5, \"rationale\": \"Event 1791583355.165376 is a systemd log line reporting that session-120.scope deactivated successfully on Linux-01. It shows routine session teardown with no authentication failure, privilege change, network activity, or other malicious indicator, so it is benign operational noise.\", \"source_event_ids\": [\"1791583355.165376\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 626,
+    "completion_tokens": 98,
+    "total_tokens": 724,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 498
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0361",
+  "task": "event_labels",
+  "input_sha256": "4fee9d6515f18b77847eba232e14b4af397c3d7093fc43fca88aea50a88080a9",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "This flow event (source_event_id blank; source_file suricata_eve.json line 6) records a single closed SSH/TCP flow from 192.168.186.160 to 192.168.186.185:22 with small symmetric byte counts and a timeout reason, no alert, and no authentication or content data. Internal-to-internal SSH traffic of this size is consistent with routine administration or benign activity, and the event alone cannot be reliably classified as attack, supporting, or noise.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "434a6c9a-f1cb-40bc-8e07-4eab07e10488",
+    "usage": {
+      "prompt_tokens": 898,
+      "completion_tokens": 130,
+      "total_tokens": 1028,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 770
+    },
+    "cost_usd": 0.00038776800000000003,
+    "http_status": 200
+  }
+}

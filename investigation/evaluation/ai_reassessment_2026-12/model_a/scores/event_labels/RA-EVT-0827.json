@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0827",
+  "task": "event_labels",
+  "input_sha256": "ce476d40cad473b7dee82810894d90b71485cf64883d22537f21b56fad17e142",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "This records a new interactive session for user 'kali' but provides no context to determine whether it was authorized or malicious (source event 1791583427.181151).",
+    "source_event_ids": [
+      "1791583427.181151"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0370478befbf85e6016b2b657fce9487d08a9708eae744b49e",
+    "usage": {
+      "input_tokens": 582,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 80,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 662
+    },
+    "cost_usd": 9.82e-05,
+    "http_status": 200
+  }
+}

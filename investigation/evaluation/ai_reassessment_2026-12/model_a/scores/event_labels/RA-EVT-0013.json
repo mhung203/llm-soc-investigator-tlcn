@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0013",
+  "task": "event_labels",
+  "input_sha256": "81dd0fc69bc3da04314b274e8481173eea3dddd9401a7c01784c06c46d784931",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Routine XFCE session activity: the screensaver dialog requests the Xfconf service via systemd, with no indication of malicious behavior (source event 1791569748.59997).",
+    "source_event_ids": [
+      "1791569748.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_069489b340ee0188016b2b6886a36487d0b87b0403ef4a592d",
+    "usage": {
+      "input_tokens": 635,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 114,
+      "output_tokens_details": {
+        "reasoning_tokens": 33
+      },
+      "total_tokens": 749
+    },
+    "cost_usd": 0.0001205,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

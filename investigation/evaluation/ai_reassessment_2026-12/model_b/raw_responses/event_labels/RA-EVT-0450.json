@@ -1,0 +1,32 @@
+{
+  "id": "4e0cbf4a-f1da-4449-a846-f720ef6519db",
+  "object": "chat.completion",
+  "created": 1798005529,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791581773.140916 is a routine disk-usage collection (df -P) showing an empty 1024 KB tmpfs mount for systemd-journald credentials at 0% usage; no security-relevant signal.\",\"source_event_ids\":[\"1791581773.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 629,
+    "completion_tokens": 83,
+    "total_tokens": 712,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 501
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

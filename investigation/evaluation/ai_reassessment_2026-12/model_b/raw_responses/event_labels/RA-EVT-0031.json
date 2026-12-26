@@ -1,0 +1,32 @@
+{
+  "id": "05367c74-79a0-4170-9aaa-1edf8fe4cda8",
+  "object": "chat.completion",
+  "created": 1798004743,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"Event 1791569822.59997 is a routine hourly CRON execution by root running /etc/cron.hourly, a standard Linux maintenance task with no indicators of compromise, suspicious payload, or network activity.\",\"source_event_ids\":[\"1791569822.59997\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 639,
+    "completion_tokens": 78,
+    "total_tokens": 717,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 511
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

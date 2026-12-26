@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0189",
+  "task": "event_labels",
+  "input_sha256": "db4751baf4a6e06a3a5261cc9bfddd01cb4868e9e0af83ff3352eaf31b2768ec",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Suricata SSH protocol metadata (tx_id 0) for an internal-to-internal TCP/22 session showing only banner exchange (client libssh_0.11.3 to OpenSSH_10.2p1). No auth success/failure, credentials, or exploit signature is recorded, so this alone is benign connection metadata rather than attack or supporting evidence. Note the record's source_event_id is empty; cited by source_file suricata_eve.json line 3 / flow_id 1861068489963288.",
+    "source_event_ids": [
+      "1861068489963288"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d6b09607-81cd-4932-a77d-0c540dfceaa0",
+    "usage": {
+      "prompt_tokens": 777,
+      "completion_tokens": 141,
+      "total_tokens": 918,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 649
+    },
+    "cost_usd": 0.00036466799999999996,
+    "http_status": 200
+  }
+}

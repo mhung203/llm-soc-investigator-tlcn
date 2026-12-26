@@ -1,0 +1,32 @@
+{
+  "id": "ae7473e2-5e2b-4492-ae1b-85908db57a1b",
+  "object": "chat.completion",
+  "created": 1798005821,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583355.163599 is a routine sshd-session disconnect from 192.168.186.160 explicitly described as 'disconnected by user'; no authentication failure or compromise indicator is present, so it is benign operational noise.\",\"source_event_ids\":[\"1791583355.163599\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 651,
+    "completion_tokens": 84,
+    "total_tokens": 735,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 523
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

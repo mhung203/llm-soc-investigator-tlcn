@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0069",
+  "task": "event_labels",
+  "input_sha256": "9301d5e80c8e5d8b1ab372a0a19fa9c05be9aaabea89f76056f09995ebc8660a",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570302.66152 is a routine PAM cron session opened for root on Linux-01; no attack indicators, authentication failure, or suspicious activity is shown.",
+    "source_event_ids": [
+      "1791570302.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "0e2796c5-5a1d-48df-8cb2-253b1380efe3",
+    "usage": {
+      "prompt_tokens": 644,
+      "completion_tokens": 70,
+      "total_tokens": 714,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 516
+    },
+    "cost_usd": 0.00023956799999999995,
+    "http_status": 200
+  }
+}

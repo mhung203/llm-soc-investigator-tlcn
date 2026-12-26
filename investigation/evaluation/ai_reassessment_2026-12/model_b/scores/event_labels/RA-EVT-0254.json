@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0254",
+  "task": "event_labels",
+  "input_sha256": "dfc374175c3b6ae179bd53aa7259ccffac8595fa0b299ca12bcf08f7c7eafe00",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "The event (source_event_id 1791575719.98708) records a single local unix_chkpwd password check failure for user 'kali' on Linux-01, not a network authentication failure or successful login. A failed password check alone does not establish compromise, and the event lacks context (auth source, attempted service, prior/successful logins) to classify it as an attack or benign noise.",
+    "source_event_ids": [
+      "1791575719.98708"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "6d8b4fc1-f591-4610-9385-bb85fe670f0e",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 126,
+      "total_tokens": 776,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.00030856799999999995,
+    "http_status": 200
+  }
+}

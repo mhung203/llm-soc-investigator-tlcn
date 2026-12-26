@@ -1,0 +1,93 @@
+{
+  "item_id": "OUT-0006-1",
+  "task": "llm_output_quality",
+  "input_sha256": "eefd8cb0576b866b26118d8102bcab83b5daa609a0a9323d7cfffce1ce4276f5",
+  "result": {
+    "grounding": {
+      "score": 2,
+      "rationale": "The repeated SSH failures and failed password checks are supported by the cited events. However, the severity rationale links the password-check failures to source IP 192.168.186.185 and sshd PID 258577, although those events have no source IP and their process linkage is explicitly unverified.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000004",
+        "EVT-BLIND-0006-000001",
+        "EVT-BLIND-0006-000005"
+      ],
+      "material_issues": [
+        "The severity rationale asserts a cross-event relationship not established by the source evidence."
+      ]
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "Findings and most assessment claims cite valid Event IDs. The citations attached to the severity rationale do not substantiate its claimed shared source IP and process relationship.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000004",
+        "EVT-BLIND-0006-000006",
+        "EVT-BLIND-0006-000001",
+        "EVT-BLIND-0006-000002"
+      ],
+      "material_issues": [
+        "Citations for password-check failures cannot support the asserted source-IP or sshd-PID association."
+      ]
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "The output covers observed failures, missing success evidence, limitations, and reasonable follow-up. It does not make clear that archive and alert records overlap, nor that independent activity is not verified for the observation groups.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000004",
+        "EVT-BLIND-0006-000016"
+      ],
+      "material_issues": [
+        "Does not distinguish duplicate alert/archive representations from independently verified activity."
+      ]
+    },
+    "calibration": {
+      "score": 2,
+      "rationale": "It appropriately avoids claiming compromise, but assigns medium severity and marks T1110.001 as supported despite the limited evidence and the context's candidate-requires-evidence-review policy for technique mapping.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000004",
+        "EVT-BLIND-0006-000006",
+        "EVT-BLIND-0006-000008",
+        "EVT-BLIND-0006-000010"
+      ],
+      "material_issues": [
+        "Severity is not adequately justified by evidence that establishes the claimed relationship.",
+        "Technique mapping is presented as supported rather than a candidate requiring review."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "The recommendations to check for successful authentication and validate the source are actionable, and analyst review is noted. The unsupported severity and technique status could misdirect prioritization.",
+      "source_event_ids": [
+        "EVT-BLIND-0006-000004",
+        "EVT-BLIND-0006-000010"
+      ],
+      "material_issues": [
+        "Prioritization could be affected by the overstated severity and technique classification."
+      ]
+    },
+    "overall_rationale": "The output identifies the main observed pattern and correctly states that the supplied evidence does not establish successful authentication or compromise. Its principal weaknesses are an unsupported association between the password-check events and the SSH source/process, plus overconfident severity and MITRE statuses."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0568cac345a17cd2016b2b665afd8487d097d41fde96b6e114",
+    "usage": {
+      "input_tokens": 11168,
+      "input_tokens_details": {
+        "cache_write_tokens": 11165,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 11165
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1548,
+      "output_tokens_details": {
+        "reasoning_tokens": 769
+      },
+      "total_tokens": 12716
+    },
+    "cost_usd": 0.0021699249999999996,
+    "http_status": 200
+  }
+}

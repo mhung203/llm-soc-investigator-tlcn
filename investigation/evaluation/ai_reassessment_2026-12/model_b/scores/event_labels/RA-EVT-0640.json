@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0640",
+  "task": "event_labels",
+  "input_sha256": "9b611871ae267b096e309ff8b9e233ade5a3048d3bd65443ab4227996497d6b8",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583355.164036 is a routine PAM session-close notification for user kali on Linux-01, with no failed-login, privilege-escalation, or other compromise indicator; a session closure alone is benign administrative telemetry.",
+    "source_event_ids": [
+      "1791583355.164036"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "7b161869-0318-4eb2-9394-7fdd39f9cbe2",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 90,
+      "total_tokens": 741,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000265668,
+    "http_status": 200
+  }
+}

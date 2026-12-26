@@ -1,0 +1,42 @@
+{
+  "item_id": "HTTP-003",
+  "task": "http_data_exfiltration",
+  "input_sha256": "58061e3881f384daea867de442dbe55ef944478d25086d847c61579545e24590",
+  "result": {
+    "decision": "true",
+    "confidence_1_to_5": 4,
+    "rationale": "The capture shows an HTTP POST carrying an 89-byte body, followed by an HTTP/1.0 200 OK response. Suricata records status 200 and a closed transfer with no gaps, supporting successful receipt by the HTTP endpoint.",
+    "supporting_sources": [
+      "traffic.pcap, flow 1016371334322607: POST /upload includes Content-Length: 89 and the EX-003.txt payload; the response is HTTP/1.0 200 OK.",
+      "suricata_eve.json, flow_id 1016371334322607: HTTP event records POST /upload with status 200; fileinfo reports size 89, state CLOSED, and gaps=false.",
+      "alerts.json, Event ID 1791583319.151589: syscheck records EX-003.txt as an 89-byte file."
+    ],
+    "against_sources": [
+      "suricata_eve.json, flow_id 1016371334322607: fileinfo has stored=false; this indicates Suricata did not store the transferred file, but does not contradict the observed HTTP 200 response."
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0fc9087684809d56016b2b65f6988487d0996d886a7ac97d2a",
+    "usage": {
+      "input_tokens": 12651,
+      "input_tokens_details": {
+        "cache_write_tokens": 12648,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 12648
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 423,
+      "output_tokens_details": {
+        "reasoning_tokens": 152
+      },
+      "total_tokens": 13074
+    },
+    "cost_usd": 0.0017927999999999998,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "5000f300-6914-477f-8965-0b6824da0113",
+  "object": "chat.completion",
+  "created": 1798005027,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791573397.66152 is a normal sshd-session disconnect before authentication (\\\"Bye Bye [preauth]\\\") from an internal host; it shows no failed authentication, compromise, or exfiltration activity.\",\"source_event_ids\":[\"1791573397.66152\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 655,
+    "completion_tokens": 82,
+    "total_tokens": 737,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 527
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

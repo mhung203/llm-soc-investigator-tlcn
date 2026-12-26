@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0738",
+  "task": "event_labels",
+  "input_sha256": "3a5d225ef3d96003e771491a1596703b6bda1602a8cd0edbb9397421c6d2dffc",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583391.171705 is a routine systemd log confirming a user session was started on Linux-01; no security-relevant indicator (failed auth, privilege escalation, network transfer, or anomalous process) is present, so it is ordinary operational noise.",
+    "source_event_ids": [
+      "1791583391.171705"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "934c67de-9981-4903-bf0c-db42ac8496a7",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 88,
+      "total_tokens": 718,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000256968,
+    "http_status": 200
+  }
+}

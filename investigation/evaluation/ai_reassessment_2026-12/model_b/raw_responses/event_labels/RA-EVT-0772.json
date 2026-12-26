@@ -1,0 +1,32 @@
+{
+  "id": "c712618b-7802-4cbe-8be5-71f07ddc14d9",
+  "object": "chat.completion",
+  "created": 1798005981,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583409.176865 is a routine PAM notice that an existing SSH login session for user kali was closed; it records no authentication failure, privilege escalation, or other abnormal activity and provides no evidence of compromise.\",\"source_event_ids\":[\"1791583409.176865\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 651,
+    "completion_tokens": 80,
+    "total_tokens": 731,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 523
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

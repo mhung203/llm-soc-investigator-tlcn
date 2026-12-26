@@ -1,0 +1,32 @@
+{
+  "id": "372222b7-8e26-4c3f-bc44-996844aa2b2f",
+  "object": "chat.completion",
+  "created": 1798005115,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"The source_event_id is empty, so no supplied identifier can be cited; the event is a Suricata statistics dump (suricata_stats) at line 4 with no alert, signature, IP, user, process, URL, or flow identifiers. It shows only aggregate counters (e.g., detect.alert=3, tcp.sessions=18, app_layer http=3), which are routine telemetry and do not indicate attack activity or compromise.\",\"source_event_ids\":[\"\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3504,
+    "completion_tokens": 120,
+    "total_tokens": 3624,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3376
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0421",
+  "task": "event_labels",
+  "input_sha256": "d2efe97728b356c9376a717764baf43304462765edd4337f1c5950b2c5ff6f25",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is routine filesystem-capacity output from `df -P`, with no indication of suspicious activity (source event 1791581413.140110).",
+    "source_event_ids": [
+      "1791581413.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0b7a21eb8c421faa016b2b630eb81887d0a4c2678145897cf5",
+    "usage": {
+      "input_tokens": 560,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 117,
+      "output_tokens_details": {
+        "reasoning_tokens": 43
+      },
+      "total_tokens": 677
+    },
+    "cost_usd": 0.00011449999999999999,
+    "http_status": 200
+  }
+}

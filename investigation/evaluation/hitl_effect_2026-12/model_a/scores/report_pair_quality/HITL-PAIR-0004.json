@@ -1,0 +1,163 @@
+{
+  "item_id": "HITL-PAIR-0004",
+  "task": "report_pair_quality",
+  "input_sha256": "a580f5a79311dba0247112d1d720272b53128df4331cc2f1d7956391f4f0442e",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The reported failure counts and lack of success evidence are supported. The summary and severity rationale can be read as linking the password-check failures to the SSH source IP/PID, which the logs do not establish.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000002",
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000010"
+        ],
+        "material_issues": [
+          "Password-check failures have no source IP, and their process PIDs differ from the sshd PID."
+        ]
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "The key observations cite relevant source Event IDs and quote the underlying log text; the cited records substantiate the stated failure counts.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000004",
+          "EVT-BLIND-0004-000006",
+          "EVT-BLIND-0004-000013",
+          "EVT-BLIND-0004-000009",
+          "EVT-BLIND-0004-000002",
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000005",
+          "EVT-BLIND-0004-000007",
+          "EVT-BLIND-0004-000008",
+          "EVT-BLIND-0004-000010"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "It covers observations, limitations, recommendations, and the need to check for successful authentication. It does not clearly distinguish the source-IP evidence for SSH failures from the password-check records.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000001"
+        ],
+        "material_issues": [
+          "The report could state explicitly that password-check events do not provide a source IP."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "It correctly avoids concluding that compromise occurred, but labels T1110.001 supported and assigns medium severity without a defined severity scale; the proposed association between event types is not established by timing alone.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000001"
+        ],
+        "material_issues": [
+          "Medium severity and the technique mapping are judgments rather than directly observed facts."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The verification and mitigation suggestions are conditional and actionable, though the summary’s broad source/PID phrasing could misdirect follow-up.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000001"
+        ],
+        "material_issues": [
+          "Clarify which event type actually records the source IP before using it to scope investigation."
+        ]
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The reported counts and absence of success evidence are supported. Its summary distinguishes the SSH source/PID from password-check events, although the severity rationale still risks implying a link between them.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000002",
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000010"
+        ],
+        "material_issues": [
+          "The evidence does not establish that the password-check events came from the SSH source or session."
+        ]
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "The factual findings and summary cite relevant Event IDs with source log text, supporting the counts and observed account/source details.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000004",
+          "EVT-BLIND-0004-000006",
+          "EVT-BLIND-0004-000013",
+          "EVT-BLIND-0004-000009",
+          "EVT-BLIND-0004-000002",
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000005",
+          "EVT-BLIND-0004-000007",
+          "EVT-BLIND-0004-000008",
+          "EVT-BLIND-0004-000010"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "It identifies missing success evidence and explicitly notes that password-check records lack source IPs and that PID/parent-child linkage and causation are unverified.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000001",
+          "EVT-BLIND-0004-000010"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "It appropriately withholds a compromise conclusion, but medium severity and a supported technique mapping remain interpretive judgments without a stated severity scale.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000001"
+        ],
+        "material_issues": [
+          "The severity and technique assessment should be presented as analyst judgments, not direct observations."
+        ]
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Recommendations are conditional on verification, and the explicit evidence limitations help direct analysts toward appropriate follow-up.",
+        "source_event_ids": [
+          "EVT-BLIND-0004-000003",
+          "EVT-BLIND-0004-000001"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "Candidate B is meaningfully clearer about the evidentiary boundary: it separates the SSH source/PID observations from password-check events and explicitly notes the latter lack a source IP. Both reports otherwise have strong citations, avoid claiming compromise, and share some uncertainty around severity and event linkage."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_029539d2d1ef5a1f016b2b78d8db4c87d09f6780ce9607b9bd",
+    "usage": {
+      "input_tokens": 14489,
+      "input_tokens_details": {
+        "cache_write_tokens": 14486,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 14486
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2507,
+      "output_tokens_details": {
+        "reasoning_tokens": 1005
+      },
+      "total_tokens": 16996
+    },
+    "cost_usd": 0.00306455,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

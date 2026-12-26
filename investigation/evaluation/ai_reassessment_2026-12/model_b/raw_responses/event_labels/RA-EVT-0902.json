@@ -1,0 +1,32 @@
+{
+  "id": "af61343c-6261-450b-a90b-37cd6d79ed37",
+  "object": "chat.completion",
+  "created": 1798006158,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":4,\"rationale\":\"Event RA-EVT-0902 is a single Suricata HTTP record of `POST /upload` from 192.168.186.186 to 192.168.186.185:8081 that returned HTTP 200, but the source_event_id field is empty and there is no payload, response content, or related context. A 200 status on an upload to an internal host does not establish malicious activity or successful exfiltration, so the event alone cannot be classified reliably.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 795,
+    "completion_tokens": 127,
+    "total_tokens": 922,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 667
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

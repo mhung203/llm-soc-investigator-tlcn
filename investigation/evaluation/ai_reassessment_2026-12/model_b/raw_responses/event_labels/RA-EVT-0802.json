@@ -1,0 +1,32 @@
+{
+  "id": "859edf65-3f1f-4e07-b9c8-672ae3990266",
+  "object": "chat.completion",
+  "created": 1798006022,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583409.179545 is a routine systemd-logind message announcing a new local tty session for user 'kali' on Linux-01; no authentication failure, privilege escalation, or network activity indicators are present, so it is benign administrative noise.\",\"source_event_ids\":[\"1791583409.179545\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 643,
+    "completion_tokens": 89,
+    "total_tokens": 732,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 515
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0397",
+  "task": "event_labels",
+  "input_sha256": "5ebf080a61fdb6bc73332360e961f346e3e45fa677e1718474123f4eb5ed4f8d",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791580918.140110 is a routine Wazuh manager command output from 'df -P' showing an empty tmpfs mount at 0% usage; it contains no security-relevant indicators, account activity, or network traffic.",
+    "source_event_ids": [
+      "1791580918.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f1b97c88-0586-46fb-918f-080e32e7bfd3",
+    "usage": {
+      "prompt_tokens": 621,
+      "completion_tokens": 89,
+      "total_tokens": 710,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 493
+    },
+    "cost_usd": 0.000255468,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0468",
+  "task": "event_labels",
+  "input_sha256": "ad6b2e82581760640c841f68a6d940fdaec84d6de39100a43ec30f99e32a5db3",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Wazuh archive event 1791581999.140916 is a routine 'df -P' disk-usage output line for tmpfs at 0% usage, with no security-relevant fields, indicators, or anomalous condition.",
+    "source_event_ids": [
+      "1791581999.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2cfec563-ea02-4323-9dc6-72b3e5822ae6",
+    "usage": {
+      "prompt_tokens": 620,
+      "completion_tokens": 81,
+      "total_tokens": 701,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 492
+    },
+    "cost_usd": 0.000245568,
+    "http_status": 200
+  }
+}

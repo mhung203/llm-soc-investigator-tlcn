@@ -1,0 +1,32 @@
+{
+  "id": "ca87ae83-a5c3-4014-87ac-ebb73a0c5506",
+  "object": "chat.completion",
+  "created": 1798005212,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791575687.92221 is a low-severity Wazuh alert (severity 5) for a single unix_chkpwd PAM password check failure for user 'kali'. This indicates one failed local authentication attempt, which is routine noise and does not demonstrate compromise or malicious activity on its own.\", \"source_event_ids\": [\"1791575687.92221\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 106,
+    "total_tokens": 756,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

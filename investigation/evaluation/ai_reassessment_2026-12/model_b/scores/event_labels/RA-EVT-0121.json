@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0121",
+  "task": "event_labels",
+  "input_sha256": "dc9c95d77f2672241f1bddf382e588abc69b37312271e3b67df76700ad4cb5da",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event is a Suricata SSH protocol-identification record showing a TCP connection from 192.168.186.185 to 192.168.186.186:22 with client libssh_0.11.3 and server OpenSSH_10.2p1. It records only version banners with no authentication result, commands, or alert, so it cannot be classified as attack, supporting, or benign noise. Event ID field is empty; referenced source line 10 / flow_id 1358426174401177.",
+    "source_event_ids": [
+      "flow_id:1358426174401177"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "141467df-4263-4b0d-991a-4a328304a115",
+    "usage": {
+      "prompt_tokens": 777,
+      "completion_tokens": 146,
+      "total_tokens": 923,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 649
+    },
+    "cost_usd": 0.000370668,
+    "http_status": 200
+  }
+}

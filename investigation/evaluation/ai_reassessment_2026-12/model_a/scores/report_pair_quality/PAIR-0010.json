@@ -1,0 +1,178 @@
+{
+  "item_id": "PAIR-0010",
+  "task": "report_pair_quality",
+  "input_sha256": "1b6990e1aa8ef845644fec3c8216b910bb112d762ac9fa346bd6810d782ad6e0",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "The reported SSH/PAM failures, account, source IP, process, and timestamps match the cited logs; it correctly avoids claiming successful access or compromise.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010",
+          "EVT-BLIND-0010-000002"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Factual claims are tied to specific event IDs, and cited raw logs support the stated details.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010",
+          "EVT-BLIND-0010-000002"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "It covers the SSH failures and avoids treating duplicate alert/archive records as separate attempts, but mentions only one of five password-check failures and omits most supporting-event context.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008"
+        ],
+        "material_issues": [
+          "Four password_check_failure events are not represented in the finding or summary."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "It limits the conclusion to failed authentication and appropriately uses insufficient_evidence for severity rather than inferring compromise.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The recommendation to check for successful authentication and verify the activity with the account owner is relevant, though the follow-up guidance is limited.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The event counts and account/host details are supported, and the report notes that password-check events lack a client IP; however, it adds a medium severity rating not established by the supplied evidence.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010",
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008"
+        ],
+        "material_issues": [
+          "The medium severity determination lacks a supplied severity rubric or evidence of impact."
+        ]
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Both findings and the summary cite the relevant source event IDs, including all five records for each event category.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "It accounts for all five SSH failures and all five password-check failures, distinguishes their evidence, and records key investigation limitations and follow-up actions.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 2,
+        "rationale": "It correctly withholds a compromise conclusion, but asserts medium severity and marks a MITRE technique as supported without an established severity basis or confirmed mapping policy.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": [
+          "Severity is asserted as medium without a grounded scale or impact evidence.",
+          "The technique mapping is presented as supported despite the context stating that MITRE mapping is not confirmed."
+        ]
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "It gives practical next steps to check for successful authentication, review SSH controls, and preserve and compare source records while leaving verification to an analyst.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "Candidate B is more complete and operationally useful: it captures all five events in each category and explains the limits of correlating password-check records. Its unsupported medium severity and overly definitive MITRE status are meaningful calibration issues, but Candidate A omits most of the supporting password-check activity."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_007928e6dfd85ff6016b2b67cd4c4887d0954ffed7f41cd560",
+    "usage": {
+      "input_tokens": 13216,
+      "input_tokens_details": {
+        "cache_write_tokens": 13213,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 13213
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2520,
+      "output_tokens_details": {
+        "reasoning_tokens": 799
+      },
+      "total_tokens": 15736
+    },
+    "cost_usd": 0.002911925,
+    "http_status": 200
+  }
+}

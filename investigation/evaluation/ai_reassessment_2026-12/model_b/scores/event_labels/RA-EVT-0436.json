@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0436",
+  "task": "event_labels",
+  "input_sha256": "4b33f10eb9e2e9ad3e0468d2bcb2a292d7abf37d082dcd4e38bc83027c237ef7",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Source event 1791581638.140110 is a routine Wazuh `df -P` filesystem inventory output showing tmpfs at 0% usage for /proc/acpi. No security-relevant activity, anomaly, or alerting rule is present, so it is benign operational telemetry.",
+    "source_event_ids": [
+      "1791581638.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "9000a378-127b-4428-8e33-f168008369e0",
+    "usage": {
+      "prompt_tokens": 620,
+      "completion_tokens": 100,
+      "total_tokens": 720,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 492
+    },
+    "cost_usd": 0.000268368,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "fa0be952-f178-410b-a637-132c78d24753",
+  "object": "chat.completion",
+  "created": 1798007076,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583445.188554 is only an sshd-session disconnect notice for user kali from 192.168.186.160; it records session termination without any authentication failure, success, or command activity indicating compromise.\",\"source_event_ids\":[\"1791583445.188554\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 81,
+    "total_tokens": 731,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 138
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

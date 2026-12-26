@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0722",
+  "task": "event_labels",
+  "input_sha256": "3e298c807d4ad1a38e22da7bb83b278059d27cec58dbf2b08be52f73f1b157e9",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "A POST to /upload returned HTTP 200, but the event alone does not establish malicious activity or successful exfiltration (suricata_eve.json, line 3; flow_id 851141798510889).",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0c1a55c9a8b61aad016b2b64de595887d0986a68773af825e2",
+    "usage": {
+      "input_tokens": 728,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 194,
+      "output_tokens_details": {
+        "reasoning_tokens": 111
+      },
+      "total_tokens": 922
+    },
+    "cost_usd": 0.0001698,
+    "http_status": 200
+  }
+}

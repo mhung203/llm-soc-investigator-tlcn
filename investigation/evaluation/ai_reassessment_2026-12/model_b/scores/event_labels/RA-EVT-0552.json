@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0552",
+  "task": "event_labels",
+  "input_sha256": "f06dba8865a0f70f2ff58ed21b986fd1f71fabc3594d9fc27e87579b84ba20a4",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583319.155493 is a Wazuh alert (rule 5501) recording a PAM login session opened for user kali on Linux-01. This confirms an interactive session, which can corroborate authentication activity, but the event alone does not establish compromise or malicious intent.",
+    "source_event_ids": [
+      "1791583319.155493"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "6793f96d-1074-4d66-bd85-cfd2c5e5fb08",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 96,
+      "total_tokens": 759,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000276468,
+    "http_status": 200
+  }
+}

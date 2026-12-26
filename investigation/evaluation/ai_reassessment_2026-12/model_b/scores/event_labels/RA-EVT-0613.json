@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0613",
+  "task": "event_labels",
+  "input_sha256": "f9ea6a5374089247c840cce6fec30920ec87f1b6e73b5400eb779ea67197d36d",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583337.158876 is a routine systemd log showing Session 116 of User kali started on Linux-01; it carries no indicators of compromise, suspicious authentication, or data transfer.",
+    "source_event_ids": [
+      "1791583337.158876"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "019f1d01-803b-4c00-88aa-b5b6c18b9f29",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 75,
+      "total_tokens": 705,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000241368,
+    "http_status": 200
+  }
+}

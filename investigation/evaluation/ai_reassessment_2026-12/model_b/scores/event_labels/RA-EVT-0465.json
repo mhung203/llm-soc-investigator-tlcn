@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0465",
+  "task": "event_labels",
+  "input_sha256": "439bb9603f2311e3a9a744983d9e383a2919de0e79159819e0dd9a224e992ee3",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The event 1791581999.140916 is a routine Wazuh manager output of a 'df -P' filesystem check showing /dev/shm at 1% usage; it contains no security-relevant indicators and is normal operational noise.",
+    "source_event_ids": [
+      "1791581999.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2933adf7-a8c7-41ab-8d80-68b5af3dab0a",
+    "usage": {
+      "prompt_tokens": 618,
+      "completion_tokens": 90,
+      "total_tokens": 708,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 490
+    },
+    "cost_usd": 0.00025576799999999997,
+    "http_status": 200
+  }
+}

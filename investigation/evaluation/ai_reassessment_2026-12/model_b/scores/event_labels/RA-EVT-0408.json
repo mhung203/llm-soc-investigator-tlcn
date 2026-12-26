@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0408",
+  "task": "event_labels",
+  "input_sha256": "b692433e60a47dafb175dc09eaee2390aa31198465f6a71bd2d5e96b2facb968",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581052.140110 is a routine Wazuh archive output listing netstat listening ports (TCP/22 on 0.0.0.0 and :::). No indicators of compromise, authentication failures, or anomalous activity are present.",
+    "source_event_ids": [
+      "1791581052.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "790067a2-32ba-419d-a0b0-9681c82eaffc",
+    "usage": {
+      "prompt_tokens": 644,
+      "completion_tokens": 86,
+      "total_tokens": 730,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 516
+    },
+    "cost_usd": 0.000258768,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0349",
+  "task": "event_labels",
+  "input_sha256": "e686a8d5a60e6d1dec31893ccd3488028054431e4dbe3b1d30102256d9f33606",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575809.114533 records only a single failed PAM password check by unix_chkpwd for user kali on Linux-01. A failed authentication attempt does not establish compromise, and there is no accompanying success, privilege change, or follow-on activity in the supplied fields.",
+    "source_event_ids": [
+      "1791575809.114533"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "b4c57df2-9fae-4c60-b491-871719fe1408",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 93,
+      "total_tokens": 743,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 138
+    },
+    "cost_usd": 0.000156072,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0509",
+  "task": "event_labels",
+  "input_sha256": "c937f39cc9d23aad4c2b979fe9d713a5f18583cee76e26d79089868f44b3cb6a",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583301.146429 only records a file added at /home/kali/exfil-lab/EX-002.txt via Wazuh realtime monitoring. The filename hints at exfiltration testing, but no actor, process, network activity, or data content is provided, so this single event cannot be reliably classified as attack or noise.",
+    "source_event_ids": [
+      "1791583301.146429"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "00962330-0a10-4fc5-abad-97d2f5c72e82",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 107,
+      "total_tokens": 735,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.000279168,
+    "http_status": 200
+  }
+}

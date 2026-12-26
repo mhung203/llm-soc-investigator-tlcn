@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0894",
+  "task": "event_labels",
+  "input_sha256": "34e5788fe01ec47c024873b95e2f90a0218bd02aee5f91d56421ec85ca36a3ec",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583445.188554 is a normal SSH session termination notice from an internal host (192.168.186.160); a user-initiated disconnect is routine and contains no indication of compromise, authentication failure, or data transfer.",
+    "source_event_ids": [
+      "1791583445.188554"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "74575129-4e71-4d66-87fe-735d448145b6",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 83,
+      "total_tokens": 734,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000257268,
+    "http_status": 200
+  }
+}

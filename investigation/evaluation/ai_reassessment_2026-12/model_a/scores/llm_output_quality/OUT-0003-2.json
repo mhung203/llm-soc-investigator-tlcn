@@ -1,0 +1,113 @@
+{
+  "item_id": "OUT-0003-2",
+  "task": "llm_output_quality",
+  "input_sha256": "16394ee23cce490b3c46d3dcd3d439d894244514b78ed7831951584db0c4284e",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "The repeated SSH failures, account, host, and source IP are supported by the cited logs (EVT-BLIND-0003-000001, EVT-BLIND-0003-000004, EVT-BLIND-0003-000006, EVT-BLIND-0003-000008, EVT-BLIND-0003-000010). The output is cautious about compromise, but its presentation of password-check failures as part of the same sequence is stronger than the evidence establishes: those events lack a source IP and verified process linkage (EVT-BLIND-0003-000002, EVT-BLIND-0003-000003, EVT-BLIND-0003-000005, EVT-BLIND-0003-000007, EVT-BLIND-0003-000009).",
+      "source_event_ids": [
+        "EVT-BLIND-0003-000001",
+        "EVT-BLIND-0003-000002",
+        "EVT-BLIND-0003-000003",
+        "EVT-BLIND-0003-000004",
+        "EVT-BLIND-0003-000005",
+        "EVT-BLIND-0003-000006",
+        "EVT-BLIND-0003-000007",
+        "EVT-BLIND-0003-000008",
+        "EVT-BLIND-0003-000009",
+        "EVT-BLIND-0003-000010"
+      ],
+      "material_issues": [
+        "The temporal ordering of password-check failures does not verify that they belong to the SSH activity from 192.168.186.185."
+      ]
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "Findings, severity, and technique mapping include verifiable source Event IDs that support the SSH failures. The cited IDs for password-check failures verify those failures, but not their linkage to the cited SSH source/session. Recommendations cite knowledge documents appropriately as guidance rather than incident evidence.",
+      "source_event_ids": [
+        "EVT-BLIND-0003-000001",
+        "EVT-BLIND-0003-000002",
+        "EVT-BLIND-0003-000003",
+        "EVT-BLIND-0003-000004",
+        "EVT-BLIND-0003-000005",
+        "EVT-BLIND-0003-000006",
+        "EVT-BLIND-0003-000007",
+        "EVT-BLIND-0003-000008",
+        "EVT-BLIND-0003-000009",
+        "EVT-BLIND-0003-000010"
+      ],
+      "material_issues": [
+        "Citations do not establish the implied relationship between the password-check failures and the SSH attempts."
+      ]
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "The output provides a concise finding, an evidence-backed timeline window, limitations, and relevant follow-up actions. It acknowledges that no successful authentication evidence is present in the supplied set, though the finding's missing_evidence field is empty despite that stated gap.",
+      "source_event_ids": [
+        "EVT-BLIND-0003-000001",
+        "EVT-BLIND-0003-000004",
+        "EVT-BLIND-0003-000006",
+        "EVT-BLIND-0003-000008",
+        "EVT-BLIND-0003-000010"
+      ],
+      "material_issues": [
+        "The structured missing_evidence field should identify the absent success/session evidence rather than remain empty."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "It correctly avoids claiming compromise or successful login from failed attempts and recommends checking for independent success evidence. However, labeling T1110.001 as supported and assigning medium severity are more definitive than the supplied evidence and stated policy justify.",
+      "source_event_ids": [
+        "EVT-BLIND-0003-000001",
+        "EVT-BLIND-0003-000004",
+        "EVT-BLIND-0003-000006",
+        "EVT-BLIND-0003-000008",
+        "EVT-BLIND-0003-000010"
+      ],
+      "material_issues": [
+        "The output gives no evidence-based severity rubric or rationale for the medium rating.",
+        "The technique mapping is presented as supported despite policy stating that MITRE mapping is not confirmed."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "The recommendations to verify success evidence and consider SSH protections after analyst review are actionable and appropriately qualified. Analyst review and limitations are also explicit.",
+      "source_event_ids": [
+        "EVT-BLIND-0003-000001",
+        "EVT-BLIND-0003-000004",
+        "EVT-BLIND-0003-000006",
+        "EVT-BLIND-0003-000008",
+        "EVT-BLIND-0003-000010"
+      ],
+      "material_issues": [
+        "The report could make the distinction between observed SSH failures and unlinked password-check events clearer for triage."
+      ]
+    },
+    "overall_rationale": "A generally useful, cautious triage output with verifiable citations and appropriate follow-up. Its main weaknesses are implying a stronger relationship between temporally adjacent password-check and SSH events than is verified, an unsupported medium severity label, and overly definitive technique status."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_00c0839117843da1016b2b662e234487d0a35541c9bb919070",
+    "usage": {
+      "input_tokens": 11463,
+      "input_tokens_details": {
+        "cache_write_tokens": 11460,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 11460
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2020,
+      "output_tokens_details": {
+        "reasoning_tokens": 787
+      },
+      "total_tokens": 13483
+    },
+    "cost_usd": 0.0024428,
+    "http_status": 200
+  }
+}

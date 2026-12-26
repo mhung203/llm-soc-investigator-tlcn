@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0288",
+  "task": "event_labels",
+  "input_sha256": "77675f7911845f52716c23d5db700d03e2eacb236982af665f1bff67f435ea2a",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575741.101344 is a preauth SSH disconnect for user 'kali' from 192.168.186.185. It records a connection ending before authentication completed, with no failed-login count in the surrounding session context and no follow-on activity in this event alone. It is not attack evidence and not reliably classifiable as routine noise versus supporting evidence of scanning or credential probing.",
+    "source_event_ids": [
+      "1791575741.101344"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c6884f70-c790-4473-9c6a-2d78783e77a7",
+    "usage": {
+      "prompt_tokens": 652,
+      "completion_tokens": 123,
+      "total_tokens": 775,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 524
+    },
+    "cost_usd": 0.000305568,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "f99edbae-79b3-4c8e-8b37-f22d3bf2548d",
+  "object": "chat.completion",
+  "created": 1798005554,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 5, \"rationale\": \"Routine disk-usage output from 'df -P' on tmpfs at 0% use; benign system telemetry with no security relevance.\", \"source_event_ids\": [\"1791581999.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 621,
+    "completion_tokens": 68,
+    "total_tokens": 689,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 493
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,39 @@
+{
+  "item_id": "HTTP-010",
+  "task": "http_data_exfiltration",
+  "input_sha256": "93b2655f42c5eb219ef34e693a73014d4b857a779a1578fe15a717e38be34c5c",
+  "result": {
+    "decision": "true",
+    "confidence_1_to_5": 5,
+    "rationale": "Successful transfer is supported by the captured request body (89 bytes) and an HTTP/1.0 200 OK response in traffic.pcap. Suricata independently records flow_id 1272344950948545 as POST /upload with status 200 and closed fileinfo size 89.",
+    "supporting_sources": [
+      "traffic.pcap: captured POST /upload with Content-Length: 89 and the payload, followed by HTTP/1.0 200 OK.",
+      "suricata_eve.json: flow_id 1272344950948545, HTTP POST /upload status 200; fileinfo reports size 89 and state CLOSED."
+    ],
+    "against_sources": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0ca3a19e60d34b90016b2b6609915487d0be72c2ebf41df773",
+    "usage": {
+      "input_tokens": 12674,
+      "input_tokens_details": {
+        "cache_write_tokens": 12671,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 12671
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 265,
+      "output_tokens_details": {
+        "reasoning_tokens": 104
+      },
+      "total_tokens": 12939
+    },
+    "cost_usd": 0.001716675,
+    "http_status": 200
+  }
+}

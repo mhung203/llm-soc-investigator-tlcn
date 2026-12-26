@@ -1,0 +1,32 @@
+{
+  "id": "133a08f1-d01c-47d9-81b0-6f3f980d4ec7",
+  "object": "chat.completion",
+  "created": 1798005597,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"supporting_evidence\", \"confidence_1_to_5\": 3, \"rationale\": \"Event 1791583301.148090 records a successful PAM session opened for user kali via sshd-session (rule 5501) on Linux-01, with the session opened by kali(uid=0). A legitimate remote login/session establishment can support later activity attribution (e.g., follow-on logins from a suspicious account), but the event itself contains no indicators of compromise, failed attempts, or malicious tooling, so it is not attack evidence on its own.\", \"source_event_ids\": [\"1791583301.148090\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 139,
+    "total_tokens": 802,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

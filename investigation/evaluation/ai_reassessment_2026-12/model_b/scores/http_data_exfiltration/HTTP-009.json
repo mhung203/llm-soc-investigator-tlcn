@@ -1,0 +1,41 @@
+{
+  "item_id": "HTTP-009",
+  "task": "http_data_exfiltration",
+  "input_sha256": "9622a0123e9e24a675bb43c9910f090ba2bb31ac0fd24227680de26246734868",
+  "result": {
+    "decision": "true",
+    "confidence_1_to_5": 4,
+    "rationale": "Suricata records a complete HTTP POST from 192.168.186.186 to 192.168.186.185:8081 for /upload with curl/8.17.0 and status 200. The pcap shows an 89-byte request body matching the 89-byte file EX-009.txt detected in the syscheck alert, and the response is HTTP 200 OK with the server confirming Received. That supports successful transfer in the lab context. Lower confidence because the raw response body is only partially reconstructed and the client did not send an acknowledgement beyond HTTP 200.",
+    "supporting_sources": [
+      "suricata_eve.json: flow_id 1534597800376920, http status 200, fileinfo size 89",
+      "traffic.pcap: POST /upload with Content-Length 89 and HTTP/1.0 200 OK",
+      "alerts.json: Event 1791583426.179927, EX-009.txt size 89"
+    ],
+    "against_sources": [
+      "suricata_eve.json: fileinfo stored=false and no explicit server-side confirmation body",
+      "traffic.pcap: response body partially shown as 'Received\\n' only"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f223c957-d373-4c85-b245-4df5923d330f",
+    "usage": {
+      "prompt_tokens": 15148,
+      "completion_tokens": 262,
+      "total_tokens": 15410,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 15020
+    },
+    "cost_usd": 0.004821168000000001,
+    "http_status": 200
+  }
+}

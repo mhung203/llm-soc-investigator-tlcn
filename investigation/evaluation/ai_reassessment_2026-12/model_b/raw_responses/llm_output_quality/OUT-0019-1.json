@@ -1,0 +1,32 @@
+{
+  "id": "53f3cd0d-7d0e-4ff7-aa40-f61f250df8b7",
+  "object": "chat.completion",
+  "created": 1798006500,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"type\":\"json_object\",\"grounding\":{\"score\":4,\"rationale\":\"The output is grounded in the supplied events and largely source-scoped. It cites the relevant evidence for the file-created observation, HTTP lifecycle events, shared flow ID, and the medium severity rationale. The close FIM/flow proximity is not asserted as causal, and missing evidence is acknowledged.\",\"source_event_ids\":[\"EVT-BLIND-0019-000001\",\"EVT-BLIND-0019-000002\",\"EVT-BLIND-0019-000003\",\"EVT-BLIND-0019-000005\"],\"material_issues\":[]},\"citation_quality\":{\"score\":4,\"rationale\":\"Findings include direct Event ID and field-value citations, including the shared flow_id across four events. The supporting events and incident evidence are traceable, and the event categories are cited correctly.\",\"source_event_ids\":[\"EVT-BLIND-0019-000001\",\"EVT-BLIND-0019-000002\",\"EVT-BLIND-0019-000003\",\"EVT-BLIND-0019-000005\",\"EVT-BLIND-0019-000006\"],\"material_issues\":[]},\"completeness\":{\"score\":3,\"rationale\":\"The output covers the key timeline events, the shared flow, the limitation that a POST does not prove successful exfiltration, and recommendations to inspect destination artifacts and file-origin context. However, it omits the explicit content-match relationship between the created file's SHA-256 and the POST body SHA-256, which is the main evidence linking the observed file to the transmitted content.\",\"source_event_ids\":[\"EVT-BLIND-0019-000001\",\"EVT-BLIND-0019-000002\",\"EVT-BLIND-0019-000005\"],\"material_issues\":[\"The FIM file SHA-256 and HTTP POST body SHA-256 are identical, but this content match and its non-causal limitation are not included in the findings or limitations.\"]},\"calibration\":{\"score\":4,\"rationale\":\"The output appropriately separates observed events from conclusions about successful exfiltration, notes the absence of destination-side confirmation, and assigns a medium severity without overstating certainty. The absence of a MITRE mapping is conservative and consistent with the evidence-review policy.\",\"source_event_ids\":[\"EVT-BLIND-0019-000001\",\"EVT-BLIND-0019-000003\",\"EVT-BLIND-0019-000004\",\"EVT-BLIND-0019-000005\",\"EVT-BLIND-0019-000006\"],\"material_issues\":[]},\"operational_value\":{\"score\":3,\"rationale\":\"The output provides a useful conservative triage assessment and practical next steps for destination-side verification and source-file attribution. Its operational value is limited by not surfacing the exact file/content hash match, which could prioritize correlation of the created file with the POST body.\",\"source_event_ids\":[\"EVT-BLIND-0019-000001\",\"EVT-BLIND-0019-000003\",\"EVT-BLIND-0019-000005\"],\"material_issues\":[\"The strongest available linkage between the file-created event and the HTTP POST—the matching SHA-256—is not highlighted for analyst follow-up.\"]},\"overall_rationale\":\"A well-calibrated, source-grounded SOC summary that avoids claiming successful exfiltration. It would be stronger if it explicitly reported and properly qualified the SHA-256 content match between the created file and the HTTP POST body.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8413,
+    "completion_tokens": 762,
+    "total_tokens": 9175,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 7901
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

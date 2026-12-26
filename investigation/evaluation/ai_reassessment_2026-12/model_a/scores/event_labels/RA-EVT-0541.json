@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0541",
+  "task": "event_labels",
+  "input_sha256": "6c6c695a5fb3c50a1361685edf879f8babdc79425f21d8a7aff0e79cf2aba575",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "RA-EVT-0541 reports an informational Python BaseHTTP server signature and a POST returning HTTP 200, but these fields alone do not establish malicious activity or successful exfiltration.",
+    "source_event_ids": [
+      "RA-EVT-0541"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_05c5c42270a50ab4016b2b63b8c2ec87d09a4f2d0da157b372",
+    "usage": {
+      "input_tokens": 1026,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 334,
+      "output_tokens_details": {
+        "reasoning_tokens": 253
+      },
+      "total_tokens": 1360
+    },
+    "cost_usd": 0.0002696,
+    "http_status": 200
+  }
+}

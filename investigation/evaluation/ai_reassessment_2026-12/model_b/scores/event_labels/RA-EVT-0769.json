@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0769",
+  "task": "event_labels",
+  "input_sha256": "78653981c767f0aa44325ac6b997beb6de88253c11af478fb3ffb4f5e6c27200",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583408.175204 is a severity-5 Wazuh alert for a realtime file addition at /home/kali/exfil-lab/EX-008.txt. The path name suggests exfiltration lab activity, which is suspicious, but the event alone shows only a file being added and provides no source, destination, network transfer, or confirmed data movement. HTTP POST alone does not prove exfiltration, and the file addition alone cannot reliably classify this as attack or supporting evidence; context is needed.",
+    "source_event_ids": [
+      "1791583408.175204"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "0462706b-906f-41a6-a64e-a9f0b18cdf8d",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 141,
+      "total_tokens": 769,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.000319968,
+    "http_status": 200
+  }
+}

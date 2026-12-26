@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0344",
+  "task": "event_labels",
+  "input_sha256": "045ff129245fdc7409c9a060db1895e863096953d819e62063e802e8600ed608",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "The pre-authentication disconnect does not establish an attack or a successful login; the event alone is inconclusive (source_event_id: 1791575805.112542).",
+    "source_event_ids": [
+      "1791575805.112542"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0726f42f54bd4e62016b2b62981a5487d0922e4a519e4d11e3",
+    "usage": {
+      "input_tokens": 591,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 125,
+      "output_tokens_details": {
+        "reasoning_tokens": 44
+      },
+      "total_tokens": 716
+    },
+    "cost_usd": 0.0001216,
+    "http_status": 200
+  }
+}

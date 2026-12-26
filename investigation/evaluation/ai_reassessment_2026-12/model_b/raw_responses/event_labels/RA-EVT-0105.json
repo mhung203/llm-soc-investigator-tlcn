@@ -1,0 +1,32 @@
+{
+  "id": "5158995c-af0e-48cf-a317-28c24064b8bc",
+  "object": "chat.completion",
+  "created": 1798005042,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791573423.70839 is a routine PAM session open for a root CRON job on Linux-01, consistent with normal scheduled task execution. It shows no authentication failure, anomalous process behavior, or network activity indicating attack or compromise, and contains no fields that would make it supporting evidence.\",\"source_event_ids\":[\"1791573423.70839\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 644,
+    "completion_tokens": 96,
+    "total_tokens": 740,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 516
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

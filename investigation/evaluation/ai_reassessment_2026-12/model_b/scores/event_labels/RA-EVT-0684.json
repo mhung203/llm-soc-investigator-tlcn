@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0684",
+  "task": "event_labels",
+  "input_sha256": "20f96bbdb90485db954fdb0c50a3d2219939313883a06730469fcfe42d7ad8a7",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583373.168322 is a Wazuh rule 5501 PAM alert showing an SSH session opened for user kali (uid=1000) by kali (uid=0). This is a successful interactive login, not merely a failed attempt, and warrants follow-up when correlated with other activity, but a PAM session-open record alone does not establish malicious compromise; the uid=0/chained-session fields merit review.",
+    "source_event_ids": [
+      "1791583373.168322"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "fc8e1c14-2b7c-4dfa-a0a1-afe9f7727742",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 131,
+      "total_tokens": 794,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.00031846800000000003,
+    "http_status": 200
+  }
+}

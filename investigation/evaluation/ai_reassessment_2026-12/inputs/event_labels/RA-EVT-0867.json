@@ -1,0 +1,43 @@
+{
+  "item_id": "RA-EVT-0867",
+  "task": "event_labels",
+  "rubric": {
+    "task": "Classify one source event using only the supplied event fields.",
+    "labels": [
+      "attack_evidence",
+      "supporting_evidence",
+      "noise",
+      "insufficient_evidence"
+    ],
+    "rules": [
+      "Failed SSH logins do not prove account compromise.",
+      "A single HTTP POST does not prove successful exfiltration.",
+      "Use insufficient_evidence when the event alone cannot be classified reliably.",
+      "Cite the supplied source_event_id in the rationale."
+    ]
+  },
+  "evidence": {
+    "item_id": "RA-EVT-0867",
+    "source_event_id": "1791583445.188554",
+    "source_file": "alerts.json",
+    "source_line": 9,
+    "timestamp": "2026-10-09T22:04:05.635000+00:00",
+    "event_type": "wazuh_alert",
+    "source": "wazuh",
+    "severity": "3",
+    "host": "Linux-01",
+    "agent_ip": "192.168.186.186",
+    "src_ip": "",
+    "src_port": "",
+    "dst_ip": "",
+    "dst_port": "",
+    "user": "kali",
+    "process": "sshd-session",
+    "rule_id": "5501",
+    "rule_description": "PAM: Login session opened.",
+    "signature": "",
+    "http_url": "",
+    "flow_id": "",
+    "raw_log": "Oct 09 22:04:05 linux-01 sshd-session[325491]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)"
+  }
+}

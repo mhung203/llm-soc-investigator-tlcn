@@ -1,0 +1,32 @@
+{
+  "id": "fc1cc84c-b329-4690-a2c6-c5121cc40ba2",
+  "object": "chat.completion",
+  "created": 1798006300,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"grounding\":{\"score\":4,\"rationale\":\"All factual claims in the findings, summary, severity rationale, and T1110.001 mapping trace directly to supplied event IDs; the 192.168.186.185/kali/Linux-01 values, timestamps, and event_type values match the cited source events.\",\"source_event_ids\":[\"EVT-BLIND-0006-000001\",\"EVT-BLIND-0006-000002\",\"EVT-BLIND-0006-000003\",\"EVT-BLIND-000005\",\"EVT-BLIND-000006\",\"EVT-BLIND-000010\"],\"material_issues\":[]},\"citation_quality\":{\"score\":3,\"rationale\":\"Citations are precise at field level and use valid Event IDs, but F003 cites only a representative subset of failures, and the summary omits several event IDs that support the claim of many failures.\",\"source_event_ids\":[\"EVT-BLIND-000003\",\"EVT-BLIND-000004\",\"EVT-BLIND-000006\",\"EVT-BLIND-000008\",\"EVT-BLIND-000010\"],\"material_issues\":[\"Sample-based citation rather than exhaustive coverage of the repeated-failure sequence\"]},\"completeness\":{\"score\":3,\"rationale\":\"The output covers the incident timeline, evidence types, missing-eidality conditions, and explicitly notes absence of ssh_auth_success or ssh_session_opened. It could have noted the single sshd PID/port 47824 session and the archive duplicates, but these are not material omissions.\",\"source_event_ids\":[\"EVT-BLIND-000004\",\"EVT-BLIND-000006\",\"EVT-BLIND-000008\",\"EVT-BLIND-000010\"],\"material_issues\":[]},\"calibration\":{\"score\":4,\"rationale\":\"The output correctly limits conclusions to authentication failures, explicitly refuses to confirm compromise or exfiltration, flags the PID linkage limitation, and gives an explained medium severity rationale rather than asserting severity without basis.\",\"source_event_ids\":[\"EVT-BLIND-000001\",\"EVT-BLIND-000003\",\"EVT-BLIND-000011\"],\"material_issues\":[]},\"operational_value\":{\"score\":4,\"rationale\":\"Findings are structured with status, evidence fields, and limitations; recommendations are actionable and correctly routed to analyst verification (checking for successful logins, reviewing SSH policy, considering rate limiting/MFA), and reference the relevant knowledge documents without treating them as evidence.\",\"source_event_ids\":[\"EVT-BLIND-000001\",\"EVT-BLIND-000002\",\"EVT-BLIND-000003\",\"EVT-BLIND-000005\",\"EVT-BLIND-000006\",\"EVT-BLIND-000010\"],\"material_issues\":[]},\"overall_rationale\":\"The output is grounded in the supplied source events, calibrated (no compromise claim from SSH failures alone), and operationally useful with clear limitations and analyst-facing next steps. Minor improvement would be citing the full repeated-failure sequence rather than a sample.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12657,
+    "completion_tokens": 664,
+    "total_tokens": 13321,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 12145
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

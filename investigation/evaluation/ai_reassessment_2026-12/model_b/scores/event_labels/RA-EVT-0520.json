@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0520",
+  "task": "event_labels",
+  "input_sha256": "da92a27dcb8f3f58ab2a8dd463874a5fa547407e7c84c3700e638a00e993d8d1",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583301.148527 records an SSH public-key authentication success for user kali from an internal host, but a successful login alone does not establish malicious activity or compromise context.",
+    "source_event_ids": [
+      "1791583301.148527"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2a2bcad0-8d3f-491a-ab52-cf8c36fac461",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 73,
+      "total_tokens": 773,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.00025996799999999996,
+    "http_status": 200
+  }
+}

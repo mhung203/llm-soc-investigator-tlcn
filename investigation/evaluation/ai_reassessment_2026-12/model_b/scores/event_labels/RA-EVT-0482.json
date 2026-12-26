@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0482",
+  "task": "event_labels",
+  "input_sha256": "f1e68ddb0a1b9b1204ed7abdade4a3804f4cc5d720ce90c65993ea48f27a601f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791582133.140916 is a routine Wazuh collection of 'df -P' output showing tmpfs at 1% used on /tmp; it contains no indication of malicious activity, compromise, or suspicious behavior.",
+    "source_event_ids": [
+      "1791582133.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d184a3e3-b021-4a35-ad1c-c637db1b7b43",
+    "usage": {
+      "prompt_tokens": 624,
+      "completion_tokens": 83,
+      "total_tokens": 707,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 496
+    },
+    "cost_usd": 0.00024916799999999997,
+    "http_status": 200
+  }
+}

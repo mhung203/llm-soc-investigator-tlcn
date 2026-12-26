@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0459",
+  "task": "event_labels",
+  "input_sha256": "e00223f5fae12c03924e84e7bf9f90d384fec0e730a410065970a41ff633d233",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Routine systemd startup of the PHP session cleanup service; no suspicious activity is indicated (source event 1791581951.140916).",
+    "source_event_ids": [
+      "1791581951.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0615ab119f615f43016b2b6341816c87d08a92722a744ea73d",
+    "usage": {
+      "input_tokens": 568,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 102,
+      "output_tokens_details": {
+        "reasoning_tokens": 31
+      },
+      "total_tokens": 670
+    },
+    "cost_usd": 0.0001078,
+    "http_status": 200
+  }
+}

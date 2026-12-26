@@ -1,0 +1,32 @@
+{
+  "id": "d49c698e-70fa-4348-af62-276052ddf98a",
+  "object": "chat.completion",
+  "created": 1798005496,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791581413.140110 is a routine Wazuh ossec command output of 'df -P' showing 23% disk usage on /dev/vda1; it is benign system-monitoring telemetry with no detection rule, user context, or network activity, making it irrelevant to attacker behavior.\", \"source_event_ids\": [\"1791581413.140110\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 628,
+    "completion_tokens": 103,
+    "total_tokens": 731,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 500
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

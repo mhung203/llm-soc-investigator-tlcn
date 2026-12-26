@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0127",
+  "task": "event_labels",
+  "input_sha256": "cf2db57c3c803914495853a3425c242725624495bb2b28ed7544d62b69ebb081",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a routine Suricata engine statistics event (uptime, packet/flow counters, decoder stats) with no source/destination fields and no security-relevant content; it indicates normal operation rather than malicious activity.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2665a7c2-f05d-4969-8b30-c774011d8324",
+    "usage": {
+      "prompt_tokens": 3503,
+      "completion_tokens": 74,
+      "total_tokens": 3577,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3375
+    },
+    "cost_usd": 0.001102068,
+    "http_status": 200
+  }
+}

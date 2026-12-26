@@ -1,0 +1,32 @@
+{
+  "id": "84c14bae-6493-4b6c-b9f6-fec4fc6e0307",
+  "object": "chat.completion",
+  "created": 1798004709,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791570142.62552 is a low-severity (5) local unix_chkpwd password-check failure for user kali on Linux-01. A failed credential check alone is routine authentication noise and does not indicate compromise, brute force, or exfiltration; no network source, session, or follow-on activity is present.\",\"source_event_ids\":[\"1791570142.62552\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 104,
+    "total_tokens": 754,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

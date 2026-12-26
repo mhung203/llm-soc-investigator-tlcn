@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0701",
+  "task": "event_labels",
+  "input_sha256": "a036ebeb225a62e6f0a4bd9eba80e1f253c87e377d18ad282f107752282b5a90",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583373.167801 records a successful PAM SSH session opened for user kali immediately preceded by a root-context initiation ('by kali(uid=0)'), which is suspicious session activity relevant to investigation. Alone it does not establish compromise or attacker intent, and no corroborating authentication or host telemetry is supplied.",
+    "source_event_ids": [
+      "1791583373.167801"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "cfa37c25-971b-4038-a701-9257889c33ab",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 103,
+      "total_tokens": 766,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.00028486799999999997,
+    "http_status": 200
+  }
+}

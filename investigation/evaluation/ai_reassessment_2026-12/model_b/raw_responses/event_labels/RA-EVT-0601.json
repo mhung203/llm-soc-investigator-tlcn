@@ -1,0 +1,32 @@
+{
+  "id": "a7d4a006-a15f-4483-bfd5-ca51a66ce2f1",
+  "object": "chat.completion",
+  "created": 1798005743,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791583337.157015 shows a PAM SSH login session opened for user kali on Linux-01, which indicates a valid session but not compromise or attack activity. Alone, it cannot be classified as malicious or benign without authorization context or surrounding authentication events.\",\"source_event_ids\":[\"1791583337.157015\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 90,
+    "total_tokens": 753,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

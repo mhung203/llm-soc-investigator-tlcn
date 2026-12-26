@@ -1,0 +1,32 @@
+{
+  "id": "f868bfd0-49bb-4352-b110-358f22f2ca4c",
+  "object": "chat.completion",
+  "created": 1798005081,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791575585.72826 is a single Wazuh alert (rule 5557) recording a failed unix_chkpwd password check for user 'kali' on Linux-01. This is a local authentication failure with no source IP, no indication of success or escalation, and no surrounding context; it neither proves compromise nor can be dismissed as noise without baseline knowledge, so classification is unreliable from the event alone.\",\"source_event_ids\":[\"1791575585.72826\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 124,
+    "total_tokens": 774,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

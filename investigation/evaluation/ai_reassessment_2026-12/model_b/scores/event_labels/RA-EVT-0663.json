@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0663",
+  "task": "event_labels",
+  "input_sha256": "278c1405c1bf9ec3cbccc2e1ae7eabb756d98616925952ee7d0cbe8ef0abfe5d",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Routine systemd-logind session logout on Linux-01 (Session 119) with no user, network, or rule context indicating suspicious activity; benign administrative telemetry rather than attack or supporting evidence.",
+    "source_event_ids": [
+      "1791583355.164036"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d1e14dba-42c7-4df9-af1f-482a2f58f83f",
+    "usage": {
+      "prompt_tokens": 632,
+      "completion_tokens": 79,
+      "total_tokens": 711,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 504
+    },
+    "cost_usd": 0.00024676799999999997,
+    "http_status": 200
+  }
+}

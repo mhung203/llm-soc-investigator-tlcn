@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0369",
+  "task": "event_labels",
+  "input_sha256": "44d97a474504c32c4bf63d8f6e7212dde9c09a84d63c1c039cdd603872a48670",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This is a kernel virtio GPU error with no supplied evidence of malicious activity; it is not reliably security-relevant (source event 1791580666.139405).",
+    "source_event_ids": [
+      "1791580666.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0a106bd08b3d0aa7016b2b62c6aa0487d085a1577a9df8ebee",
+    "usage": {
+      "input_tokens": 596,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 116,
+      "output_tokens_details": {
+        "reasoning_tokens": 38
+      },
+      "total_tokens": 712
+    },
+    "cost_usd": 0.0001176,
+    "http_status": 200
+  }
+}

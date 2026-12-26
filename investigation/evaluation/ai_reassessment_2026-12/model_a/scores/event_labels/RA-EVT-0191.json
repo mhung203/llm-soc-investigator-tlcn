@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0191",
+  "task": "event_labels",
+  "input_sha256": "116579c239c7ee712c7719173f03e0ba90e177a5be9c436aa9ec4c9c8066aba6",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a Suricata statistics record reporting sensor and protocol counters, not evidence of an attack; no source_event_id was supplied (suricata_eve.json, line 5).",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_03ee9bff4be21ba2016b2b617c7ef487d0ba6889581e0fd10c",
+    "usage": {
+      "input_tokens": 3137,
+      "input_tokens_details": {
+        "cache_write_tokens": 3134,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 3134
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 144,
+      "output_tokens_details": {
+        "reasoning_tokens": 71
+      },
+      "total_tokens": 3281
+    },
+    "cost_usd": 0.00046405000000000003,
+    "http_status": 200
+  }
+}

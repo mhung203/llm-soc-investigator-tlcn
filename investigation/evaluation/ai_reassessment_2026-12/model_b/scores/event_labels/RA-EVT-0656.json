@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0656",
+  "task": "event_labels",
+  "input_sha256": "af4950a103c86a6e2d6c2891a0d953ff00f996a35d129cbc8c1ddf0ecae02596",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583355.163078 shows a successful PAM SSH session opened for user kali on Linux-01, which can corroborate access activity; however, the raw log is self-inconsistent (non-root uid=1000 acting as uid=0) and no preceding authentication, source IP, or subsequent commands are supplied, so it does not alone establish attacker activity.",
+    "source_event_ids": [
+      "1791583355.163078"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "bda7a6e9-3366-45d3-af5a-eb8b4add3508",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 117,
+      "total_tokens": 780,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000301668,
+    "http_status": 200
+  }
+}

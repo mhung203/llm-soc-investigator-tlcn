@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0056",
+  "task": "event_labels",
+  "input_sha256": "d13ae71a1bca7608bb67754f74a48fd3da2e468fe8cc549a2e0a700d6638b2dc",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Single PAM authentication failure from 192.168.186.185 for user kali on Linux-01; failed logins do not prove compromise, and no other malicious activity is shown.",
+    "source_event_ids": [
+      "1791570136.61527"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "04afc258-d024-4da5-beff-b2d5d666857c",
+    "usage": {
+      "prompt_tokens": 688,
+      "completion_tokens": 76,
+      "total_tokens": 764,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 560
+    },
+    "cost_usd": 0.000259968,
+    "http_status": 200
+  }
+}

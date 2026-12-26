@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0385",
+  "task": "event_labels",
+  "input_sha256": "cbc1f51d5c797adfc5232672d17e8036551d82d367f2b4d5af533cf08b580be6",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791580692.139405 is a routine 'df -P' filesystem output entry showing an empty systemd credential mount (/run/credentials/systemd-journald.service, 0% used). It reflects normal host monitoring with no authentication, network, or process indicators of malicious activity.",
+    "source_event_ids": [
+      "1791580692.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "24d997d9-008e-48b3-87c5-ed581498c331",
+    "usage": {
+      "prompt_tokens": 629,
+      "completion_tokens": 100,
+      "total_tokens": 729,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 501
+    },
+    "cost_usd": 0.00027106799999999996,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0330",
+  "task": "event_labels",
+  "input_sha256": "6020d5af02cd3a9bd4f4735060ca2591cf748a4db75abea3b303a9c44f2fc1bf",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Suricata periodic stats record (uptime/decoder/flow counters) with no security-relevant indicator or target identifiers; 3 aggregate alerts are not described. Source_event_id is empty, so the supplied source reference is suricata_eve.json line 4.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d25b8964-6aca-41a7-91c4-0fcbab312226",
+    "usage": {
+      "prompt_tokens": 3505,
+      "completion_tokens": 81,
+      "total_tokens": 3586,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3377
+    },
+    "cost_usd": 0.001111068,
+    "http_status": 200
+  }
+}

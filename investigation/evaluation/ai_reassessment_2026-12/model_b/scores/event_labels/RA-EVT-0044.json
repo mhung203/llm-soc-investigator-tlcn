@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0044",
+  "task": "event_labels",
+  "input_sha256": "90982f58117b838ba93ba5d036c6fc3cccab7a68508f466b2e30a1c4a0983d1c",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570116.59997 is a routine Wazuh archive record containing only the header line of a 'df -P' filesystem capacity check, with no user, process, network, or alert fields indicating malicious activity.",
+    "source_event_ids": [
+      "1791570116.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d1a419bd-54a8-4e30-a845-99f59ff7f943",
+    "usage": {
+      "prompt_tokens": 615,
+      "completion_tokens": 87,
+      "total_tokens": 702,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 231
+    },
+    "cost_usd": 0.000176004,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

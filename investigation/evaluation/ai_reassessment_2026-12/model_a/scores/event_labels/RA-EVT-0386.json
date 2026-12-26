@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0386",
+  "task": "event_labels",
+  "input_sha256": "5b9b8bf8f068f14c4c86546bcaed5a550a9f38a9f5bd75a271ecd9092754ac6a",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event lists historical user sessions but provides no context showing that they were unauthorized or malicious (source_event_id: 1791580692.139405).",
+    "source_event_ids": [
+      "1791580692.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_058d79feb1cf4dfe016b2b62dd600487d098d57cc96d363a4f",
+    "usage": {
+      "input_tokens": 876,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 192,
+      "output_tokens_details": {
+        "reasoning_tokens": 115
+      },
+      "total_tokens": 1068
+    },
+    "cost_usd": 0.00018360000000000002,
+    "http_status": 200
+  }
+}

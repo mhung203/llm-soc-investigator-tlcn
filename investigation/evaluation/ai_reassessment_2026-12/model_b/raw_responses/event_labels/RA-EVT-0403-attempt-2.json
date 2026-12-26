@@ -1,0 +1,32 @@
+{
+  "id": "673804bc-e50d-48d4-8040-b8db29035253",
+  "object": "chat.completion",
+  "created": 1798007071,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791581052.140110 is a routine OSSEC/Wazuh archive capture of `df -P` showing tmpfs /tmp at 1% usage; no indicator of compromise or security relevance.\",\"source_event_ids\":[\"1791581052.140110\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 624,
+    "completion_tokens": 78,
+    "total_tokens": 702,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 240
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

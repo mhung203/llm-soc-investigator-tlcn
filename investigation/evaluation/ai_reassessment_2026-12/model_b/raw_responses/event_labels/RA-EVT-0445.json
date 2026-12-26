@@ -1,0 +1,32 @@
+{
+  "id": "7ac431b9-423a-47b3-b495-9c4cdacaf5ce",
+  "object": "chat.completion",
+  "created": 1798005523,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 5, \"rationale\": \"Event 1791581773.140916 is a routine ossec collection of `df -P` filesystem usage output (header line only) from host Linux-01, with no authentication, process, network, or rule-trigger fields indicating malicious activity.\", \"source_event_ids\": [\"1791581773.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 621,
+    "completion_tokens": 92,
+    "total_tokens": 713,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 493
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0029",
+  "task": "event_labels",
+  "input_sha256": "4384fd4bd5363b7e3b3ef9e9d209c5fbba09f6df96cfa129f42de37ec30e3fe3",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791569780.59997 is only an sshd-session notice that a connection from 192.168.186.185 was closed. It shows no authentication failure, accepted login, command execution, or other malicious activity, so it is routine connection-close noise.",
+    "source_event_ids": [
+      "1791569780.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "571a5b45-94a8-4193-9190-ab3596a71cbe",
+    "usage": {
+      "prompt_tokens": 645,
+      "completion_tokens": 91,
+      "total_tokens": 736,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 517
+    },
+    "cost_usd": 0.00026506800000000003,
+    "http_status": 200
+  }
+}

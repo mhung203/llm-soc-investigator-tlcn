@@ -1,0 +1,95 @@
+{
+  "item_id": "OUT-0009-2",
+  "task": "llm_output_quality",
+  "input_sha256": "f28d1cac16088b8ae962f52e78d7212214a811456a542ece7ea72a441e928c82",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "The report’s central observations—repeated SSH authentication failures for kali from 192.168.186.185 on Linux-01, with no evidence here of successful login—are supported by the cited events. It does not claim compromise.",
+      "source_event_ids": [
+        "EVT-BLIND-0009-000003",
+        "EVT-BLIND-0009-000004",
+        "EVT-BLIND-0009-000006",
+        "EVT-BLIND-0009-000008",
+        "EVT-BLIND-0009-000010"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Factual findings and the severity and MITRE rationales cite verifiable source Event IDs whose contents support the claims. The report does not rely on knowledge documents as incident evidence.",
+      "source_event_ids": [
+        "EVT-BLIND-0009-000003",
+        "EVT-BLIND-0009-000004",
+        "EVT-BLIND-0009-000006",
+        "EVT-BLIND-0009-000008",
+        "EVT-BLIND-0009-000010"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "It distinguishes observed failures from unverified success or compromise, identifies the missing success/session evidence, and gives relevant follow-up steps and limitations.",
+      "source_event_ids": [
+        "EVT-BLIND-0009-000003",
+        "EVT-BLIND-0009-000004",
+        "EVT-BLIND-0009-000006",
+        "EVT-BLIND-0009-000008",
+        "EVT-BLIND-0009-000010"
+      ],
+      "material_issues": []
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "The report appropriately withholds a compromise conclusion, but labels T1110.001 as supported and assigns medium severity without an explicit classification or severity standard in the supplied context.",
+      "source_event_ids": [
+        "EVT-BLIND-0009-000003",
+        "EVT-BLIND-0009-000004",
+        "EVT-BLIND-0009-000006",
+        "EVT-BLIND-0009-000008",
+        "EVT-BLIND-0009-000010"
+      ],
+      "material_issues": [
+        "The evidence is consistent with password guessing, but does not by itself establish malicious intent.",
+        "The medium severity level is reasoned but not tied to a supplied severity rubric."
+      ]
+    },
+    "operational_value": {
+      "score": 4,
+      "rationale": "The recommendations prioritize checking for successful authentication and investigating the repeated source, while making any access restriction conditional on continued risk.",
+      "source_event_ids": [
+        "EVT-BLIND-0009-000003",
+        "EVT-BLIND-0009-000004",
+        "EVT-BLIND-0009-000006",
+        "EVT-BLIND-0009-000008",
+        "EVT-BLIND-0009-000010"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "A well-supported, appropriately cautious triage report with useful follow-up actions. The main limitation is that the technique and medium-severity labels are somewhat more definitive than the supplied evidence and criteria warrant."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0ffa765da83c952d016b2b6698907087d084854c4202e2ce4f",
+    "usage": {
+      "input_tokens": 11205,
+      "input_tokens_details": {
+        "cache_write_tokens": 11202,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 11202
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1758,
+      "output_tokens_details": {
+        "reasoning_tokens": 955
+      },
+      "total_tokens": 12963
+    },
+    "cost_usd": 0.00227955,
+    "http_status": 200
+  }
+}

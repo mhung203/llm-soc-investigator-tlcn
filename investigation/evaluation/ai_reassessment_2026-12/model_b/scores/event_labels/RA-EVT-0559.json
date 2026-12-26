@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0559",
+  "task": "event_labels",
+  "input_sha256": "d72524f6c79bb055029d526e840ec965f9bacfe1bf9be9eca82631a235f606a8",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583319.152813 is a routine sshd-session disconnect message from internal src_ip 192.168.186.160 indicating the user disconnected normally; no authentication failure, command activity, or other malicious indicator is present.",
+    "source_event_ids": [
+      "1791583319.152813"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f4b623bc-5118-4fb6-9468-5e3eff99becf",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 88,
+      "total_tokens": 739,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000263268,
+    "http_status": 200
+  }
+}

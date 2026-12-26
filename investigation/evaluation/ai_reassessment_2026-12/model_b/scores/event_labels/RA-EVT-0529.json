@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0529",
+  "task": "event_labels",
+  "input_sha256": "2a8c236cf3f197e26588aab48cd73e42c8a2fdba40be4e74807b38955ba01996",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583301.149867 is a routine systemd-logind message recording removal of session 110. It has no indicators of attack, compromise, or malicious activity, so it is noise.",
+    "source_event_ids": [
+      "1791583301.149867"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "3026e67d-ef04-4023-9b46-33ea154fd725",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 75,
+      "total_tokens": 701,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.00024016800000000002,
+    "http_status": 200
+  }
+}

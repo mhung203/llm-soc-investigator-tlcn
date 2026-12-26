@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0724",
+  "task": "event_labels",
+  "input_sha256": "15a7336b0baa4f0a8962d94fc1ad02f37eef6218625b4f36691565970f771260",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583390.170481 is a Wazuh alert (rule 554) reporting a file added in a path named 'exfil-lab' on Linux-01. The filename and directory suggest potential exfiltration staging, but the event alone shows only a file creation with no actor, process, network transfer, or exfil confirmation. Consistent with the rule that file/POST artifacts do not prove exfiltration, this cannot be reliably classified as attack or benign.",
+    "source_event_ids": [
+      "1791583390.170481"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c1b561f2-b4c0-4c1e-be70-e0f89a925014",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 133,
+      "total_tokens": 761,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.000310368,
+    "http_status": 200
+  }
+}

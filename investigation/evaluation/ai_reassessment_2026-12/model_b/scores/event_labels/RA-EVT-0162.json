@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0162",
+  "task": "event_labels",
+  "input_sha256": "4e239309470c0afb61821f526337cf9f45b5e2d1eec1a43a278e00244e4e2647",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575623.79728 is a single failed password attempt for user kali on Linux-01 from 192.168.186.185 (sshd rule 5760). Per the rubric, failed SSH logins do not prove account compromise; no follow-on activity or successful authentication is shown, so this is routine authentication noise.",
+    "source_event_ids": [
+      "1791575623.79728"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "316c9b14-a7d3-4a1b-b1f2-05b29463cd4e",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 103,
+      "total_tokens": 766,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.00028486799999999997,
+    "http_status": 200
+  }
+}

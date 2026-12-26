@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0268",
+  "task": "event_labels",
+  "input_sha256": "3dd63dce4ad66f1bb87a9a0acd14f105a6f7b39e3047527d1a61d86aa76a022d",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "RA-EVT-0268 is merely a Suricata SSH protocol-version banner observation between internal hosts (192.168.186.160:39574 to 192.168.186.185:22) with no authentication result, failure/success indicator, or payload. Banner metadata alone cannot distinguish benign admin activity from reconnaissance or compromise, and there is no evidence of credential use. Event has empty source_event_id, so cited via item_id/source reference.",
+    "source_event_ids": [
+      "RA-EVT-0268"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "96292e28-2762-4f93-b409-7d68196e577a",
+    "usage": {
+      "prompt_tokens": 776,
+      "completion_tokens": 129,
+      "total_tokens": 905,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 648
+    },
+    "cost_usd": 0.000349968,
+    "http_status": 200
+  }
+}

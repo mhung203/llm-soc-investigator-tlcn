@@ -1,0 +1,94 @@
+{
+  "item_id": "OUT-0019-1",
+  "task": "llm_output_quality",
+  "input_sha256": "6906c16ed3abf244cfe8f91e9e6ff2998bedf18765cb8dc026c59de610ea8477",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "Most statements are supported by the cited events, and the output appropriately avoids claiming successful exfiltration. The “suspicious” characterization and medium severity are judgments with limited explanation.",
+      "source_event_ids": [
+        "EVT-BLIND-0019-000001",
+        "EVT-BLIND-0019-000003",
+        "EVT-BLIND-0019-000004",
+        "EVT-BLIND-0019-000005",
+        "EVT-BLIND-0019-000006"
+      ],
+      "material_issues": [
+        "The output does not explain why medium severity is warranted."
+      ]
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "The factual findings, summary, and severity rationale cite relevant Event IDs; the flow grouping is supported by the cited records.",
+      "source_event_ids": [
+        "EVT-BLIND-0019-000001",
+        "EVT-BLIND-0019-000003",
+        "EVT-BLIND-0019-000004",
+        "EVT-BLIND-0019-000005",
+        "EVT-BLIND-0019-000006"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 2,
+      "rationale": "The output omits important transfer details: the POST body is complete, is 89 bytes, and its SHA-256 matches the newly created file. It also does not describe the HTTP 200 response or clarify that the alert is informational and not exfiltration-specific.",
+      "source_event_ids": [
+        "EVT-BLIND-0019-000001",
+        "EVT-BLIND-0019-000004",
+        "EVT-BLIND-0019-000005"
+      ],
+      "material_issues": [
+        "Does not report the matching file and POST-body hashes or the captured body size/completeness.",
+        "Leaves the alert's signature and informational nature unexplained."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "It correctly distinguishes observed HTTP activity from proof of durable receipt or successful exfiltration. However, saying there is no evidence at the destination is imprecise given the HTTP response from the destination, including status 200; the actual gap is confirmation of server-side receipt or persistence.",
+      "source_event_ids": [
+        "EVT-BLIND-0019-000004",
+        "EVT-BLIND-0019-000005",
+        "EVT-BLIND-0019-000006"
+      ],
+      "material_issues": [
+        "Conflates absence of destination-side artifacts with absence of destination-related evidence."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "The recommendations to inspect destination-side records and investigate file provenance are practical and appropriately scoped, though the omitted hash match would have made the triage more actionable.",
+      "source_event_ids": [
+        "EVT-BLIND-0019-000001",
+        "EVT-BLIND-0019-000005"
+      ],
+      "material_issues": [
+        "Does not recommend verifying the captured body against the file or reviewing whether the destination and transfer were expected."
+      ]
+    },
+    "overall_rationale": "A cautious, properly cited assessment that avoids asserting successful exfiltration, but it misses the strongest available evidence about the POST body matching the created file and gives limited context for its severity and alert interpretation."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_050c4eebc589163a016b2b672f38b087d0b5c21f6b539fff88",
+    "usage": {
+      "input_tokens": 7856,
+      "input_tokens_details": {
+        "cache_write_tokens": 7853,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 7853
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1995,
+      "output_tokens_details": {
+        "reasoning_tokens": 1200
+      },
+      "total_tokens": 9851
+    },
+    "cost_usd": 0.001979425,
+    "http_status": 200
+  }
+}

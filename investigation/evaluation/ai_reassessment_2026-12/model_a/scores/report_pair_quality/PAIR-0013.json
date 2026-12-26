@@ -1,0 +1,127 @@
+{
+  "item_id": "PAIR-0013",
+  "task": "report_pair_quality",
+  "input_sha256": "f405ea5643a795d69c1528cd5d43860fc8b860af17e628ff731d3878f6bbc9a5",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Các nhận định chính phù hợp với hai sự kiện: cùng flow, POST có body 89 byte hoàn chỉnh và phản hồi 200; báo cáo không nâng chúng thành kết luận exfiltration trái phép.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Các finding, phần tóm tắt và kết luận đều dẫn đúng Event ID; liên kết same-flow được hỗ trợ bởi flow_id trùng khớp.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Báo cáo bao quát quan sát, giới hạn bằng chứng, mức độ, mapping ứng viên và các bước xác minh tiếp theo.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Dùng insufficient_evidence cho severity và mapping, đồng thời phân biệt trao đổi HTTP được ghi nhận với lưu nhận bền vững hoặc tính trái phép chưa được xác minh.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Đề xuất xác minh authorization và log phía server, cũng như bảo toàn capture và metadata để đối chiếu.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Mô tả POST, endpoint, flow, status và giới hạn suy luận phù hợp với bản ghi HTTP; không khẳng định đã xảy ra exfiltration.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Dẫn trực tiếp Event ID cho quan sát HTTP và kết luận liên quan; trích dẫn đủ để kiểm tra các khẳng định được nêu.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Báo cáo có giới hạn và khuyến nghị hữu ích, nhưng bỏ qua sự kiện fileinfo cùng flow và chi tiết body 89 byte có sẵn trong context.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": [
+          "Không thảo luận sự kiện fileinfo EVT-BLIND-0013-000001 hoặc liên hệ rõ nó với POST cùng flow."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Giữ kết luận ở mức quan sát transaction; status 200 không bị diễn giải thành xác nhận lưu nhận, file-read hay hành vi trái phép.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Khuyến nghị đối chiếu log ứng dụng và authorization có ích, nhưng ít hướng dẫn bảo toàn hoặc kiểm tra các bằng chứng mạng liên quan hơn Candidate A.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": [
+          "Không đề cập bảo toàn hoặc đối chiếu metadata fileinfo cùng flow."
+        ]
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Cả hai báo cáo đều thận trọng và dựa trên bằng chứng. Candidate A nhỉnh hơn vì tích hợp cả hai sự kiện cùng flow, ghi nhận chi tiết body trong capture và đưa ra các bước xác minh/bảo toàn cụ thể hơn; Candidate B vẫn chính xác nhưng hẹp hơn về phạm vi."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_03c06488f16e8e9b016b2b67f1781c87d0bd68f47d16dcf57e",
+    "usage": {
+      "input_tokens": 5783,
+      "input_tokens_details": {
+        "cache_write_tokens": 5780,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 5780
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1628,
+      "output_tokens_details": {
+        "reasoning_tokens": 541
+      },
+      "total_tokens": 7411
+    },
+    "cost_usd": 0.0015368,
+    "http_status": 200
+  }
+}

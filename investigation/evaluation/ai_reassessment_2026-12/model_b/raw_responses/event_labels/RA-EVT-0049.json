@@ -1,0 +1,32 @@
+{
+  "id": "6cc5dec1-77a4-4aa5-af8c-549d1e890d33",
+  "object": "chat.completion",
+  "created": 1798004766,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791570116.59997 is a host resource-check output (`df -P`) showing tmpfs `/proc/acpi` at 0% utilization, with no security-relevant activity, indicators, or context suggesting compromise. This is routine monitoring noise.\", \"source_event_ids\": [\"1791570116.59997\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 620,
+    "completion_tokens": 92,
+    "total_tokens": 712,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 492
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

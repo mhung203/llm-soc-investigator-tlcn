@@ -1,0 +1,32 @@
+{
+  "id": "da1798a5-9ff6-4f05-978f-db15c743a673",
+  "object": "chat.completion",
+  "created": 1798005659,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"The source_event_id field is empty and cannot be cited, and the record only shows a small (9-byte) HTTP POST to /upload with 200 status from curl; a POST alone does not prove exfiltration or compromise, and there is no rule signature or host context to classify it as attack or noise.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 844,
+    "completion_tokens": 92,
+    "total_tokens": 936,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 716
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

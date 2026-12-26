@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0804",
+  "task": "event_labels",
+  "input_sha256": "2c63e46e6ff9e4e83e95ace246c882f2f75f505cbd2ffec2f37ebc160118aaa2",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583409.179545 is a routine sshd session disconnect from an internal address (192.168.186.160) with reason 'disconnected by user'; it carries no authentication failure, privilege change, or payload, so it is normal operational noise rather than evidence of attack.",
+    "source_event_ids": [
+      "1791583409.179545"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "882ca279-e014-45cf-914f-dd19f6b5e6ea",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 94,
+      "total_tokens": 745,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000270468,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0487",
+  "task": "event_labels",
+  "input_sha256": "e0c34b3c19c4bd39c04e8407c402860d3347d814a2027016e1379906f997e23f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791582133.140916 is a routine Wazuh archive netstat output listing expected SSH listeners on tcp/22 and tcp6/22. No authentication, connection, or malicious activity is shown, so it is benign operational noise.",
+    "source_event_ids": [
+      "1791582133.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "20978163-bfc5-4415-8f38-b286ddfce288",
+    "usage": {
+      "prompt_tokens": 644,
+      "completion_tokens": 91,
+      "total_tokens": 735,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 516
+    },
+    "cost_usd": 0.00026476799999999997,
+    "http_status": 200
+  }
+}

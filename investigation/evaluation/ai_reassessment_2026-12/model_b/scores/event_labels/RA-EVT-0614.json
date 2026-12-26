@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0614",
+  "task": "event_labels",
+  "input_sha256": "794e47281cd06f891bc577879fedfe324ee33942131d694dc8533f8f1a3c6a72",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583337.158876 is only an sshd-session 'Received disconnect ... disconnected by user' notice from an internal host (192.168.186.160). It contains no authentication failure, success, privilege change, or command execution, and an ordinary remote session teardown is routine operational noise rather than evidence of compromise.",
+    "source_event_ids": [
+      "1791583337.158876"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f881beb4-8cda-44e7-b612-850910f6358f",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 104,
+      "total_tokens": 755,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000282468,
+    "http_status": 200
+  }
+}

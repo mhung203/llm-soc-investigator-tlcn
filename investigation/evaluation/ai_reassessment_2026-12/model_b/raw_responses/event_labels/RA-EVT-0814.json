@@ -1,0 +1,32 @@
+{
+  "id": "80df53f5-e42e-4923-a35b-99f14182cf27",
+  "object": "chat.completion",
+  "created": 1798006038,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"insufficient_evidence\", \"confidence_1_to_5\": 3, \"rationale\": \"Event 1791583426.179927 is a Wazuh alert (rule 554, severity 5) for a file added to the system at the path '/home/kali/exfil-lab/EX-009.txt' under a 'realtime' mode. The path name suggests an exfiltration lab, but a single file-creation event on its own does not establish malicious activity or successful exfiltration, and no user, process, network destination, or accompanying context is supplied. Without corroborating evidence linking this file write to an attack, the event cannot be classified reliably beyond insufficient evidence.\", \"source_event_ids\": [\"1791583426.179927\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 628,
+    "completion_tokens": 163,
+    "total_tokens": 791,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 500
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

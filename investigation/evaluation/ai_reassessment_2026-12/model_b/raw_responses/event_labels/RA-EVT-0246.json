@@ -1,0 +1,32 @@
+{
+  "id": "7f77e3f1-8384-440d-9620-0cec3e2ad817",
+  "object": "chat.completion",
+  "created": 1798005240,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 5, \"rationale\": \"The event is a periodic Suricata runtime statistics summary (event_type suricata_stats, raw log event_type stats) with aggregate packet, flow, and decoder counters; it contains no per-flow indicators, alerts tied to a host, or observables of compromise. The three recorded alerts and 21 SSH flows are summary counts only and cannot be attributed to any source, so this is routine telemetry noise, not attack or supporting evidence. Note source_event_id is empty; identifying reference is the supplied source_file suricata_eve.json line 4.\", \"source_event_ids\": []}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3504,
+    "completion_tokens": 143,
+    "total_tokens": 3647,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3376
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

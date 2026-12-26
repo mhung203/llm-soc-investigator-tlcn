@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0113",
+  "task": "event_labels",
+  "input_sha256": "be4a450c38818d34f73859b6ce89b8ca596000b511d0411a027fc66afd5ce93f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a Suricata periodic statistics snapshot (event_type stats) reporting packet/decoder/flow counters and configuring info; no source, destination, rule, or alert detail identifying a specific attack or suspicious transaction is present. The detect.alert=3 counter is an aggregate engine statistic, not a specific alert record. Such routine telemetry is background noise.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "8c1406bd-462d-4d47-aee6-ecc4f24c25c0",
+    "usage": {
+      "prompt_tokens": 3501,
+      "completion_tokens": 103,
+      "total_tokens": 3604,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3373
+    },
+    "cost_usd": 0.001136268,
+    "http_status": 200
+  }
+}

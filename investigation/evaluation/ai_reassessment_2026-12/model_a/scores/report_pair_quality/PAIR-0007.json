@@ -1,0 +1,143 @@
+{
+  "item_id": "PAIR-0007",
+  "task": "report_pair_quality",
+  "input_sha256": "a9ebc447fc0253034f590761e9a04d61549b524258c571d4807deef92f3e11a6",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Claims track the supplied SSH failures and failed password checks, and correctly distinguish those records from evidence of successful access.",
+        "source_event_ids": [
+          "EVT-BLIND-0007-000002",
+          "EVT-BLIND-0007-000003",
+          "EVT-BLIND-0007-000011",
+          "EVT-BLIND-0007-000001"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Findings, severity, and technique mapping point to relevant source Event IDs and fields; the report also identifies duplicate alert/archive records rather than counting them as independent attempts.",
+        "source_event_ids": [
+          "EVT-BLIND-0007-000003",
+          "EVT-BLIND-0007-000017",
+          "EVT-BLIND-0007-000011"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers the observed activity, limits of the password-check records, missing success evidence, severity rationale, and follow-up actions.",
+        "source_event_ids": [
+          "EVT-BLIND-0007-000001",
+          "EVT-BLIND-0007-000002",
+          "EVT-BLIND-0007-000011"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Clearly frames password guessing as a pattern consistent with the events, not confirmed compromise, and notes that temporal proximity does not prove linkage.",
+        "source_event_ids": [
+          "EVT-BLIND-0007-000002",
+          "EVT-BLIND-0007-000011",
+          "EVT-BLIND-0007-000001"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Recommends checking for success/session evidence and reviewing account and SSH controls, while leaving decisions to analyst verification.",
+        "source_event_ids": [
+          "EVT-BLIND-0007-000002",
+          "EVT-BLIND-0007-000011"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The listed records support repeated SSH authentication failures, but the exact claim of five distinct attempts may count separate failure records from the same authentication sequence as separate attempts.",
+        "source_event_ids": [
+          "EVT-BLIND-0007-000002",
+          "EVT-BLIND-0007-000003",
+          "EVT-BLIND-0007-000005",
+          "EVT-BLIND-0007-000007",
+          "EVT-BLIND-0007-000011"
+        ],
+        "material_issues": [
+          "The evidence establishes five cited failure records, but does not conclusively establish five independent attempts."
+        ]
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Citations are specific and directly support the stated SSH failures and time window.",
+        "source_event_ids": [
+          "EVT-BLIND-0007-000002",
+          "EVT-BLIND-0007-000003",
+          "EVT-BLIND-0007-000005",
+          "EVT-BLIND-0007-000007",
+          "EVT-BLIND-0007-000011"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Provides a clear concise summary and follow-up, but omits the related password-check failures and does not discuss duplicate records or the limits of linking those checks to the source IP.",
+        "source_event_ids": [
+          "EVT-BLIND-0007-000001",
+          "EVT-BLIND-0007-000002",
+          "EVT-BLIND-0007-000011"
+        ],
+        "material_issues": [
+          "Does not address the supplied password_check_failure records."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Explicitly avoids inferring compromise or successful authentication from failed-login evidence and notes the context’s scope limits.",
+        "source_event_ids": [
+          "EVT-BLIND-0007-000002",
+          "EVT-BLIND-0007-000011"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The recommendation to check subsequent authentication/session records and validate expected activity is appropriate, though it offers less coverage than A’s account and access-control review.",
+        "source_event_ids": [
+          "EVT-BLIND-0007-000002",
+          "EVT-BLIND-0007-000011"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Candidate A is more complete and careful about duplicate records, supporting password-check evidence, and linkage limitations. Both reports appropriately avoid claiming account compromise, but B’s precise count of five distinct attempts is not fully established by the cited records."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0be49c428041d10b016b2b67a6bb3487d09caa5c4c10662ba5",
+    "usage": {
+      "input_tokens": 12949,
+      "input_tokens_details": {
+        "cache_write_tokens": 12946,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 12946
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2031,
+      "output_tokens_details": {
+        "reasoning_tokens": 823
+      },
+      "total_tokens": 14980
+    },
+    "cost_usd": 0.0026340499999999998,
+    "http_status": 200
+  }
+}

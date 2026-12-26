@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0182",
+  "task": "event_labels",
+  "input_sha256": "f34408e639c5aba9baf439a332f4a4f135c58a1af9c242b8ce72ebd7e82e7a06",
+  "result": {
+    "label": "attack_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "The event records a failed SSH password attempt and is explicitly identified as brute-force activity. It is evidence of an attack attempt, not successful access (source event 1791575625.80628).",
+    "source_event_ids": [
+      "1791575625.80628"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_01de1045647497d9016b2b616c7be887d0bc94fe410e55ae83",
+    "usage": {
+      "input_tokens": 610,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 83,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 693
+    },
+    "cost_usd": 0.0001025,
+    "http_status": 200
+  }
+}

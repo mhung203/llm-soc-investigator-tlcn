@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0463",
+  "task": "event_labels",
+  "input_sha256": "db9b6bc152e89ca1d8cfbf195b52ef2ad1f154fde3cbfd781e31fe78225dd141",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581999.140916 is a routine Wazuh agent disk-usage check ('df -P') showing overlay filesystem at 63% utilization, with no command execution, authentication activity, or network indicators suggesting an attack.",
+    "source_event_ids": [
+      "1791581999.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "6aa8b793-3233-45ca-9e5f-4235d17b545f",
+    "usage": {
+      "prompt_tokens": 618,
+      "completion_tokens": 83,
+      "total_tokens": 701,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 490
+    },
+    "cost_usd": 0.000247368,
+    "http_status": 200
+  }
+}

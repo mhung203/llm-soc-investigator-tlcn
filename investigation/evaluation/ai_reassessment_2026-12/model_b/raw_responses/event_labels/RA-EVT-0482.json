@@ -1,0 +1,32 @@
+{
+  "id": "d184a3e3-b021-4a35-ad1c-c637db1b7b43",
+  "object": "chat.completion",
+  "created": 1798005570,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Source event 1791582133.140916 is a routine Wazuh collection of 'df -P' output showing tmpfs at 1% used on /tmp; it contains no indication of malicious activity, compromise, or suspicious behavior.\",\"source_event_ids\":[\"1791582133.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 624,
+    "completion_tokens": 83,
+    "total_tokens": 707,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 496
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

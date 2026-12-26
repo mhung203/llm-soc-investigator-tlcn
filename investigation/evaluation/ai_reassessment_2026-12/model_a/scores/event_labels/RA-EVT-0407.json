@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0407",
+  "task": "event_labels",
+  "input_sha256": "ad80562e976cafabcd0e0a1da6a1e27f40be64b62879b3abbd162b87c6f58f85",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "The archived `last` output shows historical login sessions but provides no evidence that they were unauthorized or malicious; this event alone cannot be classified reliably (source event 1791581052.140110).",
+    "source_event_ids": [
+      "1791581052.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0d1c86809da8123d016b2b62fd0b1c87d095e1e375b4682289",
+    "usage": {
+      "input_tokens": 876,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 184,
+      "output_tokens_details": {
+        "reasoning_tokens": 98
+      },
+      "total_tokens": 1060
+    },
+    "cost_usd": 0.00017960000000000003,
+    "http_status": 200
+  }
+}

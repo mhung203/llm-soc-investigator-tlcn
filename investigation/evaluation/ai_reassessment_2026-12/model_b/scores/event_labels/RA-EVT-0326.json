@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0326",
+  "task": "event_labels",
+  "input_sha256": "ee9357d594da4d15923587031a7accae4cc2f625639f3671567164842cae8839",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "A single failed password check for user kali (unix_chkpwd, rule 5557) with no accompanying success or related activity is a routine authentication failure and does not evidence compromise.",
+    "source_event_ids": [
+      "1791575787.111640"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "6db3f9c2-e5af-4c4e-8e71-b373e7d9cc0b",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 71,
+      "total_tokens": 721,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.00024256799999999997,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0452",
+  "task": "event_labels",
+  "input_sha256": "c5d9e3a2d89ad8a324da8f1f0d39cff7bb9ae687f8cb7c14000db0b2129d20d5",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581773.140916 is a routine Wazuh agent output from a df command showing normal tmpfs /tmp usage at 1%; no suspicious activity or indicator of attack.",
+    "source_event_ids": [
+      "1791581773.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "23710e5e-0043-48c4-a884-b5e6e3dd5ac1",
+    "usage": {
+      "prompt_tokens": 624,
+      "completion_tokens": 78,
+      "total_tokens": 702,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 496
+    },
+    "cost_usd": 0.000243168,
+    "http_status": 200
+  }
+}

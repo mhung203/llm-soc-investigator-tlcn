@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0539",
+  "task": "event_labels",
+  "input_sha256": "19b7a3dbbbed9c94db091103f1fc741404c09c6bed7ab588a1a470c42ed55dfa",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583301.151207 is a routine systemd-logind session removal message on Linux-01 with no authentication failure, anomalous process, network activity, or security indicator; it is expected host telemetry rather than evidence of attack or support for one.",
+    "source_event_ids": [
+      "1791583301.151207"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c35ea107-046a-4a44-94cf-2ec573922e1d",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 87,
+      "total_tokens": 713,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000254568,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "item_id": "OUT-0001-2",
+  "task": "llm_output_quality",
+  "input_sha256": "c9f6a12998ae84f904f33f09a15ae59aa6d93e7baa8bf7f6fb2a5737d5322ef6",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "Most findings are supported by the cited SSH failure, preauth disconnect, and retry-limit events. However, the limitations claim that there are no knowledge documents, while two are supplied; marking T1110.001 as supported also goes beyond the context’s candidate-requires-evidence-review policy.",
+      "source_event_ids": [
+        "EVT-BLIND-0001-000003",
+        "EVT-BLIND-0001-000024",
+        "EVT-BLIND-0001-000026"
+      ],
+      "material_issues": [
+        "The output incorrectly says there are no knowledge documents.",
+        "T1110.001 is marked supported despite the supplied mapping policy requiring evidence review."
+      ]
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "Findings generally provide verifiable Event IDs and field-level evidence. The summary cites representative events rather than the full repeated-failure sequence, but its claims are supported by the cited examples.",
+      "source_event_ids": [
+        "EVT-BLIND-0001-000001",
+        "EVT-BLIND-0001-000003",
+        "EVT-BLIND-0001-000005",
+        "EVT-BLIND-0001-000024",
+        "EVT-BLIND-0001-000026"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "The output covers repeated failures, the preauth disconnect, retry-limit event, lack of success evidence, and process-linkage limitations. It could better distinguish repeated source records from independently verified activity.",
+      "source_event_ids": [
+        "EVT-BLIND-0001-000003",
+        "EVT-BLIND-0001-000024",
+        "EVT-BLIND-0001-000026"
+      ],
+      "material_issues": [
+        "Does not clarify that repeated alert/archive records may represent the same underlying activity."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "It appropriately avoids concluding that authentication succeeded or that the account was compromised. The supported MITRE classification is too definitive given the supplied candidate-review policy.",
+      "source_event_ids": [
+        "EVT-BLIND-0001-000003",
+        "EVT-BLIND-0001-000005",
+        "EVT-BLIND-0001-000026"
+      ],
+      "material_issues": [
+        "MITRE technique status should be qualified as a candidate rather than confirmed."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "Recommendations to check for successful authentication and review SSH controls are relevant and actionable. The incorrect statement about absent knowledge documents reduces confidence in the limitations section.",
+      "source_event_ids": [
+        "EVT-BLIND-0001-000003",
+        "EVT-BLIND-0001-000024",
+        "EVT-BLIND-0001-000026"
+      ],
+      "material_issues": [
+        "The limitations section inaccurately describes the supplied investigation context."
+      ]
+    },
+    "overall_rationale": "A mostly grounded and useful assessment that correctly distinguishes failed authentication from compromise. Main issues are the inaccurate knowledge-document statement and an overconfident MITRE status."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_01258bf3e5450d6d016b2b660b871087d0b08683418533b783",
+    "usage": {
+      "input_tokens": 13874,
+      "input_tokens_details": {
+        "cache_write_tokens": 13871,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 13871
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1269,
+      "output_tokens_details": {
+        "reasoning_tokens": 516
+      },
+      "total_tokens": 15143
+    },
+    "cost_usd": 0.0023686749999999998,
+    "http_status": 200
+  }
+}

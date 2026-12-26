@@ -1,0 +1,32 @@
+{
+  "id": "089dc5a3-0fb2-4d16-b497-d4e56cdaa8ef",
+  "object": "chat.completion",
+  "created": 1798006046,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791583427.182491 is a routine Wazuh PAM alert (rule 5501) for an SSH session opened by user kali with a normal session-log message and no indicators of malicious activity. The username 'kali' alone does not establish an attacker; successful session creation is a normal administrative event, and no failed-login or exfiltration pattern is present. Low-severity, expected authentication noise rather than evidence of an attack.\",\"source_event_ids\":[\"1791583427.182491\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 128,
+    "total_tokens": 791,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

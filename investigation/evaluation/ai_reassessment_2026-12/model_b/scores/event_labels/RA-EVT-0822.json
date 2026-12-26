@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0822",
+  "task": "event_labels",
+  "input_sha256": "70cbd49c72793b3114b40fa79b8987dab32d4ccc467a29a33529fb7f86a1d23d",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583427.183831 is a routine PAM session-open notification (rule 5501) on Linux-01 for the existing local user kali; it records only a successfully opened SSH/PAM session, not an attack or evidence of compromise.",
+    "source_event_ids": [
+      "1791583427.183831"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "118381a3-5c7d-489c-a958-d997f9f982f7",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 86,
+      "total_tokens": 749,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000264468,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "item_id": "HITL-PAIR-0010",
+  "task": "report_pair_quality",
+  "input_sha256": "0187dbcc390ede3b62c47d6cb67b2367aea4d588902e5e990fefab9d9594946b",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Findings are tied to raw_log values from the event IDs cited; the summaries and severity rationale do not assert facts beyond the failed-auth events, and the lack of success evidence is correctly noted.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010",
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Each finding lists the five supporting event IDs with the exact raw_log field and observed value, and summary/severity/MITRE/recommendation blocks reference concrete evidence or knowledge IDs. The archive duplicates for the same raw_log are not re-cited separately, which is acceptable.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010",
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers both event classes, the source/destination/account context, the absence of success or session-opened evidence, the playbook checks (repeated failures, same session, search for success), and concrete next steps including rate limiting/MFA and preservation.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000005"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Medium severity is justified as suspicious repeated failures, and the report repeatedly states that no compromise or successful login is established. It also correctly notes that password_check_failure records lack a client source IP and that parent/child linkage is unverified.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000005"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Provides a clear triage picture and actionable steps for an analyst: search for success/session events, review SSH policy with rate limiting/MFA, and preserve/compare alerts and archives for the same sshd-session PID.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 3,
+        "rationale": "Findings and summary are supported by cited raw_log values, but the MITRE rationale and severity rationale claim the password_check_failure events share the same source 192.168.186.185, which those events do not record (their src_ip is null).",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010",
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008"
+        ],
+        "material_issues": [
+          "MITRE rationale attributes the same source IP 192.168.186.185 to password_check_failure events, which have no src_ip field"
+        ]
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Findings cite event IDs with exact raw_log observed values, and severity, MITRE, and recommendations carry event/knowledge IDs. The attribution error is a content issue rather than a citation format gap.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010",
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Covers the two failure sequences, severity, MITRE mapping, and recommendations, but the limitations omit that password_check_failure records carry no client source IP, leaving a key evidentiary gap unstated.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000002",
+          "EVT-BLIND-0010-000005",
+          "EVT-BLIND-0010-000007",
+          "EVT-BLIND-0010-000008"
+        ],
+        "material_issues": [
+          "Does not note that password_check_failure events lack a client source IP"
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "Medium severity and the no-compromise conclusion are appropriately hedged, but the MITRE rationale overstates the link between sshd auth failures and unix_chkpwd failures by asserting a shared source IP for both.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000001",
+          "EVT-BLIND-0010-000005"
+        ],
+        "material_issues": [
+          "MITRE rationale overstates that both event classes share the same source IP"
+        ]
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Recommendations are concrete and analyst-ready: search for success/session events, review SSH access policy with rate limiting/MFA, and preserve/compare alert and archive sources for the same sshd-session PID.",
+        "source_event_ids": [
+          "EVT-BLIND-0010-000003",
+          "EVT-BLIND-0010-000004",
+          "EVT-BLIND-0010-000006",
+          "EVT-BLIND-0010-000009",
+          "EVT-BLIND-0010-000010"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Both reports share the same findings, severity, and recommendations. Candidate A is better calibrated and grounded: it explicitly notes that password_check_failure records lack a client source IP and that parent/child linkage is unverified, whereas Candidate B's MITRE rationale asserts a shared source IP 192.168.186.185 for both event classes despite unix_chkpwd events having null src_ip, and its limitations omit that gap."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "41c4b801-c971-4232-bab1-7d429b7da8dc",
+    "usage": {
+      "prompt_tokens": 15026,
+      "completion_tokens": 1644,
+      "total_tokens": 16670,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 13874
+    },
+    "cost_usd": 0.006141911999999999,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

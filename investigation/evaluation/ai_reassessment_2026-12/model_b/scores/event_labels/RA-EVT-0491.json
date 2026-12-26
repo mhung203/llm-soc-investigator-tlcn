@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0491",
+  "task": "event_labels",
+  "input_sha256": "ac4c539a362931c0af9fa9edec2348a3561aeb66383daaeb6bf096f18648b1bf",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "The event (source_event_id empty; located by source_file suricata_eve.json line 1, flow_id 469439295114597) is a Suricata fileinfo record showing an internal-to-internal HTTP POST to /upload with curl/8.17.0, a closed transaction and 89-byte stored=false file. A single internal HTTP POST does not establish successful exfiltration and there is no rule signature, alert, or follow-on activity, so the event alone cannot be reliably classified as attack, supporting, or benign noise.",
+    "source_event_ids": [
+      "469439295114597"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "769fc2de-b03f-46b7-9788-01209c263175",
+    "usage": {
+      "prompt_tokens": 838,
+      "completion_tokens": 147,
+      "total_tokens": 985,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 710
+    },
+    "cost_usd": 0.000390168,
+    "http_status": 200
+  }
+}

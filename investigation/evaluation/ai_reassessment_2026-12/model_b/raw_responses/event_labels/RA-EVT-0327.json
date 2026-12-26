@@ -1,0 +1,32 @@
+{
+  "id": "c1097bb4-41fd-4a1f-9c10-f033e4b49129",
+  "object": "chat.completion",
+  "created": 1798005364,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":4,\"rationale\":\"Suricata SSH event RA-EVT-0327 (source_event_id empty; flow_id 779305824781011) records only an SSH protocol/version exchange between two internal hosts, with no authentication result, command, or alert signature; this alone cannot be classified as attack, supporting, or noise.\",\"source_event_ids\":[\"\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 776,
+    "completion_tokens": 91,
+    "total_tokens": 867,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 648
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

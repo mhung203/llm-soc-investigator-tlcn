@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0772",
+  "task": "event_labels",
+  "input_sha256": "6a34d5791657f404dfcf730ee65e006162f0ed1eac2e5b8d890d7f69056b1bd8",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The event records a PAM SSH session closing for user kali, with no supplied evidence of malicious activity; source event 1791583409.176865.",
+    "source_event_ids": [
+      "1791583409.176865"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0be082dbd8eb8558016b2b6529333c87d096e565a310a82787",
+    "usage": {
+      "input_tokens": 587,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 183,
+      "output_tokens_details": {
+        "reasoning_tokens": 110
+      },
+      "total_tokens": 770
+    },
+    "cost_usd": 0.00015020000000000002,
+    "http_status": 200
+  }
+}

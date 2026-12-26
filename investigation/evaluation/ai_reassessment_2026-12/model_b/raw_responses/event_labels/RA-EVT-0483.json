@@ -1,0 +1,32 @@
+{
+  "id": "af9db3d6-7080-4237-a639-1822f1779d15",
+  "object": "chat.completion",
+  "created": 1798005572,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"Event 1791582133.140916 is a routine disk-usage check ('df -P') output showing a systemd credential mount; no anomalous behavior or attack indication.\",\"source_event_ids\":[\"1791582133.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 629,
+    "completion_tokens": 69,
+    "total_tokens": 698,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 501
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

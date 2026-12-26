@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0111",
+  "task": "event_labels",
+  "input_sha256": "3faef52f902b79cb5a4ab3c7544d5fa07b0850c548dd99bf3605be98b1b6e7c2",
+  "result": {
+    "label": "attack_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "The SSH session exceeded the configured retry limit, indicating repeated authentication attempts, but this does not establish successful access. Source event: 1791573425.71739.",
+    "source_event_ids": [
+      "1791573425.71739"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0a67abcbe17d2c09016b2b6928e3a887d0ad4d0aa53306025b",
+    "usage": {
+      "input_tokens": 573,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 213,
+      "output_tokens_details": {
+        "reasoning_tokens": 135
+      },
+      "total_tokens": 786
+    },
+    "cost_usd": 0.0001638,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

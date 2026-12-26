@@ -1,0 +1,32 @@
+{
+  "id": "6f5f17e8-a08e-4f2d-912f-031f23888d2f",
+  "object": "chat.completion",
+  "created": 1798005348,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791575771.106943 is a benign sshd-session preauth disconnect (\\\"Bye Bye [preauth]\\\") from internal host 192.168.186.185 to Linux-01 with no login, authentication failure, or execution evidence, so it is routine SSH connection noise.\",\"source_event_ids\":[\"1791575771.106943\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 655,
+    "completion_tokens": 97,
+    "total_tokens": 752,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 527
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

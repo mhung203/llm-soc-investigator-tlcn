@@ -1,0 +1,32 @@
+{
+  "id": "a510be79-8415-4b55-9174-a22a2dda4738",
+  "object": "chat.completion",
+  "created": 1798005645,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Source event 1791583301.150770 is only an sshd session disconnect notice for user kali from 192.168.186.160. It records no authentication success, no post-login command activity, and no failure or intrusion indicator, so it is routine session teardown noise.\",\"source_event_ids\":[\"1791583301.150770\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 94,
+    "total_tokens": 744,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

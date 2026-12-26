@@ -1,0 +1,32 @@
+{
+  "id": "6b4eb8c5-1434-43b7-bd86-afc7cb23d2f5",
+  "object": "chat.completion",
+  "created": 1798005722,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"The Suricata event records a single HTTP POST to /upload from 192.168.186.186 to 192.168.186.185:8081 with status 200 and length 9, using curl/8.17.0. A 200 response shows the request was accepted, but status 200 on /upload does not establish what was uploaded or that exfiltration succeeded; the 9-byte length and internal-to-internal path are also consistent with benign application traffic. With no signature, rule ID, or corroborating context, the event alone cannot be classified reliably. Source event_id is empty; cited by source file/line suricata_eve.json line 3 and flow 1016371334322607.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 795,
+    "completion_tokens": 180,
+    "total_tokens": 975,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 667
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

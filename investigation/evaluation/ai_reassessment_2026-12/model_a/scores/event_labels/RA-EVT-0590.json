@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0590",
+  "task": "event_labels",
+  "input_sha256": "13df246c1c7117c3b202e8be1ede38bd7238154528955673185e9c44d68f780f",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event records a successful SSH login for user kali from 192.168.186.160, but provides no evidence that the login was unauthorized or malicious. Source event: 1791583337.157015.",
+    "source_event_ids": [
+      "1791583337.157015"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0989a9e11aaf981d016b2b6405b1cc87d0adabbf85314dbd55",
+    "usage": {
+      "input_tokens": 637,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 163,
+      "output_tokens_details": {
+        "reasoning_tokens": 74
+      },
+      "total_tokens": 800
+    },
+    "cost_usd": 0.0001452,
+    "http_status": 200
+  }
+}

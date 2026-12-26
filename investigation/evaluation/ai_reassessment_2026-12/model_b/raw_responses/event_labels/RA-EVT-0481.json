@@ -1,0 +1,32 @@
+{
+  "id": "ba69d697-3a8d-4ae8-bdc4-ef336472915d",
+  "object": "chat.completion",
+  "created": 1798005569,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 5, \"rationale\": \"Event 1791582133.140916 is a routine Wazuh archive output of the 'df -P' filesystem check, showing tmpfs at 1% usage; there is no security-relevant anomaly, authentication activity, or network behavior.\", \"source_event_ids\": [\"1791582133.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 626,
+    "completion_tokens": 90,
+    "total_tokens": 716,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 498
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "7424b56f-0877-4f55-bdc4-f541dcaf1efd",
+  "object": "chat.completion",
+  "created": 1798005931,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"insufficient_evidence\", \"confidence_1_to_5\": 3, \"rationale\": \"Wazuh rule 554 (1791583390.170481) only reports a realtime file addition at /home/kali/exfil-lab/EX-007.txt. The path hints at an exfil lab and the host has a kali-like user directory, but file creation alone does not establish an attack or exfiltration; no process, network, user, or transfer context is present.\", \"source_event_ids\": [\"1791583390.170481\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 628,
+    "completion_tokens": 121,
+    "total_tokens": 749,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 500
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

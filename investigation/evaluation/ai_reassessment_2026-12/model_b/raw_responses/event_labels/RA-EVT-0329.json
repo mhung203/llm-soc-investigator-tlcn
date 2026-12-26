@@ -1,0 +1,32 @@
+{
+  "id": "c5133f01-78c1-4c12-824e-a112c458acee",
+  "object": "chat.completion",
+  "created": 1798005367,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"The Suricata SSH protocol event at source_file suricata_eve.json line 3 (flow_id 2106858741154182) only records a TCP/22 handshake version exchange between 192.168.186.185 (libssh_0.11.3) and 192.168.186.186 (OpenSSH_10.2p1). No authentication failure, login attempt, user, signature, or rule match is present, so it is routine SSH protocol metadata rather than attack or supporting evidence.\",\"source_event_ids\":[\"2106858741154182\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 777,
+    "completion_tokens": 142,
+    "total_tokens": 919,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 649
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

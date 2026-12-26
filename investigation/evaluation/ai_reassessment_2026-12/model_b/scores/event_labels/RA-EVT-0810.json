@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0810",
+  "task": "event_labels",
+  "input_sha256": "83bbc80803ac178cdda74e8f5c3f722f55bc582d1d6c25cc79f0df054805dc7f",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event records a single internal HTTP POST to /upload from 192.168.186.186 to 192.168.186.185 with a 200 response and an 89-byte fileinfo entry, but no rule signature, alert, or malicious indicators. A single POST with a 200 status does not prove successful exfiltration or malicious activity, and the internal address range plus routine curl user agent are equally consistent with benign uploads; the event alone cannot be classified reliably.",
+    "source_event_ids": [
+      ""
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "5511157e-3745-4efc-885c-14170212daad",
+    "usage": {
+      "prompt_tokens": 844,
+      "completion_tokens": 128,
+      "total_tokens": 972,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 716
+    },
+    "cost_usd": 0.000369168,
+    "http_status": 200
+  }
+}

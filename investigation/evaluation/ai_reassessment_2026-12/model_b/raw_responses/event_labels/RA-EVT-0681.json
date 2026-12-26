@@ -1,0 +1,32 @@
+{
+  "id": "73ad0c0f-d29a-4325-a3f9-e1a96e70e8cc",
+  "object": "chat.completion",
+  "created": 1798005855,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791583373.166982 is a routine PAM session-open alert (rule 5501) for user kali via sshd on Linux-01, indicating a successful login session rather than malicious activity. A single session opening cannot show compromise, but no suspicious field (foreign source IP, unusual tooling, escalation) is present, so it is best treated as benign background noise.\",\"source_event_ids\":[\"1791583373.166982\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 113,
+    "total_tokens": 776,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

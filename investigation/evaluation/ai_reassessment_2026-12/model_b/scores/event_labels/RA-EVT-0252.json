@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0252",
+  "task": "event_labels",
+  "input_sha256": "0d7ca1c844bcf8059f47e180ab1a7d06fad5c500302512c72b2387376fb1061e",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Wazuh alert 1791575715.97808 records a unix_chkpwd password check failure for user 'kali' on Linux-01 (rule 5557, severity 5). This is a single failed local authentication attempt and does not establish compromise, but it is relevant supporting evidence of credential probing against a named account and could correlate with other activity.",
+    "source_event_ids": [
+      "1791575715.97808"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d5550bd7-3431-4e3b-9dd9-42185aadb4c5",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 116,
+      "total_tokens": 766,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000296568,
+    "http_status": 200
+  }
+}

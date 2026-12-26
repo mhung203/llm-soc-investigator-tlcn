@@ -1,0 +1,32 @@
+{
+  "id": "55844f34-e05f-476e-86e4-89e2fdbd82c8",
+  "object": "chat.completion",
+  "created": 1798005094,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"The only supplied event (1791575585.71739) is an sshd-session 'Received disconnect ... Bye Bye [preauth]' message from 192.168.186.185. A pre-authentication disconnect is routine session teardown and carries no evidence of a failed credential attempt, compromise, or exfiltration.\",\"source_event_ids\":[\"1791575585.71739\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 655,
+    "completion_tokens": 104,
+    "total_tokens": 759,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 527
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

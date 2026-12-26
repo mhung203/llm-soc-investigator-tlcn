@@ -1,0 +1,32 @@
+{
+  "id": "5528b1cf-e17d-42d1-a6b9-85ab9f3e6750",
+  "object": "chat.completion",
+  "created": 1798006056,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"supporting_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Rule 5501 records a PAM login session opened for user kali on Linux-01 by uid=0 (root) at 22:03:46, which is unusual privilege context (root opening a session for a uid 1000 account). However, this single failure-free log entry does not itself establish compromise or attacker activity, so it is supporting context rather than direct attack evidence.\",\"source_event_ids\":[\"1791583427.180630\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 114,
+    "total_tokens": 777,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

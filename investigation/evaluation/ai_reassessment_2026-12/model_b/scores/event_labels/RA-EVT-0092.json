@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0092",
+  "task": "event_labels",
+  "input_sha256": "49b46aaa8185fdbe2e5f9b54b0334e15ba7a404bc40924f4038b6c68453487b7",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791573357.66152 is a routine Wazuh archive capture of 'df -P' output showing an empty tmpfs mount at 0% usage; no security-relevant activity is indicated.",
+    "source_event_ids": [
+      "1791573357.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "97a0d074-5b3d-4ced-9cc1-2b63144975d4",
+    "usage": {
+      "prompt_tokens": 620,
+      "completion_tokens": 77,
+      "total_tokens": 697,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 492
+    },
+    "cost_usd": 0.00024076799999999998,
+    "http_status": 200
+  }
+}

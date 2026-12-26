@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0723",
+  "task": "event_labels",
+  "input_sha256": "a53c8cecf3c16801e026158f0fa35e95c76e4f83e09c2d8b225309cd7ba06d7b",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event records a 9-byte HTTP POST to /upload with status 200, but provides no evidence that the upload was malicious or that it represents exfiltration. Source: suricata_eve.json, line 4, flow_id 851141798510889.",
+    "source_event_ids": [
+      "suricata_eve.json:line 4, flow_id 851141798510889"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0e12f225aa4f477f016b2b64dfe01487d08d8dae66d42d605c",
+    "usage": {
+      "input_tokens": 777,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 270,
+      "output_tokens_details": {
+        "reasoning_tokens": 157
+      },
+      "total_tokens": 1047
+    },
+    "cost_usd": 0.00021270000000000002,
+    "http_status": 200
+  }
+}

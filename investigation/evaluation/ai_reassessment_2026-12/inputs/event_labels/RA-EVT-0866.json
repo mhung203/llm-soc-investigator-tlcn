@@ -1,0 +1,43 @@
+{
+  "item_id": "RA-EVT-0866",
+  "task": "event_labels",
+  "rubric": {
+    "task": "Classify one source event using only the supplied event fields.",
+    "labels": [
+      "attack_evidence",
+      "supporting_evidence",
+      "noise",
+      "insufficient_evidence"
+    ],
+    "rules": [
+      "Failed SSH logins do not prove account compromise.",
+      "A single HTTP POST does not prove successful exfiltration.",
+      "Use insufficient_evidence when the event alone cannot be classified reliably.",
+      "Cite the supplied source_event_id in the rationale."
+    ]
+  },
+  "evidence": {
+    "item_id": "RA-EVT-0866",
+    "source_event_id": "1791583445.188033",
+    "source_file": "alerts.json",
+    "source_line": 8,
+    "timestamp": "2026-10-09T22:04:05.632000+00:00",
+    "event_type": "wazuh_alert",
+    "source": "wazuh",
+    "severity": "3",
+    "host": "Linux-01",
+    "agent_ip": "192.168.186.186",
+    "src_ip": "192.168.186.160",
+    "src_port": "",
+    "dst_ip": "",
+    "dst_port": "",
+    "user": "kali",
+    "process": "sshd-session",
+    "rule_id": "5715",
+    "rule_description": "sshd: authentication success.",
+    "signature": "",
+    "http_url": "",
+    "flow_id": "",
+    "raw_log": "Oct 09 22:04:05 linux-01 sshd-session[325491]: Accepted publickey for kali from 192.168.186.160 port 40040 ssh2: ED25519 SHA256:NL6LkBnibNMyLauhQd1F3VgP0jmktr18JOdpkzyX7BA"
+  }
+}

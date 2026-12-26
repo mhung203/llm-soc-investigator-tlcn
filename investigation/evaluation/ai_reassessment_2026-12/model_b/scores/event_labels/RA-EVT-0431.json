@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0431",
+  "task": "event_labels",
+  "input_sha256": "ce78a02e9fd98d60c732db922788809e80fd288b1936d9c5d9e68d90570bb6d4",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791581413.140110 is a routine netstat listening-port inventory showing only SSH listeners on port 22 on Linux-01; it contains no login attempts, process anomalies, or indicators of compromise.",
+    "source_event_ids": [
+      "1791581413.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "b54c031a-a5ec-4444-b202-1ccf40a28773",
+    "usage": {
+      "prompt_tokens": 644,
+      "completion_tokens": 82,
+      "total_tokens": 726,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 516
+    },
+    "cost_usd": 0.000253968,
+    "http_status": 200
+  }
+}

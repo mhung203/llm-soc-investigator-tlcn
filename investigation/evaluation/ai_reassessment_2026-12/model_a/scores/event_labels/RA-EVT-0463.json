@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0463",
+  "task": "event_labels",
+  "input_sha256": "db9b6bc152e89ca1d8cfbf195b52ef2ad1f154fde3cbfd781e31fe78225dd141",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "The event is a routine disk-usage report (`df -P`) showing an overlay filesystem at 63% utilization; it contains no evidence of suspicious activity. Source event: 1791581999.140916.",
+    "source_event_ids": [
+      "1791581999.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0560810358467765016b2b63465ee887d0989a5187f897e7a3",
+    "usage": {
+      "input_tokens": 559,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 132,
+      "output_tokens_details": {
+        "reasoning_tokens": 46
+      },
+      "total_tokens": 691
+    },
+    "cost_usd": 0.00012190000000000001,
+    "http_status": 200
+  }
+}

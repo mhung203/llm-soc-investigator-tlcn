@@ -1,0 +1,101 @@
+{
+  "item_id": "OUT-0003-1",
+  "task": "llm_output_quality",
+  "input_sha256": "0c365e78b98cf3131323a0499b041f5a18af9d2574f38d193cdf91f8c0e745bf",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "All factual observations (SSH auth failures and password check failures for user kali from 192.168.186.185 on Linux-01, sshd-session PID 257739, unix_chkpwd) map directly to the cited source events, and the output explicitly avoids claiming compromise.",
+      "source_event_ids": [
+        "EVT-BLIND-0003-000001",
+        "EVT-BLIND-0003-000004",
+        "EVT-BLIND-0003-000006",
+        "EVT-BLIND-0003-000008",
+        "EVT-BLIND-0003-000010",
+        "EVT-BLIND-0003-000002",
+        "EVT-BLIND-0003-000003",
+        "EVT-BLIND-0003-000005",
+        "EVT-BLIND-0003-000007",
+        "EVT-BLIND-0003-000009"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Every finding carries per-field evidence with Event IDs, timestamps and observed values; archive duplicates (EVT-000011–000020) are not double-counted as independent failures, which is appropriate.",
+      "source_event_ids": [
+        "EVT-BLIND-0003-000001",
+        "EVT-BLIND-0003-000004",
+        "EVT-BLIND-0003-000006",
+        "EVT-BLIND-0003-000008",
+        "EVT-BLIND-0003-000010",
+        "EVT-BLIND-0003-000002",
+        "EVT-BLIND-0003-000003",
+        "EVT-BLIND-0003-000005",
+        "EVT-BLIND-0003-000007",
+        "EVT-BLIND-0003-000009"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "Covers all primary observations, limitations, and follow-up actions, but does not explicitly state that no successful SSH login, session establishment, or subsequent activity was observed in the supplied window, nor does it note the lack of source port detail for the password_check_failure events.",
+      "source_event_ids": [
+        "EVT-BLIND-0003-000001",
+        "EVT-BLIND-0003-000004",
+        "EVT-BLIND-0003-000010",
+        "EVT-BLIND-0003-000002"
+      ],
+      "material_issues": [
+        "Missing explicit statement that no ssh_success/session events exist in the supplied data",
+        "Does not mention that password_check_failure events lack src_ip (correlation rests on temporal proximity, per the link_basis)"
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "Medium severity is justified by repeated failures in a short window, while the output repeatedly states insufficiency of evidence for compromise and notes PID/parent-child linkage is unverified; MITRE T1110 is marked supported rather than confirmed mapping.",
+      "source_event_ids": [
+        "EVT-BLIND-0003-000001",
+        "EVT-BLIND-0003-000004",
+        "EVT-BLIND-0003-000006",
+        "EVT-BLIND-0003-000008",
+        "EVT-BLIND-0003-000010"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 4,
+      "rationale": "Provides triage-ready findings, a justified severity, concrete verification steps (confirm authorization with account owner, review auth logs for success, apply rate limiting) and clear limitations for analyst review.",
+      "source_event_ids": [
+        "EVT-BLIND-0003-000001",
+        "EVT-BLIND-0003-000004",
+        "EVT-BLIND-0003-000010",
+        "EVT-BLIND-0003-000002"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "Grounded, well-cited and appropriately cautious assessment of a short repeated SSH authentication failure sequence, correctly declining to assert compromise. Minor gaps are the absence of an explicit statement that no successful login evidence exists and no note on the differing link basis (src_ip-based vs temporal-proximity) between the two failure types."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "9ea0ddc2-13c7-40b9-b54c-45b6290ac979",
+    "usage": {
+      "prompt_tokens": 13772,
+      "completion_tokens": 874,
+      "total_tokens": 14646,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 13260
+    },
+    "cost_usd": 0.005029872,
+    "http_status": 200
+  }
+}

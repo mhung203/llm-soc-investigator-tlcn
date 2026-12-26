@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0533",
+  "task": "event_labels",
+  "input_sha256": "772909902654e19532ba90de117aabe001d552f17a9f1138fd61d7b91de758d9",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791583301.150770 is a routine systemd session-scope start for user kali with no failure, alert, network, or process-injection indicators; it is benign administrative activity and provides no attack-relevant signal.",
+    "source_event_ids": [
+      "1791583301.150770"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "06e561c7-8720-481d-8c0d-33cecdffd952",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 82,
+      "total_tokens": 712,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000249768,
+    "http_status": 200
+  }
+}

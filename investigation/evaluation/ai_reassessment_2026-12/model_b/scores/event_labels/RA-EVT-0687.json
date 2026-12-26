@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0687",
+  "task": "event_labels",
+  "input_sha256": "4efd2532da180218bca144fdedc26b40b76064f44cbbc3f60c64f0cbbef10f30",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583373.169662 is a Wazuh severity-3 alert for rule 5501 ('PAM: Login session opened') on Linux-01, showing an interactive PAM session opened for user kali via sshd-session. This is a routine authentication session-creation record with no indicators of compromise, malicious activity, or policy violation in the supplied fields; no failed-login pattern, privilege escalation, or command execution is present.",
+    "source_event_ids": [
+      "1791583373.169662"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "35ffa730-da7e-4333-84b5-99331d3777d7",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 131,
+      "total_tokens": 794,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.00031846800000000003,
+    "http_status": 200
+  }
+}

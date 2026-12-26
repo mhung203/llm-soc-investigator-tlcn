@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0279",
+  "task": "event_labels",
+  "input_sha256": "a29449e7ddd981d5afcdb49a97fcb107c210d05f1b3b13e49143962226b95854",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The source event 1791575745.103751 is a single SSH authentication failure (rule 5760, 'sshd: authentication failed') for user kali from 192.168.186.185. Per the rubric, a failed SSH login does not prove compromise; with no accompanying successful login, lateral movement, or other follow-on activity, this is routine failed-auth noise rather than attack or supporting evidence.",
+    "source_event_ids": [
+      "1791575745.103751"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "5449d1d5-6957-4c2c-860d-1d787ca563e6",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 117,
+      "total_tokens": 780,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000301668,
+    "http_status": 200
+  }
+}

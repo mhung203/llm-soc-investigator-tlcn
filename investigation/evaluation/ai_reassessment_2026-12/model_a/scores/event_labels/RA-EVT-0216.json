@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0216",
+  "task": "event_labels",
+  "input_sha256": "28f41040d5d66b15bd90fac8baa00c6709bff1e83088369213a0b28d7a8c06fd",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "The event records an SSH connection and software versions only; it shows no authentication attempt or other behavior that establishes malicious activity. Source event ID is blank; reference: RA-EVT-0216, flow 1393400240607375.",
+    "source_event_ids": [
+      "RA-EVT-0216"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_04e06e4143aaa4fe016b2b61a86fa087d0a0b5459fbbab7287",
+    "usage": {
+      "input_tokens": 714,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 252,
+      "output_tokens_details": {
+        "reasoning_tokens": 160
+      },
+      "total_tokens": 966
+    },
+    "cost_usd": 0.0001974,
+    "http_status": 200
+  }
+}

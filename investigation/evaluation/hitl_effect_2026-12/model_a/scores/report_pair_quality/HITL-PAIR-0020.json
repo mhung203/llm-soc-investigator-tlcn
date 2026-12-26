@@ -1,0 +1,158 @@
+{
+  "item_id": "HITL-PAIR-0020",
+  "task": "report_pair_quality",
+  "input_sha256": "3873d6565dea97190e3b7a35f7ed3f022d0b612e4094d45fbde830c55736df98",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The report correctly limits any conclusion of unauthorized exfiltration, but understates the transfer evidence: the captured POST body is complete and 89 bytes, with a 200 response. Durable receipt or authorization remains unverified.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000003",
+          "EVT-BLIND-0020-000005",
+          "EVT-BLIND-0020-000006"
+        ],
+        "material_issues": [
+          "Saying the transfer itself cannot be confirmed as complete does not reflect the complete captured request body and HTTP 200 response."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "The cited IDs support the file and HTTP observations and the shared-flow assessment. The report does not cite the event fields that establish the complete request body, matching hash, and 200 response.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000003",
+          "EVT-BLIND-0020-000005",
+          "EVT-BLIND-0020-000006"
+        ],
+        "material_issues": [
+          "Key transfer details in EVT-BLIND-0020-000005 are not surfaced in the report."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "It covers the main observations, uncertainty, and follow-up actions, but omits the useful packet-level evidence that the 89-byte body was complete and its hash matched the created file.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000005"
+        ],
+        "material_issues": [
+          "Does not discuss the payload/hash match or distinguish observed transmission from durable server-side storage."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "It appropriately avoids declaring unauthorized exfiltration or confirming T1048.003, but is too cautious about whether the payload was transmitted over the observed flow.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000003",
+          "EVT-BLIND-0020-000005",
+          "EVT-BLIND-0020-000006"
+        ],
+        "material_issues": [
+          "Conflates evidence of a complete captured request with uncertainty about receiver persistence and authorization."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The authorization check, receiver-log review, and evidence preservation are practical next steps. The report could better direct analysts to verify the observed payload and matching file hash.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000005"
+        ],
+        "material_issues": [
+          "Follow-up actions omit explicit validation of the captured body/hash match."
+        ]
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The report correctly limits any conclusion of unauthorized exfiltration, but understates the transfer evidence: the captured POST body is complete and 89 bytes, with a 200 response. Durable receipt or authorization remains unverified.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000003",
+          "EVT-BLIND-0020-000005",
+          "EVT-BLIND-0020-000006"
+        ],
+        "material_issues": [
+          "Saying the transfer itself cannot be confirmed as complete does not reflect the complete captured request body and HTTP 200 response."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "The cited IDs support the file and HTTP observations and the shared-flow assessment. The report does not cite the event fields that establish the complete request body, matching hash, and 200 response.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000003",
+          "EVT-BLIND-0020-000005",
+          "EVT-BLIND-0020-000006"
+        ],
+        "material_issues": [
+          "Key transfer details in EVT-BLIND-0020-000005 are not surfaced in the report."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "It covers the main observations, uncertainty, and follow-up actions, but omits the useful packet-level evidence that the 89-byte body was complete and its hash matched the created file.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000005"
+        ],
+        "material_issues": [
+          "Does not discuss the payload/hash match or distinguish observed transmission from durable server-side storage."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "It appropriately avoids declaring unauthorized exfiltration or confirming T1048.003, but is too cautious about whether the payload was transmitted over the observed flow.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000003",
+          "EVT-BLIND-0020-000005",
+          "EVT-BLIND-0020-000006"
+        ],
+        "material_issues": [
+          "Conflates evidence of a complete captured request with uncertainty about receiver persistence and authorization."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The authorization check, receiver-log review, and evidence preservation are practical next steps. The report could better direct analysts to verify the observed payload and matching file hash.",
+        "source_event_ids": [
+          "EVT-BLIND-0020-000001",
+          "EVT-BLIND-0020-000005"
+        ],
+        "material_issues": [
+          "Follow-up actions omit explicit validation of the captured body/hash match."
+        ]
+      }
+    },
+    "winner": "tie",
+    "comparison_rationale": "The reports contain the same substantive findings, evidence, caveats, and recommendations. Neither is meaningfully better; both share the same under-emphasis of the complete captured request and its matching file hash."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_009d2e0f1a07a38f016b2b7985fe7487d0854d812a068637e5",
+    "usage": {
+      "input_tokens": 10233,
+      "input_tokens_details": {
+        "cache_write_tokens": 10230,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 10230
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1982,
+      "output_tokens_details": {
+        "reasoning_tokens": 516
+      },
+      "total_tokens": 12215
+    },
+    "cost_usd": 0.00227005,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

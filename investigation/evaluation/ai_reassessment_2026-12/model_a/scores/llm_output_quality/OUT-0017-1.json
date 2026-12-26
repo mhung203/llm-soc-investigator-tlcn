@@ -1,0 +1,94 @@
+{
+  "item_id": "OUT-0017-1",
+  "task": "llm_output_quality",
+  "input_sha256": "703c823f65c88d33dd8af368800199428135320d37a2ccdd7a598ce1e0861acb",
+  "result": {
+    "grounding": {
+      "score": 3,
+      "rationale": "The event classifications and shared-flow claim are supported by the cited events, and the output appropriately avoids asserting exfiltration. However, it understates what the network evidence establishes: the POST body was captured complete and the response was HTTP 200.",
+      "source_event_ids": [
+        "EVT-BLIND-0017-000001",
+        "EVT-BLIND-0017-000003",
+        "EVT-BLIND-0017-000004",
+        "EVT-BLIND-0017-000005",
+        "EVT-BLIND-0017-000006"
+      ],
+      "material_issues": [
+        "Distinguish observed transmission of the captured request body from unverified durable receipt or storage at the destination."
+      ]
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Findings and assessments cite verifiable Event IDs; same-flow claims use the matching flow evidence. Knowledge documents are referenced as recommendations, not incident evidence.",
+      "source_event_ids": [
+        "EVT-BLIND-0017-000001",
+        "EVT-BLIND-0017-000003",
+        "EVT-BLIND-0017-000004",
+        "EVT-BLIND-0017-000005",
+        "EVT-BLIND-0017-000006"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 2,
+      "rationale": "The output omits key discriminating details in the supplied evidence, including request direction, complete 89-byte body, matching file/body SHA-256, HTTP 200 response, and the informational nature of the alert. These details matter to distinguish observed network transfer from unproven durable receipt or malicious exfiltration.",
+      "source_event_ids": [
+        "EVT-BLIND-0017-000001",
+        "EVT-BLIND-0017-000004",
+        "EVT-BLIND-0017-000005"
+      ],
+      "material_issues": [
+        "Does not report the body-complete capture, content-hash match, or HTTP response status.",
+        "Does not explain that the server-banner alert is informational and not exfiltration-specific."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "The cautious exfiltration and MITRE conclusions are appropriate, but the wording that successful data transfer is unconfirmed is too broad: the captured complete POST body and HTTP 200 support transmission over the observed flow, while durable receipt, storage, authorization, and malicious intent remain unverified.",
+      "source_event_ids": [
+        "EVT-BLIND-0017-000004",
+        "EVT-BLIND-0017-000005"
+      ],
+      "material_issues": [
+        "Avoid conflating network-level transmission with confirmed destination-side receipt or durable storage."
+      ]
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "The recommendations to check destination-side logs, verify authorization, preserve flow metadata, and obtain analyst review are relevant and appropriately non-disruptive.",
+      "source_event_ids": [
+        "EVT-BLIND-0017-000003",
+        "EVT-BLIND-0017-000005",
+        "EVT-BLIND-0017-000006"
+      ],
+      "material_issues": [
+        "Could better direct analysts to verify the captured body and matching file hash, then determine whether the destination accepted or stored it."
+      ]
+    },
+    "overall_rationale": "The output is cautious, cites its findings, and gives reasonable next steps, but materially underreports the strongest transfer evidence and uses wording that blurs observed network transmission with unverified durable receipt. Its exfiltration and technique conclusions remain appropriately unconfirmed."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0fe47587e1057742016b2b671044bc87d098638b5982b1cba2",
+    "usage": {
+      "input_tokens": 8028,
+      "input_tokens_details": {
+        "cache_write_tokens": 8025,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 8025
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1353,
+      "output_tokens_details": {
+        "reasoning_tokens": 502
+      },
+      "total_tokens": 9381
+    },
+    "cost_usd": 0.0016799249999999999,
+    "http_status": 200
+  }
+}

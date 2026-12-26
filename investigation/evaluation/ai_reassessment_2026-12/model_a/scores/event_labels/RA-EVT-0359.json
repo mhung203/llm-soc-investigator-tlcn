@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0359",
+  "task": "event_labels",
+  "input_sha256": "3be32d107fc43f698dfd7394fe640e85bce5bc9cab8a3ac354550bb7ecc50a6e",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "The event only records SSH connection metadata and software versions; it does not show authentication results or malicious activity. (suricata_eve.json, line 4; flow_id 2154762661058885)",
+    "source_event_ids": [
+      "suricata_eve.json:4, flow_id 2154762661058885"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0d1ef1a0328ca52b016b2b62b6129c87d0b0a8ebb3c8a0117f",
+    "usage": {
+      "input_tokens": 714,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 274,
+      "output_tokens_details": {
+        "reasoning_tokens": 174
+      },
+      "total_tokens": 988
+    },
+    "cost_usd": 0.0002084,
+    "http_status": 200
+  }
+}

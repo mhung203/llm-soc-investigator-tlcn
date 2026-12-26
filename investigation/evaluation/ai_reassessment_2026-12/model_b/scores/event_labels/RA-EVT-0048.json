@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0048",
+  "task": "event_labels",
+  "input_sha256": "3b017b9dfc0d42267859475d81331a655eaee4aac93dd0120950f946874b0873",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570116.59997 is a routine Wazuh manager disk-usage check output for /dev/shm (1% used), with no user, network, or alert fields indicating malicious activity.",
+    "source_event_ids": [
+      "1791570116.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2a44bb97-f21d-409c-a3ca-3f6f11666a4f",
+    "usage": {
+      "prompt_tokens": 618,
+      "completion_tokens": 77,
+      "total_tokens": 695,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 490
+    },
+    "cost_usd": 0.000240168,
+    "http_status": 200
+  }
+}

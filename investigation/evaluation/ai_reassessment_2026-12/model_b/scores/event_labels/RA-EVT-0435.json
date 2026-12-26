@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0435",
+  "task": "event_labels",
+  "input_sha256": "c57febc67d131ad68d0278434d903837051c0229802f51269859d219f84c5349",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581638.140110 is a routine Wazuh manager disk-usage collection for /dev/shm at 1% utilization, with no authentication, network, or execution indicators of compromise.",
+    "source_event_ids": [
+      "1791581638.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2d963afb-0d9c-41fe-bc79-b3132072f200",
+    "usage": {
+      "prompt_tokens": 618,
+      "completion_tokens": 81,
+      "total_tokens": 699,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 490
+    },
+    "cost_usd": 0.00024496800000000003,
+    "http_status": 200
+  }
+}

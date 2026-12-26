@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0024",
+  "task": "event_labels",
+  "input_sha256": "937f393d7fa4b265886853ddb6b3da5b81a4b99d923e19cd9b20289865975381",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791569756.59997 is routine Wazuh manager output from 'df -P' showing an empty tmpfs filesystem at 0% usage; it contains no security-relevant activity or indication of compromise.",
+    "source_event_ids": [
+      "1791569756.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2c3c154c-23f9-49f7-88ba-a62c0bbef45f",
+    "usage": {
+      "prompt_tokens": 621,
+      "completion_tokens": 80,
+      "total_tokens": 701,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 493
+    },
+    "cost_usd": 0.00024466799999999997,
+    "http_status": 200
+  }
+}

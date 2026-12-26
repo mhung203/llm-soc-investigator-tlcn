@@ -1,0 +1,32 @@
+{
+  "id": "175a22c0-75f3-4072-a9a8-63f4a602def4",
+  "object": "chat.completion",
+  "created": 1798005669,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583319.154590 is a Wazuh alert for a normal PAM/sshd session close by user kali, with no preceding authentication failure or suspicious activity in the supplied fields.\",\"source_event_ids\":[\"1791583319.154590\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 651,
+    "completion_tokens": 75,
+    "total_tokens": 726,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 523
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

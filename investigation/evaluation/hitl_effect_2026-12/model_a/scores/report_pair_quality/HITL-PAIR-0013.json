@@ -1,0 +1,131 @@
+{
+  "item_id": "HITL-PAIR-0013",
+  "task": "report_pair_quality",
+  "input_sha256": "334a217ad9b80ee6d93f1231609c13ac2d6f6a4a8634477955abb61dc1f88584",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The findings and same-flow relationship are supported, and the report avoids asserting exfiltration. It omits the recorded complete 89-byte request body and HTTP 200 response, which qualify its discussion of whether an exchange occurred.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": [
+          "Does not account for the capture metadata showing a complete request body and HTTP 200 response."
+        ]
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Findings, severity, and the tentative technique mapping cite relevant Event IDs; the same-flow claim cites both events.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Includes limitations and useful verification steps, but leaves out material HTTP body and response details available in the cited event.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": [
+          "Omits the 89-byte complete body and HTTP 200 response."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "Appropriately treats the technique as unconfirmed and avoids inferring unauthorized activity, but is overly cautious about evidence of an HTTP exchange because it does not address the 200 response.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": [
+          "Does not distinguish an observed HTTP response from unproven durable receipt."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Recommends checking authorization and server-side records and preserving relevant evidence; these are safe, actionable next steps.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Accurately reports the same-flow records, complete 89-byte POST body, and HTTP 200 response while explicitly stopping short of claiming durable receipt or unauthorized transfer.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Cites both Event IDs for the same-flow relationship and attributes the request-body and response details to the HTTP event.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers the key observed HTTP details, uncertainty about authorization and durable receipt, and appropriate follow-up actions.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Correctly treats HTTP 200 as evidence of an observed exchange, not proof of durable receipt, authorization, or exfiltration.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Provides safe, practical recommendations to verify authorization and server-side records and preserve evidence.",
+        "source_event_ids": [
+          "EVT-BLIND-0013-000001",
+          "EVT-BLIND-0013-000002"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "Candidate B is meaningfully better because it incorporates the available body-completeness and HTTP 200 evidence while carefully distinguishing an observed exchange from durable receipt or unauthorized exfiltration. Candidate A is otherwise cautious and well-cited, but omits those material details."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0c2be3cc59894155016b2b7935b58487d0829e68fcc6a4336b",
+    "usage": {
+      "input_tokens": 5990,
+      "input_tokens_details": {
+        "cache_write_tokens": 5987,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 5987
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1700,
+      "output_tokens_details": {
+        "reasoning_tokens": 666
+      },
+      "total_tokens": 7690
+    },
+    "cost_usd": 0.001598675,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

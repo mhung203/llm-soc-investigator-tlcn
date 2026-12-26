@@ -1,0 +1,32 @@
+{
+  "id": "f5e94f50-fd54-49dc-974e-5dd2838ae411",
+  "object": "chat.completion",
+  "created": 1798005987,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"insufficient_evidence\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791583409.178587 is a single sshd authentication success for user 'kali' from an internal address (192.168.186.160) via publickey, with no corollary data on whether this login is authorized, expected, or part of an intrusion. A successful SSH login alone does not establish compromise or attack activity, nor is there evidence it is benign noise; the event alone cannot be classified reliably.\", \"source_event_ids\": [\"1791583409.178587\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 700,
+    "completion_tokens": 129,
+    "total_tokens": 829,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 572
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

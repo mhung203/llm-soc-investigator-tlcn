@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0046",
+  "task": "event_labels",
+  "input_sha256": "72a264f40cde6e4016077db89989adee14045fbda4f498f1b14dc125db44ccb8",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is routine filesystem-capacity output showing an empty tmpfs mount, with no indication of malicious activity (event 1791570116.59997).",
+    "source_event_ids": [
+      "1791570116.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0ae6c927e66fefb3016b2b68b5976887d0b61b55b18b745f32",
+    "usage": {
+      "input_tokens": 558,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 119,
+      "output_tokens_details": {
+        "reasoning_tokens": 45
+      },
+      "total_tokens": 677
+    },
+    "cost_usd": 0.00011530000000000001,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

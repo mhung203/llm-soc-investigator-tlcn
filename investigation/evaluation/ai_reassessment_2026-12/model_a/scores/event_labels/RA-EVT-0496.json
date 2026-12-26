@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0496",
+  "task": "event_labels",
+  "input_sha256": "a3240ab143f02c27c286b226fa28e00bf82a87776f50ca6aabbacfa8394594d5",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event records a short, closed HTTP/TCP flow with no alert or suspicious content, which is insufficient to determine whether it is malicious or benign. The supplied source_event_id is blank; source reference is suricata_eve.json line 6.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0df540aa29a27580016b2b6373e73c87d091c33eba07df8b1e",
+    "usage": {
+      "input_tokens": 823,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 231,
+      "output_tokens_details": {
+        "reasoning_tokens": 143
+      },
+      "total_tokens": 1054
+    },
+    "cost_usd": 0.0001978,
+    "http_status": 200
+  }
+}

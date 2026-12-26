@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0616",
+  "task": "event_labels",
+  "input_sha256": "aba155a0fa96394387301a9fb5c46ffe0c730c80bf56d54a040565de19cbd5c9",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583337.158876 is a routine PAM session-closed notice for user kali on Linux-01 (rule 5502), with no authentication failure, privilege change, or other malicious indicator.",
+    "source_event_ids": [
+      "1791583337.158876"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a639decf-dd06-4066-ba15-6bcb6f3ab06e",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 77,
+      "total_tokens": 728,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000250068,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0658",
+  "task": "event_labels",
+  "input_sha256": "01721e4dfc4278216c731e155aa0923eaf4186a78203d0f9850316496a13bbdc",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583355.163599 is a routine systemd notice that session-119.scope was started for User kali. It contains no authentication failure, privilege escalation, network, or process-execution indicators of malicious activity.",
+    "source_event_ids": [
+      "1791583355.163599"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ea31eeaf-b10a-427f-bbbf-f79aa28f3883",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 85,
+      "total_tokens": 715,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000253368,
+    "http_status": 200
+  }
+}

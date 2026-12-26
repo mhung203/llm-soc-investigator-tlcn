@@ -1,0 +1,32 @@
+{
+  "id": "268408a4-4b18-45ca-8e4b-db28a7e03419",
+  "object": "chat.completion",
+  "created": 1798005654,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"The only alert is an informational Suricata signature for a Python BaseHTTP server banner (severity 3, category Misc activity, signature_severity Informational), triggered on internal-to-internal traffic (192.168.186.185:8081 -> 192.168.186.186:49286). The event is a 200 response to an HTTP POST to /upload driven by curl/8.17.0, but the stored file is 9 bytes, with no evidence of compromise or exfiltration; banner identification at this severity is benign service detection. Source event RA-EVT-0541 has no rule_id, user, or process indicators to suggest malicious activity. With only a small upload and an informational signature, this is best classified as noise, though the small upload could warrant review.\", \"source_event_ids\": []}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1109,
+    "completion_tokens": 196,
+    "total_tokens": 1305,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 981
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

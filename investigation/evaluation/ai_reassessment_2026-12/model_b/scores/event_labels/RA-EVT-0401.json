@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0401",
+  "task": "event_labels",
+  "input_sha256": "d7612697d2e96851f52465553c08385f73a60918e2987f289af30cbbd979b760",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581052.140110 is a routine Wazuh archive entry showing `df -P` output with 23% filesystem usage; no anomalous, attack-related, or security-relevant activity is present.",
+    "source_event_ids": [
+      "1791581052.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "97b0634b-89b9-458f-b4b6-fa10df567144",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 84,
+      "total_tokens": 712,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.000251568,
+    "http_status": 200
+  }
+}

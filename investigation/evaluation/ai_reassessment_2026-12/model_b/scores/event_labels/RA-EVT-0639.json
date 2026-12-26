@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0639",
+  "task": "event_labels",
+  "input_sha256": "cfeeb5092350ff7bbc20567840d5523e18797337b6257cd7e1b86ef5244c4802",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583355.163599 records a successful SSH session opened for user kali by kali(uid=0) on Linux-01, indicating elevated account use. It supports an access hypothesis but alone does not show malicious activity or compromise.",
+    "source_event_ids": [
+      "1791583355.163599"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "55b63ed7-9201-4fee-964a-f4f25cc5c1ea",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 85,
+      "total_tokens": 748,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000263268,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0247",
+  "task": "event_labels",
+  "input_sha256": "6ed68413b8f4dce566e45249250b7666718b9085281cdcb88e6ccf9b974cc331",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791575709.95468 records a PAM password check failure for user 'kali' via unix_chkpwd on Linux-01 (severity 5). This is a failed authentication indicator that could support an investigation, but by itself does not show compromise or successful access and lacks src_ip/process context to tie it to an attack.",
+    "source_event_ids": [
+      "1791575709.95468"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ad32bac2-c133-4559-97b2-aa44e087e888",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 110,
+      "total_tokens": 760,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000289368,
+    "http_status": 200
+  }
+}

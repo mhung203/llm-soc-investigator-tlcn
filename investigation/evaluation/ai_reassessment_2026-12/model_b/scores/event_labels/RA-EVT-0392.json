@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0392",
+  "task": "event_labels",
+  "input_sha256": "d155a6f884c902b5656142e715660aee70d108dea4bdc3b5fddc72999b29af4b",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "The event (source_event_id 1791580918.140110) is a routine Wazuh archive of `df -P` output showing ordinary /dev/shm disk usage at 1%. No indicators of attack, anomaly, or compromise appear.",
+    "source_event_ids": [
+      "1791580918.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "36047d43-6a07-491a-9b25-14b0e88693f2",
+    "usage": {
+      "prompt_tokens": 618,
+      "completion_tokens": 90,
+      "total_tokens": 708,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 490
+    },
+    "cost_usd": 0.00025576799999999997,
+    "http_status": 200
+  }
+}

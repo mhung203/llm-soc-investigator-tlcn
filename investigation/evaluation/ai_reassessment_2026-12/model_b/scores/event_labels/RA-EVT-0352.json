@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0352",
+  "task": "event_labels",
+  "input_sha256": "34866822c222accaff4b354dbe93edb37dea25fb0c2bdf2d0b3618f9d5a8baf2",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791575813.115435 is a single unix_chkpwd password check failure for user 'kali' on Linux-01. A failed local credential check is expected background authentication noise and does not by itself indicate compromise, but corroborating auth history is absent.",
+    "source_event_ids": [
+      "1791575813.115435"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "57ac336f-4647-4ffa-94e1-09ca69bb757a",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 95,
+      "total_tokens": 745,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000271368,
+    "http_status": 200
+  }
+}

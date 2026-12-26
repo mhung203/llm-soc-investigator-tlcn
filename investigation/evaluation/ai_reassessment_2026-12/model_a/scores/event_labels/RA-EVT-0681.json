@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0681",
+  "task": "event_labels",
+  "input_sha256": "f4b9475126a6bf1d32c04431d68e834f77bf9169b29b579a2bb4e75ae47a2e82",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "The session opened for user kali, but this event alone does not establish whether the login was authorized or malicious (source event 1791583373.166982).",
+    "source_event_ids": [
+      "1791583373.166982"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_03658c2baedc3f9f016b2b64987b3087d08a0a88baa5a90233",
+    "usage": {
+      "input_tokens": 598,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 119,
+      "output_tokens_details": {
+        "reasoning_tokens": 40
+      },
+      "total_tokens": 717
+    },
+    "cost_usd": 0.0001193,
+    "http_status": 200
+  }
+}

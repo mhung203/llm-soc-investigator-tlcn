@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0754",
+  "task": "event_labels",
+  "input_sha256": "34014606be2716e9be064e104053af20f5fe1624fb13e8fd89c34e16b2f03e2c",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event 1791583391.173482 is a routine systemd-logind message on Linux-01 recording removal of session 125, with no user, network, or rule indicators of malicious activity.",
+    "source_event_ids": [
+      "1791583391.173482"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "836d2c79-4f97-4111-bf13-14b904399a46",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 80,
+      "total_tokens": 706,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000246168,
+    "http_status": 200
+  }
+}

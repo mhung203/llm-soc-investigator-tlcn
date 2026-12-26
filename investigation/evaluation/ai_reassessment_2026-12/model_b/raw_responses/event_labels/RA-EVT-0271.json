@@ -1,0 +1,32 @@
+{
+  "id": "e7d514ae-14dc-4a35-a689-e4ee0ef494f3",
+  "object": "chat.completion",
+  "created": 1798005281,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":3,\"rationale\":\"Suricata event (source_event_id empty; source_line 4, flow 1614198070849564) records only an SSH protocol/version handshake between 192.168.186.185 and 192.168.186.186:22, with no authentication outcome, command, or alert signature. This is routine connection metadata and shows no malicious activity on its own.\",\"source_event_ids\":[\"\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 777,
+    "completion_tokens": 105,
+    "total_tokens": 882,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 649
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

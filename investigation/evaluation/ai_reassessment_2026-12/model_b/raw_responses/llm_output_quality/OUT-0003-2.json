@@ -1,0 +1,32 @@
+{
+  "id": "7025bb8e-8bcc-45f2-941c-18c3b183c392",
+  "object": "chat.completion",
+  "created": 1798006243,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"grounding\":{\"score\":3,\"rationale\":\"Các nhận định chính về chuỗi thất bại xác thực, user, host, nguồn và sshd-session[257739] đều được các Event ID trích dẫn hỗ trợ. Tuy nhiên khẳng định password_check_failure xen kẽ không hoàn toàn đúng với một trường hợp vì EVT-000009/000011 và 000008/000020 có timestamp gần như trùng nhau; cũng chưa nêu rõ các sự kiện archive là bản sao của cảnh báo.\",\"source_event_ids\":[\"EVT-BLIND-0003-000001\",\"EVT-BLIND-0003-000002\",\"EVT-BLIND-0003-000003\",\"EVT-BLIND-0003-000004\",\"EVT-BLIND-0003-000005\",\"EVT-BLIND-0003-000006\",\"EVT-BLIND-0003-000007\",\"EVT-BLIND-0003-000008\",\"EVT-BLIND-0003-000009\",\"EVT-BLIND-0003-000010\",\"EVT-BLIND-0003-000011\",\"EVT-BLIND-0003-000012\",\"EVT-BLIND-0003-000013\",\"EVT-BLIND-0003-000014\",\"EVT-BLIND-0003-000015\",\"EVT-BLIND-0003-000016\",\"EVT-BLIND-0003-000017\",\"EVT-BLIND-0003-000018\",\"EVT-BLIND-0003-000019\",\"EVT-BLIND-0003-000020\"],\"material_issues\":[\"Mô tả password_check_failure \\\"xen kẽ\\\" không chính xác ở các cặp timestamp gần trùng.\",\"Chưa phân biệt rõ sự kiện alerts.json và archives.json trùng nội dung.\"]},\"citation_quality\":{\"score\":3,\"rationale\":\"F001 trích nguyên raw_log của 10 sự kiện đầu, cho phép kiểm chứng từng quan sát. Tuy nhiên các trích dẫn summary, severity và MITRE chỉ dùng 10 Event ID đầu và bỏ qua các bản sao archives.json; không có trích dẫn ở cấp trường cho các khẳng định tổng hợp.\",\"source_event_ids\":[\"EVT-BLIND-0003-000001\",\"EVT-BLIND-0003-000002\",\"EVT-BLIND-0003-000003\",\"EVT-BLIND-0003-000004\",\"EVT-BLIND-0003-000005\",\"EVT-BLIND-0003-000006\",\"EVT-BLIND-0003-000007\",\"EVT-BLIND-0003-000008\",\"EVT-BLIND-0003-000009\",\"EVT-BLIND-0003-000010\"],\"material_issues\":[\"Bỏ qua các sự kiện archive đối ứng, nên tập trích dẫn không phản ánh đầy đủ toàn bộ dữ liệu nguồn.\",\"Các khẳng định tổng hợp ở summary/severity/MITRE không được trích dẫn chi tiết theo từng thành phần.\"]},\"completeness\":{\"score\":3,\"rationale\":\"Bao quát được phát hiện chính, phạm vi thời gian, nguồn, tài khoản, giới hạn PID và nhu cầu kiểm tra xác thực thành công. Thiếu phân tích rõ các bản ghi trùng lặp بین alerts và archives, chưa có mục đánh giá giả thuyết/cần phân biệt sự kiện độc lập và thiếu câu hỏi tiếp theo cụ thể về việc có nhiều phiên hay một phiên duy nhất.\",\"source_event_ids\":[\"EVT-BLIND-0003-000001\",\"EVT-BLIND-0003-000011\",\"EVT-BLIND-0003-000014\",\"EVT-BLIND-0003-000020\"],\"material_issues\":[\"Không nêu rõ các cặp alerts/archives là cùng log và có thể là trùng lặp, ảnh hưởng đánh giá số lượng thử nghiệm.\",\"Chưa nêu rõ câu hỏi còn thiếu về một hay nhiều phiên SSH độc lập.\"]},\"calibration\":{\"score\":4,\"rationale\":\"Kết luận được giới hạn đúng mức: khớp với hành vi thử mật khẩu nhưng không khẳng định compromise; nêu rõ các thất bại không chứng minh đăng nhập thành công. Mức medium được giải thích dựa trên tần suất và chuỗi sự kiện, dù hiện không có rubric nội bộ cụ thể trong dữ liệu.\",\"source_event_ids\":[\"EVT-BLIND-0003-000001\",\"EVT-BLIND-0003-000004\",\"EVT-BLIND-0003-000010\"],\"material_issues\":[]},\"operational_value\":{\"score\":3,\"rationale\":\"Cung cấp hướng điều tra thực tế: tìm sự kiện thành công, xem chính sách SSH và biện pháp giảm thiểu, đồng thời ghi chú giới hạn PID. Tuy nhiên khuyến nghị có thể cụ thể hơn về kiểm tra các log đăng nhập/PAM, phiên SSH và đánh giá nguồn nội bộ 192.168.186.185.\",\"source_event_ids\":[\"EVT-BLIND-0003-000001\",\"EVT-BLIND-0003-000004\",\"EVT-BLIND-0003-000010\"],\"material_issues\":[\"Chưa có bước cụ thể xác minh logs đăng nhập/PAM hoặc phiên SSH tương ứng ngoài tìm kiếm sự kiện success.\"]},\"overall_rationale\":\"Đầu ra được định lượng tốt và an toàn: không suy diễn xâm nhập từ thất bại SSH, có trích dẫn Event ID và nêu rõ giới hạn. Điểm trừ chính là mô tả trùng lặp/chồng lấn của các bản ghi alerts–archives còn thiếu và việc bỏ qua các Event ID archive tương ứng, khiến tập bằng chứng chưa bao quát hoàn toàn.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12249,
+    "completion_tokens": 1532,
+    "total_tokens": 13781,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 11737
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "bdbabeee-9641-4eb8-88bd-633979b5dff0",
+  "object": "chat.completion",
+  "created": 1798005273,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"supporting_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791575721.98708 is a high-severity (10) Wazuh alert for an SSH brute-force attempt, evidenced by a single failed password for user kali from 192.168.186.185. This supports attack activity (credential brute forcing) but does not prove account compromise, since failed SSH logins are explicitly not proof of access.\",\"source_event_ids\":[\"1791575721.98708\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 673,
+    "completion_tokens": 112,
+    "total_tokens": 785,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 545
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

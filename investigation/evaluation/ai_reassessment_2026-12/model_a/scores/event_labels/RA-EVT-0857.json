@@ -1,0 +1,38 @@
+{
+  "item_id": "RA-EVT-0857",
+  "task": "event_labels",
+  "input_sha256": "437fcd6dc7752dde5b9010e47fbe7b1124f9b61bd2659fe8ccf4749ae01925fc",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "A successful POST to /upload is recorded, but the event does not establish what was uploaded or whether it was malicious. The supplied source_event_id is blank; reference: suricata_eve.json line 3, flow 1534597800376920.",
+    "source_event_ids": [
+      "suricata_eve.json:3",
+      "flow_id:1534597800376920"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0746df27d500aac1016b2b65accb3487d0bb12521e3753dd22",
+    "usage": {
+      "input_tokens": 730,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 203,
+      "output_tokens_details": {
+        "reasoning_tokens": 94
+      },
+      "total_tokens": 933
+    },
+    "cost_usd": 0.0001745,
+    "http_status": 200
+  }
+}

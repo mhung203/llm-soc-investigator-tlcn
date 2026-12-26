@@ -1,0 +1,32 @@
+{
+  "id": "2f425f1e-af21-4f1a-9dba-a711ed712214",
+  "object": "chat.completion",
+  "created": 1798005239,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"The supplied event (suricata_eve.json line 3; no populated source_event_id) is only an SSH protocol-version banner exchange between internal hosts on TCP/22. It contains no login attempt, authentication outcome, command, or payload, so it neither indicates compromise nor supports an attack narrative.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 777,
+    "completion_tokens": 87,
+    "total_tokens": 864,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 649
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

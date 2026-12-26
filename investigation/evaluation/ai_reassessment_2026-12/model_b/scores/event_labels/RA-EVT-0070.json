@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0070",
+  "task": "event_labels",
+  "input_sha256": "1f17ffa09f0b71dc416ceee2e405fc4d17f4e105b16bcce6ea8e2919281fc20f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791570302.66152 is a scheduled CRON execution of the standard sysstat collection command (debian-sa1 1 1) as root on Linux-01; this is routine system activity with no indicators of malicious execution or compromise.",
+    "source_event_ids": [
+      "1791570302.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "8c2d97a7-4606-4e6e-baf2-ab1268b2673e",
+    "usage": {
+      "prompt_tokens": 646,
+      "completion_tokens": 87,
+      "total_tokens": 733,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 518
+    },
+    "cost_usd": 0.000260568,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0877",
+  "task": "event_labels",
+  "input_sha256": "2d1bc635d86e6edde728e83dd719651288025246067a4fc03a40591f39a9f3d1",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a routine systemd session deactivation with no indication of malicious activity (source event 1791583445.186311).",
+    "source_event_ids": [
+      "1791583445.186311"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_04eb1649f76964aa016b2b65cd43bc87d09e9a90070d3c638f",
+    "usage": {
+      "input_tokens": 565,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 104,
+      "output_tokens_details": {
+        "reasoning_tokens": 34
+      },
+      "total_tokens": 669
+    },
+    "cost_usd": 0.0001085,
+    "http_status": 200
+  }
+}

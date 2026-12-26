@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0010",
+  "summary": {
+    "text": "Các findings cho thấy có nhiều ghi nhận ssh_auth_failure và password_check_failure liên quan đến user kali trên host Linux-01, phù hợp với chuỗi thử xác thực lặp lại. Trong context này chưa đủ căn cứ để xác nhận đăng nhập thành công, compromise hay exfiltration.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0010-000003",
+      "EVT-BLIND-0010-000004",
+      "EVT-BLIND-0010-000001",
+      "EVT-BLIND-0010-000002"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Trong context này có nhiều ghi nhận ssh_auth_failure liên quan đến user kali từ src_ip 192.168.186.185 trên host Linux-01.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0010-000003",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000003",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000003",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000004",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000004",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000004",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000006",
+          "field": "security_event_type",
+          "observed_value": "ssh_auth_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000006",
+          "field": "src_ip",
+          "observed_value": "192.168.186.185"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000006",
+          "field": "user",
+          "observed_value": "kali"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Trong context này có nhiều ghi nhận password_check_failure liên quan đến user kali trên host Linux-01.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0010-000001",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000001",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000001",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000002",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000002",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000002",
+          "field": "host",
+          "observed_value": "Linux-01"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000005",
+          "field": "security_event_type",
+          "observed_value": "password_check_failure"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000005",
+          "field": "user",
+          "observed_value": "kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0010-000005",
+          "field": "host",
+          "observed_value": "Linux-01"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Có chuỗi thất bại xác thực SSH và kiểm tra mật khẩu lặp lại liên quan đến user kali trên host Linux-01, phù hợp mức medium theo rubric vì đây là hoạt động xác thực đáng ngờ. Tuy nhiên, không có bằng chứng trong context này để xác nhận đăng nhập thành công, compromise hay exfiltration.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0010-000003",
+      "EVT-BLIND-0010-000004",
+      "EVT-BLIND-0010-000006",
+      "EVT-BLIND-0010-000001",
+      "EVT-BLIND-0010-000002",
+      "EVT-BLIND-0010-000005"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110",
+      "status": "supported",
+      "rationale": "Nhiều sự kiện ssh_auth_failure và password_check_failure lặp lại cho cùng user kali, cùng src_ip 192.168.186.185, cho thấy hành vi thử xác thực lặp lại phù hợp với Brute Force.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0010-000003",
+        "EVT-BLIND-0010-000004",
+        "EVT-BLIND-0010-000006",
+        "EVT-BLIND-0010-000001",
+        "EVT-BLIND-0010-000002",
+        "EVT-BLIND-0010-000005"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Xác minh với SOC/nhóm quản trị xem user kali có đăng nhập thành công ngoài khoảng thời gian này hay không; đối chiếu thêm với ssh_auth_success hoặc ssh_session_opened nếu có.",
+      "related_finding_ids": [
+        "F001",
+        "F002"
+      ],
+      "knowledge_document_ids": []
+    },
+    {
+      "action": "Rà soát host Linux-01 và nguồn 192.168.186.185 để xác định có thử đăng nhập lặp lại hay tự động hóa hay không; áp dụng kiểm soát tài khoản theo quy trình nếu cần.",
+      "related_finding_ids": [
+        "F001",
+        "F002"
+      ],
+      "knowledge_document_ids": []
+    }
+  ],
+  "limitations": [
+    "Dữ liệu hiện có chỉ hỗ trợ các sự kiện thất bại; không có bằng chứng được trích dẫn để kết luận đăng nhập thành công, compromise hay exfiltration.",
+    "Các cặp alert/archive và các mục timeline được nhóm theo observation_groups, nên không được đếm như các hoạt động độc lập khi chưa có căn cứ bổ sung.",
+    "PID reuse/parent-child linkage unverified trong evidence_details hạn chế việc liên kết tiến trình ở mức mạnh hơn.",
+    "Conclusions must remain limited to the cited source evidence."
+  ]
+}

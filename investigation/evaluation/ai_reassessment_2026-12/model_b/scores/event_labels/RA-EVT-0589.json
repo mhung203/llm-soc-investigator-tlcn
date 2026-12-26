@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0589",
+  "task": "event_labels",
+  "input_sha256": "1efcee96088320ef9409d925c938d8305ed5786def26b7e462afa2a9ac049a20",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583337.156312 is only a Wazuh alert (rule 554, severity 5) that a file EX-004.txt was added under /home/kali/exfil-lab. The path/hostname suggest a lab exfiltration directory, but a single file-add event with no exfil, network, or actor context does not establish malicious activity or compromise.",
+    "source_event_ids": [
+      "1791583337.156312"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "bbafe030-ecdd-45c5-b085-d4f43e77e185",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 115,
+      "total_tokens": 743,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.000288768,
+    "http_status": 200
+  }
+}

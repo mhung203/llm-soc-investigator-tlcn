@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0439",
+  "task": "event_labels",
+  "input_sha256": "3ddb3b0c44773048b27c1a1b3886110b9478b64999ab86992b4fafadba22d384",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Source event 1791581638.140110 is a routine 'df -P' filesystem output showing tmpfs usage (0 of 1980632 blocks) on /sys/firmware. No security-relevant activity, no auth or network indicators, and no anomaly warranting classification as evidence.",
+    "source_event_ids": [
+      "1791581638.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "865728de-c393-45a7-b1c1-cd9c244d3a8c",
+    "usage": {
+      "prompt_tokens": 621,
+      "completion_tokens": 100,
+      "total_tokens": 721,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 493
+    },
+    "cost_usd": 0.000268668,
+    "http_status": 200
+  }
+}

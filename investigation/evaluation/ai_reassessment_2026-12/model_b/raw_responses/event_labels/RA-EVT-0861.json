@@ -1,0 +1,32 @@
+{
+  "id": "fd601ec3-b650-48ee-86d8-54705e26c063",
+  "object": "chat.completion",
+  "created": 1798006103,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Wazuh alert 1791583445.185874 is a normal PAM session-open record (rule 5501) for user kali on Linux-01, with no failure, escalation, or malicious indicator. The uid=0 field reflects PAM's representation of the opening user context rather than a confirmed privilege escalation.\",\"source_event_ids\":[\"1791583445.185874\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 99,
+    "total_tokens": 762,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

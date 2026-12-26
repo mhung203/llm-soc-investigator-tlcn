@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0630",
+  "task": "event_labels",
+  "input_sha256": "a10a2caef22f13156a5e884d8c79a0a277a72227de48e08024937c89cdc05c68",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Source event RA-EVT-0630 is a single Suricata fileinfo/HTTP POST to /upload from 192.168.186.186 to 192.168.186.185:8081 returning status 200, with no alert signature, rule ID, or threat intel. The 89-byte fileinfo record cannot establish malicious activity or exfiltration; HTTP POST and status 200 alone do not prove successful exfiltration, and no surrounding context is provided to classify the upload as attack or noise.",
+    "source_event_ids": [
+      "RA-EVT-0630"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "bafc6ca5-34c2-42de-9c00-c9fddd95ab69",
+    "usage": {
+      "prompt_tokens": 846,
+      "completion_tokens": 142,
+      "total_tokens": 988,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 718
+    },
+    "cost_usd": 0.000386568,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0016",
+  "summary": {
+    "text": "Các findings cho thấy một sự kiện file_created, một sự kiện http_post và một sự kiện http_file_transfer cùng flow_id 1868722627771304; tuy nhiên các quan sát này chưa đủ để kết luận việc truyền tệp đã hoàn tất hay là exfiltration thành công.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0016-000001",
+      "EVT-BLIND-0016-000003",
+      "EVT-BLIND-0016-000004",
+      "EVT-BLIND-0016-000005",
+      "EVT-BLIND-0016-000006"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Sự kiện EVT-BLIND-0016-000001 được phân loại là file_created.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000001",
+        "field": "security_event_type",
+        "value": "file_created"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000001",
+          "field": "security_event_type",
+          "observed_value": "file_created"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F002",
+      "statement": "Sự kiện EVT-BLIND-0016-000005 được phân loại là http_post.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000005",
+        "field": "security_event_type",
+        "value": "http_post"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "security_event_type",
+          "observed_value": "http_post"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F003",
+      "statement": "Sự kiện EVT-BLIND-0016-000003 được phân loại là http_file_transfer.",
+      "status": "supported",
+      "claim": {
+        "type": "event_observation",
+        "event_id": "EVT-BLIND-0016-000003",
+        "field": "security_event_type",
+        "value": "http_file_transfer"
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "security_event_type",
+          "observed_value": "http_file_transfer"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    },
+    {
+      "finding_id": "F004",
+      "statement": "Các sự kiện liên quan trong incident đều mang cùng flow_id 1868722627771304.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000004",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000006",
+          "field": "flow_id",
+          "observed_value": 1868722627771304
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": {
+        "kind": "same_flow",
+        "event_ids": [
+          "EVT-BLIND-0016-000003",
+          "EVT-BLIND-0016-000004",
+          "EVT-BLIND-0016-000005",
+          "EVT-BLIND-0016-000006"
+        ]
+      }
+    },
+    {
+      "finding_id": "F005",
+      "statement": "Chưa đủ bằng chứng để xác nhận rằng chuỗi file_created, http_post và http_file_transfer này thể hiện exfiltration thành công.",
+      "status": "insufficient_evidence",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0016-000001",
+          "field": "raw_log",
+          "observed_value": "File '/home/kali/exfil-lab/RUN-BLIND-0016-0001.txt' added\nMode: realtime\n"
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000003",
+          "field": "raw_log",
+          "observed_value": "{\"timestamp\": \"2026-10-10T05:02:17.297098+0700\", \"flow_id\": 1868722627771304, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.186\", \"src_port\": 40362, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 0}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 89, \"tx_id\": 0}}"
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000004",
+          "field": "raw_log",
+          "observed_value": "{\"timestamp\": \"2026-10-10T05:02:17.297423+0700\", \"flow_id\": 1868722627771304, \"in_iface\": \"vxlan100\", \"event_type\": \"alert\", \"src_ip\": \"192.168.186.185\", \"src_port\": 8081, \"dest_ip\": \"192.168.186.186\", \"dest_port\": 40362, \"proto\": \"TCP\", \"tx_id\": 0, \"alert\": {\"action\": \"allowed\", \"gid\": 1, \"signature_id\": 2034635, \"rev\": 4, \"signature\": \"ET INFO Python BaseHTTP ServerBanner\", \"category\": \"Misc activity\", \"severity\": 3, \"metadata\": {\"affected_product\": [\"Windows_XP_Vista_7_8_10_Server_32_64_Bit\"], \"attack_target\": [\"Client_Endpoint\"], \"confidence\": [\"High\"], \"created_at\": [\"2021_12_08\"], \"deployment\": [\"Perimeter\"], \"signature_severity\": [\"Informational\"], \"tag\": [\"Description_Generated_By_Proofpoint_Nexus\"], \"updated_at\": [\"2026_04_14\"]}}, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}, \"files\": [{\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}], \"app_proto\": \"http\", \"flow\": {\"pkts_toserver\": 5, \"pkts_toclient\": 5, \"bytes_toserver\": 588, \"bytes_toclient\": 439, \"start\": \"2026-10-10T05:02:17.293800+0700\"}}"
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000005",
+          "field": "raw_log",
+          "observed_value": "{\"timestamp\": \"2026-10-10T05:02:17.297423+0700\", \"flow_id\": 1868722627771304, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 40362, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+        },
+        {
+          "event_id": "EVT-BLIND-0016-000006",
+          "field": "raw_log",
+          "observed_value": "{\"timestamp\": \"2026-10-10T05:02:17.297423+0700\", \"flow_id\": 1868722627771304, \"in_iface\": \"vxlan100\", \"event_type\": \"fileinfo\", \"src_ip\": \"192.168.186.185\", \"src_port\": 8081, \"dest_ip\": \"192.168.186.186\", \"dest_port\": 40362, \"proto\": \"TCP\", \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}, \"app_proto\": \"http\", \"fileinfo\": {\"filename\": \"/upload\", \"sid\": [], \"gaps\": false, \"state\": \"CLOSED\", \"stored\": false, \"size\": 9, \"tx_id\": 0}}"
+        }
+      ],
+      "missing_evidence": [
+        "Xác nhận phía nhận hoặc log ứng dụng cho biết tệp đã được lưu bền hay xử lý thành công.",
+        "Bối cảnh nghiệp vụ hoặc ủy quyền cho HTTP POST /upload.",
+        "Bằng chứng bổ sung cho thấy truyền tệp này là trái phép thay vì lưu lượng hợp lệ."
+      ],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "insufficient_evidence",
+    "rationale": "Có bằng chứng về file_created, http_post và http_file_transfer trên cùng flow_id 1868722627771304, nhưng các quan sát này chưa xác nhận việc truyền đã hoàn tất, chưa xác nhận phía nhận đã lưu/nhận dữ liệu, và cũng chưa có bối cảnh ủy quyền để kết luận exfiltration thành công. Theo rubric, POST/fileinfo riêng lẻ và alert thông tin không đủ để nâng lên medium/high.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0016-000001",
+      "EVT-BLIND-0016-000003",
+      "EVT-BLIND-0016-000004",
+      "EVT-BLIND-0016-000005",
+      "EVT-BLIND-0016-000006"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1048.003",
+      "status": "insufficient_evidence",
+      "rationale": "HTTP POST tới /upload cùng http_file_transfer và fileinfo trên cùng flow gợi ý một ứng viên cho Exfiltration Over Unencrypted Non-C2 Protocol, nhưng source evidence chưa xác nhận việc truyền thành công, chưa có bằng chứng về tính trái phép, và chưa có xác nhận phía nhận đã lưu hoặc sử dụng dữ liệu.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0016-000003",
+        "EVT-BLIND-0016-000004",
+        "EVT-BLIND-0016-000005",
+        "EVT-BLIND-0016-000006"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Đối chiếu log phía đích và log ứng dụng để xác minh liệu POST /upload trên flow_id 1868722627771304 có phải là hoạt động được ủy quyền và tệp có được lưu bền hay không.",
+      "related_finding_ids": [
+        "F004",
+        "F005"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0016-0002",
+        "KB-BLIND-0016-0001"
+      ]
+    },
+    {
+      "action": "Bảo toàn và rà soát thêm metadata HTTP/fileinfo cùng tệp liên quan để xác nhận trạng thái truyền và tách bạch giữa file_created với truyền dữ liệu thực sự.",
+      "related_finding_ids": [
+        "F001",
+        "F003",
+        "F005"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0016-0002",
+        "KB-BLIND-0016-0001"
+      ]
+    },
+    {
+      "action": "Nếu có log nghiệp vụ hoặc kiểm soát thay đổi, đối chiếu để xác định lưu lượng này có nằm trong hành vi bình thường hay không trước khi gắn nhãn exfiltration.",
+      "related_finding_ids": [
+        "F002",
+        "F004",
+        "F005"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0016-0002"
+      ]
+    }
+  ],
+  "limitations": [
+    "Dữ liệu hiện có chỉ cho thấy tương quan giữa file_created, http_post và http_file_transfer; không chứng minh nguyên nhân, quyền hạn hoặc exfiltration thành công.",
+    "Không có bằng chứng phía nhận xác nhận đã lưu/đọc tệp hoặc bối cảnh nghiệp vụ/ủy quyền.",
+    "Các kết luận phải giới hạn trong nguồn evidence đã trích; cần SOC Analyst xem xét thủ công."
+  ]
+}

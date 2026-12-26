@@ -1,0 +1,32 @@
+{
+  "id": "9bd3a9d2-3d02-4efa-a77a-de236ff3e695",
+  "object": "chat.completion",
+  "created": 1798004726,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Source event 1791569756.59997 is a routine Wazuh ossec output of a 'df -P' filesystem usage check showing 61% usage on the overlay mount. It contains no authentication, network, process, or user activity indicating an attack or precursor, so it is benign monitoring noise.\", \"source_event_ids\": [\"1791569756.59997\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 618,
+    "completion_tokens": 103,
+    "total_tokens": 721,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 490
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

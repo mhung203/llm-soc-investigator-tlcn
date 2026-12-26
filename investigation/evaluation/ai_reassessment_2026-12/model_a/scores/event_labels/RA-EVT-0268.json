@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0268",
+  "task": "event_labels",
+  "input_sha256": "3dd63dce4ad66f1bb87a9a0acd14f105a6f7b39e3047527d1a61d86aa76a022d",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "The event shows SSH protocol metadata between two hosts, but no evidence of malicious activity or successful access. The source_event_id is blank; this assessment refers to item RA-EVT-0268 (flow 170249393324472 in suricata_eve.json).",
+    "source_event_ids": [
+      "RA-EVT-0268"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_09ee7f9ea9df5171016b2b620c64a887d0aad20a242f037c86",
+    "usage": {
+      "input_tokens": 712,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 211,
+      "output_tokens_details": {
+        "reasoning_tokens": 112
+      },
+      "total_tokens": 923
+    },
+    "cost_usd": 0.0001767,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0331",
+  "task": "event_labels",
+  "input_sha256": "96bd8154f7e46e7ca4d7a1c9990ff6dae392007f26cdf8f98258842988fbac31",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Single-packet UDP flow from 192.168.186.187:138 to the broadcast address 192.168.186.255:138 (NetBIOS datagram service), state new with timeout and alerted=false. Broadcast NetBIOS discovery traffic is routine LAN noise with no alert or evidence of compromise; source_event_id is empty in the supplied evidence, so the flow_id 1797829393135729 is the only citable reference.",
+    "source_event_ids": [
+      "1797829393135729"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "217fcf59-6614-441b-8282-f6a5ecb85f82",
+    "usage": {
+      "prompt_tokens": 828,
+      "completion_tokens": 124,
+      "total_tokens": 952,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 700
+    },
+    "cost_usd": 0.000359568,
+    "http_status": 200
+  }
+}

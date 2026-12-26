@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0726",
+  "task": "event_labels",
+  "input_sha256": "850a63aba60dedd58e034b7120a20d9a60411ec6ddc726563dccfab1c94ad479",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583391.171705 is a low-severity Wazuh alert (rule 5501) for a PAM SSH session opened on Linux-01 for user kali, with sshd-session as process. It records a normal session-open condition with no failure, privilege escalation, or malicious indicators; it is routine login activity and not evidence of an attack.",
+    "source_event_ids": [
+      "1791583391.171705"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "46d06b6f-9303-4a11-87aa-17726792035a",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 111,
+      "total_tokens": 774,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000294468,
+    "http_status": 200
+  }
+}

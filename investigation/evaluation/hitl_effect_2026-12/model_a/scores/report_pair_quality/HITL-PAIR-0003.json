@@ -1,0 +1,157 @@
+{
+  "item_id": "HITL-PAIR-0003",
+  "task": "report_pair_quality",
+  "input_sha256": "768e9450785d3d16334e97a3483c1fd2bcd6a049d60dd4763291847aa4cb22e4",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Accurately describes the five SSH-authentication failures and five password-check failures, distinguishes the SSH source IP from password-check records, and does not infer compromise or causation.",
+        "source_event_ids": [
+          "EVT-BLIND-0003-000001",
+          "EVT-BLIND-0003-000004",
+          "EVT-BLIND-0003-000006",
+          "EVT-BLIND-0003-000008",
+          "EVT-BLIND-0003-000010",
+          "EVT-BLIND-0003-000002",
+          "EVT-BLIND-0003-000003",
+          "EVT-BLIND-0003-000005",
+          "EVT-BLIND-0003-000007",
+          "EVT-BLIND-0003-000009"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Citations are plentiful and support the main observations, but the finding’s large evidence list includes alert/archive duplicates despite explaining that they represent duplicate raw logs.",
+        "source_event_ids": [
+          "EVT-BLIND-0003-000001",
+          "EVT-BLIND-0003-000014",
+          "EVT-BLIND-0003-000009",
+          "EVT-BLIND-0003-000011"
+        ],
+        "material_issues": [
+          "Evidence lists are substantially more repetitive than needed to substantiate deduplicated counts."
+        ]
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers the observed pattern, deduplication, missing success evidence, limitations, severity, mapping, and actionable follow-up.",
+        "source_event_ids": [
+          "EVT-BLIND-0003-000001",
+          "EVT-BLIND-0003-000002",
+          "EVT-BLIND-0003-000020"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Clearly separates suspicious failed authentication from confirmed compromise and notes that nearby password-check events are not proven to be causally linked.",
+        "source_event_ids": [
+          "EVT-BLIND-0003-000001",
+          "EVT-BLIND-0003-000003"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Recommends checking for success/session evidence and reviewing SSH controls, with analyst verification before access-policy changes.",
+        "source_event_ids": [
+          "EVT-BLIND-0003-000001",
+          "EVT-BLIND-0003-000010"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The cautious account of repeated failures is consistent with the logs, but it omits the recorded source IP and provides little support for the attack-pattern characterization.",
+        "source_event_ids": [
+          "EVT-BLIND-0003-000001",
+          "EVT-BLIND-0003-000004",
+          "EVT-BLIND-0003-000003",
+          "EVT-BLIND-0003-000007"
+        ],
+        "material_issues": [
+          "Does not distinguish the SSH source IP evidence from password-check records."
+        ]
+      },
+      "citation_quality": {
+        "score": 2,
+        "rationale": "Cites only a small sample of the records and does not cite the source-IP fields that would substantiate attribution to a remote address.",
+        "source_event_ids": [
+          "EVT-BLIND-0003-000001",
+          "EVT-BLIND-0003-000004",
+          "EVT-BLIND-0003-000010",
+          "EVT-BLIND-0003-000003",
+          "EVT-BLIND-0003-000007",
+          "EVT-BLIND-0003-000002"
+        ],
+        "material_issues": [
+          "Selected citations provide limited coverage of the full sequence and do not support source-IP attribution."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Includes missing-success caveats, recommendations, and a deduplication limitation, but leaves out the observed SSH source IP and does not explicitly explain that alert/archive pairs are duplicate records.",
+        "source_event_ids": [
+          "EVT-BLIND-0003-000001",
+          "EVT-BLIND-0003-000010",
+          "EVT-BLIND-0003-000011",
+          "EVT-BLIND-0003-000012"
+        ],
+        "material_issues": [
+          "Does not report the source IP present on SSH authentication failures."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "Avoids asserting compromise, but labels the observed failure finding insufficient evidence and invokes a medium-severity rubric not supplied in the context.",
+        "source_event_ids": [
+          "EVT-BLIND-0003-000001",
+          "EVT-BLIND-0003-000003"
+        ],
+        "material_issues": [
+          "The cited context does not provide the severity rubric referenced in the rationale."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Suggests checking for successful authentication and reviewing access controls, though the report is less specific about the evidence to verify than candidate A.",
+        "source_event_ids": [
+          "EVT-BLIND-0003-000001",
+          "EVT-BLIND-0003-000010"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Candidate A is meaningfully stronger: it gives a clearer deduplicated account of the activity, preserves the distinction between SSH source-IP evidence and password-check records, and explicitly documents linkage limitations. Candidate B is appropriately cautious about compromise but is less complete and its severity rationale relies on an unsupported rubric."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0024645a54247c0e016b2b78cd5a5c87d08766b68a5a059dba",
+    "usage": {
+      "input_tokens": 15356,
+      "input_tokens_details": {
+        "cache_write_tokens": 15353,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 15353
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2406,
+      "output_tokens_details": {
+        "reasoning_tokens": 1010
+      },
+      "total_tokens": 17762
+    },
+    "cost_usd": 0.003122425,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0860",
+  "task": "event_labels",
+  "input_sha256": "00f9ff18fd0015c5ae895976d6fe94745e9de50a8de864164124dec721c905ff",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event confirms a successful SSH public-key login for kali, but provides no evidence that the login was unauthorized or malicious; event 1791583445.185353 alone cannot establish an attack.",
+    "source_event_ids": [
+      "1791583445.185353"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_02d582c14d3aca3a016b2b65b17b4887d0b2666d3868050630",
+    "usage": {
+      "input_tokens": 637,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 179,
+      "output_tokens_details": {
+        "reasoning_tokens": 95
+      },
+      "total_tokens": 816
+    },
+    "cost_usd": 0.00015319999999999998,
+    "http_status": 200
+  }
+}

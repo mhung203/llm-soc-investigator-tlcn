@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0188",
+  "task": "event_labels",
+  "input_sha256": "f2c1e950042ee30619b84e3ff60643c313bdba7843f61c497cedc15d81fcd6a4",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event RA-EVT-0188 is only an SSH protocol-version banner exchange between 192.168.186.185 and 192.168.186.186:22, with no authentication outcome, command, or alert signature. It neither proves an attack nor provides meaningful supporting context on its own.",
+    "source_event_ids": [
+      "RA-EVT-0188"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "8ff8fba1-16b6-41e9-a8a2-aa205df578dc",
+    "usage": {
+      "prompt_tokens": 775,
+      "completion_tokens": 96,
+      "total_tokens": 871,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 647
+    },
+    "cost_usd": 0.000310068,
+    "http_status": 200
+  }
+}

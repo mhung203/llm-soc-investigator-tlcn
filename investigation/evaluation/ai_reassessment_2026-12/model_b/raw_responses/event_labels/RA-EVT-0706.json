@@ -1,0 +1,32 @@
+{
+  "id": "10eb561a-bb2d-4bee-82b6-cfd05d680aca",
+  "object": "chat.completion",
+  "created": 1798005890,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791583373.168322 is a routine PAM session-closed notification for user kali from sshd-session, with no accompanying authentication failure, privilege change, or follow-on activity in the supplied fields. On its own it indicates only that an existing session ended, which is normal benign telemetry rather than evidence of an attack or supporting precursor.\", \"source_event_ids\": [\"1791583373.168322\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 651,
+    "completion_tokens": 111,
+    "total_tokens": 762,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 523
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

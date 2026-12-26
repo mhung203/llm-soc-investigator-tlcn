@@ -1,0 +1,90 @@
+{
+  "item_id": "OUT-0007-1",
+  "task": "llm_output_quality",
+  "input_sha256": "f3b79507ea8c8e89c57681df7e66d481138772038fad707277aa4ed2fc8b9df4",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "Every factual assertion maps to supplied events: repeated SSH/PAM auth failures for user kali from 192.168.186.185 on sshd-session PID 258815, evidence field values match the source raw_log and timestamps, and the claim of no confirmed success is consistent with the event set.",
+      "source_event_ids": [
+        "EVT-BLIND-0007-000002",
+        "EVT-BLIND-0007-000003",
+        "EVT-BLIND-000005/EVT-BLIND-0007-000005",
+        "EVT-BLIND-0007-000007",
+        "EVT-BLIND-0007-000011",
+        "EVT-BLIND-0007-000001"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "Citations are specific (Event ID plus field and observed value) and verifiable for the primary finding, severity and TTP rationale. However the archive duplicates (EVT-BLIND-0007-000013 through -000019, and -000010/000012) representing the same underlying failures are not acknowledged, and the severity/TTP evidence list leans on some archive copies without noting duplication.",
+      "source_event_ids": [
+        "EVT-BLIND-0007-000002",
+        "EVT-BLIND-0007-000014",
+        "EVT-BLIND-0007-000003",
+        "EVT-BLIND-0007-000015",
+        "EVT-BLIND-0007-000011"
+      ],
+      "material_issues": [
+        "Duplicate archive events for the same failures are cited alongside alert events without noting that they are not independent observations."
+      ]
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "Covers the observed timeline, source IP, user, sshd PID, source port 36222, absence of success evidence, and limitations on causality. It omits the distribution of unix_chkpwd password_check_failure events (and their PIDs), the source port detail, and the host/agent IP distinction; no explicit mention of KB-derived candidate status versus confirmed finding.",
+      "source_event_ids": [
+        "EVT-BLIND-0007-000001",
+        "EVT-BLIND-0007-000004",
+        "EVT-BLIND-0007-000006",
+        "EVT-BLIND-0007-000008",
+        "EVT-BLIND-0007-000009",
+        "EVT-BLIND-0007-000003"
+      ],
+      "material_issues": [
+        "Supporting password_check_failure events are not listed in the finding evidence, and source port 36222 / agent IP context is under-described."
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "Correctly refrains from asserting compromise or successful login, explicitly frames temporal proximity and shared PID as non-causal, flags unverified PID linkage, and marks the MITRE technique as supported without over-claiming. Severity 'medium' is justified against the absence of success evidence.",
+      "source_event_ids": [
+        "EVT-BLIND-0007-000011",
+        "EVT-BLIND-0007-000002"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 4,
+      "rationale": "Provides an actionable next step (search separately for ssh_auth_success/session-opened for the same user/IP/PID) and a post-review control recommendation (lockout, rate limiting, access restriction), tied to the finding and knowledge documents, suitable for SOC analyst triage.",
+      "source_event_ids": [
+        "EVT-BLIND-0007-000002",
+        "EVT-BLIND-0007-000011"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "The output is well-grounded, calibrated and conservative: it identifies repeated SSH password-guessing failures for user kali from 192.168.186.185 on PID 258815, cites verifiable event fields, declines to claim compromise, and gives concrete verification and hardening steps. Minor weaknesses are the lack of acknowledgment of duplicate archive/alert events and some under-described supporting context (unix_chkpwd events, source port)."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "8711b103-71d8-499a-bd5a-f9f71a0dfb3b",
+    "usage": {
+      "prompt_tokens": 11597,
+      "completion_tokens": 862,
+      "total_tokens": 12459,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 11085
+    },
+    "cost_usd": 0.004362972,
+    "http_status": 200
+  }
+}

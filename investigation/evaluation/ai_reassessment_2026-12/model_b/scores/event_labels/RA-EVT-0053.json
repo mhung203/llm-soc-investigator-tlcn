@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0053",
+  "task": "event_labels",
+  "input_sha256": "d1209773b1fcbc09a705fe0e2f17efa5fcabf59b92c2b8738a9e064cffa8d157",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570136.59997 is an sshd-session log showing a client at 192.168.186.185 disconnecting with 'Bye Bye [preauth]' before authentication completed. No login success, authentication failure burst, or other compromise indicator is present; a routine pre-auth disconnect from an internal address is not attack evidence.",
+    "source_event_ids": [
+      "1791570136.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ce4a3c5b-34c1-44f7-a9ab-a5aecb77d145",
+    "usage": {
+      "prompt_tokens": 655,
+      "completion_tokens": 107,
+      "total_tokens": 762,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 527
+    },
+    "cost_usd": 0.00028726800000000003,
+    "http_status": 200
+  }
+}

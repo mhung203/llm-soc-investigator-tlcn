@@ -1,0 +1,32 @@
+{
+  "id": "a0fbdd3d-fc25-4a2d-a56a-cd9ad8db607a",
+  "object": "chat.completion",
+  "created": 1798005592,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Suricata fileinfo records a single HTTP POST to /upload from an internal host via curl (status 200, length 0, file size 89, not stored), with no signature or rule match. A lone POST and fileinfo entry do not establish malicious activity or successful exfiltration; the source_event_id field is empty, so line 7 of suricata_eve.json is cited instead.\",\"source_event_ids\":[\"suricata_eve.json:7\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 844,
+    "completion_tokens": 120,
+    "total_tokens": 964,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 716
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

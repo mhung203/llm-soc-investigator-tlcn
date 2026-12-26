@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0072",
+  "task": "event_labels",
+  "input_sha256": "c3b652535425f6d7e4dc7b809ff546973205df114742a4362c7d8d100dee1ab5",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791573397.66699 records a failed password check for user kali via unix_chkpwd on Linux-01, which is relevant authentication-failure telemetry but does not by itself prove compromise or malicious activity.",
+    "source_event_ids": [
+      "1791573397.66699"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "6c243f08-817f-4f4f-8647-5f2f3ec5aee0",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 82,
+      "total_tokens": 732,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.00025576799999999997,
+    "http_status": 200
+  }
+}

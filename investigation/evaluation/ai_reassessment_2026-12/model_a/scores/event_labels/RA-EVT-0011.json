@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0011",
+  "task": "event_labels",
+  "input_sha256": "5b8cf80ca95805a277194c6a1c0d34152d9a97f714a9c4d06093f467ce2b43a6",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 5,
+    "rationale": "This records a single failed SSH authentication attempt from 192.168.186.185; it does not establish compromise or enough context to classify the event as attack evidence. Source event: 1791570160.65667.",
+    "source_event_ids": [
+      "1791570160.65667"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0616f2ef60e17f8c016b2b688369a487d0a77216a784cba6ed",
+    "usage": {
+      "input_tokens": 600,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 89,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 689
+    },
+    "cost_usd": 0.00010449999999999999,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "05d1bcde-a3a2-4f78-a486-92e55c8bac2c",
+  "object": "chat.completion",
+  "created": 1798005724,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"insufficient_evidence\", \"confidence_1_to_5\": 3, \"rationale\": \"An HTTP POST to /upload with status 200 and a 9-byte fileinfo entry shows a small transfer but no rule signature or suspicious content; a single POST does not prove successful exfiltration or compromise, so the event alone cannot be classified reliably.\", \"source_event_ids\": []}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 846,
+    "completion_tokens": 85,
+    "total_tokens": 931,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 718
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

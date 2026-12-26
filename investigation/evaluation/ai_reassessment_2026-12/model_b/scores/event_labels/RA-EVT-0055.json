@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0055",
+  "task": "event_labels",
+  "input_sha256": "f594176cd1ce420b2d353ab62b9b875931cf31cd50479110867ad658df6e6baa",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570136.59997 is an sshd preauth disconnect for user kali before authentication completed; no successful login or other compromise indicator is present, so it is routine SSH connection noise.",
+    "source_event_ids": [
+      "1791570136.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "16c26e77-6b2c-4e7e-af80-986b9203cfcd",
+    "usage": {
+      "prompt_tokens": 652,
+      "completion_tokens": 74,
+      "total_tokens": 726,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 524
+    },
+    "cost_usd": 0.000246768,
+    "http_status": 200
+  }
+}

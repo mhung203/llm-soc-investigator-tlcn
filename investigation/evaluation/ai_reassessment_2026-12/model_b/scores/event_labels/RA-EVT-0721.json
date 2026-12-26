@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0721",
+  "task": "event_labels",
+  "input_sha256": "65ca3e6aa5ba3ace44324c99f7237413424308ead9b96013cf420c1616bdaa44",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Suricata alert RA-EVT-0721 is only an informational server-banner match (ET INFO Python BaseHTTP ServerBanner) on an allowed internal HTTP POST to /upload, with a 9-byte body and status 200. The rule metadata and single small POST do not demonstrate compromise or successful exfiltration, so the event alone cannot support an attack or benign classification.",
+    "source_event_ids": [
+      "RA-EVT-0721"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "732341d9-d563-48f8-a3b0-aadf17e986cf",
+    "usage": {
+      "prompt_tokens": 1109,
+      "completion_tokens": 118,
+      "total_tokens": 1227,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 981
+    },
+    "cost_usd": 0.000436668,
+    "http_status": 200
+  }
+}

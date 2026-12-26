@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0071",
+  "task": "event_labels",
+  "input_sha256": "bc8b63c952ea6b01226519faddda13b8183e53d3bda3c60c75159e6ee0f7eec6",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a routine cron session closure for root, with no indication of suspicious activity (source event 1791570302.66152).",
+    "source_event_ids": [
+      "1791570302.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0a4a904c7ae0d6d7016b2b68e3228c87d08be5c8b0b2e69e8b",
+    "usage": {
+      "input_tokens": 572,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 122,
+      "output_tokens_details": {
+        "reasoning_tokens": 51
+      },
+      "total_tokens": 694
+    },
+    "cost_usd": 0.0001182,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

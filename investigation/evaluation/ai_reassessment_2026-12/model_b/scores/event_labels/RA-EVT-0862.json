@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0862",
+  "task": "event_labels",
+  "input_sha256": "b34ab70a96212ecab2692ca14b0f5538b1f8116f6e51327e10a2ffd27af7b40e",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583445.186311 is a routine PAM SSH login session closed notice for user kali on Linux-01 (rule 5502, severity 3), with no failed-login, authentication-anomaly, or compromise indicators. It is benign session bookkeeping and not attack or supporting evidence.",
+    "source_event_ids": [
+      "1791583445.186311"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f74ca526-d2d0-42e7-b41e-f958863a8416",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 97,
+      "total_tokens": 748,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000274068,
+    "http_status": 200
+  }
+}

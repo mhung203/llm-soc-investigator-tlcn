@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0563",
+  "task": "event_labels",
+  "input_sha256": "a42269d6fe4fa54c6bd8f572e55ebc08d2c7d0ddec0656480981a71e96e6d502",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583319.153250 is a routine systemd-logind notice that session 112 logged out, with no indicators of compromise, privilege abuse, or network activity; benign session lifecycle logging.",
+    "source_event_ids": [
+      "1791583319.153250"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "564acf7f-0dbd-4a70-8baa-ab34af139953",
+    "usage": {
+      "prompt_tokens": 632,
+      "completion_tokens": 75,
+      "total_tokens": 707,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 504
+    },
+    "cost_usd": 0.000241968,
+    "http_status": 200
+  }
+}

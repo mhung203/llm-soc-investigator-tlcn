@@ -1,0 +1,32 @@
+{
+  "id": "de8b0fb6-bf9e-42da-b330-18040395605e",
+  "object": "chat.completion",
+  "created": 1798004763,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Source event 1791570116.59997 is a routine Wazuh manager command output of 'df -P' showing /etc/filebeat filesystem at 61% usage. This is benign host-monitoring telemetry with no indicators of compromise or attack activity.\", \"source_event_ids\": [\"1791570116.59997\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 625,
+    "completion_tokens": 93,
+    "total_tokens": 718,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 497
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

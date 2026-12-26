@@ -1,0 +1,32 @@
+{
+  "id": "e496d9c7-0160-4907-9298-9fba934a2dea",
+  "object": "chat.completion",
+  "created": 1798005409,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Suricata SSH event records only a normal protocol version handshake (libssh_0.11.3 to OpenSSH_10.2p1) on port 22; no authentication outcome, failed logins, commands, or rule signature is present, so it carries no compromise or attack signal.\",\"source_event_ids\":[\"RA-EVT-0358\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 775,
+    "completion_tokens": 95,
+    "total_tokens": 870,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 647
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

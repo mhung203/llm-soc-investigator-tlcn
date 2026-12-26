@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0820",
+  "task": "event_labels",
+  "input_sha256": "2dfb1f90ba0d9c1419e98251b11bc46ca35664b1b1671386ab89a232264ec2aa",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583427.182928 is a routine PAM session-closed notice for user kali via sshd, indicating a session ended rather than a failed login or compromise; no attack or exfiltration indicators are present.",
+    "source_event_ids": [
+      "1791583427.182928"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f0617fc5-4f7b-40de-a32e-2a2f77363939",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 80,
+      "total_tokens": 731,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.00025366799999999997,
+    "http_status": 200
+  }
+}

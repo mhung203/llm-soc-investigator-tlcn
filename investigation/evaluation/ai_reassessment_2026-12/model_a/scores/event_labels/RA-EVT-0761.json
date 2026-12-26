@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0761",
+  "task": "event_labels",
+  "input_sha256": "ee6638f9855d99c6c306858dfd97fe8e27ea3cc7830c488f2f26809e77f1f49d",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "This records an SSH session closing for user kali, with no attack indicator in the event; source event 1791583391.174385.",
+    "source_event_ids": [
+      "1791583391.174385"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0e89c12ab2ae5945016b2b65173dd087d0b07366b2fc05c568",
+    "usage": {
+      "input_tokens": 587,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 191,
+      "output_tokens_details": {
+        "reasoning_tokens": 120
+      },
+      "total_tokens": 778
+    },
+    "cost_usd": 0.0001542,
+    "http_status": 200
+  }
+}

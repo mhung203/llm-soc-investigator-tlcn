@@ -1,0 +1,32 @@
+{
+  "id": "e8f004ba-0c86-4d8a-8f41-ea7f5c1df107",
+  "object": "chat.completion",
+  "created": 1798006091,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 5, \"rationale\": \"Event 1791583427.184268 is a routine systemd-logind session logout message on Linux-01, with no indicators of malicious activity, authentication failure, or data transfer.\", \"source_event_ids\": [\"1791583427.184268\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 632,
+    "completion_tokens": 76,
+    "total_tokens": 708,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 504
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

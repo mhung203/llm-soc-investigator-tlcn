@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0874",
+  "task": "event_labels",
+  "input_sha256": "3c63aedbb29522680228f746a8761c99f3a0d56744d54ffbfa311b8702e86a89",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583445.185874 is only an sshd-session disconnect message from a local private address, with no authentication failure or success indicators and no evidence of malicious activity.",
+    "source_event_ids": [
+      "1791583445.185874"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e8454871-3181-48d4-b80a-c7b444ca67e5",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 71,
+      "total_tokens": 722,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.00024286799999999998,
+    "http_status": 200
+  }
+}

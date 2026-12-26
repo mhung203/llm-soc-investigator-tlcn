@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0164",
+  "task": "event_labels",
+  "input_sha256": "c3d12b49c175357b9ca0309eed4980b9943219a49f754d0f7af22518e3ec55d6",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575627.81947 records a single PAM password check failure for user 'kali' on Linux-01 (rule 5557, severity 5). This is consistent with benign user error or with credential-guessing activity, but the event shows no authentication success, repeated failures, network context, or other indicator to classify it reliably.",
+    "source_event_ids": [
+      "1791575627.81947"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "09ce351a-5d4f-474c-af4b-3d622adec99b",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 108,
+      "total_tokens": 758,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.00028696799999999997,
+    "http_status": 200
+  }
+}

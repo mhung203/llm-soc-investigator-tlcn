@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0253",
+  "task": "event_labels",
+  "input_sha256": "49e4116fc83d51d61d218e3b31ea562f778b0209c8331bb81521f07d78021360",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575717.98223 is a single sshd authentication failure for user kali from 192.168.186.185; per rubric, failed SSH logins do not prove compromise and no other malicious fields are present.",
+    "source_event_ids": [
+      "1791575717.98223"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "eafefb2a-3e50-4d86-8395-b378a04fac11",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 81,
+      "total_tokens": 744,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000258468,
+    "http_status": 200
+  }
+}

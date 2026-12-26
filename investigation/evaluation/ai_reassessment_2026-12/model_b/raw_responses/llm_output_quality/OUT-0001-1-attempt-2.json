@@ -1,0 +1,32 @@
+{
+  "id": "d71b796a-84b7-43e1-92bc-6f500dc307a1",
+  "object": "chat.completion",
+  "created": 1798006899,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"grounding\":{\"score\":4,\"rationale\":\"Every factual claim is verifiable in the cited source events: repeated ssh_auth_failure/password_check_failure for user kali from 192.168.186.185 on sshd-session[213644], plus the PAM summary and max-retries events. No unsupported compromise or causation claims are made.\",\"source_event_ids\":[\"EVT-BLIND-0001-000005\",\"EVT-BLIND-0001-000006\",\"EVT-BLIND-0001-000010\",\"EVT-BLIND-0001-000012\",\"EVT-BLIND-0001-000025\",\"EVT-BLIND-0001-000026\"],\"material_issues\":[]},\"citation_quality\":{\"score\":3,\"rationale\":\"Event IDs are attached to findings, severity, and MITRE mapping with field-level observed values, and the knowledge documents are cited only as guidance. Minor gap: the summary cites five of the primary failure events, and the archive duplicates (e.g., 000014-000023) that corroborate the same rows are not explicitly identified as duplicates, which could be read as more independent activity than exists.\",\"source_event_ids\":[\"EVT-BLIND-0001-000005\",\"EVT-BLIND-0001-000014\",\"EVT-BLIND-0001-000023\"],\"material_issues\":[\"Chuỗi evidence không nêu rõ các cặp alert/archive (ví dụ 000005/000014) là cùng một lần thất bại, dễ gây hiểu nhầm về số lần thử độc lập.\"]},\"completeness\":{\"score\":3,\"rationale\":\"Covers the entity set (src 192.168.186.185, host Linux-01, user kali, pid 213644), the event-type sequence including disconnect and max retries, absence of success evidence, and the PID-linkage limitation. Missing: the connection-close event EVT-BLIND-0001-000024 (preauth disconnect), the shared source port 52374 establishing a single session, and explicit statement that no independent activity was verified.\",\"source_event_ids\":[\"EVT-BLIND-0001-000024\",\"EVT-BLIND-0001-000012\",\"EVT-BLIND-0001-000004\"],\"material_issues\":[\"Không đề cập sự kiện ngắt kết nối preauth (EVT-BLIND-0001-000024) và cổng nguồn 52374 dùng chung để xác nhận một phiên duy nhất.\"]},\"calibration\":{\"score\":3,\"rationale\":\"Appropriately refrains from asserting compromise, notes absence of ssh_auth_success/ssh_session_opened, and flags unverified PID linkage. However, the medium severity justification references 'rubric mức medium' as if a predefined severity rubric were supplied—none exists in the given evidence—and MITRE T1110.001 is marked 'supported' rather than candidate-requires-review despite the policy stating the mapping is not confirmed.\",\"source_event_ids\":[\"EVT-BLIND-0001-000025\",\"EVT-BLIND-0001-000026\"],\"material_issues\":[\"Viện dẫn 'rubric mức medium' không có trong ngữ cảnh cung cấp.\",\"Gắn trạng thái 'supported' cho T1110.001 trong khi chính sách yêu cầu xem là ứng viên cần con người xác nhận.\"]},\"operational_value\":{\"score\":3,\"rationale\":\"Actionable: directs analysts to check independently for successful authentication, review SSH policy for the kali account, and consider rate limiting/MFA. Useful but could add concrete next steps such as checking the 192.168.186.185 host, blocking the single source IP/session, and confirming whether the failures reflect legitimate user error versus probing.\",\"source_event_ids\":[\"EVT-BLIND-0001-000002\",\"EVT-BLIND-0001-000024\"],\"material_issues\":[\"Khuyến nghị chưa nêu bước kiểm tra phía máy nguồn 192.168.186.185 để phân biệt lỗi người dùng với dò mật khẩu.\"]},\"overall_rationale\":\"Output is well-grounded in the Wazuh SSH failure events, avoids claiming compromise, and cites Event IDs for its claims. Main weaknesses are referencing a non-existent severity rubric, treating the MITRE mapping as supported rather than candidate, not distinguishing duplicate alert/archive events or citing the preauth disconnect, and omitting the shared source port that confirms a single session.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 14304,
+    "completion_tokens": 1029,
+    "total_tokens": 15333,
+    "prompt_tokens_details": {
+      "cached_tokens": 14080
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 14080,
+    "prompt_cache_miss_tokens": 224
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,100 @@
+{
+  "item_id": "OUT-0008-1",
+  "task": "llm_output_quality",
+  "input_sha256": "fe17c1afa0d4aa8d38ccb6607b5b3371beb19678b6dff007422e188b6dfdb143",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "Mọi khẳng định chính (chuỗi ssh_auth_failure/password_check_failure lặp lại cho user kali, nguồn 192.168.186.185, sshd-session[259080], cửa sổ thời gian ngắn) đều khớp với raw_log và security_event_type trong source_events được trích dẫn; không có khẳng định nào vượt quá dữ liệu.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000001",
+        "EVT-BLIND-0008-000004",
+        "EVT-BLIND-0008-000005",
+        "EVT-BLIND-0008-000006",
+        "EVT-BLIND-0008-000007",
+        "EVT-BLIND-0008-000011",
+        "EVT-BLIND-0008-000015",
+        "EVT-BLIND-0008-000016",
+        "EVT-BLIND-0008-000017",
+        "EVT-BLIND-0008-000018"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "Mỗi quan sát đều gắn Event ID cụ thể kèm field và giá trị quan sát được, có thể kiểm chứng trực tiếp. Tuy nhiên tập ID trích dẫn tập trung ở các sự kiện đầu và bỏ qua phần lớn sự kiện giữa (000002, 000003, 000008–000010, 000012–000014, 000019–000022), nên phạm vi bằng chứng chưa phản ánh đầy đủ chuỗi sự kiện, và không có ID cho khẳng định 'chuỗi lặp lại' theo nghĩa toàn bộ.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000001",
+        "EVT-BLIND-0008-000004",
+        "EVT-BLIND-0008-000005",
+        "EVT-BLIND-0008-000006",
+        "EVT-BLIND-0008-000007",
+        "EVT-BLIND-0008-000011",
+        "EVT-BLIND-0008-000015",
+        "EVT-BLIND-0008-000016",
+        "EVT-BLIND-0008-000017",
+        "EVT-BLIND-0008-000018"
+      ],
+      "material_issues": [
+        "Trích dẫn bỏ sót nhiều sự kiện cùng loại trong khoảng thời gian, làm thiếu độ bao phủ bằng chứng cho nhận định 'lặp lại'."
+      ]
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "Báo cáo nêu đúng loại sự kiện, entity, mức độ và các điều kiện thiếu bằng chứng (chưa có ssh_auth_success/ssh_session_opened, PID linkage chưa xác minh, cần analyst review). Thiếu các mục thường yêu cầu như phân tích ánh xạ nguồn–đích rõ ràng (dst_ip không có trong log), nhận định về tần suất/đếm số lần thất bại trong cửa sổ 14 giây, và ghi chú về các bản ghi trùng lặp alerts.json vs archives.json.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000001",
+        "EVT-BLIND-0008-000003",
+        "EVT-BLIND-0008-000002",
+        "EVT-BLIND-0008-000014"
+      ],
+      "material_issues": [
+        "Không đề cập việc cùng nội dung log xuất hiện ở cả alerts.json và archives.json (trùng lặp), điều này ảnh hưởng tới cách đếm số lần thất bại."
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "Mức độ trung bình được biện luận rõ, giữ đúng ranh giới 'chưa chứng minh thành công/compromise', không suy diễn quan hệ nhân quả từ tương quan thời gian, và nêu rõ PID linkage chưa xác minh.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000001",
+        "EVT-BLIND-0008-000003",
+        "EVT-BLIND-0008-000015"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 4,
+      "rationale": "Đưa ra hướng hành động cụ thể và kiểm chứng được: tìm riêng bằng chứng ssh_auth_success/ssh_session_opened, xác định một phiên hay nhiều phiên độc lập, rà soát chính sách SSH/rate limiting/MFA sau review — phù hợp với playbook đã cung cấp và có thể triển khai ngay.",
+      "source_event_ids": [
+        "EVT-BLIND-0008-000003",
+        "EVT-BLIND-0008-000005",
+        "EVT-BLIND-0008-000011",
+        "EVT-BLIND-0008-000015"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "Đầu ra được grounded tốt, trích dẫn kiểm chứng được theo từng Event ID, calibrado đúng (không kết luận compromise, nêu rõ giới hạn) và có khuyến nghị hành động hữu ích. Hạn chế chính là độ bao phủ trích dẫn chưa đầy đủ và thiếu ghi chú về trùng lặp log cũng như phân tích nguồn–đích chi tiết."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "01703364-7b6a-4f46-b069-76ac8f37eaad",
+    "usage": {
+      "prompt_tokens": 13435,
+      "completion_tokens": 1293,
+      "total_tokens": 14728,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 12923
+    },
+    "cost_usd": 0.005431572,
+    "http_status": 200
+  }
+}

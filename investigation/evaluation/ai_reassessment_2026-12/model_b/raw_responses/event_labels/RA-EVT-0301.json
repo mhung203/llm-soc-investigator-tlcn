@@ -1,0 +1,32 @@
+{
+  "id": "f985aa23-3f68-40b6-9192-86406b1e7a67",
+  "object": "chat.completion",
+  "created": 1798005327,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"The supplied Suricata event (source_file suricata_eve.json, source_line 3) records only an SSH protocol/version handshake between internal hosts 192.168.186.185 and 192.168.186.186:22 with no authentication outcome, signature alert, or rule description. A bare SSH banner exchange is consistent with legitimate admin traffic and does not establish compromise or malicious intent, nor is there enough context to dismiss it as noise.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 777,
+    "completion_tokens": 122,
+    "total_tokens": 899,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 649
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

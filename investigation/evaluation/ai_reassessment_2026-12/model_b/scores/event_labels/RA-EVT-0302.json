@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0302",
+  "task": "event_labels",
+  "input_sha256": "ec46220034726759684d78f656cead5cc1c269c32f5bec647c280539ab7a2bcf",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a Suricata periodic statistics event (uptime, packet/flow counters, decoder and app-layer totals); it contains no alert, signature match, source/destination, or anomalous indicator, so it is routine telemetry with no bearing on the investigation. The source_event_id field is empty, so the supplied source_file suricata_eve.json line 4 is cited as the reference.",
+    "source_event_ids": [
+      "suricata_eve.json:4"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "602cac16-e4a5-4228-a6d4-3921c061353c",
+    "usage": {
+      "prompt_tokens": 3504,
+      "completion_tokens": 120,
+      "total_tokens": 3624,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 3376
+    },
+    "cost_usd": 0.001157568,
+    "http_status": 200
+  }
+}

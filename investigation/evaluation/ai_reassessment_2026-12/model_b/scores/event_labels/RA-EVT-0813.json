@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0813",
+  "task": "event_labels",
+  "input_sha256": "2d8fc4cf3fe36f294dc54c56d36517592bb785d40a55c2950698fad4516b1e05",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "The sole event (suricata_fileinfo, source_file suricata_eve.json line 4) records an internal HTTP POST from 192.168.186.185 to 192.168.186.186 with URL /upload and a 9-byte file description, and source_event_id is empty. An internal, minimal upload via curl is not inherently malicious, but no rule signature, authentication context, or host telemetry is present to distinguish benign internal upload from unauthorized activity.",
+    "source_event_ids": [
+      "suricata_eve.json:4"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d8e8eb82-31bd-46fe-8060-9d8e207eaf0a",
+    "usage": {
+      "prompt_tokens": 844,
+      "completion_tokens": 136,
+      "total_tokens": 980,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 716
+    },
+    "cost_usd": 0.000378768,
+    "http_status": 200
+  }
+}

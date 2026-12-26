@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0432",
+  "task": "event_labels",
+  "input_sha256": "f2d2debfcc3fd7e1f7350e1032e9a58e466962a31ac4e45e006b00ae97711ae7",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581638.140110 is a routine Wazuh ossec output capturing only the header line of a 'df -P' filesystem usage check, with no anomaly, error, or security-relevant indicator. It is benign health-monitoring noise.",
+    "source_event_ids": [
+      "1791581638.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "5532299c-bc91-46f8-b9b4-f17f0ca4f59c",
+    "usage": {
+      "prompt_tokens": 615,
+      "completion_tokens": 93,
+      "total_tokens": 708,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 487
+    },
+    "cost_usd": 0.000258468,
+    "http_status": 200
+  }
+}

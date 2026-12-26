@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0892",
+  "task": "event_labels",
+  "input_sha256": "a9b93350ae158e717caf483da77d4726bedfe604dfd1a686ee8a1274eeaaa712",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583445.188554 is a routine systemd-logind notice of a new TTY session for user 'kali' on Linux-01; no attack indicators or suspicious context are present in the event itself.",
+    "source_event_ids": [
+      "1791583445.188554"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "7aba9046-f80a-4542-8eb4-feadea81ab7a",
+    "usage": {
+      "prompt_tokens": 643,
+      "completion_tokens": 80,
+      "total_tokens": 723,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 515
+    },
+    "cost_usd": 0.000251268,
+    "http_status": 200
+  }
+}

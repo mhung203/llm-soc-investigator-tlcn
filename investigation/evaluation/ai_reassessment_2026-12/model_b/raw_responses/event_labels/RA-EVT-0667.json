@@ -1,0 +1,32 @@
+{
+  "id": "f067f270-e4b4-4554-a19b-de0229cebdbd",
+  "object": "chat.completion",
+  "created": 1798005833,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583355.164939 is a routine systemd-logind notice that user 'kali' opened a new local tty session; no authentication failure, privilege escalation, or malicious activity is indicated.\",\"source_event_ids\":[\"1791583355.164939\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 643,
+    "completion_tokens": 77,
+    "total_tokens": 720,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 515
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

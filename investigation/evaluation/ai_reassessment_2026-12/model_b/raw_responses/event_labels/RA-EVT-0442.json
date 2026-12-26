@@ -1,0 +1,32 @@
+{
+  "id": "aab4db89-40ec-4873-97dc-db560c37392e",
+  "object": "chat.completion",
+  "created": 1798005519,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791581701.140916 is a routine PAM session-open line from CRON for user root at 21:35:01, consistent with scheduled hourly cron execution on Linux-01; no auth failure, unusual process, or network activity indicating malicious behavior.\", \"source_event_ids\": [\"1791581701.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 644,
+    "completion_tokens": 94,
+    "total_tokens": 738,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 516
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

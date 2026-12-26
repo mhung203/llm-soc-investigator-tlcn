@@ -1,0 +1,32 @@
+{
+  "id": "08625bc3-0224-4f1a-956d-8b2cba323da5",
+  "object": "chat.completion",
+  "created": 1798005402,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791575813.115435 is a single sshd failed-password log for user kali from 192.168.186.185 (rule 5760). Failed SSH authentication alone does not indicate compromise or malicious activity, and no other corroborating events are supplied.\",\"source_event_ids\":[\"1791575813.115435\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 90,
+    "total_tokens": 753,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

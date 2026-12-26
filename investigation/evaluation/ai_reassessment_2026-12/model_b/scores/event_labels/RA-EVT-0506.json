@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0506",
+  "task": "event_labels",
+  "input_sha256": "2e8dd351e287637c33acd81cbfdbbe5be31694df4b99700a6bedf5557896bc2f",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583301.150249 records a successful SSH publickey authentication for user kali from an internal host (192.168.186.160), but a single authentication success with no accompanying anomaly, command activity, or baseline context cannot be classified as attack, benign noise, or corroborating evidence.",
+    "source_event_ids": [
+      "1791583301.150249"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a9285c6c-05e4-4854-8e45-021c0c912ef1",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 97,
+      "total_tokens": 797,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000288768,
+    "http_status": 200
+  }
+}

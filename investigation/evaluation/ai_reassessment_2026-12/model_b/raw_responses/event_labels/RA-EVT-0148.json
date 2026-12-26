@@ -1,0 +1,32 @@
+{
+  "id": "e96da36a-23ff-4802-b73a-9405ee6a1a4d",
+  "object": "chat.completion",
+  "created": 1798005104,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"supporting_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Source event 1791575595.75041 is an sshd failed-password event for user kali from 192.168.186.185; per the rubric, a failed SSH login alone does not prove account compromise, so it is at most supporting evidence of suspicious authentication activity rather than attack evidence.\",\"source_event_ids\":[\"1791575595.75041\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 97,
+    "total_tokens": 760,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

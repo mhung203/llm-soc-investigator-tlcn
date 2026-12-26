@@ -1,0 +1,80 @@
+{
+  "item_id": "OUT-0011-2",
+  "task": "llm_output_quality",
+  "input_sha256": "87ae4f60e8e47de527c3c123a146d836177d09c0c94d9146bfd787a83ee476bc",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "Claims about the event types and shared flow ID match the supplied records. The output appropriately treats successful, authorized, or consequential transfer as unconfirmed.",
+      "source_event_ids": [
+        "EVT-BLIND-0011-000001",
+        "EVT-BLIND-0011-000002"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "The findings and summary cite the relevant Event IDs. However, the recommendation’s specific reference to an 89-byte body does not cite the event containing that detail directly.",
+      "source_event_ids": [
+        "EVT-BLIND-0011-000002"
+      ],
+      "material_issues": [
+        "The 89-byte detail in the first recommendation is not tied to its source Event ID."
+      ]
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "It covers the main observations, key uncertainty, and relevant follow-up, but omits useful observed details such as the POST destination and that the recorded request body was complete.",
+      "source_event_ids": [
+        "EVT-BLIND-0011-000001",
+        "EVT-BLIND-0011-000002"
+      ],
+      "material_issues": [
+        "The output does not summarize the observed URL, endpoints, or body completeness."
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "It does not equate a POST or file-transfer classification with successful exfiltration, and uses insufficient_evidence rather than asserting severity or a confirmed MITRE technique.",
+      "source_event_ids": [
+        "EVT-BLIND-0011-000001",
+        "EVT-BLIND-0011-000002"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 4,
+      "rationale": "The proposed checks of authorization, payload legitimacy, and server-side receipt or storage are relevant next steps before reaching a conclusion.",
+      "source_event_ids": [
+        "EVT-BLIND-0011-000001",
+        "EVT-BLIND-0011-000002"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "A cautious, evidence-aligned assessment with actionable follow-up. Minor citation and detail omissions do not undermine its main conclusion."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0567ca67bc136119016b2b66b9241887d08c8ab346b2b844b1",
+    "usage": {
+      "input_tokens": 4403,
+      "input_tokens_details": {
+        "cache_write_tokens": 4400,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 4400
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1191,
+      "output_tokens_details": {
+        "reasoning_tokens": 639
+      },
+      "total_tokens": 5594
+    },
+    "cost_usd": 0.0011458,
+    "http_status": 200
+  }
+}

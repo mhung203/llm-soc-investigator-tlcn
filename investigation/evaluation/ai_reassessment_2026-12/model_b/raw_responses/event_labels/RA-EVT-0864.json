@@ -1,0 +1,32 @@
+{
+  "id": "eb2493a5-336c-45c7-9412-bc4881893059",
+  "object": "chat.completion",
+  "created": 1798006108,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"supporting_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791583445.187214 records a successful PAM login session opened for user kali on Linux-01 (rule 5501, severity 3). It indicates authenticated access and can support an investigation, but the log alone does not show malicious activity or compromise.\",\"source_event_ids\":[\"1791583445.187214\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 91,
+    "total_tokens": 754,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

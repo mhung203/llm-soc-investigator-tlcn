@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0585",
+  "task": "event_labels",
+  "input_sha256": "3c968e5e3dd405bcce269507ffcb97d34985e2c33f17bbbd5e56c4d477b9cbf4",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "The event is an internal HTTP POST to /upload with status 200 and an 89-byte closed file (stored=false), using curl. While a successful POST with fileinfo could reflect data transfer, the event lacks context (e.g., known exfil destination, sensitive content, or correlation with host telemetry) and HTTP POST alone does not prove exfiltration. Source event_id field is empty; source reference is suricata_eve.json line 1, flow_id 1016371334322607.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "316a9716-fdbe-40b7-bcad-ed7ac7e42f0e",
+    "usage": {
+      "prompt_tokens": 846,
+      "completion_tokens": 133,
+      "total_tokens": 979,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 718
+    },
+    "cost_usd": 0.000375768,
+    "http_status": 200
+  }
+}

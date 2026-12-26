@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0661",
+  "task": "event_labels",
+  "input_sha256": "91eaeb2834e5a6477b13058c99d78929e6e78c83b35245e790b67227381f7bb3",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583355.163599 is a routine PAM 'session closed for user kali' message from sshd-session on Linux-01 (rule_id 5502, severity 3). It records session teardown only, with no failed logins, privilege changes, or other malicious indicators, so it is benign administrative telemetry.",
+    "source_event_ids": [
+      "1791583355.163599"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2c5e98e6-8961-4266-8d2c-acaad3136f38",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 110,
+      "total_tokens": 761,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000289668,
+    "http_status": 200
+  }
+}

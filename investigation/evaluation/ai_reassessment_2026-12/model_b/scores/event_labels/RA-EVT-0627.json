@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0627",
+  "task": "event_labels",
+  "input_sha256": "85281db32ad57289f1950188f0b22156a1504934b0858441145c70c22c8ec5d7",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583337.160653 is a routine systemd log recording normal deactivation of a session scope on Linux-01, with no security-relevant indicators.",
+    "source_event_ids": [
+      "1791583337.160653"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "708e6a99-b0ef-42af-922e-fb0b44f295f4",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 68,
+      "total_tokens": 694,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.00023176799999999998,
+    "http_status": 200
+  }
+}

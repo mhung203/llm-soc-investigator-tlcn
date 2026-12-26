@@ -1,0 +1,32 @@
+{
+  "id": "073413b6-6dfc-4b6c-8fc9-173100803138",
+  "object": "chat.completion",
+  "created": 1798005377,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Source event 1791575807.114047 is a single Wazuh alert (rule 5760) for a failed SSH password for user kali from 192.168.186.185, with no indication of success or follow-on activity. Per the rubric, a failed SSH login does not prove account compromise, and there is no corroborating evidence of an attack in this event alone; it is routine authentication-failure noise.\",\"source_event_ids\":[\"1791575807.114047\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 121,
+    "total_tokens": 784,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 535
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

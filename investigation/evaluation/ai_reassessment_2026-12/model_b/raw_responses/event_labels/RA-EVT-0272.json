@@ -1,0 +1,32 @@
+{
+  "id": "d5c82f15-2f59-4603-8c56-f32bffc8a0c9",
+  "object": "chat.completion",
+  "created": 1798005283,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"The only supplied event is an unalerted Suricata flow record for a short, closed internal SSH session (192.168.186.185:43034 to 192.168.186.186:22), with no alert or rule match. The flow field and start/end times (about 75 ms apart) are inconsistent, which further weakens its evidentiary value. With no authentication, command, or alert evidence, the event alone is ordinary network telemetry rather than attack or supporting evidence. The source_event_id field is empty, so citation is by source_file and source_line.\",\"source_event_ids\":[\"suricata_eve.json:5\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 896,
+    "completion_tokens": 156,
+    "total_tokens": 1052,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 768
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

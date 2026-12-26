@@ -1,0 +1,33 @@
+{
+  "item_id": "RA-EVT-0588",
+  "task": "event_labels",
+  "input_sha256": "c6c7842240829b1f136c2fd75ee25106fa414304072a2b850d4aea7dd271e738",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "An HTTP POST to /upload with status 200 and a 9-byte fileinfo entry shows a small transfer but no rule signature or suspicious content; a single POST does not prove successful exfiltration or compromise, so the event alone cannot be classified reliably.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "05d1bcde-a3a2-4f78-a486-92e55c8bac2c",
+    "usage": {
+      "prompt_tokens": 846,
+      "completion_tokens": 85,
+      "total_tokens": 931,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 718
+    },
+    "cost_usd": 0.000318168,
+    "http_status": 200
+  }
+}

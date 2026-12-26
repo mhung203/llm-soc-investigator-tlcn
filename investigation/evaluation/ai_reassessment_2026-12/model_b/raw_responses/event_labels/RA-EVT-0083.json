@@ -1,0 +1,32 @@
+{
+  "id": "53aede1b-f0fa-4ca6-a148-966c89d403a4",
+  "object": "chat.completion",
+  "created": 1798005014,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"supporting_evidence\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791573425.71739 shows repeated failed PAM authentication attempts for user kali over SSH from 192.168.186.185, consistent with password guessing/brute force against Linux-01. This corroborates attempted intrusion but does not prove compromise, so it is supporting rather than attack evidence of account takeover.\", \"source_event_ids\": [\"1791573425.71739\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 689,
+    "completion_tokens": 107,
+    "total_tokens": 796,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 561
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

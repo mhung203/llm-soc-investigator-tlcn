@@ -1,0 +1,32 @@
+{
+  "id": "3ea8bff0-675e-4a48-bb2b-d80d45fc8e3e",
+  "object": "chat.completion",
+  "created": 1798004730,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791569756.59997 is a routine ossec 'df -P' filesystem usage output showing /dev/sda3 at 61% for /etc/filebeat. No security-relevant activity is present, but the record also carries no attack or baseline context, so it cannot be reliably classified as noise versus benign monitoring; insufficient evidence is the appropriate conservative label.\",\"source_event_ids\":[\"1791569756.59997\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 625,
+    "completion_tokens": 113,
+    "total_tokens": 738,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 497
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

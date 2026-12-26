@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0728",
+  "task": "event_labels",
+  "input_sha256": "5b02edae9fd01ff31447b024ba8612b7e9dd4bf170873bff655612682473c755",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583391.172524 is a successful publickey SSH authentication for user kali from 192.168.186.160. This is not itself an attack, but authenticated access is useful supporting context for investigating subsequent activity; the event alone does not establish compromise or maliciousness.",
+    "source_event_ids": [
+      "1791583391.172524"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c119f95c-2266-4cc0-b4e4-4f3ad46458de",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 94,
+      "total_tokens": 794,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000285168,
+    "http_status": 200
+  }
+}

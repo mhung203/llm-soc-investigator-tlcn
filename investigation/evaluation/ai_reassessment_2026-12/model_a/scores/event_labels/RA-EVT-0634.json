@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0634",
+  "task": "event_labels",
+  "input_sha256": "a9d4a36ae9853577094ce2efd3ad9443a082fd77822d3ea377286cf6c635c4ee",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The alert reports a file added at `/home/kali/exfil-lab/EX-005.txt`, but provides no evidence about who added it or whether the activity was malicious. Event 1791583354.161035 alone cannot be classified reliably.",
+    "source_event_ids": [
+      "1791583354.161035"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_08d600d793d447ce016b2b644b2a2487d0af59fbc55330acb7",
+    "usage": {
+      "input_tokens": 567,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 173,
+      "output_tokens_details": {
+        "reasoning_tokens": 77
+      },
+      "total_tokens": 740
+    },
+    "cost_usd": 0.0001432,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "item_id": "OUT-0012-1",
+  "task": "llm_output_quality",
+  "input_sha256": "db62c6119cc8885450a5f1b0c25849a0419e2d97e5c83549b10ad48d420003d7",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "The output accurately reports the two event types and shared flow ID, and appropriately avoids claiming unauthorized or successful exfiltration. Its conclusions are consistent with the supplied event records.",
+      "source_event_ids": [
+        "EVT-BLIND-0012-000001",
+        "EVT-BLIND-0012-000002"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Findings, severity, and the MITRE assessment cite the relevant Event IDs; the same-flow claim cites both events. Recommendations are linked to findings and guidance documents without treating the guidance as incident evidence.",
+      "source_event_ids": [
+        "EVT-BLIND-0012-000001",
+        "EVT-BLIND-0012-000002"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "The report covers the key uncertainty and next steps, but omits useful transfer details: the captured request body is marked complete and 89 bytes, while fileinfo says stored=false. It also does not flag that the HTTP event timestamp differs from the embedded request timestamp.",
+      "source_event_ids": [
+        "EVT-BLIND-0012-000001",
+        "EVT-BLIND-0012-000002"
+      ],
+      "material_issues": [
+        "Does not surface the 89-byte complete body and fileinfo stored=false details.",
+        "Does not note the difference between the HTTP event timestamp and the embedded request timestamp."
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "The output keeps the severity and technique mapping at insufficient evidence and distinguishes observed HTTP activity from proof of unauthorized transfer or successful receipt.",
+      "source_event_ids": [
+        "EVT-BLIND-0012-000001",
+        "EVT-BLIND-0012-000002"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "Checking destination-side logs and preserving the PCAP are relevant, proportionate actions. The report could be more useful by explicitly asking analysts to reconcile the timestamp discrepancy and examine the captured request body.",
+      "source_event_ids": [
+        "EVT-BLIND-0012-000001",
+        "EVT-BLIND-0012-000002"
+      ],
+      "material_issues": [
+        "Recommended follow-up does not explicitly address timestamp reconciliation or inspection of the captured body."
+      ]
+    },
+    "overall_rationale": "A grounded, cautious assessment with clear event citations and useful follow-up. Its main limitations are omitted transfer details and failure to call out a timestamp discrepancy that merits analyst review."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_09a9bcaaa8f5a9ac016b2b66bf9a0487d0b7eba5f43b77208a",
+    "usage": {
+      "input_tokens": 4553,
+      "input_tokens_details": {
+        "cache_write_tokens": 4550,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 4550
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1451,
+      "output_tokens_details": {
+        "reasoning_tokens": 821
+      },
+      "total_tokens": 6004
+    },
+    "cost_usd": 0.00129455,
+    "http_status": 200
+  }
+}

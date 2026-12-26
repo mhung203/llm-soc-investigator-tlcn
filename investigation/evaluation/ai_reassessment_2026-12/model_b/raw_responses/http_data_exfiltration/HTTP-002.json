@@ -1,0 +1,32 @@
+{
+  "id": "731a3cac-485e-4f91-8983-c439d91632de",
+  "object": "chat.completion",
+  "created": 1798006166,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"decision\":\"true\",\"confidence_1_to_5\":4,\"rationale\":\"The pcap contains a POST /upload with Content-Length 89 and X-Filename: EX-002.txt from 192.168.186.186 to 192.168.186.185:8081, and the server returned an HTTP 200 response. Suricata flow 587510258676591 corroborates the POST to /upload (status 200) with an 89-byte file state CLOSED, and the preceding syscheck event shows EX-002.txt (89 bytes) added on the host. This constitutes a successful HTTP data transfer, though the payload itself is described as synthetic lab data.\",\"supporting_sources\":[\"traffic.pcap\",\"suricata_eve.json flow_id 587510258676591\",\"alerts.json Event ID 1791583301.146866\",\"archives.json Event ID 1791583301.146429\"],\"against_sources\":[\"suricata_eve.json fileinfo stored=false\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15118,
+    "completion_tokens": 218,
+    "total_tokens": 15336,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 14990
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

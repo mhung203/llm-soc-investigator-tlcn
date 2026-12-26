@@ -1,0 +1,32 @@
+{
+  "id": "2f06f895-e6ca-45c1-af33-1876a0a74b40",
+  "object": "chat.completion",
+  "created": 1798007070,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791580692.139405 is a routine Wazuh archive capture of a `df -P` filesystem output showing tmpfs at 1% usage on /tmp, with no attack indicators or security-relevant context supplied.\",\"source_event_ids\":[\"1791580692.139405\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 624,
+    "completion_tokens": 83,
+    "total_tokens": 707,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 240
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

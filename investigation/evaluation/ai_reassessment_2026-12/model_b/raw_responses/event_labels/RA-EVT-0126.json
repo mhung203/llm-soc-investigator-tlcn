@@ -1,0 +1,32 @@
+{
+  "id": "cc737102-c9a8-44d2-af6f-b3c69da01771",
+  "object": "chat.completion",
+  "created": 1798005074,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"Suricata stats event (source_file suricata_eve.json line 15, timestamp 2026-10-09T19:17:02.373191+00:00) reports only aggregate engine counters (packet, decoder, flow, app-layer totals) with zero drops/errors and no per-flow or alert detail. It carries no adversary activity indicators and is routine telemetry noise.\",\"source_event_ids\":[\"\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3503,
+    "completion_tokens": 109,
+    "total_tokens": 3612,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3375
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

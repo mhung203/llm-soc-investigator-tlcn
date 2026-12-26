@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0555",
+  "task": "event_labels",
+  "input_sha256": "a511fba7340f1c13565028e8d39f831e13917618a901df9a978a016ce4305c35",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "The Wazuh archive event 1791583319.151589 records a successful publickey SSH login for user kali from a private LAN address (192.168.186.160) with severity 3 and benign-looking process/normal authentication. A success alone indicates access, not malicious activity, and without prior failed attempts, unusual source, privilege escalation, or follow-on activity in the supplied evidence it cannot be reliably classified as attack or noise.",
+    "source_event_ids": [
+      "1791583319.151589"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "7fe5054e-ab29-48f0-9722-906ae9abcabc",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 125,
+      "total_tokens": 825,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.00032236799999999996,
+    "http_status": 200
+  }
+}

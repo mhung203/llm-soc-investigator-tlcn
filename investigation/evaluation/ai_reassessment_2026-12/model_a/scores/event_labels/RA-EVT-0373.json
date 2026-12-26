@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0373",
+  "task": "event_labels",
+  "input_sha256": "6bf7d76eac8ed4f07dbc68164692554f50fe179f74817157b6ccee872bb653af",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "A routine systemd message reports that the Xfce configuration service started; the event contains no indication of malicious activity (source event 1791580684.139405).",
+    "source_event_ids": [
+      "1791580684.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_05bc0c0fbbde5ba5016b2b62cc64a887d0b929dcbdef282710",
+    "usage": {
+      "input_tokens": 569,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 120,
+      "output_tokens_details": {
+        "reasoning_tokens": 42
+      },
+      "total_tokens": 689
+    },
+    "cost_usd": 0.00011690000000000001,
+    "http_status": 200
+  }
+}

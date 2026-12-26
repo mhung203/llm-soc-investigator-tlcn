@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0634",
+  "task": "event_labels",
+  "input_sha256": "a9d4a36ae9853577094ce2efd3ad9443a082fd77822d3ea377286cf6c635c4ee",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583354.161035 is a low-severity Wazuh alert (rule 554) reporting that '/home/kali/exfil-lab/EX-005.txt' was added in realtime mode. A file addition alone, even in a directory named 'exfil-lab', does not demonstrate malicious activity, exfiltration, or compromise; it could be routine lab or test activity. No source/destination, user, process, or network context beyond the alert fields is provided, so the event cannot be reliably classified.",
+    "source_event_ids": [
+      "1791583354.161035"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "1c3e1ddb-96c2-440b-983d-d0ecdd780924",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 145,
+      "total_tokens": 773,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.000324768,
+    "http_status": 200
+  }
+}

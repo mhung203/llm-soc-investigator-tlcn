@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0565",
+  "task": "event_labels",
+  "input_sha256": "1ee2016ae1c3e6d3ddb4a775ad5dfad26ba22eef8996518cba810eb5a1f8167c",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583319.153250 records a successful public-key SSH authentication for user 'kali' from 192.168.186.160 (rule 5715), which is relevant to tracking interactive access to Linux-01, but authentication success alone does not establish malicious activity or compromise across this environment.",
+    "source_event_ids": [
+      "1791583319.153250"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "6f270723-d2b8-4e85-9917-2a029c9e4c27",
+    "usage": {
+      "prompt_tokens": 700,
+      "completion_tokens": 99,
+      "total_tokens": 799,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 572
+    },
+    "cost_usd": 0.000291168,
+    "http_status": 200
+  }
+}

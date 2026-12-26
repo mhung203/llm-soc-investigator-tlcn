@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0707",
+  "task": "event_labels",
+  "input_sha256": "0fa1b40dcee7114df22356e64fb52d9c6490d7fee9aa182ad856b6a3644fe18f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583373.168759 is a routine systemd session scope deactivation on Linux-01, with no security-relevant fields indicating an attack or supporting indicator.",
+    "source_event_ids": [
+      "1791583373.168759"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "e4438b43-c255-4e75-85e7-3d3f1ea0d2d1",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 69,
+      "total_tokens": 695,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000232968,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0177",
+  "task": "event_labels",
+  "input_sha256": "41796c00d597a1112b944acf4b3263fa8d1f8ca9d6681e196e909e4d7022da45",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575619.79313 is a routine systemd message indicating xfconfd.service started on Linux-01; no security-relevant indicators or anomalous context are present.",
+    "source_event_ids": [
+      "1791575619.79313"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "48fec21d-3f60-4fe2-b5ab-fe49599abdcb",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 71,
+      "total_tokens": 701,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000236568,
+    "http_status": 200
+  }
+}

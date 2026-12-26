@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0859",
+  "task": "event_labels",
+  "input_sha256": "39c483d1c386af64a19ca3336ef07451a4ea9fc5dbdb53429a2de1c433560390",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583444.184650 is a low-severity Wazuh file-addition alert for '/home/kali/exfil-lab/EX-010.txt' with no user, process, destination, or transfer fields. The path hints at lab exfiltration activity, but a file addition alone does not establish malicious activity or data leaving the host; it is likely benign/lab artifact or at most context, not classifiable as attack evidence from this event alone.",
+    "source_event_ids": [
+      "1791583444.184650"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a9105904-bcf8-4722-a61e-1988b8c290ad",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 132,
+      "total_tokens": 760,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.00030916799999999996,
+    "http_status": 200
+  }
+}

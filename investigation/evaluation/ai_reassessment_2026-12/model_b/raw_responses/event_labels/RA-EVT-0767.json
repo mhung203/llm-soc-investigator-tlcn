@@ -1,0 +1,32 @@
+{
+  "id": "99222576-1de5-4e59-acb9-2a34eaead626",
+  "object": "chat.completion",
+  "created": 1798005973,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"The Suricata HTTP event (source_line 3, flow 168153952753815) shows a single internal POST to /upload returning status 200 with a 9-byte response body. A single POST, even with a 200 status, does not establish successful data exfiltration or malicious activity; it could be routine application traffic. Without payload size, content, or corroborating context, the event alone cannot be reliably classified.\",\"source_event_ids\":[\"168153952753815\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 793,
+    "completion_tokens": 123,
+    "total_tokens": 916,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 665
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

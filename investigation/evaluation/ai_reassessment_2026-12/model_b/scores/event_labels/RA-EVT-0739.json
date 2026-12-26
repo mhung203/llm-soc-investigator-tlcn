@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0739",
+  "task": "event_labels",
+  "input_sha256": "491ab11c76a45c22ec17674615a05fd339af2b3db0870083c05e21f6d8fe7701",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583391.171705 is only an sshd-session disconnect from 192.168.186.160, with no authentication success, failure, or other malicious indicator shown; alone it is routine session teardown and carries no attack signal.",
+    "source_event_ids": [
+      "1791583391.171705"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "eeecbb17-b572-4979-9b7d-de95ad7fdeb6",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 87,
+      "total_tokens": 738,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.00026206799999999996,
+    "http_status": 200
+  }
+}

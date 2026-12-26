@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0316",
+  "task": "event_labels",
+  "input_sha256": "1c924186c87c17769ec2ffdd2b72841ea38ef302f8cd1174ffc02ee5fb796a51",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575771.106943 is an sshd disconnect during preauthentication for user kali; no successful login, command execution, or other compromise indicator is present, so it carries no attack or supporting significance.",
+    "source_event_ids": [
+      "1791575771.106943"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2d4a5e96-5b8f-439b-960b-4a1c04bafa25",
+    "usage": {
+      "prompt_tokens": 652,
+      "completion_tokens": 78,
+      "total_tokens": 730,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 524
+    },
+    "cost_usd": 0.000251568,
+    "http_status": 200
+  }
+}

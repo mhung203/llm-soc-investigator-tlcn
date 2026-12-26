@@ -1,0 +1,32 @@
+{
+  "id": "b0ba30b8-ce6e-46c6-a161-d5066d9a1821",
+  "object": "chat.completion",
+  "created": 1798005048,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791573425.71254 is an sshd-session log showing a preauth connection from 192.168.186.185 closed by an authenticating user 'kali'. It records no successful authentication or failure explicitly and no compromise indicator, so it cannot be classified reliably as attack, supporting, or noise.\",\"source_event_ids\":[\"1791573425.71254\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 102,
+    "total_tokens": 754,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 524
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

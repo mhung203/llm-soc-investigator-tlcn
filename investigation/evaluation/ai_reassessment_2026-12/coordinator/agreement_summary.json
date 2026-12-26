@@ -1,0 +1,153 @@
+{
+  "evaluation_id": "ai_reassessment_2026-12",
+  "evaluator_type": "two_independent_ai_models",
+  "accuracy_claimed": false,
+  "interpretation": "Agreement measures evaluator agreement only; it does not establish correctness.",
+  "tasks": {
+    "event_labels": {
+      "model_a_items": 903,
+      "model_b_items": 903,
+      "paired_items": 903,
+      "unpaired_model_a": [],
+      "unpaired_model_b": [],
+      "metrics": {
+        "label": {
+          "n": 903,
+          "agreements": 549,
+          "agreement_rate": 0.6079734219269103,
+          "cohen_kappa": 0.3186038778329155
+        }
+      }
+    },
+    "http_data_exfiltration": {
+      "model_a_items": 10,
+      "model_b_items": 10,
+      "paired_items": 10,
+      "unpaired_model_a": [],
+      "unpaired_model_b": [],
+      "metrics": {
+        "decision": {
+          "n": 10,
+          "agreements": 10,
+          "agreement_rate": 1.0,
+          "cohen_kappa": null
+        }
+      }
+    },
+    "llm_output_quality": {
+      "model_a_items": 44,
+      "model_b_items": 44,
+      "paired_items": 44,
+      "unpaired_model_a": [],
+      "unpaired_model_b": [],
+      "metrics": {
+        "grounding": {
+          "n": 44,
+          "agreements": 11,
+          "agreement_rate": 0.25,
+          "quadratic_weighted_kappa": 0.04232164449818643
+        },
+        "citation_quality": {
+          "n": 44,
+          "agreements": 24,
+          "agreement_rate": 0.5454545454545454,
+          "quadratic_weighted_kappa": 0.08141962421711924
+        },
+        "completeness": {
+          "n": 44,
+          "agreements": 29,
+          "agreement_rate": 0.6590909090909091,
+          "quadratic_weighted_kappa": 0.06249999999999989
+        },
+        "calibration": {
+          "n": 44,
+          "agreements": 8,
+          "agreement_rate": 0.18181818181818182,
+          "quadratic_weighted_kappa": 0.0
+        },
+        "operational_value": {
+          "n": 44,
+          "agreements": 27,
+          "agreement_rate": 0.6136363636363636,
+          "quadratic_weighted_kappa": 0.01058201058201047
+        }
+      }
+    },
+    "report_pair_quality": {
+      "model_a_items": 22,
+      "model_b_items": 22,
+      "paired_items": 22,
+      "unpaired_model_a": [],
+      "unpaired_model_b": [],
+      "metrics": {
+        "candidate_a.grounding": {
+          "n": 22,
+          "agreements": 16,
+          "agreement_rate": 0.7272727272727273,
+          "quadratic_weighted_kappa": 0.3125
+        },
+        "candidate_a.citation_quality": {
+          "n": 22,
+          "agreements": 15,
+          "agreement_rate": 0.6818181818181818,
+          "quadratic_weighted_kappa": 0.5882352941176471
+        },
+        "candidate_a.completeness": {
+          "n": 22,
+          "agreements": 15,
+          "agreement_rate": 0.6818181818181818,
+          "quadratic_weighted_kappa": 0.7072243346007605
+        },
+        "candidate_a.calibration": {
+          "n": 22,
+          "agreements": 18,
+          "agreement_rate": 0.8181818181818182,
+          "quadratic_weighted_kappa": 0.0
+        },
+        "candidate_a.operational_value": {
+          "n": 22,
+          "agreements": 19,
+          "agreement_rate": 0.8636363636363636,
+          "quadratic_weighted_kappa": 0.7317073170731707
+        },
+        "candidate_b.grounding": {
+          "n": 22,
+          "agreements": 11,
+          "agreement_rate": 0.5,
+          "quadratic_weighted_kappa": -0.04761904761904745
+        },
+        "candidate_b.citation_quality": {
+          "n": 22,
+          "agreements": 10,
+          "agreement_rate": 0.45454545454545453,
+          "quadratic_weighted_kappa": 0.24571428571428577
+        },
+        "candidate_b.completeness": {
+          "n": 22,
+          "agreements": 12,
+          "agreement_rate": 0.5454545454545454,
+          "quadratic_weighted_kappa": 0.5546558704453441
+        },
+        "candidate_b.calibration": {
+          "n": 22,
+          "agreements": 14,
+          "agreement_rate": 0.6363636363636364,
+          "quadratic_weighted_kappa": 0.3085714285714286
+        },
+        "candidate_b.operational_value": {
+          "n": 22,
+          "agreements": 18,
+          "agreement_rate": 0.8181818181818182,
+          "quadratic_weighted_kappa": 0.6857142857142857
+        },
+        "winner": {
+          "n": 22,
+          "agreements": 17,
+          "agreement_rate": 0.7727272727272727,
+          "cohen_kappa": 0.5217391304347825
+        }
+      }
+    }
+  },
+  "disagreement_count": 552
+}

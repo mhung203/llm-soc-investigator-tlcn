@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0834",
+  "task": "event_labels",
+  "input_sha256": "6075b9708f7c2277fd75ae3e1586e083a9a5a42dc3504788be652285e8963e70",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583427.181588 is a routine systemd-logind notice that session 130 was removed; it shows no authentication failure, suspicious process activity, or network transfer to indicate an attack.",
+    "source_event_ids": [
+      "1791583427.181588"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "edf0cb57-bc70-4975-8f85-2177752f1156",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 80,
+      "total_tokens": 706,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000246168,
+    "http_status": 200
+  }
+}

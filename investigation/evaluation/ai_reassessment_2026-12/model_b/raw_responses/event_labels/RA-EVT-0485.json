@@ -1,0 +1,32 @@
+{
+  "id": "502b7597-ca85-44b5-85ef-bfc5a7b3c137",
+  "object": "chat.completion",
+  "created": 1798005574,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"Source event 1791582133.140916 is a routine Wazuh command output from 'df -P' showing tmpfs filesystem usage at 1%. No security-relevant anomaly or indicator of attack is present.\",\"source_event_ids\":[\"1791582133.140916\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 626,
+    "completion_tokens": 79,
+    "total_tokens": 705,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 498
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

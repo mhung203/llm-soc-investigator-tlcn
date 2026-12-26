@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0120",
+  "task": "event_labels",
+  "input_sha256": "5235022c554019ab3a94b9b6aaf0cc5487bd6483f231e40fc4f5845d3a1a07d8",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "The Suricata flow event (source_event_id empty, source_file suricata_eve.json line 9, flow_id 117408250387882) records a brief, closed TCP/SSH flow from 192.168.186.185 to 192.168.186.186:22 with only 5 packets to server and 4 to client, no alert, and no rule or signature; this is consistent with routine SSH connection setup or probing but contains no authentication, payload, or alert evidence to support a malicious or benign determination.",
+    "source_event_ids": [
+      "117408250387882"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "248592f6-d010-4095-ae5e-f0272492c6bb",
+    "usage": {
+      "prompt_tokens": 898,
+      "completion_tokens": 146,
+      "total_tokens": 1044,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 770
+    },
+    "cost_usd": 0.00040696799999999996,
+    "http_status": 200
+  }
+}

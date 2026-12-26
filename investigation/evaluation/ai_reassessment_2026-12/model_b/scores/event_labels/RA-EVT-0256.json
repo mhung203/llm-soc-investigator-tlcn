@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0256",
+  "task": "event_labels",
+  "input_sha256": "39725dc5c4df36b9eda0cc4bbe23ff64f9718808d877b50fbdf65d815884a90c",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575709.94921 is a routine sshd pre-authentication disconnect from 192.168.186.185 (\"Bye Bye [preauth]\") with no login success, failure, or compromise indicator; benign connection teardown.",
+    "source_event_ids": [
+      "1791575709.94921"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "db461964-a8b4-4a5e-b0f3-7be462d59210",
+    "usage": {
+      "prompt_tokens": 655,
+      "completion_tokens": 88,
+      "total_tokens": 743,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 527
+    },
+    "cost_usd": 0.000264468,
+    "http_status": 200
+  }
+}

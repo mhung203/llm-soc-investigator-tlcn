@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0023",
+  "task": "event_labels",
+  "input_sha256": "38c4ae3a76f1caa48bffb46c58726f2df413d23dfea7e25a8d06809e5f01e746",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Source event 1791569756.59997 is a routine Wazuh command output for 'df -P' showing tmpfs disk usage at 0%; it contains no security-relevant activity, indicators, or context to classify as attack or supporting evidence.",
+    "source_event_ids": [
+      "1791569756.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2195e273-f5eb-4cc1-9839-1901c42550f4",
+    "usage": {
+      "prompt_tokens": 620,
+      "completion_tokens": 86,
+      "total_tokens": 706,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 492
+    },
+    "cost_usd": 0.000251568,
+    "http_status": 200
+  }
+}

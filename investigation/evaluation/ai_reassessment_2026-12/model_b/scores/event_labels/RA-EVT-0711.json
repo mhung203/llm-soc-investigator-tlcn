@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0711",
+  "task": "event_labels",
+  "input_sha256": "88f780708e37e3d73f2bda62e3bf8b3caa5a3264793330ec4e92c3c7f6326a78",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Wazuh event 1791583373.169141 records a PAM SSH session opened for user kali on Linux-01, indicating an interactive login rather than a failed attempt; alone it does not establish compromise or malicious activity but may support broader investigation if correlated with suspicious actions.",
+    "source_event_ids": [
+      "1791583373.169141"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "14807c53-45b8-451c-847c-5ba0dda0148c",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 92,
+      "total_tokens": 755,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000271668,
+    "http_status": 200
+  }
+}

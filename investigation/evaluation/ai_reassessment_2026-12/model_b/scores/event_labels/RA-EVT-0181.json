@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0181",
+  "task": "event_labels",
+  "input_sha256": "d2b6deb5ba542b8b6fa8ff7c6a7b650097ae41c136b9696831385ca43f921de5",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575623.79728 is a single unix_chkpwd password check failure for user kali, with no follow-on authentication success, privilege use, or other corroborating compromise indicators. It is expected background activity rather than attack or supporting evidence.",
+    "source_event_ids": [
+      "1791575623.79728"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "54a30112-219d-4433-95c1-fb9547547c8d",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 86,
+      "total_tokens": 736,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000260568,
+    "http_status": 200
+  }
+}

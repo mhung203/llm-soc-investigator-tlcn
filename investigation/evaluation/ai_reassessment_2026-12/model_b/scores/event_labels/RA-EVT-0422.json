@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0422",
+  "task": "event_labels",
+  "input_sha256": "f5a1961fd30400258e51d41d0b5c45319e9bc0f1e499a36e13cf75d8e927d17b",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791581413.140110 is a routine Wazuh archive output of a df -P filesystem check showing udev at /dev with 0% usage; no suspicious activity, authentication, or network indicators are present.",
+    "source_event_ids": [
+      "1791581413.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ae8201ba-f1dd-4f79-8a6c-d014781e6b5f",
+    "usage": {
+      "prompt_tokens": 625,
+      "completion_tokens": 83,
+      "total_tokens": 708,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 497
+    },
+    "cost_usd": 0.000249468,
+    "http_status": 200
+  }
+}

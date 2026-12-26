@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0039",
+  "task": "event_labels",
+  "input_sha256": "48d862030b79ee8fcbcb13eb0a7e6d3b583958598b447b8cff1432efd7f52bac",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is routine disk-usage output showing a mount at 0% usage, with no indication of malicious activity (source_event_id: 1791570034.59997).",
+    "source_event_ids": [
+      "1791570034.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_08ed0c64f9950605016b2b68aaef4c87d0bdb4b607d7f91f3d",
+    "usage": {
+      "input_tokens": 572,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 108,
+      "output_tokens_details": {
+        "reasoning_tokens": 29
+      },
+      "total_tokens": 680
+    },
+    "cost_usd": 0.00011119999999999999,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

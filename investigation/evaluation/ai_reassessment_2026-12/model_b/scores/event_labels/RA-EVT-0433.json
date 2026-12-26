@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0433",
+  "task": "event_labels",
+  "input_sha256": "55f326445e5cbb6d3a37b0f7179e3b17f3b52929726287980879e414eb1f3545",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The only supplied content is a routine Wazuh manager 'df -P' disk-usage check showing 63% usage on '/'; it contains no security-relevant indicators of attack or compromise.",
+    "source_event_ids": [
+      "1791581638.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c8f0e310-4bbf-4dbc-a8d5-ecb51b79b723",
+    "usage": {
+      "prompt_tokens": 618,
+      "completion_tokens": 73,
+      "total_tokens": 691,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 490
+    },
+    "cost_usd": 0.000235368,
+    "http_status": 200
+  }
+}

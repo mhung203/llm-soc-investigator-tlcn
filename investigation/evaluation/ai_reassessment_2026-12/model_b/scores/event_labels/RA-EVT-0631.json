@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0631",
+  "task": "event_labels",
+  "input_sha256": "d7b04e0c58b4d3fc4ed935fcf9a7640f1a08d1dd35c6c97a1c7e0cb61a7e735e",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "The Suricata alert is informational (ET INFO Python BaseHTTP ServerBanner, severity 3, action allowed) and the HTTP POST to /upload returned status 200 with only 9 bytes and no stored file, so it neither proves compromise nor successful exfiltration. The source_event_id field is empty; the only citable reference is suricata_eve.json line 2 / flow 1868722627771304.",
+    "source_event_ids": [
+      "flow_id:1868722627771304"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f4073196-874e-4924-a337-7ed4edd8acd5",
+    "usage": {
+      "prompt_tokens": 1111,
+      "completion_tokens": 131,
+      "total_tokens": 1242,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 983
+    },
+    "cost_usd": 0.00045286799999999993,
+    "http_status": 200
+  }
+}

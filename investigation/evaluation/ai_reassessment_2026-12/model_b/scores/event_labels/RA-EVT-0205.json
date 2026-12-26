@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0205",
+  "task": "event_labels",
+  "input_sha256": "3c020e5d65d91748068e7da6b196bd6cabe32a7fa131969fdaa0f4110dbe78f5",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791575649.83747 records a PAM authentication failure for user kali from 192.168.186.185 via sshd-session on Linux-01 (rule 5503). This is credible precursor activity suggesting a failed SSH login attempt, but a failed login alone does not prove account compromise. It is therefore supporting evidence rather than attack evidence.",
+    "source_event_ids": [
+      "1791575649.83747"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "3647a406-c73c-4d93-845f-b71038a4ecf8",
+    "usage": {
+      "prompt_tokens": 688,
+      "completion_tokens": 110,
+      "total_tokens": 798,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 560
+    },
+    "cost_usd": 0.000300768,
+    "http_status": 200
+  }
+}

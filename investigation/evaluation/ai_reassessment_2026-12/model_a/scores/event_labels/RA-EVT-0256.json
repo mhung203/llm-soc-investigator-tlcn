@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0256",
+  "task": "event_labels",
+  "input_sha256": "39725dc5c4df36b9eda0cc4bbe23ff64f9718808d877b50fbdf65d815884a90c",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The pre-authentication disconnect shows a connection ending, but does not establish malicious activity or an authentication attempt. Source event 1791575709.94921 alone is insufficient to classify reliably.",
+    "source_event_ids": [
+      "1791575709.94921"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0656de0f5daf100b016b2b61f6f69887d0b452484e4c985cdf",
+    "usage": {
+      "input_tokens": 591,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 280,
+      "output_tokens_details": {
+        "reasoning_tokens": 197
+      },
+      "total_tokens": 871
+    },
+    "cost_usd": 0.0001991,
+    "http_status": 200
+  }
+}

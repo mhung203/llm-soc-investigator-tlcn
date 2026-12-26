@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0838",
+  "task": "event_labels",
+  "input_sha256": "c9719344414ded157fe03f261eddd6d461c7fd37592c8a6df2cfd57093c7146f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583427.182491 is a routine systemd notification that a local user session (session-131.scope for User kali) started on Linux-01; it contains no authentication failure, network activity, or suspicious process behavior.",
+    "source_event_ids": [
+      "1791583427.182491"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "67ef170e-1a46-4329-8cda-2d89a1f2b4ee",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 83,
+      "total_tokens": 713,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000250968,
+    "http_status": 200
+  }
+}

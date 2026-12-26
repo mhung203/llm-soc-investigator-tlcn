@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0521",
+  "task": "event_labels",
+  "input_sha256": "da65d10b04eb1a3962befcb8a79bd75c6acaa795937c74384d86da47f16aa0bd",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583301.148909 records a PAM session opened for user kali via sshd-session, but it lacks source IP, authentication outcome detail, and surrounding context. A successful session open alone does not establish whether the login was authorized or part of an attack, so classification cannot be reliably determined from this event alone.",
+    "source_event_ids": [
+      "1791583301.148909"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "8ec9cc14-537d-4d8c-a40d-e8fcd8a8897e",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 108,
+      "total_tokens": 771,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000290868,
+    "http_status": 200
+  }
+}

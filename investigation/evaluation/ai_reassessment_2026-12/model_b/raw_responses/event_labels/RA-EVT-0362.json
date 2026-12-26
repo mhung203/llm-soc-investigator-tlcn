@@ -1,0 +1,32 @@
+{
+  "id": "286ce00c-64ca-4d3f-b123-dc4ef0fefe79",
+  "object": "chat.completion",
+  "created": 1798005416,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":4,\"rationale\":\"Event RA-EVT-0362 is a single closed Suricata flow record (line 7 of suricata_eve.json, flow_id 1958738202039936) showing only 12 packets/2019 bytes to server and 10 packets/2329 bytes to client over TCP/22 with app_proto ssh and no alert (alerted=false). This volume is consistent with a brief SSH handshake, banner exchange, or connection timeout, but the record contains no authentication outcome, user, rule/signature, or command data, and it is an internal-to-internal flow. Without corroborating auth logs or alerts, it cannot be classified as attack, supporting, or benign noise.\",\"source_event_ids\":[\"RA-EVT-0362\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 898,
+    "completion_tokens": 178,
+    "total_tokens": 1076,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 770
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

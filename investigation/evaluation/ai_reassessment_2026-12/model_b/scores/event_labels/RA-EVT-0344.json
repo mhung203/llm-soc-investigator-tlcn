@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0344",
+  "task": "event_labels",
+  "input_sha256": "045ff129245fdc7409c9a060db1895e863096953d819e62063e802e8600ed608",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575805.112542 is a routine sshd-session disconnect from 192.168.186.185 with \"Bye Bye [preauth]\" and no authentication, command execution, or rule alert; this is normal session teardown and shows no malicious activity.",
+    "source_event_ids": [
+      "1791575805.112542"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "eac61ec6-5000-4f42-9ba9-8705e24e0924",
+    "usage": {
+      "prompt_tokens": 655,
+      "completion_tokens": 94,
+      "total_tokens": 749,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 527
+    },
+    "cost_usd": 0.000271668,
+    "http_status": 200
+  }
+}

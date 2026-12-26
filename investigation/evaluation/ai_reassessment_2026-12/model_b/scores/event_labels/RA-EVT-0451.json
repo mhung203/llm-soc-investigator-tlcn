@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0451",
+  "task": "event_labels",
+  "input_sha256": "9c85cb0afd38c422ad1bae9a3e5b478a915625d6dee76328cd14111ce03df8f0",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581773.140916 is a routine Wazuh command output for `df -P` showing a 0%-used `/run/credentials/getty@tty1.service` mount. This is normal host monitoring/telemetry with no indicators of attack or compromise.",
+    "source_event_ids": [
+      "1791581773.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "42159e14-6283-4cdc-8938-cd32b3637e34",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 92,
+      "total_tokens": 722,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000261768,
+    "http_status": 200
+  }
+}

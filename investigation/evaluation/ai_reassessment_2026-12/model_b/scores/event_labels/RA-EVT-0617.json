@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0617",
+  "task": "event_labels",
+  "input_sha256": "61f9172c844b4ee22c53f0d640900d2a487eafc29b613265fae571cd06f683b2",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583337.159313 is a routine systemd notification that session-116.scope deactivated successfully, with no network, authentication, or host-impact indicators. This is normal session lifecycle activity rather than evidence of an attack or useful supporting activity.",
+    "source_event_ids": [
+      "1791583337.159313"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "095e58c0-cb32-4006-aac1-3f5e582b302f",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 86,
+      "total_tokens": 712,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000253368,
+    "http_status": 200
+  }
+}

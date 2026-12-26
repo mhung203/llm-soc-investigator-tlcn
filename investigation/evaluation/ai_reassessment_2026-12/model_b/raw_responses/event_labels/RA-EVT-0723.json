@@ -1,0 +1,32 @@
+{
+  "id": "ba277b27-4835-4ee6-a8d0-10574bde5510",
+  "object": "chat.completion",
+  "created": 1798005913,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"This suricata fileinfo event (source_line 4, flow 851141798510889) records a single HTTP POST to /upload from 192.168.186.185 to 192.168.186.186 returning status 200 with a 9-byte file; there is no signature, severity, user, or rule description, and no evidence of exfiltration or compromise, while the internal-to-internal transfer may be benign. The event alone cannot be reliably classified, so it is insufficient_evidence. The source_event_id field is empty; cited by source_file/source_line and flow_id.\",\"source_event_ids\":[\"851141798510889\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 844,
+    "completion_tokens": 160,
+    "total_tokens": 1004,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 716
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

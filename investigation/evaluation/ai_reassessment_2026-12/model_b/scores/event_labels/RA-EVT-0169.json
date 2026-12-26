@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0169",
+  "task": "event_labels",
+  "input_sha256": "20b12a98e57cf6365805e0f650780477138fe32ec89bd7ed782840a53cd82ba2",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791575615.77326 records only an sshd session disconnect for user 'kali' from 192.168.186.185 at '[preauth]'—no authentication success, failure count, or post-login activity. This is consistent with a benign connection drop or scan, but does not establish compromise or malicious intent on its own.",
+    "source_event_ids": [
+      "1791575615.77326"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "bde1f871-fe6a-4129-b49b-d37c7d114319",
+    "usage": {
+      "prompt_tokens": 652,
+      "completion_tokens": 109,
+      "total_tokens": 761,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 524
+    },
+    "cost_usd": 0.000288768,
+    "http_status": 200
+  }
+}

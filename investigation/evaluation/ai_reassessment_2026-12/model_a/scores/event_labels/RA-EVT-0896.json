@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0896",
+  "task": "event_labels",
+  "input_sha256": "6b7bd2b2e153d45bcd575410cd31cd8f11a422cf82aa6ef5a9a7b8b16cb325d3",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "A closed SSH session for user kali does not establish malicious activity or compromise; the event alone is insufficient to classify reliably (source event 1791583445.188991).",
+    "source_event_ids": [
+      "1791583445.188991"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0bbb78a91c5da16c016b2b65e748f487d09040a284f136785d",
+    "usage": {
+      "input_tokens": 587,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 153,
+      "output_tokens_details": {
+        "reasoning_tokens": 72
+      },
+      "total_tokens": 740
+    },
+    "cost_usd": 0.0001352,
+    "http_status": 200
+  }
+}

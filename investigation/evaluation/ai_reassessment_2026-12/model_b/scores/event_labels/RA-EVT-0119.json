@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0119",
+  "task": "event_labels",
+  "input_sha256": "ac32997ea774059f5cccff286ed994f7ce3c6b01fc2c6e6317855451da8a902f",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Source event (suricata_eve.json line 8) records only SSH server banner/version metadata for a TCP 22 connection between two RFC1918 hosts; the source_event_id field is empty, and no login attempt, authentication outcome, or command execution is present, so it cannot be classified as attack or supporting evidence.",
+    "source_event_ids": [
+      "suricata_eve.json:8"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "97b75f73-7e02-4069-8ad2-9db6e8bf7e4a",
+    "usage": {
+      "prompt_tokens": 747,
+      "completion_tokens": 103,
+      "total_tokens": 850,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 619
+    },
+    "cost_usd": 0.000310068,
+    "http_status": 200
+  }
+}

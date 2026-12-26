@@ -1,0 +1,32 @@
+{
+  "id": "5f8ea201-aeef-4897-b89e-4da967b6ffba",
+  "object": "chat.completion",
+  "created": 1798004722,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 5, \"rationale\": \"Event 1791569748.59997 is a routine dbus-daemon systemd activation of the xfconfd D-Bus service triggered by the xfce4-screensaver-dialog for a normal session (uid=1000). No security-relevant indicators appear in the supplied fields, so it is benign background activity.\", \"source_event_ids\": [\"1791569748.59997\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 699,
+    "completion_tokens": 107,
+    "total_tokens": 806,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 571
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

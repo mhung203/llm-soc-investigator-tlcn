@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0668",
+  "task": "event_labels",
+  "input_sha256": "0a9b88c5e17cb8e2dd0dff1a67f07834acc8da621ea589783b6b954cdda0d060",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583355.164939 is a routine systemd log recording the start of session-120.scope for user kali. It contains no malicious indicators, failure, or anomalous network activity; on its own it reflects normal session accounting.",
+    "source_event_ids": [
+      "1791583355.164939"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "473a1a37-2af6-458e-a736-0f0abe41f98f",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 83,
+      "total_tokens": 713,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000250968,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0636",
+  "task": "event_labels",
+  "input_sha256": "18f7f8fb43c76c23d30083a4fd5d714b293e0fa35adb43092c82c5093a9ff379",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583355.162259 records a PAM login session opened on Linux-01 for user kali from localhost via sshd, which is relevant authentication activity for the host but is not itself proof of malicious access or compromise.",
+    "source_event_ids": [
+      "1791583355.162259"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f2ef8a19-7ac7-4c63-bcf4-3c43d20fa6f3",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 84,
+      "total_tokens": 747,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000262068,
+    "http_status": 200
+  }
+}

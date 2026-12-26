@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0014",
+  "task": "event_labels",
+  "input_sha256": "b9de0e09aa6bef12cbd1a932deaa4d9c065a65d75cd602d163ab0a461d6a94db",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791569748.59997 is a routine systemd message announcing the start of xfconfd, the Xfce configuration service, on Linux-01. It contains no authentication, network, or suspicious activity indicators and is benign startup noise.",
+    "source_event_ids": [
+      "1791569748.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "386a77a8-d527-48b9-948e-ddf605c5c8f2",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 86,
+      "total_tokens": 716,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000254568,
+    "http_status": 200
+  }
+}

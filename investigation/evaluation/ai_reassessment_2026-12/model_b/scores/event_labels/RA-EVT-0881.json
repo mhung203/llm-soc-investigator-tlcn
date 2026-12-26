@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0881",
+  "task": "event_labels",
+  "input_sha256": "52cbf87b67ab915b7be19aa0a8af5febd2ce46f98b32262445cd099f87216351",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583445.186693 records a successful PAM sshd session opened for user kali on Linux-01, which is relevant authentication context for the host but does not by itself show compromise or malicious activity; corroboration from other logs would be needed.",
+    "source_event_ids": [
+      "1791583445.186693"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f0b5d891-4321-4817-adae-06e6c6b56180",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 94,
+      "total_tokens": 757,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 535
+    },
+    "cost_usd": 0.000274068,
+    "http_status": 200
+  }
+}

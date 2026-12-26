@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0779",
+  "task": "event_labels",
+  "input_sha256": "1a72c0525822301ea547966d888cca3ba31cfe7da4ab2ca3682f5c12652ba0be",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Wazuh rule 554 reports a file added at /home/kali/exfil-lab/EX-008.txt on Linux-01 (event 1791583408.174822), but a file-creation event alone does not establish malicious activity, exfiltration, or compromise; the path is suggestive but the event lacks supporting context.",
+    "source_event_ids": [
+      "1791583408.174822"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c2af6d46-a5ed-4818-8587-4ebac4fca6de",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 109,
+      "total_tokens": 737,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.00028156799999999994,
+    "http_status": 200
+  }
+}

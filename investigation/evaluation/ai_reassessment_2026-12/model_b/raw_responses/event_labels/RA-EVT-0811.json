@@ -1,0 +1,32 @@
+{
+  "id": "233e98ff-4af7-4f23-8b81-085ea08cc81a",
+  "object": "chat.completion",
+  "created": 1798006033,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"insufficient_evidence\", \"confidence_1_to_5\": 3, \"rationale\": \"The only source event (source_event_id empty; suricata_eve.json line 2, flow 689311728079274) is an informational signature 'ET INFO Python BaseHTTP ServerBanner' on an internal-to-internal curl POST to /upload with a 9-byte body and status 200. The alert is descriptive/benign-indicative, and a single small POST does not prove exfiltration or attack, nor can it be confidently dismissed as noise without host context; hence classification is unreliable from the event alone.\", \"source_event_ids\": []}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1109,
+    "completion_tokens": 143,
+    "total_tokens": 1252,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 981
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

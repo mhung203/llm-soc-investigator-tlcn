@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0367",
+  "task": "event_labels",
+  "input_sha256": "0278c101174546c3e6032117f5e0dba3f15e2289239141561e78a0bdc29b4de1",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791580622.139405 is a routine pam_unix cron session-close log for root on Linux-01; no authentication failure, privilege change, or other suspicious indicator is present, so it is benign background activity.",
+    "source_event_ids": [
+      "1791580622.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a5c572b8-d589-4f0e-af9f-05fa64e98af8",
+    "usage": {
+      "prompt_tokens": 633,
+      "completion_tokens": 81,
+      "total_tokens": 714,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 505
+    },
+    "cost_usd": 0.000249468,
+    "http_status": 200
+  }
+}

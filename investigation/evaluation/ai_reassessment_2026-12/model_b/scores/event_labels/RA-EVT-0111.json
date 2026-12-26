@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0111",
+  "task": "event_labels",
+  "input_sha256": "3faef52f902b79cb5a4ab3c7544d5fa07b0850c548dd99bf3605be98b1b6e7c2",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Source event 1791573425.71739 is a Wazuh archive log showing PAM service(sshd) ignoring max retries (5 > 3) on Linux-01. Without rule_id, rule_description, or authentication outcome fields, this alone does not distinguish benign configuration or exploratory login noise from malicious activity; failed SSH retries do not establish compromise.",
+    "source_event_ids": [
+      "1791573425.71739"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c9a851b0-62ae-40c0-94d7-e9d8e089c0f0",
+    "usage": {
+      "prompt_tokens": 639,
+      "completion_tokens": 116,
+      "total_tokens": 755,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 511
+    },
+    "cost_usd": 0.00029326799999999996,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0476",
+  "task": "event_labels",
+  "input_sha256": "47aa7e2c93651fe319f1c386cc0c3817ebbc0a999891f7d099c184fa12d8d554",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "The screensaver process logged a failed setuid operation, with no supplied indication of malicious activity; this appears to be a routine system error (Event 1791582109.140916).",
+    "source_event_ids": [
+      "1791582109.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0ca9627bd5f784e2016b2b6356bfd487d081e5491831b747dc",
+    "usage": {
+      "input_tokens": 599,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 160,
+      "output_tokens_details": {
+        "reasoning_tokens": 79
+      },
+      "total_tokens": 759
+    },
+    "cost_usd": 0.0001399,
+    "http_status": 200
+  }
+}

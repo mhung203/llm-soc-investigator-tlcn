@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0133",
+  "task": "event_labels",
+  "input_sha256": "f9fd42ec895f1964def9d9bee18b828607392dc3aa050ea9e4d1245b2d98f459",
+  "result": {
+    "label": "supporting_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791575589.73726 is a Unix password-check failure for user kali on Linux-01, indicating failed local authentication activity but not account compromise or malicious action; it may support investigation of attempted access.",
+    "source_event_ids": [
+      "1791575589.73726"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c91f987e-c3a0-4115-8306-5714e43fe44d",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 79,
+      "total_tokens": 729,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000252168,
+    "http_status": 200
+  }
+}

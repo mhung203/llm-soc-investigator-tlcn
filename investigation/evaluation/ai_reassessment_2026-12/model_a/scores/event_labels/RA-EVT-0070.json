@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0070",
+  "task": "event_labels",
+  "input_sha256": "1f17ffa09f0b71dc416ceee2e405fc4d17f4e105b16bcce6ea8e2919281fc20f",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a routine root cron invocation of debian-sa1 for system activity reporting, with no indication of malicious behavior (source event 1791570302.66152).",
+    "source_event_ids": [
+      "1791570302.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0ad7e3d6c6811996016b2b68e1c68887d0afaf7e0abd6a1f57",
+    "usage": {
+      "input_tokens": 583,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 104,
+      "output_tokens_details": {
+        "reasoning_tokens": 26
+      },
+      "total_tokens": 687
+    },
+    "cost_usd": 0.0001103,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "item_id": "HITL-PAIR-0006",
+  "task": "report_pair_quality",
+  "input_sha256": "0756abb94ecea19e38cf57437d0b54b999dbd8892c9a272c44f312893591391c",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The core findings are supported by repeated SSH failures and password-check failures for kali on Linux-01. However, the severity rationale groups these observations into a single chain without clearly qualifying that the password-check events are correlated by host, user, and time rather than verified as the same source or process.",
+        "source_event_ids": [
+          "EVT-BLIND-0006-000003",
+          "EVT-BLIND-0006-000004",
+          "EVT-BLIND-0006-000001",
+          "EVT-BLIND-0006-000005"
+        ],
+        "material_issues": [
+          "The password-check events’ relationship to the SSH source/session is not independently verified."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Findings and severity cite relevant event IDs, but the summary cites only a subset of the repeated SSH failures and the evidence lists do not consistently distinguish direct source-IP observations from supporting password-check observations.",
+        "source_event_ids": [
+          "EVT-BLIND-0006-000003",
+          "EVT-BLIND-0006-000004",
+          "EVT-BLIND-0006-000006",
+          "EVT-BLIND-0006-000008",
+          "EVT-BLIND-0006-000010"
+        ],
+        "material_issues": [
+          "Evidence could more clearly separate direct SSH source attribution from supporting password-check events."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "The report covers observations, uncertainty about compromise, severity, mapping, recommendations, and PID-linkage limitations. It does not explicitly explain the limited basis for associating password-check failures with the SSH attempts.",
+        "source_event_ids": [
+          "EVT-BLIND-0006-000001",
+          "EVT-BLIND-0006-000003",
+          "EVT-BLIND-0006-000005"
+        ],
+        "material_issues": [
+          "The distinction between temporal/host-user correlation and verified session linkage is underdeveloped."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "It correctly avoids claiming successful login or compromise, but the medium-severity rationale invokes an unspecified rubric and gives the correlated password-check events more contextual weight than their linkage supports.",
+        "source_event_ids": [
+          "EVT-BLIND-0006-000003",
+          "EVT-BLIND-0006-000005",
+          "EVT-BLIND-0006-000001"
+        ],
+        "material_issues": [
+          "Severity rationale refers to a rubric not supplied in the context."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Recommendations for analyst/account-owner verification, checking for successful-authentication evidence, and considering access controls are practical and appropriately conditional.",
+        "source_event_ids": [
+          "EVT-BLIND-0006-000003",
+          "EVT-BLIND-0006-000004"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "It grounds the repeated SSH failures in events that directly identify the source IP and treats password-check failures as supporting observations, explicitly noting their limited correlation basis.",
+        "source_event_ids": [
+          "EVT-BLIND-0006-000003",
+          "EVT-BLIND-0006-000004",
+          "EVT-BLIND-0006-000001",
+          "EVT-BLIND-0006-000005"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "The report cites the relevant repeated SSH failures and password-check events in its summary, severity, and technique mapping, while its prose clarifies what those citations do and do not establish.",
+        "source_event_ids": [
+          "EVT-BLIND-0006-000003",
+          "EVT-BLIND-0006-000004",
+          "EVT-BLIND-0006-000006",
+          "EVT-BLIND-0006-000008",
+          "EVT-BLIND-0006-000010",
+          "EVT-BLIND-0006-000001",
+          "EVT-BLIND-0006-000002",
+          "EVT-BLIND-0006-000005"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "It addresses the observed failures, missing success evidence, severity, technique mapping, recommendations, and process-linkage limitations, including the distinction between direct and supporting observations.",
+        "source_event_ids": [
+          "EVT-BLIND-0006-000003",
+          "EVT-BLIND-0006-000005"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "It limits its conclusion to repeated failed authentication, does not infer compromise, and explicitly avoids attributing the password-check events to the SSH source or process without verification.",
+        "source_event_ids": [
+          "EVT-BLIND-0006-000003",
+          "EVT-BLIND-0006-000001",
+          "EVT-BLIND-0006-000005"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Its conditional recommendations for verification, obtaining success evidence, and reviewing SSH controls are useful; they are substantially the same as candidate A’s.",
+        "source_event_ids": [
+          "EVT-BLIND-0006-000003",
+          "EVT-BLIND-0006-000004"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "Candidate B is meaningfully better because it clearly distinguishes direct SSH source evidence from password-check events linked only by host, user, and temporal proximity. Both reports appropriately avoid asserting compromise and offer similar practical recommendations."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0a58107fcacc7671016b2b78edafd887d0acf445c3c77ae967",
+    "usage": {
+      "input_tokens": 13679,
+      "input_tokens_details": {
+        "cache_write_tokens": 13676,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 13676
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1739,
+      "output_tokens_details": {
+        "reasoning_tokens": 346
+      },
+      "total_tokens": 15418
+    },
+    "cost_usd": 0.0025793,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

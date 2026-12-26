@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0637",
+  "task": "event_labels",
+  "input_sha256": "5a57ec8936b3e374e6136314ee3c8b04096a7904cf9e25cf2b525ab8d84390ff",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583355.162696 is a routine PAM record of an sshd session closing for user kali (rule 5502, severity 3), with no authentication failure, privilege escalation, or other anomalous indicator; a session close alone is normal operational activity.",
+    "source_event_ids": [
+      "1791583355.162696"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c12d9b5f-f9f0-4e94-ac96-a44888caa15d",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 89,
+      "total_tokens": 740,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.000264468,
+    "http_status": 200
+  }
+}

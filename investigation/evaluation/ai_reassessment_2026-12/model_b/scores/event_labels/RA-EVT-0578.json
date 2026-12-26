@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0578",
+  "task": "event_labels",
+  "input_sha256": "db76de533ad194f695c8e161e6c213d208461bd2ee461713f6904e54c51bcd63",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583319.155493 is an ordinary systemd notice that session 114 of user kali started on Linux-01; it records routine session creation and has no indicator of compromise, abuse, or exfiltration.",
+    "source_event_ids": [
+      "1791583319.155493"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ecd6188f-1d47-42b2-ac69-96c1aef180dd",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 80,
+      "total_tokens": 710,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000247368,
+    "http_status": 200
+  }
+}

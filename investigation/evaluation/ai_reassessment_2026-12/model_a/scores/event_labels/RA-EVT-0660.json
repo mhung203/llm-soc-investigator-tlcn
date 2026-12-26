@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0660",
+  "task": "event_labels",
+  "input_sha256": "cd6562e384e2b1e0fbf9b74fb117f1442e4e7c9d8be5b9c2e5bef188806753cf",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "This records an SSH session disconnect but does not establish whether the session was malicious or benign; event 1791583355.163599 alone is insufficient to classify it reliably.",
+    "source_event_ids": [
+      "1791583355.163599"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_015d54f14a7241d6016b2b6475d0d487d08544e90300774b0a",
+    "usage": {
+      "input_tokens": 587,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 137,
+      "output_tokens_details": {
+        "reasoning_tokens": 57
+      },
+      "total_tokens": 724
+    },
+    "cost_usd": 0.0001272,
+    "http_status": 200
+  }
+}

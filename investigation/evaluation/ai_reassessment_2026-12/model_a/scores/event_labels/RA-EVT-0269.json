@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0269",
+  "task": "event_labels",
+  "input_sha256": "f63046fde62ea67a2ead12d1473747dfc576c122a9b6286ed55ca60aa62b0a69",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "A single UDP packet to 224.0.0.252:5355 is consistent with ordinary LLMNR multicast traffic; the flow was not alerted. The source_event_id is blank; reference: suricata_eve.json line 2, flow_id 2178743598072975.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0f60d270a8428dbc016b2b620df7f887d09386581ea677954a",
+    "usage": {
+      "input_tokens": 766,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 229,
+      "output_tokens_details": {
+        "reasoning_tokens": 134
+      },
+      "total_tokens": 995
+    },
+    "cost_usd": 0.0001911,
+    "http_status": 200
+  }
+}

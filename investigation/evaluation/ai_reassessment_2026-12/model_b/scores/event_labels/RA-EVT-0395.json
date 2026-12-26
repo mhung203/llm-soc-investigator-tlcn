@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0395",
+  "task": "event_labels",
+  "input_sha256": "ed1de638e1c391964faac3969aa5100a5c4bd09acd43ad9d7d560170ed8f0c62",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Wazuh archive event 1791580918.140110 contains only routine 'df -P' disk-usage output for tmpfs on /proc/asound with 0% usage; no security-relevant activity is present.",
+    "source_event_ids": [
+      "1791580918.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "17f2911d-b669-4694-8a92-f442dd15307d",
+    "usage": {
+      "prompt_tokens": 620,
+      "completion_tokens": 85,
+      "total_tokens": 705,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 492
+    },
+    "cost_usd": 0.000250368,
+    "http_status": 200
+  }
+}

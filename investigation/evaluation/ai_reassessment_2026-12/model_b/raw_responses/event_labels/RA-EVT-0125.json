@@ -1,0 +1,32 @@
+{
+  "id": "b45d0e31-e693-4600-a09b-9ac4b097c046",
+  "object": "chat.completion",
+  "created": 1798005072,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"Suricata stats record (source_file suricata_eve.json, line 14) reports aggregate counters only: 13,759 packets, 7 TCP sessions, 0 kernel drops, 0 decoder errors, 3 alerts. No source event_id was supplied (empty field), so the reference is the source_file/line pair. This is periodic telemetry with no indicators of malicious activity or contextual relevance to an investigation.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3503,
+    "completion_tokens": 113,
+    "total_tokens": 3616,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3375
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

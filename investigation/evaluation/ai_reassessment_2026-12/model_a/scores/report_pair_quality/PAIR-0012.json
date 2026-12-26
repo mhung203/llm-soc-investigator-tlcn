@@ -1,0 +1,135 @@
+{
+  "item_id": "PAIR-0012",
+  "task": "report_pair_quality",
+  "input_sha256": "0905e0db535f981c693ac3e735baf73124d702713349530ede2d29a56583f9bb",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Các nhận định về endpoint, fileinfo, POST và giới hạn bằng chứng đều phù hợp với source events; báo cáo cũng nhận diện chênh lệch timestamp giữa hai event.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Các finding gắn đúng Event ID, nhưng trích dẫn nguyên khối raw_log thay vì chỉ rõ từng trường liên quan.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": [
+          "Trích dẫn raw_log dài làm việc kiểm tra từng chi tiết kém thuận tiện."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Báo cáo nêu giới hạn và bước xác minh server/capture hữu ích, nhưng chưa nêu rõ hai event có cùng flow_id.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": [
+          "Thiếu nhận định tường minh về mối liên hệ cùng flow giữa fileinfo và POST."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Không kết luận exfiltration, server receipt, lưu bền hay hành vi trái phép từ các quan sát hiện có; severity được đặt là insufficient_evidence.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Đề xuất đối chiếu capture và server logs, xác minh receipt/authorization, đồng thời giải quyết bất nhất thời gian trước khi liên hệ các event.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Mô tả chính xác các quan sát HTTP/fileinfo và phân biệt trạng thái stored của sensor với việc lưu dữ liệu phía server; không khẳng định exfiltration thành công.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Các finding dùng Event ID và trường cụ thể để hỗ trợ endpoint, URL, flow_id, phương thức HTTP và trạng thái fileinfo.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Bao quát quan hệ cùng flow, các khoảng trống bằng chứng, severity và hướng điều tra; tuy nhiên bỏ sót bất nhất timestamp đáng chú ý trong source context.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": [
+          "Không nêu rằng timestamp của HTTP event là 21:40:33 UTC trong khi request_timestamp bên trong evidence_details là 21:36:00 UTC."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Phân loại kết luận là insufficient_evidence và giữ T1048.003 ở trạng thái chưa đủ bằng chứng, với các điều kiện còn thiếu được nêu rõ.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Các bước kiểm tra server, tính hợp lệ nghiệp vụ và bảo toàn dữ liệu có ích, nhưng không hướng analyst xử lý bất nhất thời gian.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": [
+          "Thiếu bước xác minh timestamp/packet timing trước khi diễn giải mối liên hệ giữa các bản ghi."
+        ]
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Candidate B có trích dẫn chi tiết hơn và trình bày đầy đủ quan hệ cùng flow. Candidate A nhỉnh hơn vì phát hiện và đề xuất xử lý bất nhất timestamp quan trọng trong source context; Candidate B bỏ sót điểm này."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0144df711ca1151a016b2b67e6116487d09d918672b60a686e",
+    "usage": {
+      "input_tokens": 7297,
+      "input_tokens_details": {
+        "cache_write_tokens": 7294,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 7294
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2274,
+      "output_tokens_details": {
+        "reasoning_tokens": 1091
+      },
+      "total_tokens": 9571
+    },
+    "cost_usd": 0.00204905,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0116",
+  "task": "event_labels",
+  "input_sha256": "221b618cd26f391f7e87a5feb55ed6efa5eedee822a1d270d89fe29e33245bc0",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "IPv6-ICMP type 143 to ff02::16 is consistent with a routine multicast listener report, with no alert or suspicious activity. The source_event_id field is blank; reference: suricata_eve.json line 5, flow_id 530146007720087.",
+    "source_event_ids": []
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0354b33633563093016b2b693319f887d0a3acf54544beafe9",
+    "usage": {
+      "input_tokens": 821,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 345,
+      "output_tokens_details": {
+        "reasoning_tokens": 253
+      },
+      "total_tokens": 1166
+    },
+    "cost_usd": 0.0002546,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

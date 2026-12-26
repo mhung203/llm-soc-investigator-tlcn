@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0626",
+  "task": "event_labels",
+  "input_sha256": "69c7711c9b4a13a85ee1fac18d80cfcfd56c4349b0a39ef33820897c3c5a187e",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583337.160216 is a routine sshd PAM notification that user kali's session closed (rule 5502). It indicates normal session teardown with no failure, privilege, or transfer indicators, so it carries no attack or supporting evidence.",
+    "source_event_ids": [
+      "1791583337.160216"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f24b3737-4b36-4d85-8a33-2c0fc99f34ef",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 93,
+      "total_tokens": 744,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.00026926799999999997,
+    "http_status": 200
+  }
+}

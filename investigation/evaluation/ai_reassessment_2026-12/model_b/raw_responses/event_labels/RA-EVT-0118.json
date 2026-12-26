@@ -1,0 +1,32 @@
+{
+  "id": "f06003ee-5d45-41ae-bb4f-0df093e51d0f",
+  "object": "chat.completion",
+  "created": 1798005062,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":5,\"rationale\":\"The supplied event (source_file suricata_eve.json line 7, timestamp 2026-10-09T19:16:30.370261+00:00) is a periodic Suricata stats record containing only uptime, packet, flow, and decoder counters; it has no rule match, signature, HTTP transaction, or host/user activity and therefore is routine telemetry noise.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3501,
+    "completion_tokens": 107,
+    "total_tokens": 3608,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3373
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

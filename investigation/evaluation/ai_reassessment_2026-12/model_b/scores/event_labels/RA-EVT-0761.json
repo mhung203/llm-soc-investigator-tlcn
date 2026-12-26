@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0761",
+  "task": "event_labels",
+  "input_sha256": "ee6638f9855d99c6c306858dfd97fe8e27ea3cc7830c488f2f26809e77f1f49d",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583391.174385 is a routine PAM notification that an sshd session for user kali closed on Linux-01 (rule 5502). Session closure alone shows no compromise or malicious activity, and no preceding failure or anomalous access is present.",
+    "source_event_ids": [
+      "1791583391.174385"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d49168ed-ca26-43d7-971b-ce9fb1e6397b",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 87,
+      "total_tokens": 738,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 523
+    },
+    "cost_usd": 0.00026206799999999996,
+    "http_status": 200
+  }
+}

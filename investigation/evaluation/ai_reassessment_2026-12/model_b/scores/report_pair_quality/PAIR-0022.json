@@ -1,0 +1,144 @@
+{
+  "item_id": "PAIR-0022",
+  "task": "report_pair_quality",
+  "input_sha256": "fb03e8307eb544f67e40dd000bf97339a2ddd1d91db8b075839bbeb4978e8af3",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 3,
+        "rationale": "Core facts (FIM add, POST /upload, status 200, flow, ~0.293s gap, hash candidate) trace to events, but the ~0.293s gap and hash match originate in the relationship metadata rather than cited event fields, and only two of six events are cited.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000005"
+        ],
+        "material_issues": [
+          "Precise 0.293s gap and hash-match claim not evidenced by cited event fields; relationship metadata not cited."
+        ]
+      },
+      "citation_quality": {
+        "score": 2,
+        "rationale": "Citations are minimal; the POST body hash match is not cited to EVT-BLIND-0022-000005's http_body evidence, and response-side fileinfo events (000003, 000004, 000006) are omitted entirely.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000005"
+        ],
+        "material_issues": [
+          "Uncited hash-match assertion",
+          "Omitted events 000003, 000004, 000006"
+        ]
+      },
+      "completeness": {
+        "score": 2,
+        "rationale": "Covers the primary file creation and POST but omits the response-side fileinfo events, the informational server alert, and the duplicate alerts/archive deduplication issue.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000005"
+        ],
+        "material_issues": [
+          "No coverage of events 000002, 000003, 000004, 000006",
+          "Does not address alerts/archives duplicate record"
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Explicitly declines to equate POST/status 200 or content match with exfiltration, file read, authorization, or durable receipt; severity set to insufficient_evidence with no unsupported MITRE mapping.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000005"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Provides a sensible next-step recommendation (server logs, process audit, authorization records), but analytically shallow with a single finding and no technique mapping assessment.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000005"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Each finding is anchored to explicit event fields (paths, timestamps, flow_id, ports, status, stored, size), and the hash match and same-flow claims are presented as cautious metadata-level relationships.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000002",
+          "EVT-BLIND-0022-000003",
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Field-level citations with observed values across all relevant events; relationship_claim entries for same_flow and same_content are bounded and non-causal.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000002",
+          "EVT-BLIND-0022-000003",
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers FIM deduplication (alerts vs archives), request/response fileinfo, flow linkage, content hash match, insufficient-evidence conditions, MITRE assessment, and limitations.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000002",
+          "EVT-BLIND-0022-000003",
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Carefully distinguishes sensor storage state from receiver durable receipt, treats hash match as content-level not causal, and marks T1048.003 as insufficient_evidence rather than asserting exfiltration.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Actionable recommendations for server-side log review, authorization/business purpose checks, process origin, data sensitivity, and PCAP/metadata preservation; well tied to findings.",
+        "source_event_ids": [
+          "EVT-BLIND-0022-000001",
+          "EVT-BLIND-0022-000003",
+          "EVT-BLIND-0022-000005",
+          "EVT-BLIND-0022-000006"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_b",
+    "comparison_rationale": "Candidate B is more complete and better grounded: it cites all six events at field level, correctly deduplicates the alerts/archive records, accounts for the response-side fileinfo events and the informational alert, and presents the hash match and flow linkage as bounded metadata relationships. Candidate A is well calibrated but thin, omits half the events, and asserts the ~0.293s gap and hash match without citing the supporting evidence."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d351455e-7ea3-4c51-a3d2-e6fc00738ac5",
+    "usage": {
+      "prompt_tokens": 12157,
+      "completion_tokens": 1349,
+      "total_tokens": 13506,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 11133
+    },
+    "cost_usd": 0.0049648439999999995,
+    "http_status": 200
+  }
+}

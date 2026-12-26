@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0420",
+  "task": "event_labels",
+  "input_sha256": "8b40bb0bdb42d5d712031d3b78099715e5522d31d964b00f5f502ef230f29027",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791581278.140110 is a routine disk-usage check (df -P) on the wazuh.manager host showing a tmpfs mount at 0% usage with no security-relevant fields, indicators, or anomalous activity.",
+    "source_event_ids": [
+      "1791581278.140110"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "cf6e2dba-eca7-47d2-a8a5-c6dafed64495",
+    "usage": {
+      "prompt_tokens": 621,
+      "completion_tokens": 90,
+      "total_tokens": 711,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 493
+    },
+    "cost_usd": 0.000256668,
+    "http_status": 200
+  }
+}

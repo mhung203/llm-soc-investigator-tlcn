@@ -1,0 +1,32 @@
+{
+  "id": "80f3c5e6-6918-4ff2-8d16-dd63f8ee6134",
+  "object": "chat.completion",
+  "created": 1798005008,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"supporting_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791573415.69939 records a failed password check for user kali via unix_chkpwd (rule 5557). This is failed authentication activity that can support an investigation, but a single failed check does not demonstrate credential compromise or successful access.\",\"source_event_ids\":[\"1791573415.69939\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 89,
+    "total_tokens": 739,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

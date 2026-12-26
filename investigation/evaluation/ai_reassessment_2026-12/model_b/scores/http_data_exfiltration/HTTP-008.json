@@ -1,0 +1,42 @@
+{
+  "item_id": "HTTP-008",
+  "task": "http_data_exfiltration",
+  "input_sha256": "7e532e967c41ab5a350ddec074659c21cc3f84fbb17e02a39e9ba133072cabbe",
+  "result": {
+    "decision": "true",
+    "confidence_1_to_5": 4,
+    "rationale": "Suricata HTTP event (flow_id 689311728079274) records a POST to /upload with status 200, and the pcap shows the request carrying X-Filename: EX-008.txt with Content-Length 89, matching the 89-byte EX-008.txt created in the syscheck alert (Event ID 1791583408.175204). The HTTP transaction completed and the server responded 200 OK, supporting successful transfer; the destination is an internal host 192.168.186.185:8081 and the payload is described as benign lab data, so exfiltration intent is limited. Fileinfo stored=false means content was seen in the stream but not written to disk by Suricata, not that transfer failed.",
+    "supporting_sources": [
+      "suricata_eve.json flow_id 689311728079274 (http and fileinfo events, status 200)",
+      "traffic.pcap POST /upload with X-Filename: EX-008.txt and Content-Length 89",
+      "alerts.json Event ID 1791583408.175204 (EX-008.txt added, size_after 89)",
+      "tcpdump.log (10 packets captured, 0 dropped)"
+    ],
+    "against_sources": [
+      "traffic.pcap (destination is internal 192.168.186.185:8081, payload benign lab data)",
+      "suricata_eve.json fileinfo stored=false"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2c58a968-d664-4750-a70a-bc66d7879264",
+    "usage": {
+      "prompt_tokens": 15128,
+      "completion_tokens": 311,
+      "total_tokens": 15439,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 15000
+    },
+    "cost_usd": 0.004873967999999999,
+    "http_status": 200
+  }
+}

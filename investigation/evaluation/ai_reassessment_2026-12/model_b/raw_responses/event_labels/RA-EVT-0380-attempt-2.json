@@ -1,0 +1,32 @@
+{
+  "id": "d593af49-d5f5-44c8-af60-8875e2ea4bfd",
+  "object": "chat.completion",
+  "created": 1798007068,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 4, \"rationale\": \"Event 1791580692.139405 is routine output from a 'df -P' disk-usage check showing a tmpfs mount at 1% usage, with no indicators of compromise or security relevance.\", \"source_event_ids\": [\"1791580692.139405\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 622,
+    "completion_tokens": 81,
+    "total_tokens": 703,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 238
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

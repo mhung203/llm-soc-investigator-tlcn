@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0793",
+  "task": "event_labels",
+  "input_sha256": "823df8f2a0e2e4975c00b06a443af9f3d5a2c9583e7a34120623862862efac65",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583409.178205 is a routine systemd archive log recording the start of a session scope for user kali, with no attack indicators, network activity, or authentication failure fields to suggest malicious behavior.",
+    "source_event_ids": [
+      "1791583409.178205"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a51be633-5e33-4f44-9cf3-8aa963b255ed",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 82,
+      "total_tokens": 712,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000249768,
+    "http_status": 200
+  }
+}

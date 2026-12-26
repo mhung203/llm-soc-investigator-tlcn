@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0253",
+  "task": "event_labels",
+  "input_sha256": "49e4116fc83d51d61d218e3b31ea562f778b0209c8331bb81521f07d78021360",
+  "result": {
+    "label": "attack_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "The event records a failed SSH password attempt for user `kali` from 192.168.186.185, which is evidence of an access attempt, but does not establish compromise or show whether the attempt was malicious (source event 1791575717.98223).",
+    "source_event_ids": [
+      "1791575717.98223"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0982ea12a605088f016b2b61eeb8d487d0872ba9a9de254fb6",
+    "usage": {
+      "input_tokens": 600,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 445,
+      "output_tokens_details": {
+        "reasoning_tokens": 344
+      },
+      "total_tokens": 1045
+    },
+    "cost_usd": 0.0002825,
+    "http_status": 200
+  }
+}

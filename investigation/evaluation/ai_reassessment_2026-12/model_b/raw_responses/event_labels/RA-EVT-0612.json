@@ -1,0 +1,32 @@
+{
+  "id": "24110ab5-a368-4639-8817-5facef56f714",
+  "object": "chat.completion",
+  "created": 1798005757,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Source event 1791583337.158876 is a routine systemd-logind notice recording creation of a user tty session for account 'kali' on Linux-01, with no login failure, privilege escalation, network activity, or other malicious indicator.\",\"source_event_ids\":[\"1791583337.158876\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 643,
+    "completion_tokens": 86,
+    "total_tokens": 729,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 515
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

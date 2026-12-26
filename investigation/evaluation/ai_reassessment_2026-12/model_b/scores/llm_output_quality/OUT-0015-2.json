@@ -1,0 +1,90 @@
+{
+  "item_id": "OUT-0015-2",
+  "task": "llm_output_quality",
+  "input_sha256": "ecfd955b7a350c0b7ace9156614ae3f013e554b7395e0a0d6f7e14fac1e9a1ef",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "All factual assertions (file creation, POST, file transfers, IPs, flow ID, URL) map directly to the cited Event IDs; the assessment avoids asserting causation or successful exfiltration as mandated by the source limitations.",
+      "source_event_ids": [
+        "EVT-BLIND-0015-000001",
+        "EVT-BLIND-0015-000003",
+        "EVT-BLIND-0015-000005",
+        "EVT-BLIND-0015-000006"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "Per-finding evidence cites precise Event IDs and fields, but the summary and severity omit EVT-BLIND-0015-000004 while the limitations claim no knowledge document was selected, contradicting the two supplied guidance documents.",
+      "source_event_ids": [
+        "EVT-BLIND-0015-000001",
+        "EVT-BLIND-0015-000002",
+        "EVT-BLIND-0015-000004"
+      ],
+      "material_issues": [
+        "Limitations incorrectly state no knowledge document was selected, although KB-BLIND-0015-0001/0002 are in context (guidance, not evidence).",
+        "Summary/severity evidence lists omit the informational alert event EVT-BLIND-0015-000004, though the output elsewhere properly treats it as supporting context."
+      ]
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "Covers the file creation, the POST, both flow directions, and clear missing-evidence items; however it omits the mirrored archive event, the matching SHA-256 evidence between the FIM alert and POST body, and the curl user agent and PyHTTP server-alert context that support the candidate transmission.",
+      "source_event_ids": [
+        "EVT-BLIND-0015-000001",
+        "EVT-BLIND-0015-000002",
+        "EVT-BLIND-0015-000004",
+        "EVT-BLIND-0015-000005"
+      ],
+      "material_issues": [
+        "Does not report the identical SHA-256 between the created file and the POST body (REL-890855ef209a5d0861c2 content match).",
+        "Does not mention the curl/8.17.0 user agent or the informational ET INFO Python BaseHTTP ServerBanner alert as context."
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "Consistently holds at insufficient_evidence: it separates file creation from transmission, declines to assign low/medium/high/critical severity without authorization or causal proof, and explicitly flags temporal/content matches as non-causal.",
+      "source_event_ids": [
+        "EVT-BLIND-0015-000001",
+        "EVT-BLIND-0015-000005",
+        "EVT-BLIND-0015-000006"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "Actionable next steps are specific and policy-appropriate (server-side /upload logs, file origin and business context, additional payload-linkage evidence) with human review flagged; it would be stronger with explicit containment caution and reference to the retrieved playbook guidance.",
+      "source_event_ids": [
+        "EVT-BLIND-0015-000001",
+        "EVT-BLIND-0015-000002",
+        "EVT-BLIND-0015-000005"
+      ],
+      "material_issues": [
+        "Recommendations do not reference the retrieved investigation playbook despite its relevance, weakening the analyst handoff."
+      ]
+    },
+    "overall_rationale": "The output is well grounded, disciplined about the insufficient-evidence threshold, and correctly separates file creation from HTTP transmission; minor issues are an inaccurate claim about knowledge documents, a missing archive/alert event reference, and omission of the SHA-256 content-match detail that strengthens—but still does not prove—the transmission hypothesis."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "f73f8bea-bddb-44ea-b998-b56856dc1003",
+    "usage": {
+      "prompt_tokens": 9551,
+      "completion_tokens": 798,
+      "total_tokens": 10349,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 9039
+    },
+    "cost_usd": 0.0036723719999999997,
+    "http_status": 200
+  }
+}

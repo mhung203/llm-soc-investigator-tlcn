@@ -1,0 +1,32 @@
+{
+  "id": "117fd484-b289-4c23-b016-57ab999aff71",
+  "object": "chat.completion",
+  "created": 1798005257,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791575709.94921 is an sshd-session preauth disconnect for user kali from 192.168.186.185; it shows an unauthenticated SSH session ending before login and no evidence of success, compromise, or payload activity, so it is benign noise on its own.\",\"source_event_ids\":[\"1791575709.94921\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 96,
+    "total_tokens": 748,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 524
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

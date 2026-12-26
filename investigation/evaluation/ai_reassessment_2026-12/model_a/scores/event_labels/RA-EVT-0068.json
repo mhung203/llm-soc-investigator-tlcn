@@ -1,0 +1,39 @@
+{
+  "item_id": "RA-EVT-0068",
+  "task": "event_labels",
+  "input_sha256": "361812bde0b98e9582e26b1c2f366d0e6ecd108712ee5c90c94cd89fa6f00423",
+  "result": {
+    "label": "attack_evidence",
+    "confidence_1_to_5": 3,
+    "rationale": "The SSH session exceeded the configured PAM retry limit, indicating repeated authentication retries; this supports suspected authentication attack activity but does not show successful access. Source event 1791570160.66152.",
+    "source_event_ids": [
+      "1791570160.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_04884877cd328362016b2b68de64d087d087008392f07cacb9",
+    "usage": {
+      "input_tokens": 573,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 245,
+      "output_tokens_details": {
+        "reasoning_tokens": 162
+      },
+      "total_tokens": 818
+    },
+    "cost_usd": 0.0001798,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

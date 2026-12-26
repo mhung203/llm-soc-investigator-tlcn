@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0879",
+  "task": "event_labels",
+  "input_sha256": "a16f557daba5b22a401a32d677e725c22a02e98f8675a9ef5dbe38d3a3bc91bd",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791583445.186311 is a routine systemd-logind notice that session 133 was removed, with no authentication failure, suspicious process, network activity, or other attack indicator.",
+    "source_event_ids": [
+      "1791583445.186311"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "b59baa35-ea6b-4292-bff5-edeba2720472",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 73,
+      "total_tokens": 699,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000237768,
+    "http_status": 200
+  }
+}

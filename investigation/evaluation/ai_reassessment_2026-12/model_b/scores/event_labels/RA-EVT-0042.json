@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0042",
+  "task": "event_labels",
+  "input_sha256": "594aeab794e51020508b43ee3b7ac0ee2a7a6803b58a313aaca7e3acf4d31c29",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570034.59997 is a routine Wazuh archive of `last -n 20` output showing standard local console (tty7) and pts/1 login history for kali/art, plus a postgres entry. It contains no failed auth, web request, or suspicious process indicators, so it is benign administrative telemetry rather than attack or supporting evidence.",
+    "source_event_ids": [
+      "1791570034.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d22ac632-b902-4f40-8cc7-688142ffdbd8",
+    "usage": {
+      "prompt_tokens": 942,
+      "completion_tokens": 114,
+      "total_tokens": 1056,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 814
+    },
+    "cost_usd": 0.000381768,
+    "http_status": 200
+  }
+}

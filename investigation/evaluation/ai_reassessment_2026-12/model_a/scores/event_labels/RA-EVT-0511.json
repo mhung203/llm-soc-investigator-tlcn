@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0511",
+  "task": "event_labels",
+  "input_sha256": "b0aa5f1b8b8af93cc0bd70d3bf3789cc5cc84a56881af85f477638e784041101",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "The event confirms an SSH session opened for user `kali`, but provides no evidence that the access was unauthorized or malicious. Source event: 1791583301.147569.",
+    "source_event_ids": [
+      "1791583301.147569"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_049b8784c00a2f14016b2b638d268087d098ba610eef19f509",
+    "usage": {
+      "input_tokens": 598,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 144,
+      "output_tokens_details": {
+        "reasoning_tokens": 62
+      },
+      "total_tokens": 742
+    },
+    "cost_usd": 0.0001318,
+    "http_status": 200
+  }
+}

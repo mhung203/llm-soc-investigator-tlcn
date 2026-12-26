@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0719",
+  "task": "event_labels",
+  "input_sha256": "3d0f6ef55ac24aa27cb026949132276c9e104998b92661eba2b912d06497f53c",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583373.170099 is a routine systemd-logind message recording session 123 removal on Linux-01, with no authentication failure, anomalous process, network indicators, or other evidence of malicious activity.",
+    "source_event_ids": [
+      "1791583373.170099"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "2dea85d9-5ec9-4d99-b97f-a486bab18a64",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 78,
+      "total_tokens": 704,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000243768,
+    "http_status": 200
+  }
+}

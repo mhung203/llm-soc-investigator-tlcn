@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0469",
+  "task": "event_labels",
+  "input_sha256": "2e18bc1d715ca09d40f9d29cac31cf01fd4e9d11ff09be6b7b0c76e686731d8b",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581999.140916 is a routine Wazuh manager `df -P` filesystem check showing an empty tmpfs mount at 0% usage; it contains no authentication, process, network, or file-access indicators of malicious activity.",
+    "source_event_ids": [
+      "1791581999.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "97a292d2-64c3-40a6-940b-bd035bad59c7",
+    "usage": {
+      "prompt_tokens": 620,
+      "completion_tokens": 86,
+      "total_tokens": 706,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 492
+    },
+    "cost_usd": 0.000251568,
+    "http_status": 200
+  }
+}

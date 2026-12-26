@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0471",
+  "task": "event_labels",
+  "input_sha256": "b1874c8659ea26fa0c1731fe2c4dd689adf6d39393a6535d03b14f5f3dbc1993",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791582101.140916 is a routine systemd/dbus service activation for xfconfd triggered by the user's Xfce screensaver dialog; no security-relevant behavior is present.",
+    "source_event_ids": [
+      "1791582101.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "66674d33-02b8-4fb8-ac9e-a166033232ca",
+    "usage": {
+      "prompt_tokens": 699,
+      "completion_tokens": 81,
+      "total_tokens": 780,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 571
+    },
+    "cost_usd": 0.000269268,
+    "http_status": 200
+  }
+}

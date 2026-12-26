@@ -1,0 +1,156 @@
+{
+  "item_id": "PAIR-0005",
+  "task": "report_pair_quality",
+  "input_sha256": "6afbf62099b1e450bb7d229240b8e51f78aa1378cd877f7f4064bee66ad5d8e0",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "The report accurately describes repeated SSH/PAM failures for kali, identifies the source IP, SSH process and relevant times, and explicitly avoids claiming successful access or compromise.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000011",
+          "EVT-BLIND-0005-000003",
+          "EVT-BLIND-0005-000002"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "The key factual claims and severity rationale are tied to source Event IDs; the cited raw logs support the stated observations.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000007",
+          "EVT-BLIND-0005-000009",
+          "EVT-BLIND-0005-000011",
+          "EVT-BLIND-0005-000003",
+          "EVT-BLIND-0005-000002"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "It gives a useful event summary, limitations, severity assessment and a follow-up action. It could more clearly state that the supplied records include duplicate alert/archive observations and avoid implying the listed failures are the full sequence.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000001",
+          "EVT-BLIND-0005-000016",
+          "EVT-BLIND-0005-000010",
+          "EVT-BLIND-0005-000012"
+        ],
+        "material_issues": [
+          "The report notes some duplicate source IDs, but does not fully distinguish duplicate records from the broader set of observed failures."
+        ]
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "It correctly treats the evidence as authentication failures only and uses insufficient_evidence rather than asserting compromise or a confirmed attack.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000003"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "The recommendation to check for successful authentication and confirm activity with the account owner is actionable, though it offers limited containment or access-policy guidance.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000003"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 3,
+        "rationale": "The failure observations and lack of compromise evidence are supported, but the report labels severity medium and maps T1110.001 as supported more firmly than the supplied evidence warrants.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000001",
+          "EVT-BLIND-0005-000006"
+        ],
+        "material_issues": [
+          "The context supports repeated failures consistent with password guessing, but does not establish a severity level or confirm the technique."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Cited Event IDs support the observations, but citations cover only a small subset of the repeated failures and omit useful source, host, and time details from the report.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000001",
+          "EVT-BLIND-0005-000006"
+        ],
+        "material_issues": [
+          "The citations are valid but provide a narrow sample of the available timeline."
+        ]
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "It identifies missing success/session evidence and gives several relevant investigation steps, but its incident summary omits key available context such as source IP, host, time window, and SSH process.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000001",
+          "EVT-BLIND-0005-000006"
+        ],
+        "material_issues": [
+          "The core findings and summary do not capture much of the identifying detail present in the source events."
+        ]
+      },
+      "calibration": {
+        "score": 2,
+        "rationale": "The report appropriately withholds a compromise conclusion, but its medium severity and supported ATT&CK status are overconfident given the evidence and absence of an explained severity basis.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005",
+          "EVT-BLIND-0005-000001",
+          "EVT-BLIND-0005-000006"
+        ],
+        "material_issues": [
+          "Severity and technique status should be qualified or left undetermined."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Recommendations to check account controls, search for successful sessions, and consider rate limiting or MFA are practical and appropriately conditional.",
+        "source_event_ids": [
+          "EVT-BLIND-0005-000004",
+          "EVT-BLIND-0005-000005"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Candidate A provides more incident-specific, well-cited context and better-calibrated severity. Candidate B offers useful follow-up actions, but its medium severity and confirmed technique mapping are not justified by the supplied evidence."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_06e412f466a453bb016b2b6790cb1c87d082ab020578d11fea",
+    "usage": {
+      "input_tokens": 13524,
+      "input_tokens_details": {
+        "cache_write_tokens": 13521,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 13521
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1877,
+      "output_tokens_details": {
+        "reasoning_tokens": 453
+      },
+      "total_tokens": 15401
+    },
+    "cost_usd": 0.002628925,
+    "http_status": 200
+  }
+}

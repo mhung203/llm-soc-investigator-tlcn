@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0605",
+  "task": "event_labels",
+  "input_sha256": "33e5f92371c0d90747b63de1672bbc79961dcb208403b84596446341e8e47a51",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583337.157536 is a routine sshd-session disconnect notice for user kali from 192.168.186.160; it records session teardown only, with no authentication failure detail, command activity, or other indicator of compromise.",
+    "source_event_ids": [
+      "1791583337.157536"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "89f32a80-bf61-4ceb-b90a-1c3862375f1c",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 87,
+      "total_tokens": 737,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000261768,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "item_id": "OUT-0010-1",
+  "task": "llm_output_quality",
+  "input_sha256": "6b007995f06fc5b438961b3b8697f4db1f9a9441830827726993e7b0d1925ae0",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "The findings are consistent with the cited SSH and password-check failures, and the output does not claim successful access or compromise.",
+      "source_event_ids": [
+        "EVT-BLIND-0010-000003",
+        "EVT-BLIND-0010-000004",
+        "EVT-BLIND-0010-000006",
+        "EVT-BLIND-0010-000009",
+        "EVT-BLIND-0010-000010",
+        "EVT-BLIND-0010-000001",
+        "EVT-BLIND-0010-000002",
+        "EVT-BLIND-0010-000005",
+        "EVT-BLIND-0010-000007",
+        "EVT-BLIND-0010-000008"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 4,
+      "rationale": "Findings and severity assertions cite source Event IDs that contain the stated event types, account, host, and—where applicable—source IP.",
+      "source_event_ids": [
+        "EVT-BLIND-0010-000003",
+        "EVT-BLIND-0010-000004",
+        "EVT-BLIND-0010-000006",
+        "EVT-BLIND-0010-000009",
+        "EVT-BLIND-0010-000010",
+        "EVT-BLIND-0010-000001",
+        "EVT-BLIND-0010-000002",
+        "EVT-BLIND-0010-000005",
+        "EVT-BLIND-0010-000007",
+        "EVT-BLIND-0010-000008"
+      ],
+      "material_issues": []
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "The output covers the main observations, uncertainty, and next steps. It could be more precise that the source IP is recorded on the SSH failures, not the password-check events.",
+      "source_event_ids": [
+        "EVT-BLIND-0010-000003",
+        "EVT-BLIND-0010-000001"
+      ],
+      "material_issues": [
+        "The summary’s wording may imply the password-check failures are also attributable to source IP 192.168.186.185; those events have no source IP field."
+      ]
+    },
+    "calibration": {
+      "score": 3,
+      "rationale": "It appropriately distinguishes repeated failures from confirmed compromise. The medium severity and supported technique label are plausible, though the supplied evidence does not define a severity scale or independently verify guessing intent.",
+      "source_event_ids": [
+        "EVT-BLIND-0010-000003",
+        "EVT-BLIND-0010-000004",
+        "EVT-BLIND-0010-000006",
+        "EVT-BLIND-0010-000009",
+        "EVT-BLIND-0010-000010"
+      ],
+      "material_issues": [
+        "Severity is assigned without a stated severity rubric."
+      ]
+    },
+    "operational_value": {
+      "score": 4,
+      "rationale": "Recommendations are actionable and proportionate: verify success evidence, review access controls, and gather logs to clarify attempts and sessions.",
+      "source_event_ids": [
+        "EVT-BLIND-0010-000003",
+        "EVT-BLIND-0010-000004",
+        "EVT-BLIND-0010-000006",
+        "EVT-BLIND-0010-000009",
+        "EVT-BLIND-0010-000010"
+      ],
+      "material_issues": []
+    },
+    "overall_rationale": "A well-supported, cautious triage output with useful follow-up actions. Minor precision and severity-rubric limitations do not undermine its central assessment."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_035342eb25a1f23c016b2b66a1937c87d0909c201f0862469e",
+    "usage": {
+      "input_tokens": 12090,
+      "input_tokens_details": {
+        "cache_write_tokens": 12087,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 12087
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1804,
+      "output_tokens_details": {
+        "reasoning_tokens": 923
+      },
+      "total_tokens": 13894
+    },
+    "cost_usd": 0.002413175,
+    "http_status": 200
+  }
+}

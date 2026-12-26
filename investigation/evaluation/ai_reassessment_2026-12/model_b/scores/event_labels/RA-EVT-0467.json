@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0467",
+  "task": "event_labels",
+  "input_sha256": "32f02d7796cf0bbc21188b96308830a353717ca2e5ab3f3c124eafc444784fca",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791581999.140916 is a routine Wazuh ossec output from 'df -P' showing an empty tmpfs mount at 0% usage with no security-relevant fields, so it is benign operational telemetry.",
+    "source_event_ids": [
+      "1791581999.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "dfb2c592-9ce5-4800-9fc0-206b35ae51c5",
+    "usage": {
+      "prompt_tokens": 620,
+      "completion_tokens": 88,
+      "total_tokens": 708,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 492
+    },
+    "cost_usd": 0.000253968,
+    "http_status": 200
+  }
+}

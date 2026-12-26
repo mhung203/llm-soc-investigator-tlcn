@@ -1,0 +1,32 @@
+{
+  "id": "439d0f71-8682-41c0-9302-a10dd06dece2",
+  "object": "chat.completion",
+  "created": 1798005100,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791575589.73241 records only a failed unix_chkpwd password check for user kali on Linux-01. A failed authentication attempt does not establish compromise or malicious activity, and no source, destination, or surrounding context is provided; classification as an attack or noise cannot be reliably determined from this event alone.\",\"source_event_ids\":[\"1791575589.73241\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 102,
+    "total_tokens": 752,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "3010ad86-30f2-447f-a5b5-75dd5ca08a3f",
+  "object": "chat.completion",
+  "created": 1798005862,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"supporting_evidence\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791583373.169141 records a successful publickey SSH authentication for user kali from internal host 192.168.186.160 on Linux-01. This is legitimate access telemetry that supports an investigation but does not by itself establish malicious activity, since a successful login can be authorized.\",\"source_event_ids\":[\"1791583373.169141\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 700,
+    "completion_tokens": 97,
+    "total_tokens": 797,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 572
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

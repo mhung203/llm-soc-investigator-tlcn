@@ -1,0 +1,155 @@
+{
+  "item_id": "HITL-PAIR-0017",
+  "task": "report_pair_quality",
+  "input_sha256": "72bae0d326a52be465728bdff78c37294af78e61a2d4a45aa6aec1eda8f048dc",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "All factual claims map directly to cited event fields; the report adds no unsupported causal or exfiltration assertions.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Findings cite specific event IDs and fields, including flow IDs, signature, severity, and raw HTTP/fileinfo content; limitations are also tied to cited evidence.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers duplicate Wazuh records, shared flow, HTTP POST/status, fileinfo stored=false, the informational alert, insufficient-evidence conditions, missing recipient confirmation, and T1048.003 as unconfirmed.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Correctly avoids equating HTTP POST or content matches with successful exfiltration, marks severity and MITRE technique as insufficient_evidence, and distinguishes informational alerting from proof.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Provides concrete verification steps: check server-side /upload logs, correlate flow_id 1184517158803135, preserve pcap and fileinfo metadata, and assess authorization before conclusions.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Claims are limited to observable event fields and cited evidence; it does not assert a successful exfiltration or causal link.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Each finding references relevant event IDs and observed values, with the HTTP evidence quoted by event rather than only summarized.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Covers the core events, duplicate records, shared flow, fileinfo, and missing recipient/authorization evidence, but is less explicit than candidate A about the informational nature of the Suricata alert and its role in calibration.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000001",
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Uses insufficient_evidence for severity and T1048.003, notes stored=false and absence of recipient confirmation, and does not overclaim success or malicious intent.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000003",
+          "EVT-BLIND-0017-000004",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Offers useful follow-up: verify server-side /upload handling, correlate application/web logs, and preserve pcap and metadata. It is actionable but somewhat less detailed than A's verification plan.",
+        "source_event_ids": [
+          "EVT-BLIND-0017-000002",
+          "EVT-BLIND-0017-000005",
+          "EVT-BLIND-0017-000006"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Both reports are well grounded, calibrated, and appropriately refrain from claiming successful exfiltration. Candidate A is meaningfully stronger because it more clearly explains why duplicate Wazuh records, HTTP POST/status 200, stored=false, and the informational alert do not establish causation or unauthorized transfer, and it provides slightly more explicit preservation and authorization checks."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "b85117c6-2609-4057-8f97-0fcde69322d9",
+    "usage": {
+      "prompt_tokens": 13138,
+      "completion_tokens": 1424,
+      "total_tokens": 14562,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 11986
+    },
+    "cost_usd": 0.005311511999999999,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

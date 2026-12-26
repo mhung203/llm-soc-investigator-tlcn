@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0631",
+  "task": "event_labels",
+  "input_sha256": "d7b04e0c58b4d3fc4ed935fcf9a7640f1a08d1dd35c6c97a1c7e0cb61a7e735e",
+  "result": {
+    "label": "insufficient_evidence",
+    "confidence_1_to_5": 4,
+    "rationale": "RA-EVT-0631 shows an informational Python BaseHTTP server alert and a POST to /upload with HTTP 200, but this alone does not establish malicious activity or successful exfiltration.",
+    "source_event_ids": [
+      "RA-EVT-0631"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_03240ccf8d29cdd5016b2b6444f0b087d0808a598e50c1a844",
+    "usage": {
+      "input_tokens": 1028,
+      "input_tokens_details": {
+        "cache_write_tokens": 1025,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1025
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 246,
+      "output_tokens_details": {
+        "reasoning_tokens": 163
+      },
+      "total_tokens": 1274
+    },
+    "cost_usd": 0.000251425,
+    "http_status": 200
+  }
+}

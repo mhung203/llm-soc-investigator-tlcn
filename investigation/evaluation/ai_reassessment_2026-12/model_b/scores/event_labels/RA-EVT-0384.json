@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0384",
+  "task": "event_labels",
+  "input_sha256": "7299cec1688d4527a284f07456bb2fbe00a03eafe053e5bcf87c8e205a299f40",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791580692.139405 is a routine OSSEC 'df -P' filesystem inventory output showing tmpfs at 1% usage on /run/user/1000. It contains no authentication, process, network, or alert-rule indicators of malicious activity, and is consistent with normal host telemetry collection.",
+    "source_event_ids": [
+      "1791580692.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "67c144ca-b78a-4bc7-95d5-e680029e4e11",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 101,
+      "total_tokens": 727,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000271368,
+    "http_status": 200
+  }
+}

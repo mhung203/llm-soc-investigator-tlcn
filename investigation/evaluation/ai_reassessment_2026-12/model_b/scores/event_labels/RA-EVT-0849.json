@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0849",
+  "task": "event_labels",
+  "input_sha256": "9c675f81fb923e47d3be9ec1ac25567fc59d864d5a9b4a9316e001c09a046500",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583427.183831 is a routine sshd-session disconnect notice from 192.168.186.160, indicating a user-initiated session termination. No preceding authentication result, failure, or command activity is included, so it carries no attack or supporting significance.",
+    "source_event_ids": [
+      "1791583427.183831"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ab2de51e-333b-45e8-9362-227aeeaa7664",
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 91,
+      "total_tokens": 742,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 139
+    },
+    "cost_usd": 0.000153972,
+    "http_status": 200,
+    "automatic_retry": true,
+    "manual_retry": false
+  }
+}

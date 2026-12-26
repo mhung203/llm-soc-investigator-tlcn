@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0625",
+  "task": "event_labels",
+  "input_sha256": "539c202f8aec527e0530a9b8774d318274c9e1c610687d30af95bb4314af4ca6",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 3,
+    "rationale": "Event 1791583337.160216 is an sshd-session disconnect message for user kali from 192.168.186.160. It records only a session termination with no authentication failure, login success, command execution, or other malicious indicator, so it is routine operational noise.",
+    "source_event_ids": [
+      "1791583337.160216"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "a36fbdc0-1459-48f0-8e29-7dee2047e244",
+    "usage": {
+      "prompt_tokens": 650,
+      "completion_tokens": 92,
+      "total_tokens": 742,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 522
+    },
+    "cost_usd": 0.000267768,
+    "http_status": 200
+  }
+}

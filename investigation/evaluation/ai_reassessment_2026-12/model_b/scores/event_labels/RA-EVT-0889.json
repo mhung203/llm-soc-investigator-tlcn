@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0889",
+  "task": "event_labels",
+  "input_sha256": "946a32924549380e462515f76921be68fed4eeab07aa300b32e6f02246e7fdb6",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583445.187651 is a routine systemd-logind session removal message with no security indicators, no authentication failure, and no network activity.",
+    "source_event_ids": [
+      "1791583445.187651"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "d3953ade-e113-441d-ad3c-3d6c07ab4a1f",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 66,
+      "total_tokens": 692,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000229368,
+    "http_status": 200
+  }
+}

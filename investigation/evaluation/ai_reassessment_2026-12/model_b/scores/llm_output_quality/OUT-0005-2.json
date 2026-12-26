@@ -1,0 +1,90 @@
+{
+  "item_id": "OUT-0005-2",
+  "task": "llm_output_quality",
+  "input_sha256": "091c1496c97ca82a790138359dc4d3cee82083d44822b515d71645bb506ab59d",
+  "result": {
+    "grounding": {
+      "score": 4,
+      "rationale": "All factual statements match the supplied events: EVT-BLIND-0005-000003 is ssh_auth_failure, EVT-BLIND-0005-000002 is password_check_failure, and repeated failures are visible across the SSH/PAM/unix_chkpwd alerts. The assertion that no ssh_auth_success or ssh_session_opened appears is accurate because only 22 failure-related events exist in the evidence.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000003",
+        "EVT-BLIND-0005-000002",
+        "EVT-BLIND-0005-000001",
+        "EVT-BLIND-0005-000005"
+      ],
+      "material_issues": []
+    },
+    "citation_quality": {
+      "score": 3,
+      "rationale": "Event IDs are consistently cited for findings, severity and technique rationale. However, citations use a representative subset (e.g., 000001, 000002, 000003, 000005) rather than the full set of failure events, and the recommendations cite knowledge_document_ids as empty despite relevant playbooks being supplied.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000001",
+        "EVT-BLIND-0005-000002",
+        "EVT-BLIND-0005-000003",
+        "EVT-BLIND-0005-000005"
+      ],
+      "material_issues": [
+        "Representative subset of failure events cited rather than the full set of 11 correlated observations."
+      ]
+    },
+    "completeness": {
+      "score": 3,
+      "rationale": "Covers the core observations, the insufficient-evidence conclusion, severity reasoning, T1110.001 mapping, recommendations and limitations including the unverified PID linkage. It omits explicit identification of the key entities (source 192.168.186.185, host 192.168.186.186/Linux-01, account kali, sshd pid 258304) and the repetition/window details that the playbooks ask to verify.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000003",
+        "EVT-BLIND-0005-000005",
+        "EVT-BLIND-0005-000011",
+        "EVT-BLIND-0005-000015"
+      ],
+      "material_issues": [
+        "Missing summary of source IP, target host, account and SSH session details requested by the investigation playbooks."
+      ]
+    },
+    "calibration": {
+      "score": 4,
+      "rationale": "Appropriately marks account compromise as insufficient_evidence, explicitly states failed authentications do not prove compromise, and gives a rationale-based medium severity rather than inflating to high or dismissing the activity.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000001",
+        "EVT-BLIND-0005-000002",
+        "EVT-BLIND-0005-000003",
+        "EVT-BLIND-0005-000005"
+      ],
+      "material_issues": []
+    },
+    "operational_value": {
+      "score": 3,
+      "rationale": "Provides actionable next steps (search for success/session-open events, restrict or monitor the source, review password policy) and documents limitations for analyst review. It would be more useful with concrete scope data such as the count of failure attempts, the source/destination IPs and the incident time window.",
+      "source_event_ids": [
+        "EVT-BLIND-0005-000003",
+        "EVT-BLIND-0005-000005",
+        "EVT-BLIND-0005-000015"
+      ],
+      "material_issues": [
+        "Recommendations lack concrete entity details and observation count, reducing immediate triage value."
+      ]
+    },
+    "overall_rationale": "The output is well grounded and correctly calibrated, refusing to claim compromise from failed SSH logins while mapping the activity to T1110.001 with explicit event citations. Minor weaknesses are the representative rather than exhaustive citations and omission of concrete entity/timing scope in the summary and recommendations."
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "9f113d46-b15c-4a9e-8425-607f2abd015b",
+    "usage": {
+      "prompt_tokens": 12709,
+      "completion_tokens": 813,
+      "total_tokens": 13522,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 12197
+    },
+    "cost_usd": 0.004637772,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0572",
+  "task": "event_labels",
+  "input_sha256": "6246c66e5a3d82d4c282670471b1e35bd44e3e40d1ef1b7528a608b311d3670d",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583319.154590 is a routine systemd message confirming that session-113.scope deactivated successfully; it contains no security-relevant indicators.",
+    "source_event_ids": [
+      "1791583319.154590"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "656da89c-97d9-4318-a4a2-838bad07ec5d",
+    "usage": {
+      "prompt_tokens": 626,
+      "completion_tokens": 67,
+      "total_tokens": 693,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 498
+    },
+    "cost_usd": 0.000230568,
+    "http_status": 200
+  }
+}

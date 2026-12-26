@@ -1,0 +1,134 @@
+{
+  "item_id": "HITL-PAIR-0012",
+  "task": "report_pair_quality",
+  "input_sha256": "826604a6780e7edcf6c89c091fa321f6e23ca46a423d959193bfc26e4afbdcd9",
+  "result": {
+    "candidate_a": {
+      "grounding": {
+        "score": 4,
+        "rationale": "Claims stay within the two Suricata events, accurately distinguish sensor-side stored=false from destination storage, and avoid treating the POST as proof of successful exfiltration.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": []
+      },
+      "citation_quality": {
+        "score": 4,
+        "rationale": "Findings, summary, severity, and technique assessment consistently cite the underlying Event IDs and relevant observed fields.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 4,
+        "rationale": "Covers endpoints, ports, path, flow relationship, key limitations, missing receiver-side and authorization evidence, severity, and follow-up steps.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": []
+      },
+      "calibration": {
+        "score": 4,
+        "rationale": "Correctly treats exfiltration and T1048.003 as unconfirmed, and explains why the available observations do not establish receipt, authorization, or non-C2 use.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": []
+      },
+      "operational_value": {
+        "score": 4,
+        "rationale": "Recommends targeted receiver-side verification, business-purpose and data-sensitivity checks, and evidence preservation without premature containment.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": []
+      }
+    },
+    "candidate_b": {
+      "grounding": {
+        "score": 3,
+        "rationale": "Most statements are supported and appropriately cautious, but the severity rationale refers to a medium/high rubric that is not supplied in the context.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": [
+          "Invokes an unavailable severity rubric."
+        ]
+      },
+      "citation_quality": {
+        "score": 3,
+        "rationale": "Cites both event IDs and supports the same-flow finding, but provides less field-level traceability for its endpoint and transfer-related conclusions.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": []
+      },
+      "completeness": {
+        "score": 3,
+        "rationale": "Includes the central uncertainty, missing evidence, severity, technique assessment, and recommendations, but omits useful observed specifics such as endpoint, URL, and fileinfo size.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": [
+          "Does not report several useful event details present in the evidence."
+        ]
+      },
+      "calibration": {
+        "score": 3,
+        "rationale": "Does not assert successful exfiltration, but the unsupported rubric reference weakens the severity rationale; the T1048.003 discussion also omits the non-C2-channel qualification.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": [
+          "Severity rationale relies on an unspecified rubric."
+        ]
+      },
+      "operational_value": {
+        "score": 3,
+        "rationale": "Provides sensible receiver-side checks, business-context review, and evidence preservation, though the follow-up actions overlap and are less tailored than candidate A's.",
+        "source_event_ids": [
+          "EVT-BLIND-0012-000001",
+          "EVT-BLIND-0012-000002"
+        ],
+        "material_issues": []
+      }
+    },
+    "winner": "candidate_a",
+    "comparison_rationale": "Both reports appropriately leave successful exfiltration unconfirmed. Candidate A is meaningfully stronger because it provides more specific, traceable event details and better-calibrated technique and severity discussion; candidate B additionally relies on an unspecified severity rubric."
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_0430173fd78ecebe016b2b792d05c487d0a195a2b078d18555",
+    "usage": {
+      "input_tokens": 7448,
+      "input_tokens_details": {
+        "cache_write_tokens": 7445,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 7445
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1685,
+      "output_tokens_details": {
+        "reasoning_tokens": 609
+      },
+      "total_tokens": 9133
+    },
+    "cost_usd": 0.001773425,
+    "http_status": 200,
+    "automatic_retry": false
+  }
+}

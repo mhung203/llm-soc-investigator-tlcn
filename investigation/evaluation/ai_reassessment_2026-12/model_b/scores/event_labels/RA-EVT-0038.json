@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0038",
+  "task": "event_labels",
+  "input_sha256": "e75c8639fee46f427b968c6f94f0fb844785f142b78e505ed7827e746e1aad16",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791570034.59997 is a routine df -P filesystem output showing tmpfs at 1% usage (/tmp), indicating ample free space. It reflects normal system monitoring with no anomalous, malicious, or investigative indicators.",
+    "source_event_ids": [
+      "1791570034.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "c7e5c736-09da-4b0d-b83a-8e586751a4e7",
+    "usage": {
+      "prompt_tokens": 624,
+      "completion_tokens": 87,
+      "total_tokens": 711,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 496
+    },
+    "cost_usd": 0.000253968,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0043",
+  "task": "event_labels",
+  "input_sha256": "e6cad7df43278de7fdad57d50d2479fd7d6b72c8338e6a15e58a5373cb98e59e",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791570034.59997 is a netstat output snippet showing SSH listening ports 0.0.0.0:22 and :::22 on Linux-01. A listening port is routine system state and does not indicate compromise or suspicious activity; no login or connection is shown.",
+    "source_event_ids": [
+      "1791570034.59997"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "ceb6bbbe-0553-46ce-8cca-4bb9d00d870b",
+    "usage": {
+      "prompt_tokens": 644,
+      "completion_tokens": 94,
+      "total_tokens": 738,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 516
+    },
+    "cost_usd": 0.00026836799999999995,
+    "http_status": 200
+  }
+}

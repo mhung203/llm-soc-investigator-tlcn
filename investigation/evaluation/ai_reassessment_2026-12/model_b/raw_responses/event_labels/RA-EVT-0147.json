@@ -1,0 +1,32 @@
+{
+  "id": "b8641939-8380-419f-9d8f-e7e29862e9f9",
+  "object": "chat.completion",
+  "created": 1798005103,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"insufficient_evidence\",\"confidence_1_to_5\":3,\"rationale\":\"Event 1791575593.74141 logs a failed local password check for user kali via unix_chkpwd, which is authentication failure evidence only and does not establish compromise, privilege escalation, or malicious activity; without additional context it cannot be reliably classified as attack or benign.\",\"source_event_ids\":[\"1791575593.74141\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 92,
+    "total_tokens": 742,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "6a74a7cc-d294-47cc-a52b-671f4f3748b1",
+  "object": "chat.completion",
+  "created": 1798005068,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":3,\"rationale\":\"Suricata SSH metadata record at suricata_eve.json line 11 only shows a client/server version handshake (client libssh_0.11.3 to OpenSSH_10.2p1); no authentication outcome, command activity, or malicious signature is present, so it is routine protocol telemetry rather than attack evidence.\",\"source_event_ids\":[]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 777,
+    "completion_tokens": 95,
+    "total_tokens": 872,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 649
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

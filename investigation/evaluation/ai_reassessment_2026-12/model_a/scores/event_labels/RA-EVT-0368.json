@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0368",
+  "task": "event_labels",
+  "input_sha256": "d72965703e9608d4e08282bc8e0c0592dd0e587ffeef74e884fb63bd5514bf4a",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Routine root cron execution of the system's hourly jobs, with no suspicious activity indicated (source event 1791580622.139405).",
+    "source_event_ids": [
+      "1791580622.139405"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_02a47f21d8f6391b016b2b62c5653487d0a9d76b5ac4280774",
+    "usage": {
+      "input_tokens": 577,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 93,
+      "output_tokens_details": {
+        "reasoning_tokens": 22
+      },
+      "total_tokens": 670
+    },
+    "cost_usd": 0.0001042,
+    "http_status": 200
+  }
+}

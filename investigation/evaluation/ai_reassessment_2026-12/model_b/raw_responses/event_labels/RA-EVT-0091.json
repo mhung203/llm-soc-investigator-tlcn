@@ -1,0 +1,32 @@
+{
+  "id": "ef66f649-6c59-4193-bd54-3e998aef4ef5",
+  "object": "chat.completion",
+  "created": 1798005025,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":4,\"rationale\":\"Event 1791573357.66152 is a routine Wazuh 'df -P' output entry showing tmpfs at 0% usage for /sys/firmware. This is a benign filesystem health check with no attack or compromise indicator.\",\"source_event_ids\":[\"1791573357.66152\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 621,
+    "completion_tokens": 85,
+    "total_tokens": 706,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 493
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

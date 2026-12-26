@@ -1,0 +1,32 @@
+{
+  "id": "9898fe1a-a1be-40a2-8be6-fcbb04edc5c9",
+  "object": "chat.completion",
+  "created": 1798005255,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\":\"noise\",\"confidence_1_to_5\":3,\"rationale\":\"A failed local password check by unix_chkpwd for user kali (severity 5, low) reflects an authentication failure, not evidence of account compromise or malicious activity; likely benign failed login, but context is minimal.\",\"source_event_ids\":[\"1791575723.100442\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 79,
+    "total_tokens": 729,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

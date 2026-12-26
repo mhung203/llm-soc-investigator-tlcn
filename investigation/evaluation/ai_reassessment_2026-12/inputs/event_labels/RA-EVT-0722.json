@@ -1,0 +1,43 @@
+{
+  "item_id": "RA-EVT-0722",
+  "task": "event_labels",
+  "rubric": {
+    "task": "Classify one source event using only the supplied event fields.",
+    "labels": [
+      "attack_evidence",
+      "supporting_evidence",
+      "noise",
+      "insufficient_evidence"
+    ],
+    "rules": [
+      "Failed SSH logins do not prove account compromise.",
+      "A single HTTP POST does not prove successful exfiltration.",
+      "Use insufficient_evidence when the event alone cannot be classified reliably.",
+      "Cite the supplied source_event_id in the rationale."
+    ]
+  },
+  "evidence": {
+    "item_id": "RA-EVT-0722",
+    "source_event_id": "",
+    "source_file": "suricata_eve.json",
+    "source_line": 3,
+    "timestamp": "2026-10-09T22:02:53.119920+00:00",
+    "event_type": "suricata_http",
+    "source": "suricata",
+    "severity": "",
+    "host": "",
+    "agent_ip": "",
+    "src_ip": "192.168.186.186",
+    "src_port": "37594",
+    "dst_ip": "192.168.186.185",
+    "dst_port": "8081",
+    "user": "",
+    "process": "",
+    "rule_id": "",
+    "rule_description": "",
+    "signature": "",
+    "http_url": "/upload",
+    "flow_id": "851141798510889",
+    "raw_log": "{\"timestamp\": \"2026-10-10T05:02:53.119920+0700\", \"flow_id\": 851141798510889, \"in_iface\": \"vxlan100\", \"event_type\": \"http\", \"src_ip\": \"192.168.186.186\", \"src_port\": 37594, \"dest_ip\": \"192.168.186.185\", \"dest_port\": 8081, \"proto\": \"TCP\", \"tx_id\": 0, \"http\": {\"hostname\": \"192.168.186.185\", \"http_port\": 8081, \"url\": \"/upload\", \"http_user_agent\": \"curl/8.17.0\", \"http_method\": \"POST\", \"protocol\": \"HTTP/1.1\", \"status\": 200, \"length\": 9}}"
+  }
+}

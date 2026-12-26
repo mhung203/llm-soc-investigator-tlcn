@@ -1,0 +1,32 @@
+{
+  "id": "37129a97-027a-4875-bab0-e735f163ce1d",
+  "object": "chat.completion",
+  "created": 1798005779,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"noise\", \"confidence_1_to_5\": 5, \"rationale\": \"Event 1791583337.160653 is a routine systemd-logind session removal (session 117) with no authentication failure, compromise, or suspicious network activity indicators; it is benign administrative logging.\", \"source_event_ids\": [\"1791583337.160653\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 626,
+    "completion_tokens": 80,
+    "total_tokens": 706,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 498
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

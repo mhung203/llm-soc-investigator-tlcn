@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0603",
+  "task": "event_labels",
+  "input_sha256": "48f5958a77a02f3064ee8e0d6d1afd1957307619fe0e48aa774e5bede6378080",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Event 1791583337.157536 is a routine systemd message recording the start of a user session (session-115.scope) for user kali on Linux-01. No authentication failure, suspicious process, or network activity is present; a normal logged-in session start is expected activity and carries no attack indication.",
+    "source_event_ids": [
+      "1791583337.157536"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "84e37a0e-5007-4107-96a0-bf0a6d62c6e7",
+    "usage": {
+      "prompt_tokens": 630,
+      "completion_tokens": 98,
+      "total_tokens": 728,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 502
+    },
+    "cost_usd": 0.000268968,
+    "http_status": 200
+  }
+}

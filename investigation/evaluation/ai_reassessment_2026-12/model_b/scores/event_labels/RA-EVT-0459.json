@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0459",
+  "task": "event_labels",
+  "input_sha256": "e00223f5fae12c03924e84e7bf9f90d384fec0e730a410065970a41ff633d233",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "Event 1791581951.140916 is a routine systemd start notice for phpsessionclean.service, a standard PHP session-file cleanup job, with no indicators of compromise, anomalous behavior, or attacker activity.",
+    "source_event_ids": [
+      "1791581951.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "b741ab73-1be1-4661-9349-fe8790c9afb9",
+    "usage": {
+      "prompt_tokens": 628,
+      "completion_tokens": 77,
+      "total_tokens": 705,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 500
+    },
+    "cost_usd": 0.000243168,
+    "http_status": 200
+  }
+}

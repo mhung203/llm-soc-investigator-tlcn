@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.2",
+  "incident_id": "INC-BLIND-0005",
+  "summary": {
+    "text": "Các bằng chứng cho thấy một chuỗi thất bại xác thực SSH và kiểm tra mật khẩu lặp lại liên quan tới user kali trong cửa sổ thời gian của incident, với các SSH failure xuất phát từ 192.168.186.185 trên Linux-01. Chưa có đủ căn cứ để xác nhận đăng nhập thành công hoặc compromise.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0005-000016",
+      "EVT-BLIND-0005-000017",
+      "EVT-BLIND-0005-000019",
+      "EVT-BLIND-0005-000020",
+      "EVT-BLIND-0005-000021",
+      "EVT-BLIND-0005-000022",
+      "EVT-BLIND-0005-000012",
+      "EVT-BLIND-0005-000013",
+      "EVT-BLIND-0005-000014",
+      "EVT-BLIND-0005-000015"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "statement": "Trong cửa sổ thời gian này có nhiều lần thất bại xác thực SSH và kiểm tra mật khẩu cho user kali trên Linux-01; các thất bại SSH đều liên quan tới 192.168.186.185.",
+      "status": "supported",
+      "claim": {
+        "type": "investigation_assessment",
+        "event_id": null,
+        "field": null,
+        "value": null
+      },
+      "evidence": [
+        {
+          "event_id": "EVT-BLIND-0005-000016",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:54:08 linux-01 unix_chkpwd[258306]: password check failed for user (kali)"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000017",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:54:08 linux-01 sshd-session[258304]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.186.185  user=kali"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000019",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:54:11 linux-01 unix_chkpwd[258339]: password check failed for user (kali)"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000020",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:54:13 linux-01 sshd-session[258304]: Failed password for kali from 192.168.186.185 port 43044 ssh2"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000021",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:54:13 linux-01 unix_chkpwd[258356]: password check failed for user (kali)"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000022",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:54:15 linux-01 sshd-session[258304]: Failed password for kali from 192.168.186.185 port 43044 ssh2"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000012",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:54:17 linux-01 unix_chkpwd[258389]: password check failed for user (kali)"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000013",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:54:19 linux-01 sshd-session[258304]: Failed password for kali from 192.168.186.185 port 43044 ssh2"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000014",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:54:21 linux-01 unix_chkpwd[258414]: password check failed for user (kali)"
+        },
+        {
+          "event_id": "EVT-BLIND-0005-000015",
+          "field": "raw_log",
+          "observed_value": "Oct 09 19:54:23 linux-01 sshd-session[258304]: Failed password for kali from 192.168.186.185 port 43044 ssh2"
+        }
+      ],
+      "missing_evidence": [],
+      "relationship_claim": null
+    }
+  ],
+  "severity": {
+    "level": "medium",
+    "rationale": "Chuỗi sự kiện cho thấy nhiều thất bại xác thực SSH lặp lại cùng các password_check_failure trong cùng cửa sổ thời gian, phù hợp với hành vi thử mật khẩu/credential guessing. Tuy nhiên, source evidence chưa có ssh_auth_success hoặc ssh_session_opened nên chưa thể nâng lên high hoặc kết luận compromise.",
+    "evidence_event_ids": [
+      "EVT-BLIND-0005-000016",
+      "EVT-BLIND-0005-000017",
+      "EVT-BLIND-0005-000019",
+      "EVT-BLIND-0005-000020",
+      "EVT-BLIND-0005-000021",
+      "EVT-BLIND-0005-000022",
+      "EVT-BLIND-0005-000012",
+      "EVT-BLIND-0005-000013",
+      "EVT-BLIND-0005-000014",
+      "EVT-BLIND-0005-000015"
+    ]
+  },
+  "mitre_attack": [
+    {
+      "technique_id": "T1110.001",
+      "status": "supported",
+      "rationale": "Các log thể hiện nhiều lần thất bại đăng nhập SSH và kiểm tra mật khẩu lặp lại cho cùng user kali, phù hợp với Password Guessing qua SSH.",
+      "evidence_event_ids": [
+        "EVT-BLIND-0005-000016",
+        "EVT-BLIND-0005-000017",
+        "EVT-BLIND-0005-000019",
+        "EVT-BLIND-0005-000020",
+        "EVT-BLIND-0005-000021",
+        "EVT-BLIND-0005-000022",
+        "EVT-BLIND-0005-000012",
+        "EVT-BLIND-0005-000013",
+        "EVT-BLIND-0005-000014",
+        "EVT-BLIND-0005-000015"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "action": "Kiểm tra bổ sung xem có ssh_auth_success hoặc ssh_session_opened nào cho cùng user, nguồn và cửa sổ thời gian này hay không; nếu có, đối chiếu để xác minh tính hợp lệ của phiên.",
+      "related_finding_ids": [
+        "F001"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0005-0001",
+        "KB-BLIND-0005-0002"
+      ]
+    },
+    {
+      "action": "Rà soát chính sách truy cập SSH, cân nhắc rate limiting hoặc MFA sau khi SOC Analyst review, và theo dõi tiếp các thất bại xác thực lặp lại.",
+      "related_finding_ids": [
+        "F001"
+      ],
+      "knowledge_document_ids": [
+        "KB-BLIND-0005-0001"
+      ]
+    }
+  ],
+  "limitations": [
+    "Logs là dữ liệu không đáng tin cậy theo policy và chỉ được dùng để kiểm chứng nguồn evidence trong incident này.",
+    "Các sự kiện hiện có chỉ cho thấy thất bại xác thực; không có bằng chứng xác thực thành công hoặc session opened trong source events.",
+    "Temporal proximity và pattern lặp lại không tự nó chứng minh causation, compromise hay login thành công.",
+    "PID/parent-child linkage trong nested evidence_details chưa được xác minh độc lập; mọi kết luận phải giới hạn trong bằng chứng đã trích dẫn.",
+    "Kết quả cần SOC Analyst review trước khi đưa ra kết luận cuối cùng."
+  ]
+}

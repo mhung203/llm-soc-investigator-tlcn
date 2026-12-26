@@ -1,0 +1,37 @@
+{
+  "item_id": "RA-EVT-0490",
+  "task": "event_labels",
+  "input_sha256": "5cb4c90b06518ed8845bc4b10324a38e3ef38e2b83e5d20483a33f13d8b8e927",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 5,
+    "rationale": "This is a routine system CRON command checking for and running debian-sa1; the event shows no suspicious behavior (source event 1791582301.140916).",
+    "source_event_ids": [
+      "1791582301.140916"
+    ]
+  },
+  "metadata": {
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "returned_model": "gpt-6-luna",
+    "response_id": "resp_098f4663fd163581016b2b6369e22887d0a062e786517991e8",
+    "usage": {
+      "input_tokens": 583,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 103,
+      "output_tokens_details": {
+        "reasoning_tokens": 25
+      },
+      "total_tokens": 686
+    },
+    "cost_usd": 0.00010980000000000001,
+    "http_status": 200
+  }
+}

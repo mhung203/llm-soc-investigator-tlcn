@@ -1,0 +1,32 @@
+{
+  "id": "0a8c1321-167a-4454-849c-4cf7de119272",
+  "object": "chat.completion",
+  "created": 1798005379,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"label\": \"supporting_evidence\",\"confidence_1_to_5\": 3,\"rationale\":\"Event 1791575809.114533 is a low-severity (5) Wazuh alert for a single unix_chkpwd password check failure for user kali, which is weak but relevant corroboration of possible credential guessing. Failed checks alone do not prove account compromise.\",\"source_event_ids\": [\"1791575809.114533\"]}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 650,
+    "completion_tokens": 95,
+    "total_tokens": 745,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 522
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

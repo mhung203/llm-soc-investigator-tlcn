@@ -1,0 +1,35 @@
+{
+  "item_id": "RA-EVT-0087",
+  "task": "event_labels",
+  "input_sha256": "66f10e25216afac19179d505a9374f0bdff96741e453dbcb2f7e3159f3af59b2",
+  "result": {
+    "label": "noise",
+    "confidence_1_to_5": 4,
+    "rationale": "Wazuh archive event 1791573357.66152 contains only routine disk-usage output from 'df -P' (63% used on /etc/filebeat), with no authentication, process, network, or rule indicators of malicious activity.",
+    "source_event_ids": [
+      "1791573357.66152"
+    ]
+  },
+  "metadata": {
+    "provider": "deepseek",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "response_id": "1041621b-b708-4ee0-a5ec-42c67f5a3aa0",
+    "usage": {
+      "prompt_tokens": 625,
+      "completion_tokens": 84,
+      "total_tokens": 709,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 497
+    },
+    "cost_usd": 0.000250668,
+    "http_status": 200
+  }
+}
