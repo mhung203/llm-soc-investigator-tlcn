@@ -159,5 +159,3 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover \
 - [Artifact các phiên](system_runs/README.md)
 - [Các gói đánh giá hiện hành](investigation/evaluation/README.md)
 
-Không dùng các báo cáo nghiên cứu để suy ra hệ thống đã được xác nhận an toàn
-hoặc phù hợp vận hành SOC thực tế.
